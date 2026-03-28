@@ -34,6 +34,5 @@ endif
 
 clean:
 	@$(RM) -rf *.bak *~ bin
-	@$(RM) -rf $(GZIP_VER_DIR)
 
 .PHONY: all clean

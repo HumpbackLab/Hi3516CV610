@@ -185,6 +185,4 @@ endef
 
 clean:
 	rm -f $(BUILD_DIR)/$(KERNEL_VER)/str_firmware.bin
-	rm $(BUILD_DIR)/$(KERNEL_ORIGIN_VER) -rf
-	rm $(BUILD_DIR)/$(KERNEL_VER) -rf
 	rm $(BUILD_DIR)/$(KERNEL_TAR) -rf
