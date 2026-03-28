@@ -1,0 +1,66 @@
+Hi3516CV610 SDK License
+
+Copyright (c) 2026 Hisilicon (Shanghai) Technologies Co., Ltd. All rights reserved.
+
+本软件包（Hi3516CV610 SDK）由海思半导体（上海）有限公司（以下简称"海思"）开发并授权使用。
+
+一、许可证说明
+
+本SDK采用多许可证组合方式，具体如下：
+
+1. Apache License 2.0
+   - 适用于本SDK的用户态代码和组件，包括samples/mpp、soc/config、soc/drivers/mpp/cbb/isp、soc/drivers/osal/src/linux/userspace、boards/dmeb、soc/include。
+   - 详细许可证内容请参见 licenses/Apache License 2.0.txt
+
+2. GPL v2
+   - 适用于本SDK的内核态代码和组件，包括soc/drivers/mpp/cbb/sysd、soc/drivers/common、soc/drivers/interdrv、soc/drivers/osal/src/linux/kernel。
+   - 详细许可证内容请参见 licenses/GPLv2.txt
+
+3. End User License Agreement (EULA)
+   - 适用于本项目二进制库的使用条款，包括soc/drivers/libs。
+   - 详细协议内容请参见 licenses/End User License Agreement..txt
+
+4. CC-BY-4.0
+   - 适用于本项目的文档，包括docs。
+   - 详细协议内容请参见 licenses/CC-BY-4.0.txt
+
+二、开源组件许可证
+
+本SDK包含的第三方开源软件组件采用各自的许可证，详细信息请参见 NOTICE 文件。常用开源许可证包括：
+
+- GPL v2 (参见 licenses/GPLv2.txt)
+- GPL v3 (参见 licenses/GPL V3.txt)
+- Apache License 2.0 (参见 licenses/Apache License 2.0.txt)
+- CC-BY-4.0 (参见 licenses/CC-BY-4.0.txt)
+- Mulan PSL v2 (参见 licenses/Mulan PSL v2.txt)
+
+三、主要开源组件
+
+本项目使用了以下开源软件（完整列表请参见NOTICE文件）：
+
+- U-Boot - GPL v3
+- Linux Kernel - GPL v2
+- BusyBox - GPL v2
+- gzip - GPL v3
+
+四、使用条款
+
+1. 您可以自由使用、复制、修改和分发本SDK的代码和组件，但需遵守相应许可证的条款。
+
+2. 本SDK按"原样"提供，不提供任何明示或暗示的保证，包括但不限于对适销性、特定用途适用性和非侵权性的保证。
+
+3. 如需商业使用或定制开发，请遵守最终用户许可协议的相关条款。
+
+4. 本SDK的部分组件可能受到专利或其他知识产权的保护，使用前请确保您已获得必要的授权。
+
+五、许可证冲突处理
+
+如果本许可证与第三方开源组件的许可证存在冲突，以第三方开源组件的许可证条款为准。
+
+六、联系方式
+
+如对许可证有任何疑问，请联系海思技术支持。
+
+七、完整许可证文本
+
+请参阅项目根目录下的 LICENSE 文件获取完整的许可证信息。

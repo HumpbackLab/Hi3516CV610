@@ -1,0 +1,2 @@
+说明：
+此目录下的glibc和musl分别表示其下的so库采用的是glibc和musl两种C库进行链接，不表示实际对glibc和musl源码的使用。

@@ -1,0 +1,197 @@
+
+ifeq ($(PARAM_FILE), )
+    PARAM_FILE := ../../../soc/drivers/Makefile.param
+    include $(PARAM_FILE)
+endif
+
+################# select sensor type for your sample ###############################
+####    HY006_3814_0011_MIPI_4M_30FPS_10BIT    #################
+####    HY006_3814_0011_MIPI_3M_30FPS_10BIT    #################
+####    HY006_3814_0011_MIPI_2M_30FPS_10BIT    #################
+
+SENSOR0_TYPE ?= HY006_3814_0011_MIPI_4M_30FPS_10BIT
+SENSOR1_TYPE ?= HY006_3814_0011_MIPI_4M_30FPS_10BIT
+
+################# select board type for your sample ###############################
+####    DMEB_BGA            	#################
+####    DMEB_QFN             	#################
+
+BOARD_TYPE ?= DMEB_QFN
+
+CFLAGS += -D$(SENSOR0_TYPE)_SELECT=y
+CFLAGS += -D$(SENSOR1_TYPE)_SELECT=y
+
+MPI_LIBS := -lss_mpi
+MPI_LIBS += -lss_mpi_sysbind
+MPI_LIBS += -lss_mpi_sysmem
+
+ifeq ($(CONFIG_OT_SVP_SUPPORT), y)
+MPI_LIBS += -lss_mpi_ive
+MPI_LIBS += -lss_ivs_md
+endif
+
+ifeq ($(CONFIG_OT_ISP_SUPPORT), y)
+MPI_LIBS += -lss_mpi_ae
+MPI_LIBS += -lss_mpi_isp
+MPI_LIBS += -l$(KO_PREFIX)_mpi_isp
+MPI_LIBS += -lss_mpi_awb
+MPI_LIBS += -ldehaze
+MPI_LIBS += -lextend_stats
+MPI_LIBS += -ldrc
+MPI_LIBS += -lldci
+MPI_LIBS += -lbnr
+MPI_LIBS += -lcalcflicker
+MPI_LIBS += -lir_auto
+MPI_LIBS += -lacs
+MPI_LIBS += -lsns_hy006_3814_0011
+ifeq ($(CONFIG_OT_ISP_THERMO_SUPPORT),y)
+MPI_LIBS += -lss_mpi_thermo
+endif
+ifeq ($(CONFIG_OT_ISP_DUMP_DEBUG_SUPPORT), y)
+MPI_LIBS += -l$(KO_PREFIX)dump_dbg
+endif
+endif
+
+ifeq ($(CONFIG_OT_AIISP_SUPPORT), y)
+ifeq ($(CONFIG_OT_AIDESTRIP_SUPPORT), y)
+MPI_LIBS += -lss_mpi_aidestrip
+endif
+
+ifeq ($(CONFIG_OT_AIBNR_SUPPORT), y)
+MPI_LIBS += -lss_mpi_aibnr
+endif
+endif
+ifeq ($(CONFIG_OT_SVP_SUPPORT), y)
+ifeq ($(CONFIG_OT_SVP_SEC_SUPPORT), y)
+    MPI_LIBS += -lsvp_acl_sec
+else
+    MPI_LIBS += -lsvp_acl
+endif
+    MPI_LIBS += -lss_mpi_km
+    MPI_LIBS += -lprotobuf-c
+endif
+
+ifeq ($(CONFIG_OT_HEIF_SUPPORT), y)
+    MPI_LIBS += -l$(KO_PREFIX)heif
+    MPI_LIBS += -l$(KO_PREFIX)fileformat
+endif
+
+ifeq ($(CONFIG_OT_AUDIO_SUPPORT), y)
+AUDIO_LIBSO := -lss_mpi_audio
+AUDIO_LIBSO += -l$(KO_PREFIX)voice_engine
+AUDIO_LIBSO += -l$(KO_PREFIX)upvqe
+AUDIO_LIBSO += -l$(KO_PREFIX)dnvqe
+AUDIO_LIBSO += -lss_mpi_audio_adp
+AUDIO_LIBSO += -l$(KO_PREFIX)opus
+AUDIO_ADP_DIR ?= $(PWD)/../audio/adp
+endif
+COMMON_DIR ?= $(PWD)/../common
+
+INC_FLAGS := -I$(REL_INC)
+INC_FLAGS += -I$(REL_INC)
+
+ISP_VERSION := ISP_V2
+
+CFLAGS += -Wall $(INC_FLAGS) -D$(OT_ARCH) -D$(OT_FPGA) -D$(ISP_VERSION)
+CFLAGS += -lstdc++
+ifneq ($(CONFIG_LLVM), y)
+CFLAGS += -lpthread -lm -ldl
+endif
+CFLAGS += $(LIBS_CFLAGS)
+CFLAGS += $(LIBS_EXEC_CFLAGS)
+CFLAGS += $(MPP_CFLAGS)
+CFLAGS += -DSENSOR0_TYPE=$(SENSOR0_TYPE)
+CFLAGS += -DSENSOR1_TYPE=$(SENSOR1_TYPE)
+CFLAGS += -DBOARD_TYPE=$(BOARD_TYPE)
+
+ifeq ($(MEM_SHARE), y)
+	CFLAGS += -DSAMPLE_MEM_SHARE_ENABLE
+endif
+
+################ select audio codec type for your sample ################
+ACODEC_TYPE ?= ACODEC_TYPE_INNER
+
+ifeq ($(ACODEC_TYPE), ACODEC_TYPE_INNER)
+	CFLAGS += -DOT_ACODEC_TYPE_INNER
+endif
+
+################ select audio module library type for your sample ################
+AUDIO_MODULE_LIB_TYPE ?= AUDIO_LIB_TYPE_STATIC
+#AUDIO_MODULE_LIB_TYPE ?= AUDIO_LIB_TYPE_SHARE
+ifeq ($(CONFIG_OT_AUDIO_SUPPORT), y)
+ifeq ($(AUDIO_MODULE_LIB_TYPE), AUDIO_LIB_TYPE_STATIC)
+##### VQE #####
+	CFLAGS += -DOT_VQE_USE_STATIC_MODULE_REGISTER
+	AUDIO_LIBSO += -l$(KO_PREFIX)vqe_res
+	AUDIO_LIBSO += -l$(KO_PREFIX)vqe_record
+	AUDIO_LIBSO += -l$(KO_PREFIX)vqe_hpf
+	AUDIO_LIBSO += -l$(KO_PREFIX)vqe_anr
+	AUDIO_LIBSO += -l$(KO_PREFIX)vqe_aec
+	AUDIO_LIBSO += -l$(KO_PREFIX)vqe_agc
+	AUDIO_LIBSO += -l$(KO_PREFIX)vqe_eq
+	AUDIO_LIBSO += -l$(KO_PREFIX)vqe_talkv2
+##### AAC #####
+	AUDIO_LIBSO += -l$(KO_PREFIX)aac_dec
+	AUDIO_LIBSO += -l$(KO_PREFIX)aac_enc
+	AUDIO_LIBSO += -l$(KO_PREFIX)aac_comm
+	AUDIO_LIBSO += -l$(KO_PREFIX)aac_sbr_dec
+	AUDIO_LIBSO += -l$(KO_PREFIX)aac_sbr_enc
+endif
+endif
+
+#########################################################################
+#COMM_SRC := $(wildcard $(COMMON_DIR)/*.c)
+COMM_SRC := $(wildcard $(COMMON_DIR)/sample_comm_sys.c)
+COMM_SRC += $(wildcard $(COMMON_DIR)/sample_comm_isp.c)
+COMM_SRC += $(wildcard $(COMMON_DIR)/sample_comm_vi.c)
+COMM_SRC += $(wildcard $(COMMON_DIR)/sample_comm_vpss.c)
+COMM_SRC += $(wildcard $(COMMON_DIR)/loadbmp.c)
+COMM_SRC += $(wildcard $(COMMON_DIR)/ot_confaccess.c)
+ifeq ($(CONFIG_OT_AUDIO_SUPPORT), y)
+COMM_SRC += $(wildcard $(COMMON_DIR)/sample_comm_audio.c)
+endif
+COMM_SRC += $(wildcard $(COMMON_DIR)/sample_comm_venc.c)
+COMM_SRC += $(wildcard $(COMMON_DIR)/sample_comm_region.c)
+COMM_SRC += $(wildcard $(COMMON_DIR)/sample_comm_osd_drawline.c)
+COMM_SRC += $(wildcard $(COMMON_DIR)/sample_ipc.c)
+COMM_SRC +=  $(wildcard $(COMMON_DIR)/svp/sample_common_ive.c)
+COMM_SRC +=  $(wildcard $(COMMON_DIR)/svp/sample_common_svp_npu_model.c)
+COMM_SRC +=  $(wildcard $(COMMON_DIR)/svp/sample_common_svp_npu.c)
+COMM_SRC +=  $(wildcard $(COMMON_DIR)/svp/sample_common_svp.c)
+ifeq ($(CONFIG_DRIVER_SPACE_TYPE),user_space)
+COMM_SRC += $(wildcard $(COMMON_DIR)/sdk_init/sdk_init.c)
+endif
+COMM_OBJ := $(COMM_SRC:%.c=%.o)
+COMM_INC := -I$(COMMON_DIR)
+COMM_INC += -I$(COMMON_DIR)/svp
+ifeq ($(CONFIG_DRIVER_SPACE_TYPE),user_space)
+COMM_INC += -I$(COMMON_DIR)/sdk_init
+endif
+ifeq ($(CONFIG_OT_AUDIO_SUPPORT), y)
+COMM_INC += -I$(AUDIO_ADP_DIR)
+endif
+
+###################  add user space libs ###########################
+ifeq ($(CONFIG_DRIVER_SPACE_TYPE),user_space)
+USER_SPACE_LIBS := -L$(REL_LIB) -L$(REL_LIB)/extdrv
+USER_SPACE_LIBS += -l$(KO_PREFIX)_osal
+USER_SPACE_LIBS += -l$(KO_PREFIX)_base
+USER_SPACE_LIBS += -l$(KO_PREFIX)_sys
+USER_SPACE_LIBS += -l$(KO_PREFIX)_vb
+USER_SPACE_LIBS += -l$(KO_PREFIX)_pm
+USER_SPACE_LIBS += -l$(KO_PREFIX)_vca
+USER_SPACE_LIBS += -l$(KO_PREFIX)_irq
+USER_SPACE_LIBS += -l$(KO_PREFIX)_vi
+USER_SPACE_LIBS += -l$(KO_PREFIX)_vpss
+USER_SPACE_LIBS += -l$(KO_PREFIX)_sensor_i2c
+USER_SPACE_LIBS += -l$(KO_PREFIX)_isp
+USER_SPACE_LIBS += -l$(KO_PREFIX)_venc
+USER_SPACE_LIBS += -l$(KO_PREFIX)_rc
+USER_SPACE_LIBS += -l$(KO_PREFIX)_h264e
+USER_SPACE_LIBS += -l$(KO_PREFIX)_h265e
+USER_SPACE_LIBS += -l$(KO_PREFIX)_svac3e
+USER_SPACE_LIBS += -l$(KO_PREFIX)_jpege
+USER_SPACE_LIBS += -l$(KO_PREFIX)_chnl
+USER_SPACE_LIBS += -l$(KO_PREFIX)_rgn
+endif
+MPI_LIBS += $(USER_SPACE_LIBS)
