@@ -110,6 +110,5 @@ define env_into_uboot
 endef
 
 clean:
-	rm $(BUILD_DIR)/$(UBOOT_VER) -rf
 	$(MAKE) -C $(GZIP_DIR) clean
 
