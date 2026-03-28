@@ -51,12 +51,12 @@
 
 - 代码主仓下载
 ```shell
-git clone https://gitcode.com/HiSpark/Hi3516CV610_INNER.git
+git clone https://gitcode.com/HiSpark/Hi3516CV610.git
 ```
 
 - 代码子仓下载
 ```shell
-cd Hi3516CV610_INNER
+cd Hi3516CV610
 git submodule init
 git submodule update
 ```
