@@ -184,5 +184,13 @@ define slave_boot_args
 endef
 
 clean:
+	@echo "Cleaning linux kernel..."
+	if [ -d "$(BUILD_DIR)/$(KERNEL_VER)" ]; then \
+		$(MAKE) -C $(BUILD_DIR)/$(KERNEL_VER) ARCH=$(ARCH_TYPE) LLVM=$(LLVM) LLVM_IAS=$(LLVM) $(CROSS) distclean 2>/dev/null || true; \
+	fi
 	rm -f $(BUILD_DIR)/$(KERNEL_VER)/str_firmware.bin
-	rm $(BUILD_DIR)/$(KERNEL_TAR) -rf
+	rm -f $(BUILD_DIR)/$(KERNEL_VER)/firmware_pcie.bin
+	rm -f $(BUILD_DIR)/$(KERNEL_VER)/firmware_pcie_adapt.bin
+	rm -f $(BUILD_DIR)/$(KERNEL_VER)/firmware_usb.bin
+	rm -f $(BUILD_DIR)/$(KERNEL_VER)/firmware_usb_adapt.bin
+	rm -rf $(MKIMAGE_DIR)

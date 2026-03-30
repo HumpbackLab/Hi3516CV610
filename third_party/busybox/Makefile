@@ -40,7 +40,11 @@ endif
 	cp -af $(TOOLS_TOP_DIR)/$(TOOL_NAME)/_install/* $(OSDRV_DIR)/pub/$(PUB_ROOTFS)
 
 clean:
-	@echo "Skip the busybox cleanup for now."
+	@echo "Cleaning busybox..."
+	if [ -d "$(TOOLS_TOP_DIR)/$(TOOL_NAME)" ]; then \
+		make ARCH=$(ARCH) $(CROSS) -C $(TOOLS_TOP_DIR)/$(TOOL_NAME) distclean 2>/dev/null || true; \
+	fi
+	rm -rf $(TOOLS_TOP_DIR)/$(TOOL_NAME)/_install
 
 distclean: clean
 

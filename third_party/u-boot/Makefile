@@ -110,5 +110,10 @@ define env_into_uboot
 endef
 
 clean:
-	$(MAKE) -C $(GZIP_DIR) clean
+	@echo "Cleaning u-boot..."
+	if [ -d "$(BUILD_DIR)/$(UBOOT_VER)" ]; then \
+		$(MAKE) -C $(BUILD_DIR)/$(UBOOT_VER) LLVM=$(LLVM) $(CROSS) distclean 2>/dev/null || true; \
+	fi
+	$(MAKE) -C $(GZIP_DIR) clean 2>/dev/null || true
+	rm -f $(BUILD_DIR)/$(UBOOT_VER)/u-boot-$(CHIP).bin
 
