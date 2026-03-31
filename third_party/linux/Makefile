@@ -97,14 +97,6 @@ DONE    = "\033[0m"
 
 all:
 	@echo -e $(GREEN)"-------- kernel : $(KERNEL_ORIGIN_VER) "  $(DONE)
-
-ifneq ($(BUILD_DIR)/$(KERNEL_VER), $(wildcard $(BUILD_DIR)/$(KERNEL_VER)))
-	pushd $(BUILD_DIR);tar xf $(KERNEL_ORIGIN_VER).tar.gz;popd
-	@echo -e $(GREEN)"patching kernel..."  $(DONE)
-	pushd $(BUILD_DIR);mv $(KERNEL_ORIGIN_VER) $(KERNEL_VER);popd
-	pushd $(BUILD_DIR)/$(KERNEL_VER); patch -p1< ../linux-$(linux-version).patch;popd
-endif
-
 	rm -f $(BUILD_DIR)/$(KERNEL_VER)/str_firmware.bin
 	$(MAKE) -C $(BUILD_DIR)/$(KERNEL_VER) ARCH=$(ARCH_TYPE) LLVM=$(LLVM) LLVM_IAS=$(LLVM) $(CROSS) distclean
 	$(MAKE) -C $(BUILD_DIR)/$(KERNEL_VER) ARCH=$(ARCH_TYPE) LLVM=$(LLVM) LLVM_IAS=$(LLVM) $(CROSS) $(KERNEL_CFG)

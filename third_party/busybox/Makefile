@@ -28,12 +28,6 @@ endif
 all:
 	@echo "CROSS=$(CROSS)"
 	@echo "BUSYBOX_CFG=$(BUSYBOX_CFG)"
-ifeq ($(wildcard $(TOOLS_TOP_DIR)/$(TOOL_NAME)),)
-	tar xjf $(TOOLS_TOP_DIR)/$(TOOL_TAR_BALL) -C $(TOOLS_TOP_DIR)
-ifneq ($(wildcard $(TOOLS_TOP_DIR)/busybox-$(busybox-version).patch),)
-	pushd $(TOOLS_TOP_DIR)/$(TOOL_NAME)/;patch -p1 < ../busybox-$(busybox-version).patch;popd
-endif
-endif
 	cp $(BUSYBOX_CFG_PATH) $(TOOLS_TOP_DIR)/$(TOOL_NAME)/.config
 	make ARCH=$(ARCH) $(CROSS) -C $(TOOLS_TOP_DIR)/$(TOOL_NAME)  1>/dev/null;
 	make ARCH=$(ARCH) $(CROSS) -C $(TOOLS_TOP_DIR)/$(TOOL_NAME) install 1>/dev/null
