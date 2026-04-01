@@ -1,7 +1,5 @@
 *.o
 
-prebuilts/openeuler_gcc_arm32le-musl.tar.gz
-third_party/linux/linux-5.10.221.tar.gz
 boards/dmeb/tools/pc/boot_tools/RegBin-v5.2.29_linux-x86_64.tgz
 boards/dmeb/pub/
 boards/dmeb/rootfs_scripts/rootfs/rootfs_base/
