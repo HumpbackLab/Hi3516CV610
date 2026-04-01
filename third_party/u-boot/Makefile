@@ -60,10 +60,6 @@ endif
 all:
 	@echo -e $(GREEN)"-------- uboot : $(UBOOT_VER) "  $(DONE)
 
-ifneq ($(BUILD_DIR)/$(UBOOT_VER), $(wildcard $(BUILD_DIR)/$(UBOOT_VER)))
-	pushd $(BUILD_DIR);tar xjf $(UBOOT_TAR) -C .;popd
-	pushd $(BUILD_DIR)/$(UBOOT_VER);patch -p1 < ../$(UBOOT_PATCH_NAME).patch;popd
-endif
 	find $(BUILD_DIR)/$(UBOOT_VER) | xargs touch
 	cd $(BUILD_DIR)/$(UBOOT_VER) && \
 		$(MAKE) $(CROSS) distclean >/dev/null;
@@ -110,5 +106,10 @@ define env_into_uboot
 endef
 
 clean:
-	$(MAKE) -C $(GZIP_DIR) clean
+	@echo "Cleaning u-boot..."
+	if [ -d "$(BUILD_DIR)/$(UBOOT_VER)" ]; then \
+		$(MAKE) -C $(BUILD_DIR)/$(UBOOT_VER) LLVM=$(LLVM) $(CROSS) distclean 2>/dev/null || true; \
+	fi
+	$(MAKE) -C $(GZIP_DIR) clean 2>/dev/null || true
+	rm -f $(BUILD_DIR)/$(UBOOT_VER)/u-boot-$(CHIP).bin
 

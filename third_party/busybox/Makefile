@@ -28,19 +28,17 @@ endif
 all:
 	@echo "CROSS=$(CROSS)"
 	@echo "BUSYBOX_CFG=$(BUSYBOX_CFG)"
-ifeq ($(wildcard $(TOOLS_TOP_DIR)/$(TOOL_NAME)),)
-	tar xjf $(TOOLS_TOP_DIR)/$(TOOL_TAR_BALL) -C $(TOOLS_TOP_DIR)
-ifneq ($(wildcard $(TOOLS_TOP_DIR)/busybox-$(busybox-version).patch),)
-	pushd $(TOOLS_TOP_DIR)/$(TOOL_NAME)/;patch -p1 < ../busybox-$(busybox-version).patch;popd
-endif
-endif
 	cp $(BUSYBOX_CFG_PATH) $(TOOLS_TOP_DIR)/$(TOOL_NAME)/.config
 	make ARCH=$(ARCH) $(CROSS) -C $(TOOLS_TOP_DIR)/$(TOOL_NAME)  1>/dev/null;
 	make ARCH=$(ARCH) $(CROSS) -C $(TOOLS_TOP_DIR)/$(TOOL_NAME) install 1>/dev/null
 	cp -af $(TOOLS_TOP_DIR)/$(TOOL_NAME)/_install/* $(OSDRV_DIR)/pub/$(PUB_ROOTFS)
 
 clean:
-	@echo "Skip the busybox cleanup for now."
+	@echo "Cleaning busybox..."
+	if [ -d "$(TOOLS_TOP_DIR)/$(TOOL_NAME)" ]; then \
+		make ARCH=$(ARCH) $(CROSS) -C $(TOOLS_TOP_DIR)/$(TOOL_NAME) distclean 2>/dev/null || true; \
+	fi
+	rm -rf $(TOOLS_TOP_DIR)/$(TOOL_NAME)/_install
 
 distclean: clean
 
