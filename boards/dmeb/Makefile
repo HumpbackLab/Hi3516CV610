@@ -7,6 +7,10 @@ SECURE_BOOT_ENABLE?=0
 export DEBUG?=0
 export KOL?=0
 
+# STD: hi3516cv610.dtsi
+# OPEN: hi3516cv610-open.dtsi
+DTSI_TYPE ?= OPEN
+
 export FASTBOOT_ENABLE ?= 0
 
 ifeq ($(OSDRV_DIR)/../../third_party, $(wildcard $(OSDRV_DIR)/../../third_party))
@@ -275,7 +279,7 @@ kernel: prepare gzip_pc
 endif
 	@echo -e $(GREEN)"--------- build kernel"  $(DONE)
 	$(MAKE) -C $(KERNEL_DIR) CHIP=$(CHIP) BOOT_MEDIA=$(BOOT_MEDIA) LIB_TYPE=$(LIB_TYPE) TEE_ENABLE=$(TEE_ENABLE) \
-				ARCH_TYPE=$(ARCH_TYPE) all
+				ARCH_TYPE=$(ARCH_TYPE) DTSI_TYPE=$(DTSI_TYPE) all
 ifeq ($(FASTBOOT_ENABLE),1)
 	cp $(OPEN_SOURCE)/gzip/bin/gzip gzip
 	chmod +x gzip
