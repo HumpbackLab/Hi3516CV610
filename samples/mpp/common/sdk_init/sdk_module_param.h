@@ -26,6 +26,26 @@ extern "C" {
 #define VB_FORCE_RELEASE_DISABLED   0
 #define VB_FORCE_RELEASE_ENABLED    1
 
+typedef struct ot_vgs_module_params {
+    td_u32 max_vgs_job;
+    td_u32 max_vgs_task;
+    td_u32 max_vgs_node;
+    td_u32 max_vgs_ver_split_handle;
+} vgs_module_params_s;
+
+typedef struct ot_svp_npu_module_params_s {
+    td_u32 prof_buf_size;
+    td_u16 max_stream_num;
+    td_u16 max_task_node_num;
+    td_u16 max_event_num;
+    td_u8 power_save_en;
+    td_u8 ops_sel;
+} svp_npu_module_params_s;
+
+typedef struct ot_ive_module_params_s {
+    td_u16 mod_node_num;
+    td_u8 power_save_en;
+} ive_module_params_s;
 
 #ifdef __cplusplus
 }

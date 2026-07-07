@@ -7,10 +7,6 @@ SECURE_BOOT_ENABLE?=0
 export DEBUG?=0
 export KOL?=0
 
-# STD: hi3516cv610.dtsi
-# OPEN: hi3516cv610-open.dtsi
-DTSI_TYPE ?= OPEN
-
 export FASTBOOT_ENABLE ?= 0
 
 ifeq ($(OSDRV_DIR)/../../third_party, $(wildcard $(OSDRV_DIR)/../../third_party))
@@ -197,9 +193,9 @@ DONE    = "\033[0m"
 ##########################################################################################
 all: toolchain_version_check prepare boot gslboot_build kernel rootfs_prepare secure_libs busybox pctools boardtools rootfs_build uboot_env
 clean: boot_clean gslboot_clean kernel_clean \
-       busybox_clean pctools_clean boardtools_clean \
-       rootfs_clean uboot_env_clean\
-       secure_libs_clean
+        busybox_clean pctools_clean boardtools_clean \
+        rootfs_clean uboot_env_clean dtb_clean fit_clean\
+        secure_libs_clean
 
 distclean:clean pub_clean
 a:=$(shell $(OSDRV_CROSS)-gcc --version)
@@ -272,14 +268,12 @@ endif
 ##########################################################################################
 #	build kernel
 ##########################################################################################
-ifeq ($(KOL),1)
-kernel: prepare gzip_pc str_firmware
-else
-kernel: prepare gzip_pc
-endif
-	@echo -e $(GREEN)"--------- build kernel"  $(DONE)
-	$(MAKE) -C $(KERNEL_DIR) CHIP=$(CHIP) BOOT_MEDIA=$(BOOT_MEDIA) LIB_TYPE=$(LIB_TYPE) TEE_ENABLE=$(TEE_ENABLE) \
-				ARCH_TYPE=$(ARCH_TYPE) DTSI_TYPE=$(DTSI_TYPE) all
+kernel_zimage_only: prepare gzip_pc
+	@echo -e $(GREEN)"--------- build kernel zImage only"  $(DONE)
+	$(MAKE) -C $(KERNEL_DIR) CHIP=$(CHIP) BOOT_MEDIA=$(BOOT_MEDIA) LIB_TYPE=$(LIB_TYPE) \
+		TEE_ENABLE=$(TEE_ENABLE) ARCH_TYPE=$(ARCH_TYPE) SKIP_FIT_BUILD=1 all
+
+kernel: kernel_zimage_only dtb fit_assemble
 ifeq ($(FASTBOOT_ENABLE),1)
 	cp $(OPEN_SOURCE)/gzip/bin/gzip gzip
 	chmod +x gzip
@@ -289,6 +283,78 @@ ifeq ($(FASTBOOT_ENABLE),1)
 	mv uImage.gz $(OSDRV_DIR)/pub/$(PUB_IMAGE)/uImage
 	rm gzip
 endif
+
+##########################################################################################
+#	build dtb
+##########################################################################################
+dtb: prepare kernel_zimage_only
+	@echo -e $(GREEN)"--------- build dtb"  $(DONE)
+	$(MAKE) -C $(OSDRV_DIR)/dts CHIP=$(CHIP) BOOT_MEDIA=$(BOOT_MEDIA) all
+
+dtb_clean:
+	$(MAKE) -C $(OSDRV_DIR)/dts clean
+
+##########################################################################################
+#	FIT assemble
+##########################################################################################
+MKIMAGE_DIR := $(OSDRV_DIR)/_fit_assemble
+LINUX_KERNEL_ITS := $(OSDRV_DIR)/tools/pc/image_tree_source/linux_image.its
+
+ifeq ($(FASTBOOT_ENABLE),1)
+ITS_FILE := linux_image_quickstart.its
+IMAGE_NAME := Image
+else
+ITS_FILE := linux_image.its
+IMAGE_NAME := zImage
+endif
+
+# Determine dtb file name based on CHIP and BOOT_MEDIA
+ifeq ($(CHIP), hi3516cv610)
+    ifeq ($(BOOT_MEDIA), spi)
+        DTB_FILE := hi3516cv610-demb-flash.dtb
+    else ifeq ($(BOOT_MEDIA), spi_nand)
+        DTB_FILE := hi3516cv610-demb-flash.dtb
+    else ifeq ($(BOOT_MEDIA), emmc)
+        DTB_FILE := hi3516cv610-demb-emmc.dtb
+    else
+        DTB_FILE := hi3516cv610-demb.dtb
+    endif
+else ifeq ($(CHIP), hi3516cv608)
+    ifeq ($(BOOT_MEDIA), spi)
+        DTB_FILE := hi3516cv608-demb-flash.dtb
+    else ifeq ($(BOOT_MEDIA), spi_nand)
+        DTB_FILE := hi3516cv608-demb-flash.dtb
+    else ifeq ($(BOOT_MEDIA), emmc)
+        DTB_FILE := hi3516cv608-demb-emmc.dtb
+    else
+        DTB_FILE := hi3516cv608-demb.dtb
+    endif
+endif
+
+fit_assemble: prepare dtb
+	@echo -e $(GREEN)"--------- assemble FIT image"  $(DONE)
+	rm $(MKIMAGE_DIR) -rf
+	mkdir $(MKIMAGE_DIR)
+	
+	# Copy kernel zImage
+	cp $(OPEN_SOURCE)/linux/linux-5.10.y/arch/arm/boot/$(IMAGE_NAME) $(MKIMAGE_DIR)/
+	
+	# Copy dtb compiled from demb
+	cp $(OSDRV_DIR)/dts/$(DTB_FILE) $(MKIMAGE_DIR)/devicetree.dtb
+	
+	# Copy ITS template
+	cp $(OSDRV_DIR)/tools/pc/image_tree_source/$(ITS_FILE) $(MKIMAGE_DIR)/
+	
+	# Generate FIT image
+	pushd $(MKIMAGE_DIR); mkimage -f $(ITS_FILE) uImage; popd
+	
+	# Move final image
+	mv $(MKIMAGE_DIR)/uImage $(OSDRV_DIR)/pub/$(PUB_IMAGE)/
+	rm $(MKIMAGE_DIR) -r
+
+fit_clean:
+	rm -f $(OSDRV_DIR)/pub/$(PUB_IMAGE)/uImage
+	rm -rf $(MKIMAGE_DIR)
 
 ifeq ($(KOL),1)
 kernel_clean: str_firmware_clean
@@ -321,10 +387,10 @@ endif
 	make -C $(OSDRV_DIR)/rootfs_scripts/ all
 	cp -r $(OSDRV_DIR)/rootfs_scripts/rootfs/ $(OSDRV_DIR)/pub/$(PUB_ROOTFS)
 ifneq ($(LLVM),)
-	$(LLVM_INSTALL_TOOL) TOOLCHAIN_PATH=$(LLVM_TOOLCHAIN_PATH) INSTALL_PATH=$(OSDRV_DIR)/pub/$(PUB_ROOTFS) TARGET=$(LLVM_DEFAULT_TARGET)
+	sh $(LLVM_INSTALL_TOOL) TOOLCHAIN_PATH=$(LLVM_TOOLCHAIN_PATH) INSTALL_PATH=$(OSDRV_DIR)/pub/$(PUB_ROOTFS) TARGET=$(LLVM_DEFAULT_TARGET)
 else
 	echo $(TOOLCHAIN_DIR)/$(TOOLCHAIN_RUNTIME_LIB)   $(TOOLCHAIN_RUNTIME_LIB_C)
-	$(GCC_INSTALL_TOOL) $(TOOLCHAIN_DIR) $(OSDRV_DIR)/pub/$(PUB_ROOTFS) a7_softfp_neon-vfpv4
+	sh $(GCC_INSTALL_TOOL) $(TOOLCHAIN_DIR) $(OSDRV_DIR)/pub/$(PUB_ROOTFS) a7_softfp_neon-vfpv4
 endif
 
 ##########################################################################################
@@ -377,7 +443,7 @@ rootfs_build: rootfs_prepare rootfs_notools_build
 rootfs_notools_build: rootfs_prepare busybox boardtools pctools
 	@echo -e $(GREEN)"--------- build rootfs"  $(DONE)
 	rm $(OSDRV_DIR)/pub/$(PUB_ROOTFS)/dev/* -rf
-	
+
 	pushd $(OSDRV_DIR)/pub/$(PUB_ROOTFS);ln -s sbin/init init;popd;
 	pushd $(OSDRV_DIR)/pub/$(PUB_ROOTFS);chmod go-x * -R;chmod go-w * -R;chmod go-r * -R;popd;
 	pushd $(OSDRV_DIR)/pub/$(PUB_ROOTFS);chmod 4755 bin/su;popd;
@@ -393,17 +459,16 @@ rootfs_notools_build: rootfs_prepare busybox boardtools pctools
 	fakeroot mkfs.jffs2 -d $(OSDRV_DIR)/pub/$(PUB_ROOTFS) -l -e 0x40000 -o $(OSDRV_DIR)/pub/$(PUB_IMAGE)/$(JFFS2_IMAGE_BIN_256K);
 	fakeroot mkfs.jffs2 -d $(OSDRV_DIR)/pub/$(PUB_ROOTFS) -l -e 0x20000 -o $(OSDRV_DIR)/pub/$(PUB_IMAGE)/$(JFFS2_IMAGE_BIN_128K);
 	fakeroot mkfs.jffs2 -d $(OSDRV_DIR)/pub/$(PUB_ROOTFS) -l -e 0x10000 -o $(OSDRV_DIR)/pub/$(PUB_IMAGE)/$(JFFS2_IMAGE_BIN_64K);
-	#cp $(OSDRV_DIR)/tools/pc/ubi_sh/mkubiimg.sh $(OSDRV_DIR)/pub/$(PUB_IMAGE)
-	#chmod +x $(OSDRV_DIR)/pub/$(PUB_IMAGE)/mkubiimg.sh
+	cp $(OSDRV_DIR)/tools/pc/ubi_sh/mkubiimg.sh $(OSDRV_DIR)/pub/$(PUB_IMAGE)
+	chmod +x $(OSDRV_DIR)/pub/$(PUB_IMAGE)/mkubiimg.sh
 	# build the pagesize = 2k, blocksize = 128k, part_size = 32M #
-	#pushd $(OSDRV_DIR)/pub/$(PUB_IMAGE);fakeroot ./mkubiimg.sh $(CHIP) 2k 128k $(OSDRV_DIR)/pub/$(PUB_ROOTFS) 32M $(OSDRV_DIR)/pub/bin/pc;popd
+	pushd $(OSDRV_DIR)/pub/$(PUB_IMAGE);fakeroot ./mkubiimg.sh $(CHIP) 2k 128k $(OSDRV_DIR)/pub/$(PUB_ROOTFS) 32M ;popd
 	# build the pagesize = 4k, blocksize = 256k, part_size = 50M #
-	#pushd $(OSDRV_DIR)/pub/$(PUB_IMAGE);fakeroot ./mkubiimg.sh $(CHIP) 4k 256k $(OSDRV_DIR)/pub/$(PUB_ROOTFS) 50M $(OSDRV_DIR)/pub/bin/pc;popd
-	#rm $(OSDRV_DIR)/pub/$(PUB_IMAGE)/mkubiimg.sh
+	pushd $(OSDRV_DIR)/pub/$(PUB_IMAGE);fakeroot ./mkubiimg.sh $(CHIP) 4k 256k $(OSDRV_DIR)/pub/$(PUB_ROOTFS) 50M ;popd
+	rm $(OSDRV_DIR)/pub/$(PUB_IMAGE)/mkubiimg.sh
 
 	dd if=/dev/zero of=$(OSDRV_DIR)/pub/$(PUB_IMAGE)/$(EXT4_IMAGE_BIN) bs=512 count=$(COUNT_SIZE)
-	$(EXT4_TOOL) $(OSDRV_DIR)/pub/$(PUB_IMAGE)/$(EXT4_IMAGE_BIN)
-# pushd $(E2FSPROGS_DIR)/out/pc/contrib;fakeroot sh -c "./populate-extfs.sh $(OSDRV_DIR)/pub/$(PUB_ROOTFS) $(OSDRV_DIR)/pub/$(PUB_IMAGE)/$(EXT4_IMAGE_BIN)";popd
+	fakeroot sh -c "$(EXT4_TOOL) -d $(OSDRV_DIR)/pub/$(PUB_ROOTFS) $(OSDRV_DIR)/pub/$(PUB_IMAGE)/$(EXT4_IMAGE_BIN)"
 	find $(OSDRV_DIR)/pub/$(PUB_ROOTFS)/ -name '*svn' | xargs rm -rf
 	pushd $(OSDRV_DIR)/pub;tar czf $(PUB_ROOTFS).tgz $(PUB_ROOTFS);popd
 ifeq ($(FASTBOOT_ENABLE),1)
@@ -490,4 +555,5 @@ pub_clean:
 	rm $(OSDRV_DIR)/pub/* -rf
 
 .PHONY: str_firmware str_firmware_clean
+
 

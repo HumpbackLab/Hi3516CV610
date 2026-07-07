@@ -37,7 +37,6 @@ td_s32 isp_demosaic_auto_attr_arch_check(const char *src, const ot_isp_demosaic_
 td_s32 isp_cac_acac_manual_attr_arch_check(const char *src, const ot_isp_cac_acac_manual_attr *acac_attr);
 td_s32 isp_cac_acac_auto_attr_arch_check(const char *src, const ot_isp_cac_acac_auto_attr *acac_attr);
 td_s32 isp_expander_attr_arch_check(const char *src, const ot_isp_expander_attr *expander_attr);
-td_s32 isp_motion_stats_attr_arch_check(ot_vi_pipe vi_pipe, const ot_isp_motion_stats_cfg *motion_cfg);
 #ifdef CONFIG_OT_VI_PIPE_FPN
 td_s32 isp_fpn_correction_attr_arch_check(ot_vi_pipe vi_pipe, const ot_isp_fpn_attr *correction);
 #endif

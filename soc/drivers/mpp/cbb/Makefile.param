@@ -144,7 +144,7 @@ COMM_INC += -I$(VSIPS_ROOT)/ext_inc
 COMM_INC += -I$(VSIPS_ROOT)/mkp/include
 #*******************************************************************************
 #used to linux kernel kbuild EXTRA_CFLAGS or liteos build flags.
-MKP_CFLAGS += -Wall -D$(OT_ARCH) -D$(OT_FPGA)
+MKP_CFLAGS += -Wall -D$(OT_ARCH) -D$(OT_FPGA) -fno-strict-aliasing
 
 ifeq ($(FPGA),y)
 MKP_CFLAGS += -D$(UMAP)

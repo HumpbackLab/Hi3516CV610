@@ -57,14 +57,14 @@ function remove_audio()
 
 function insert_security_subsys()
 {
-    insmod ot_cipher.ko
     insmod ot_km.ko
+    insmod ot_cipher.ko
 }
 
 function remove_security_subsys()
 {
-    rmmod ot_km.ko
     rmmod ot_cipher.ko
+    rmmod ot_km.ko
 }
 
 function insert_ko()
@@ -79,12 +79,18 @@ function insert_ko()
     insmod ot_user_irq.ko
     insmod ot_user_proc.ko
     insmod ot_sys.ko
+    insert_audio
     insmod ot_mipi_rx.ko
+    insmod ot_user_irq_mmap.ko
+    insert_security_subsys
 }
 
 function remove_ko()
 {
+    remove_security_subsys
+    rmmod ot_user_irq_mmap
     rmmod ot_mipi_rx
+    remove_audio
     rmmod ot_sys
     rmmod ot_user_proc
     rmmod ot_user_irq

@@ -21,7 +21,7 @@
 
 #include <linux/types.h>
 #include "ot_osal.h"
-#include "ot_comm_irq.h"
+#include "irq_common.h"
 #include "mkp_irq.h"
 
 #ifdef __cplusplus

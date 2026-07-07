@@ -1171,6 +1171,74 @@ static int sys_ioctl_get_cur_pts(unsigned int cmd, void *arg, void *private_data
     return ret;
 }
 
+static int sys_ioctl_user_bind(unsigned int cmd, void *arg, void *private_data)
+{
+    td_s32 ret = OT_ERR_SYS_ILLEGAL_PARAM;
+
+    ot_unused(cmd);
+    ot_unused(private_data);
+    sys_down_sem_return(g_sys_ctx.sem);
+    osal_atomic_inc_return(&g_sys_ctx.user_ref);
+    if (arg != TD_NULL) {
+        const sys_bind_args *bind_arg = (const sys_bind_args *)arg;
+        ret = sys_user_bind(&bind_arg->src_chn, &bind_arg->dest_chn);
+    }
+    osal_atomic_dec_return(&g_sys_ctx.user_ref);
+    sys_up_sem(g_sys_ctx.sem);
+    return ret;
+}
+
+static int sys_ioctl_user_unbind(unsigned int cmd, void *arg, void *private_data)
+{
+    td_s32 ret = OT_ERR_SYS_ILLEGAL_PARAM;
+
+    ot_unused(cmd);
+    ot_unused(private_data);
+    sys_down_sem_return(g_sys_ctx.sem);
+    osal_atomic_inc_return(&g_sys_ctx.user_ref);
+    if (arg != TD_NULL) {
+        const sys_bind_args *bind_arg = (const sys_bind_args *)arg;
+        ret = sys_user_unbind(&bind_arg->src_chn, &bind_arg->dest_chn);
+    }
+    osal_atomic_dec_return(&g_sys_ctx.user_ref);
+    sys_up_sem(g_sys_ctx.sem);
+    return ret;
+}
+
+static int sys_ioctl_get_bind_by_dest(unsigned int cmd, void *arg, void *private_data)
+{
+    td_s32 ret = OT_ERR_SYS_ILLEGAL_PARAM;
+
+    ot_unused(cmd);
+    ot_unused(private_data);
+    sys_down_sem_return(g_sys_ctx.sem);
+    osal_atomic_inc_return(&g_sys_ctx.user_ref);
+    if (arg != TD_NULL) {
+        sys_bind_args *bind_arg = (sys_bind_args *)arg;
+        ret = sys_get_bind_by_dest(&bind_arg->dest_chn, &bind_arg->src_chn, TD_FALSE);
+    }
+    osal_atomic_dec_return(&g_sys_ctx.user_ref);
+    sys_up_sem(g_sys_ctx.sem);
+    return ret;
+}
+
+static int sys_ioctl_get_bind_by_src(unsigned int cmd, void *arg, void *private_data)
+{
+    td_s32 ret = OT_ERR_SYS_ILLEGAL_PARAM;
+
+    ot_unused(cmd);
+    ot_unused(private_data);
+    sys_down_sem_return(g_sys_ctx.sem);
+    osal_atomic_inc_return(&g_sys_ctx.user_ref);
+    if (arg != TD_NULL) {
+        sys_bind_src_args *bind_src_arg = (sys_bind_src_args *)arg;
+        ret = sys_get_bind_by_src(&bind_src_arg->src_chn, &bind_src_arg->dest_chns);
+    }
+    osal_atomic_dec_return(&g_sys_ctx.user_ref);
+    sys_up_sem(g_sys_ctx.sem);
+    return ret;
+}
+
 static int sys_ioctl_set_mem_cfg(unsigned int cmd, void *arg, void *private_data)
 {
     td_s32 ret = OT_ERR_SYS_ILLEGAL_PARAM;
@@ -1262,13 +1330,13 @@ static td_s32 sys_set_kol_param(const ot_syskol_param *param)
         g_effect_capture_mode = param->capture_mode;
     }
     (td_void)memcpy_s(&g_syskol_param, sizeof(ot_syskol_param), param, sizeof(ot_syskol_param));
-
+#ifndef CONFIG_USER_SPACE
     if (check_func_entry(OT_ID_VI) != TD_TRUE || ckfn_vi_clear_kol_int_num() != TD_TRUE) {
         sys_err_trace("vi is not exist!\n");
         return OT_ERR_SYS_NOT_PERM;
     }
     (td_void)call_vi_clear_kol_int_num();
-
+#endif
     return TD_SUCCESS;
 }
 
@@ -1463,6 +1531,11 @@ static osal_ioctl_cmd g_sys_ioctl_cmd_list[] = {
     { SYS_INIT_PTSBASE, sys_ioctl_init_pts_base },
     { SYS_SYNC_PTS, sys_ioctl_sync_pts },
     { SYS_GET_CURPTS, sys_ioctl_get_cur_pts },
+
+    { SYS_BIND_CTRL, sys_ioctl_user_bind },
+    { SYS_UNBIND_CTRL, sys_ioctl_user_unbind },
+    { SYS_GETBINDBYDEST, sys_ioctl_get_bind_by_dest },
+    { SYS_GETBINDBYSRC, sys_ioctl_get_bind_by_src },
 
     { SYS_MEM_SET_CTRL, sys_ioctl_set_mem_cfg },
     { SYS_MEM_GET_CTRL, sys_ioctl_get_mem_cfg },
@@ -1684,11 +1757,7 @@ td_s32 sys_do_mod_init(td_void)
 {
 #ifdef CONFIG_OT_PROC_SHOW_SUPPORT
     osal_proc_entry *proc = TD_NULL;
-#ifdef CONFIG_USER_SPACE
-    const td_char *name = PROC_ENTRY_SYS_USER;
-#else
     const td_char *name = PROC_ENTRY_SYS;
-#endif
 #endif
     if (sys_lock_init() != TD_SUCCESS) {
         sys_err_trace("SYS lock init failed!\n");
@@ -1749,11 +1818,7 @@ td_void sys_do_mod_exit(td_void)
 
     cmpi_unregister_module(OT_ID_SYS);
 #ifdef CONFIG_OT_PROC_SHOW_SUPPORT
-#ifdef CONFIG_USER_SPACE
-    osal_remove_proc_entry(PROC_ENTRY_SYS_USER, TD_NULL);
-#else
     osal_remove_proc_entry(PROC_ENTRY_SYS, TD_NULL);
-#endif
 #endif
     sys_device_deinit();
     sys_lock_destory();

@@ -17,7 +17,7 @@
 #ifndef OT_AUDIO_AAC_ADP_H
 #define OT_AUDIO_AAC_ADP_H
 
-#include "ot_mpi_audio.h"
+#include "ss_mpi_audio.h"
 #include "ot_common_aenc.h"
 #include "ot_common_adec.h"
 #include "ot_common_aio.h"
@@ -96,10 +96,10 @@ typedef struct {
     ot_aac_transport_type transport_type;
 } ot_adec_attr_aac;
 
-td_s32 ot_mpi_aenc_aac_init(td_void);
-td_s32 ot_mpi_aenc_aac_deinit(td_void);
+td_s32 ss_mpi_aenc_aac_init(td_void);
+td_s32 ss_mpi_aenc_aac_deinit(td_void);
 
-td_s32 ot_mpi_adec_aac_init(td_void);
-td_s32 ot_mpi_adec_aac_deinit(td_void);
+td_s32 ss_mpi_adec_aac_init(td_void);
+td_s32 ss_mpi_adec_aac_deinit(td_void);
 
 #endif

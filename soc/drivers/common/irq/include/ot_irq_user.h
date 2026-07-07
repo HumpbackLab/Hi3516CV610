@@ -22,7 +22,7 @@
 
 #include <linux/types.h>
 #include "ot_osal.h"
-#include "ot_comm_irq.h"
+#include "irq_common.h"
 
 #ifdef __cplusplus
 extern "C" {

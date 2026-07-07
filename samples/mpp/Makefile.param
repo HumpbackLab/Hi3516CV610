@@ -21,7 +21,7 @@ BOARD_TYPE ?= DMEB_QFN
 CFLAGS += -D$(SENSOR0_TYPE)_SELECT=y
 CFLAGS += -D$(SENSOR1_TYPE)_SELECT=y
 
-MPI_LIBS := -lss_mpi
+MPI_LIBS := -L$(REL_LIB) -lss_mpi
 MPI_LIBS += -lss_mpi_sysbind
 MPI_LIBS += -lss_mpi_sysmem
 
@@ -78,12 +78,15 @@ endif
 
 ifeq ($(CONFIG_OT_AUDIO_SUPPORT), y)
 AUDIO_LIBSO := -lss_mpi_audio
-AUDIO_LIBSO += -l$(KO_PREFIX)voice_engine
-AUDIO_LIBSO += -l$(KO_PREFIX)upvqe
-AUDIO_LIBSO += -l$(KO_PREFIX)dnvqe
+AUDIO_LIBSO += -lvoice_engine
+AUDIO_LIBSO += -lupvqe
+AUDIO_LIBSO += -ldnvqe
 AUDIO_LIBSO += -lss_mpi_audio_adp
-AUDIO_LIBSO += -l$(KO_PREFIX)opus
-AUDIO_ADP_DIR ?= $(PWD)/../audio/adp
+AUDIO_LIBSO += -lopus
+AUDIO_LIBSO += -lmp3_enc
+AUDIO_LIBSO += -lmp3_lame
+AUDIO_LIBSO += -lmp3_dec
+AUDIO_ADP_DIR ?= $(PWD)/../../soc/drivers/mpp/cbb/audio/adp
 endif
 COMMON_DIR ?= $(PWD)/../common
 
@@ -122,20 +125,20 @@ ifeq ($(CONFIG_OT_AUDIO_SUPPORT), y)
 ifeq ($(AUDIO_MODULE_LIB_TYPE), AUDIO_LIB_TYPE_STATIC)
 ##### VQE #####
 	CFLAGS += -DOT_VQE_USE_STATIC_MODULE_REGISTER
-	AUDIO_LIBSO += -l$(KO_PREFIX)vqe_res
-	AUDIO_LIBSO += -l$(KO_PREFIX)vqe_record
-	AUDIO_LIBSO += -l$(KO_PREFIX)vqe_hpf
-	AUDIO_LIBSO += -l$(KO_PREFIX)vqe_anr
-	AUDIO_LIBSO += -l$(KO_PREFIX)vqe_aec
-	AUDIO_LIBSO += -l$(KO_PREFIX)vqe_agc
-	AUDIO_LIBSO += -l$(KO_PREFIX)vqe_eq
-	AUDIO_LIBSO += -l$(KO_PREFIX)vqe_talkv2
+	AUDIO_LIBSO += -lvqe_res
+	AUDIO_LIBSO += -lvqe_record
+	AUDIO_LIBSO += -lvqe_hpf
+	AUDIO_LIBSO += -lvqe_anr
+	AUDIO_LIBSO += -lvqe_aec
+	AUDIO_LIBSO += -lvqe_agc
+	AUDIO_LIBSO += -lvqe_eq
+	AUDIO_LIBSO += -lvqe_talkv2
 ##### AAC #####
-	AUDIO_LIBSO += -l$(KO_PREFIX)aac_dec
-	AUDIO_LIBSO += -l$(KO_PREFIX)aac_enc
-	AUDIO_LIBSO += -l$(KO_PREFIX)aac_comm
-	AUDIO_LIBSO += -l$(KO_PREFIX)aac_sbr_dec
-	AUDIO_LIBSO += -l$(KO_PREFIX)aac_sbr_enc
+	AUDIO_LIBSO += -laac_dec
+	AUDIO_LIBSO += -laac_enc
+	AUDIO_LIBSO += -laac_comm
+	AUDIO_LIBSO += -laac_sbr_dec
+	AUDIO_LIBSO += -laac_sbr_enc
 endif
 endif
 
@@ -173,6 +176,8 @@ endif
 
 ###################  add user space libs ###########################
 ifeq ($(CONFIG_DRIVER_SPACE_TYPE),user_space)
+MPI_LIBS += -L$(REL_LIB) -lsvp_acl
+MPI_LIBS += -L$(REL_LIB) -lprotobuf-c
 USER_SPACE_LIBS := -L$(REL_LIB) -L$(REL_LIB)/extdrv
 USER_SPACE_LIBS += -l$(KO_PREFIX)_osal
 USER_SPACE_LIBS += -l$(KO_PREFIX)_base
@@ -183,6 +188,8 @@ USER_SPACE_LIBS += -l$(KO_PREFIX)_vca
 USER_SPACE_LIBS += -l$(KO_PREFIX)_irq
 USER_SPACE_LIBS += -l$(KO_PREFIX)_vi
 USER_SPACE_LIBS += -l$(KO_PREFIX)_vpss
+USER_SPACE_LIBS += -l$(KO_PREFIX)_vgs
+USER_SPACE_LIBS += -l$(KO_PREFIX)_vpp
 USER_SPACE_LIBS += -l$(KO_PREFIX)_sensor_i2c
 USER_SPACE_LIBS += -l$(KO_PREFIX)_isp
 USER_SPACE_LIBS += -l$(KO_PREFIX)_venc
@@ -193,5 +200,9 @@ USER_SPACE_LIBS += -l$(KO_PREFIX)_svac3e
 USER_SPACE_LIBS += -l$(KO_PREFIX)_jpege
 USER_SPACE_LIBS += -l$(KO_PREFIX)_chnl
 USER_SPACE_LIBS += -l$(KO_PREFIX)_rgn
+USER_SPACE_LIBS += -l$(KO_PREFIX)_aiisp
+USER_SPACE_LIBS += -l$(KO_PREFIX)_pwm
+USER_SPACE_LIBS += -l$(KO_PREFIX)_piris
+USER_SPACE_LIBS += -lsvp_acl
 endif
 MPI_LIBS += $(USER_SPACE_LIBS)

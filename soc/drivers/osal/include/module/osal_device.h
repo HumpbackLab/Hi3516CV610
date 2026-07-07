@@ -10,6 +10,12 @@
 
 #include "module/osal_wait.h"
 
+#ifdef __KERNEL__
+#include <linux/types.h>
+#else
+#include <sys/types.h>
+#endif
+
 #ifdef __cplusplus
 #if __cplusplus
 extern "C" {
@@ -88,6 +94,11 @@ typedef enum osal_kobject_action_ {
     OSAL_KOBJ_UNBIND,
     OSAL_KOBJ_MAX
 } osal_kobject_action;
+
+typedef struct {
+    fd_set fds;
+    int dev;
+} osal_dev_fd_set;
 
 /**
  * @ingroup osal_device
@@ -472,6 +483,70 @@ int osal_init(void);
  * linux(userspace).
  */
 void osal_exit(void);
+
+/**
+ * @ingroup osal_device
+ * @brief Server side select on virtual device.
+ *
+ * @par Description:
+ * Server side interface, directly calls osal_select.
+ *
+ * @return return the ready fd count, or -1 on failure.
+ *
+ * @par Support System:
+ * linux(userspace).
+ */
+int osal_select(int nfds, unsigned long *read, unsigned long *write, unsigned long *exp, int dev);
+
+/**
+ * @ingroup osal_device
+ * @brief virtual device fds init
+ *
+ * @par Description:
+ * virtual device fds init.
+ *
+ * @par Support System:
+ * linux(userspace).
+ */
+void osal_fd_zero(osal_dev_fd_set *set);
+
+/**
+ * @ingroup osal_device
+ * @brief set virtual device fds.
+ *
+ * @par Description:
+ * set virtual device fds.
+ *
+ * @par Support System:
+ * linux(userspace).
+ */
+void osal_fd_set(int fd, osal_dev_fd_set *set);
+
+/**
+ * @ingroup osal_device
+ * @brief clear virtual device fds.
+ *
+ * @par Description:
+ * clear virtual device fds.
+ *
+ * @par Support System:
+ * linux(userspace).
+ */
+void osal_fd_clr(int fd, osal_dev_fd_set *set);
+
+/**
+ * @ingroup osal_device
+ * @brief check if virtual device fds set.
+ *
+ * @par Description:
+ * check if virtual device fds set.
+ *
+ * @return return 1 for fd ready, otherwise not ready.
+ *
+ * @par Support System:
+ * linux(userspace).
+ */
+int osal_fd_isset(int fd, osal_dev_fd_set *set);
 
 #ifdef __cplusplus
 #if __cplusplus

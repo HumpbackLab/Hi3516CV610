@@ -41,7 +41,23 @@ COL_BASE_ADDRESS = 2
 COL_OFFSET = 2
 COL_VALUE = 3
 COL_DELAY = 4
+COL_ACCESS_TYPE = 5
+COL_BIT_WIDTH = 6
+COL_BIT_START = 7
 COL_REG_ATTR = 8
+
+# Register attr encoding (matches init_regs.c)
+W_WHETHER_WRITE = 1 << 0
+W_WHETHER_PM = 1 << 1
+W_WHETHER_BOOT_NORMAL = 1 << 2
+W_BIT_OFFSET = 3
+W_REG_BIT_OFFSET = 11
+
+R_WHETHER_READ = 1 << 16
+R_WHETHER_PM_READ = 1 << 17
+R_WHETHER_BOOT_NORMAL_READ = 1 << 18
+R_BIT_OFFSET = 19
+R_REG_BIT_OFFSET = 27
 
 # Binary format sizes
 ADDR_SIZE = 4
@@ -175,10 +191,10 @@ def extract_version_from_main_sheet(wb) -> str:
 
     main_sheet = wb['main']
 
-    # Search for "Project Version" or "项目版本" in the sheet
+    # Search for "Project Version" in the sheet
     for row in main_sheet.iter_rows():
         for cell in row:
-            if cell.value in ("Project Version", "项目版本"):
+            if cell.value == "Project Version":
                 # Get the value from the next cell in the same row
                 version_cell = main_sheet.cell(row=cell.row, column=cell.column + 1)
                 if version_cell.value:
@@ -254,13 +270,41 @@ def validate_sheet(sheet, debug: bool = False) -> Tuple[bool, Optional[int], Opt
     return True, priority, base_address, "Valid"
 
 
-def convert_sheet_to_binary(sheet, base_address: int) -> bytes:
+def compute_attr_from_columns(access_type: Any, bit_width: Any, bit_start: Any) -> Optional[int]:
+    """
+    Compute register attr value from columns 5-7 (access type, bit width, bit start).
+    Falls back to None if columns are missing or unparseable.
+    """
+    if access_type is None:
+        return None
+    try:
+        atype = str(access_type).strip().lower()
+        bw = int(str(bit_width).strip())
+        bs = int(str(bit_start).strip())
+    except (ValueError, TypeError, AttributeError):
+        return None
+
+    if atype == 'write':
+        attr = W_WHETHER_WRITE | W_WHETHER_BOOT_NORMAL
+        attr |= (bw << W_BIT_OFFSET)
+        attr |= (bs << W_REG_BIT_OFFSET)
+        return attr
+    elif atype == 'read':
+        attr = R_WHETHER_READ | R_WHETHER_BOOT_NORMAL_READ
+        attr |= (bw << R_BIT_OFFSET)
+        attr |= (bs << R_REG_BIT_OFFSET)
+        return attr
+    return None
+
+
+def convert_sheet_to_binary(sheet, base_address: int, sheet_name: str = "") -> bytes:
     """
     Convert a single sheet's data to binary format.
 
     Args:
         sheet: openpyxl worksheet object
         base_address: Base address to add to each offset address
+        sheet_name: Sheet name for warning messages
 
     Returns:
         bytes: Binary representation of the sheet data
@@ -270,15 +314,36 @@ def convert_sheet_to_binary(sheet, base_address: int) -> bytes:
     # Start from DATA_START_ROW
     row = DATA_START_ROW
     while True:
-        # Read the four columns: Offset Address, Value, delay, Register Attribute
+        # Read register entry columns
         offset = sheet.cell(row=row, column=COL_OFFSET).value
         value = sheet.cell(row=row, column=COL_VALUE).value
         delay = sheet.cell(row=row, column=COL_DELAY).value
+        access_type = sheet.cell(row=row, column=COL_ACCESS_TYPE).value
+        bit_width = sheet.cell(row=row, column=COL_BIT_WIDTH).value
+        bit_start = sheet.cell(row=row, column=COL_BIT_START).value
         reg_attr = sheet.cell(row=row, column=COL_REG_ATTR).value
 
         # If all values are None, we've reached the end
         if offset is None and value is None and delay is None and reg_attr is None:
             break
+
+        # Compute attr from columns 5-7; fall back to column 8 if computation fails
+        raw_col8 = reg_attr
+        computed_attr = compute_attr_from_columns(access_type, bit_width, bit_start)
+        if computed_attr is not None:
+            reg_attr = str(computed_attr)
+            # Warn if column 8 exists and conflicts with computed value
+            if raw_col8 is not None:
+                try:
+                    raw_attr_val = int(str(raw_col8).strip(), 16)
+                    if raw_attr_val != computed_attr:
+                        logger.warning(
+                            f"  [WARN] {sheet_name} row {row}: col8 attr=0x{raw_attr_val:08x} "
+                            f"differs from computed 0x{computed_attr:08x} (type={access_type}, "
+                            f"width={bit_width}, start={bit_start}). Using computed value."
+                        )
+                except (ValueError, TypeError, AttributeError):
+                    pass
 
         # Convert offset to integer and add base_address
         try:
@@ -304,7 +369,7 @@ def generate_file_header(xlsm_filename_with_ext: str, magic_number: bytes, versi
 
     Structure:
     - MAGIC_SIZE bytes: magic number (from -magic parameter, or all zeros if not specified)
-    - VERSION_SIZE bytes: xlsm version (from "main" sheet, "Project Version" or "项目版本" cell)
+    - VERSION_SIZE bytes: xlsm version (from "main" sheet, "Project Version" cell)
     - TIMESTAMP_SIZE bytes: timestamp (format: YYYY/MM/DD HH:MM:SS)
     - FILENAME_SIZE bytes: filename with .xlsm extension (padded with zeros)
 
@@ -405,7 +470,7 @@ def convert_xlsm_to_bin(xlsm_path: str, output_path: str, magic_number: bytes, d
         # Convert each sheet to binary
         binary_data = bytearray(header)
         for priority, sheet_name, sheet, base_address in valid_sheets:
-            sheet_binary = convert_sheet_to_binary(sheet, base_address)
+            sheet_binary = convert_sheet_to_binary(sheet, base_address, sheet_name)
             binary_data.extend(sheet_binary)
 
         # Add footer padding

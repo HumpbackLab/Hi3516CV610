@@ -30,8 +30,15 @@ typedef struct {
     unsigned char enable;
 } pwm_data;
 
-#define PWM_CMD_WRITE 0x01
-#define PWM_CMD_READ  0x03
+typedef enum {
+    IOC_PWM_ISP_CMD_WRITE = 0,
+    IOC_PWM_ISP_CMD_READ,
+    IOC_PWM_ISP_BUTT,
+} ioc_pwm_isp;
+#define PWM_IOC_MAGIC    'p'
+#define PWM_CMD_WRITE  _IOW(PWM_IOC_MAGIC, IOC_PWM_ISP_CMD_WRITE, pwm_data)
+#define PWM_CMD_READ  _IOR(PWM_IOC_MAGIC, IOC_PWM_ISP_CMD_READ, pwm_data)
+
 
 int pwm_drv_write(unsigned char pwm_num, unsigned int duty, unsigned int period, unsigned char enable);
 

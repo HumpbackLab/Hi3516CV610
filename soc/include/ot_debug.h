@@ -75,11 +75,17 @@ extern "C" {
      * Using samples:
      * OT_TRACE(OT_DBG_DEBUG, OT_ID_MEM, "Test %d, %s\n", 12, "Test");
      */
+#ifdef CONFIG_USER_SPACE
+int OT_LOG(td_s32 level, ot_mod_id mod_id, const char *fmt, ...) __attribute__((format(printf, 3, 4)));
+#define OT_TRACE OT_LOG
+#else
 #define OT_TRACE(level, enModId, fmt...) \
     do {                                 \
         if (level <= OT_DBG_ERR)         \
             fprintf(stderr, ##fmt);         \
     } while (0)
+
+#endif
 
 #else   /* #ifdef CONFIG_OT_LOG_TRACE_SUPPORT */
     #define OT_TRACE(level, enModId, fmt...)

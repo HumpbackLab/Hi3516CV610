@@ -726,11 +726,13 @@ static int ioctl_mmb_check_mem_share(struct mmb_share_info *share_info)
 {
     int ret;
     ot_mmb_t *mmb = NULL;
-    mmb = media_mem_get_mmb_by_phys(share_info->phys_addr);
+
+    mmb = media_mem_get_mmb_by_handle(share_info->mem_handle);
     if (mmb == NULL) {
-        mmz_err_trace("not mmz alloc memory[0x%lx]!\n", share_info->phys_addr);
+        mmz_err_trace("invalid mem handle!\n");
         return -EINVAL;
     }
+
     ret =  ot_mmb_check_mem_share(mmb);
     media_mem_put_mmb(mmb);
     return ret;
@@ -740,11 +742,13 @@ static int ioctl_mmb_check_mem_share_with_pid(struct mmb_share_info *share_info)
 {
     int ret;
     ot_mmb_t *mmb = NULL;
-    mmb = media_mem_get_mmb_by_phys(share_info->phys_addr);
+
+    mmb = media_mem_get_mmb_by_handle(share_info->mem_handle);
     if (mmb == NULL) {
-        mmz_err_trace("not mmz alloc memory[0x%lx]!\n", share_info->phys_addr);
+        mmz_err_trace("invalid mem handle!\n");
         return -EINVAL;
     }
+
     ret =  ot_mmb_check_mem_share_with_pid(mmb, share_info->shared_pid);
     media_mem_put_mmb(mmb);
     return ret;

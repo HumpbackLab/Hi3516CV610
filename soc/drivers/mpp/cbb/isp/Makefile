@@ -17,6 +17,7 @@ ifeq ($(CONFIG_OT_ISP_THERMO_SUPPORT),y)
 else
 	ALL_ISP_INC += $(filter-out $(3A_INC)/ot_mpi_thermo.h, $(wildcard $(3A_INC)/*.h))
 endif
+ALL_ISP_INC += $(PWM_INC)/pwm.h
 
 ALL_ISP_INC_NO_DIR := $(notdir ${ALL_ISP_INC})
 CLEAN_ALL_ISP_INC := $(addprefix $(REL_INC)/,$(ALL_ISP_INC_NO_DIR))

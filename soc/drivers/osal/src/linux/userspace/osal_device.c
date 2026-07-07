@@ -48,6 +48,7 @@
 
 typedef struct osal_dev_info_ {
     osal_dev *dev;
+    osal_pmops *pmops;
     unsigned int count;
     struct osal_list_head node;
 } osal_dev_info;
@@ -210,7 +211,6 @@ static int osal_ioctl_call_fun(unsigned int cmd, void *ioctl_arg, const osal_fil
 
 static int do_osal_unlocked_ioctl(struct file *file, unsigned int cmd, void *arg)
 {
-    int ret = OSAL_FAILURE;
     struct osal_private_data *pdata = file->private_data;
     osal_fileops *fops = NULL;
 
@@ -230,12 +230,8 @@ static int do_osal_unlocked_ioctl(struct file *file, unsigned int cmd, void *arg
         osal_log("Input param err,it is null!\n");
         return OSAL_FAILURE;
     }
-    ret = osal_ioctl_call_fun(cmd, arg, fops, (void *)&(pdata->data));
-    if (ret != OSAL_SUCCESS) {
-        osal_log("osal_ioctl_call_fun failed! ret=%d!\n", ret);
-        return OSAL_FAILURE;
-    }
-    return ret;
+
+    return osal_ioctl_call_fun(cmd, arg, fops, (void *)&(pdata->data));
 }
 
 static int osal_unlocked_ioctl(struct file *file, unsigned int cmd, void *arg)
@@ -635,6 +631,7 @@ int osal_dev_register(osal_dev *dev)
         return OSAL_FAILURE;
     }
     dev_node->dev = dev;
+    dev_node->pmops = dev->pmops;
     dev->dev = (void *)dev_node;
     osal_mutex_lock(&g_osal_dev_sem);
 
@@ -748,7 +745,7 @@ static inline int osal_fd_copy(long fds_bytes, fd_set *fd_in, unsigned long *fd_
     return 0;
 }
  
-static int osal_do_select(int nfds, unsigned long *read, unsigned long *write, unsigned long *exp, int dev)
+int osal_select(int nfds, unsigned long *read, unsigned long *write, unsigned long *exp, int dev)
 {
     long all_bits;
     int i, j;
@@ -770,7 +767,7 @@ static int osal_do_select(int nfds, unsigned long *read, unsigned long *write, u
             continue;
         }
         for (j = 0; j < (int)BITS_PER_LONG; j++, i++, bit <<= 1) {
-            if (i > nfds) {
+            if (i >= nfds) {
                 break;
             }
             if (!(all_bits & bit)) {
@@ -779,7 +776,7 @@ static int osal_do_select(int nfds, unsigned long *read, unsigned long *write, u
 
             file = get_file(((i << DEV_COUNT_SHIFT) | dev));
             if (file == NULL) {
-                osal_printk("get fd : %d file failed.\n", i);
+                osal_printk("get fd : %d file failed. %d\n", i, nfds);
                 return OSAL_FAILURE;
             }
             pdata = file->private_data;
@@ -846,124 +843,76 @@ int osal_fd_isset(int fd, osal_dev_fd_set *set)
     return FD_ISSET(real_fd, &(set->fds));
 }
 
-static int validate_parameters(int nfds, struct timeval *timeout)
-{
-    if (nfds <= 0 || timeout == NULL) {
-        return OSAL_FAILURE;
-    }
-    if (timeout->tv_sec < 0 || timeout->tv_usec < 0) {
-        return OSAL_FAILURE;
-    }
-    return OSAL_SUCCESS;
-}
-
-static long long calculate_time(struct timeval *timeout)
-{
-    long long time = timeout->tv_sec * OSAL_US_PER_SECOND + timeout->tv_usec;
-    if (time <= 0) {
-        osal_printk("time param invalid\n");
-        return 0;
-    }
-    return time;
-}
-
-static int copy_and_initialize_fd_sets(long fds_bytes, osal_dev_fd_set *readfds, osal_dev_fd_set *writefds,
-    osal_dev_fd_set *exceptfds, unsigned long *read_fd, unsigned long *write_fd, unsigned long *exp_fd,
-    unsigned long *res_read, unsigned long *res_write, unsigned long *res_exp)
-{
-    if (osal_fd_copy(fds_bytes, &(readfds->fds), read_fd) || osal_fd_copy(fds_bytes, &(writefds->fds), write_fd) ||
-        osal_fd_copy(fds_bytes, &(exceptfds->fds), exp_fd)) {
-        return OSAL_FAILURE;
-    }
-    (void)memset_s(res_read, fds_bytes, 0, fds_bytes);
-    (void)memset_s(res_write, fds_bytes, 0, fds_bytes);
-    (void)memset_s(res_exp, fds_bytes, 0, fds_bytes);
-    return 0;
-}
-
-static int perform_select_loop(int nfds, unsigned long *read_fd, unsigned long *write_fd, unsigned long *exp_fd,
-    int dev, long long time, struct timeval *timeout)
-{
-    int ret;
-    struct timespec start_tp, end_tp;
-    long tv_sec, tv_usec;
-
-    (void)clock_gettime(CLOCK_MONOTONIC, &start_tp);
-    do {
-        ret = osal_do_select(nfds, read_fd, write_fd, exp_fd, dev);
-        if (ret < 0) {
-            ret = OSAL_FAILURE;
-            break;
-        } else if (ret > 0) {
-            break;
-        } else {
-            (void)clock_gettime(CLOCK_MONOTONIC, &end_tp);
-            tv_sec = end_tp.tv_sec - start_tp.tv_sec;
-            tv_usec = (end_tp.tv_nsec - start_tp.tv_nsec) / 1000; /* 1000:coefficient */
-            if ((tv_sec * OSAL_US_PER_SECOND + tv_usec) >= time) {
-                timeout->tv_sec = 0;
-                timeout->tv_usec = 0;
-                break;
-            }
-            timeout->tv_sec = tv_sec > 0 ? tv_sec : 0;
-            timeout->tv_usec = tv_usec > 0 ? tv_usec : 0;
-        }
-        (void)usleep(10 * 1000); /* 10 * 1000 : sleep microseconds */
-    } while (1);
-    return ret;
-}
-
-int osal_select(int nfds, osal_dev_fd_set *readfds, osal_dev_fd_set *writefds, osal_dev_fd_set *exceptfds,
-    struct timeval *timeout)
-{
-    int ret, dev, real_nfds;
-    long fds_bytes;
-    unsigned long *bits;
-    unsigned long stack_fds[8192];
-    unsigned long *read_fd, *write_fd, *exp_fd, *res_read, *res_write, *res_exp;
-    long long time;
-
-    ret = validate_parameters(nfds, timeout);
-    if (ret != 0) {
-        return ret;
-    }
-
-    time = calculate_time(timeout);
-    if (time == 0) {
-        return OSAL_FAILURE;
-    }
-
-    dev = readfds->dev;
-    real_nfds = (((unsigned int)nfds >> DEV_COUNT_SHIFT) & DEV_COUNT_MASK) + 1;
-    fds_bytes = (long)(real_nfds + ((BITS_PER_LONG - 1)) / BITS_PER_LONG);
-
-    bits = stack_fds;
-    if (fds_bytes > (long)(sizeof(stack_fds) / 6)) { /* 6:fd for six parts */
-        bits = (unsigned long *)malloc(fds_bytes * 6); /* 6:fd for six parts */
-        if (!bits) {
-            return OSAL_FAILURE;
-        }
-    }
-
-    read_fd = bits;
-    write_fd = bits + fds_bytes;
-    exp_fd = bits + 2 * fds_bytes; /* 2:exp_fd addr index */
-    res_read = bits + 3 * fds_bytes; /* 3:res_read addr index */
-    res_write = bits + 4 * fds_bytes; /* 4:res_write addr index */
-    res_exp = bits + 5 * fds_bytes; /* 5:res_exp addr index */
-
-    ret = copy_and_initialize_fd_sets(fds_bytes, readfds, writefds, exceptfds, read_fd, write_fd, exp_fd,
-        res_read, res_write, res_exp);
-    if (ret != 0) {
-        goto out;
-    }
-
-    ret = perform_select_loop(nfds, read_fd, write_fd, exp_fd, dev, time, timeout);
-
-out:
-    if (bits != stack_fds) {
-        free(bits);
-    }
-    return ret;
-}
 #endif
+
+void osal_pm_media_suspend(void)
+{
+    osal_dev_info *dev_node = NULL;
+
+    osal_mutex_lock(&g_osal_dev_sem);
+    osal_list_for_each_entry(dev_node, &g_osal_dev_list, node) {
+        if ((dev_node->dev != NULL) && (dev_node->pmops != NULL) &&
+            (dev_node->pmops->pm_suspend != NULL)) {
+            if (dev_node->pmops->private_data != NULL) {
+                dev_node->pmops->pm_suspend(dev_node->pmops->private_data);
+            } else {
+                dev_node->pmops->pm_suspend(NULL);
+            }
+        }
+    }
+    osal_mutex_unlock(&g_osal_dev_sem);
+}
+
+void osal_pm_media_resume(void)
+{
+    osal_dev_info *dev_node = NULL;
+
+    osal_mutex_lock(&g_osal_dev_sem);
+    osal_list_for_each_entry_reverse(dev_node, &g_osal_dev_list, node) {
+        if ((dev_node->dev != NULL) && (dev_node->pmops != NULL) &&
+            (dev_node->pmops->pm_resume != NULL)) {
+            if (dev_node->pmops->private_data != NULL) {
+                dev_node->pmops->pm_resume(dev_node->pmops->private_data);
+            } else {
+                dev_node->pmops->pm_resume(NULL);
+            }
+        }
+    }
+    osal_mutex_unlock(&g_osal_dev_sem);
+}
+
+void osal_pm_lowpower_enter(void)
+{
+    osal_dev_info *dev_node = NULL;
+
+    osal_mutex_lock(&g_osal_dev_sem);
+    osal_list_for_each_entry(dev_node, &g_osal_dev_list, node) {
+        if ((dev_node->dev != NULL) && (dev_node->pmops != NULL) &&
+            (dev_node->pmops->pm_lowpower_enter != NULL)) {
+            if (dev_node->pmops->private_data != NULL) {
+                dev_node->pmops->pm_lowpower_enter(dev_node->pmops->private_data);
+            } else {
+                dev_node->pmops->pm_lowpower_enter(NULL);
+            }
+        }
+    }
+    osal_mutex_unlock(&g_osal_dev_sem);
+}
+
+void osal_pm_lowpower_exit(void)
+{
+    osal_dev_info *dev_node = NULL;
+
+    osal_mutex_lock(&g_osal_dev_sem);
+    osal_list_for_each_entry_reverse(dev_node, &g_osal_dev_list, node) {
+        if ((dev_node->dev != NULL) && (dev_node->pmops != NULL) &&
+            (dev_node->pmops->pm_lowpower_exit != NULL)) {
+            if (dev_node->pmops->private_data != NULL) {
+                dev_node->pmops->pm_lowpower_exit(dev_node->pmops->private_data);
+            } else {
+                dev_node->pmops->pm_lowpower_exit(NULL);
+            }
+        }
+    }
+    osal_mutex_unlock(&g_osal_dev_sem);
+}

@@ -25,6 +25,7 @@ td_s32 ssp_write_alt(td_u32 spi_bus, td_u32 spi_csn, td_u32 dev_addr, td_u32 dev
 {
     int ret;
     ot_spi_data spi_data = {0};
+    (void)(spi_csn);
 
     spi_data.spi_no = spi_bus;
     spi_data.reg_addr = reg_addr;
@@ -128,6 +129,11 @@ td_s32 spi_mod_init(td_void)
     status = ot_dev_isp_spi_register();
     if (status == 0) {
         osal_printk("load sensor_spi ....OK!\n");
+    } else {
+        if (g_fd >= 0) {
+            close(g_fd);
+            g_fd = -1;
+        }
     }
     return status;
 }

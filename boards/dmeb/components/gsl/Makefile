@@ -1,6 +1,6 @@
 include cfg.mk
 
-export CROSS_COMPILE ?= arm-v01c02-linux-musleabi-
+export CROSS_COMPILE ?= arm-openeuler-linux-musleabi-
 ifneq ($(LLVM),)
 export CC := clang
 export LD := ld.lld

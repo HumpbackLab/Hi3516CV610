@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+#include <linux/i2c.h>
 #include <stdio.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -67,7 +68,7 @@ static td_s32 sensor_i2c_write_user(td_u8 i2c_dev, td_u8 dev_addr, td_u32 reg_ad
         return -1;
     }
 
-    ret = write(g_fd[i2c_dev], tmp_buf, reg_addr_num + data_byte_num);
+    ret = write(g_fd[i2c_dev], tmp_buf, idx);
     if (ret < 0) {
         printf("[%s:%d] I2C_WRITE error! dev: %d, fd: %d.\n", __FUNCTION__, __LINE__, i2c_dev, g_fd[i2c_dev]);
         return -1;
@@ -85,8 +86,9 @@ static td_s32 ot_sensor_i2c_write(td_u8 i2c_dev, td_u8 dev_addr, td_u32 reg_addr
 static int sensor_i2c_write_user(unsigned char i2c_dev, unsigned char dev_addr, signed char* data_buf,
     unsigned char data_buf_len, unsigned char data_len, unsigned int reg_addr_num, unsigned int data_byte_num)
 {
-    int ret;
-
+    td_s32 ret;
+    struct i2c_msg i2c_msg_send;
+    td_u32 arg = 0;
     if (data_buf == TD_NULL) {
         return TD_FAILURE;
     }
@@ -96,19 +98,34 @@ static int sensor_i2c_write_user(unsigned char i2c_dev, unsigned char dev_addr, 
     if (i2c_dev >= I2C_MAX_NUM) {
         return TD_FAILURE;
     }
-
+    if (data_byte_num == 2) { /* 2 byte */
+        arg |= OT_I2C_16BIT_DATA;
+    }
+    if (reg_addr_num == 2) { /* 2 byte */
+        arg |= OT_I2C_16BIT_REG;
+    }
     ret = ioctl(g_fd[i2c_dev], OT_I2C_SLAVE_FORCE, (dev_addr >> 1));
-    if (ret < 0) {
-        printf("[%s:%d] OT_I2C_SLAVE_FORCE error! dev: %d, fd: %d.\n", __FUNCTION__, __LINE__, i2c_dev, g_fd[i2c_dev]);
-        return -1;
+    if (ret != 0) {
+        printf("[%s:%d] OT_I2C_SLAVE_FORCE error:0x%x! dev: %d, fd: %d.\n", __FUNCTION__, __LINE__, ret, i2c_dev,
+            g_fd[i2c_dev]);
+        return TD_FAILURE;
+    }
+    ret = ioctl(g_fd[i2c_dev], OT_I2C_CONFIG_FLAGS, arg);
+    if (ret != 0) {
+        printf("set client flags failed, ret:0x%x\n", ret);
+        return TD_FAILURE;
     }
 
-    ret = write(g_fd[i2c_dev], data_buf, reg_addr_num + data_byte_num);
+    i2c_msg_send.addr = dev_addr;
+    i2c_msg_send.flags = 0;
+    i2c_msg_send.len = data_len;
+    i2c_msg_send.buf = (td_u8 *)data_buf;
+    ret = ioctl(g_fd[i2c_dev], OT_I2C_CONFIG_MUL_REG, &i2c_msg_send);
     if (ret < 0) {
-        printf("[%s:%d] I2C_WRITE error! dev: %d, fd: %d.\n", __FUNCTION__, __LINE__, i2c_dev, g_fd[i2c_dev]);
-        return -1;
+        printf("[%s:%d] I2C_WRITE error:0x%x! dev: %d, fd: %d.\n", __FUNCTION__, __LINE__, ret, i2c_dev, g_fd[i2c_dev]);
+        return TD_FAILURE;
     }
-    return 0;
+    return TD_SUCCESS;
 }
 
 static td_s32 ot_sensor_i2c_write(td_u8 i2c_dev, td_u8 dev_addr, td_s8* data_buf,
@@ -158,6 +175,20 @@ static td_s32 ot_dev_isp_register(td_void)
     return TD_SUCCESS;
 }
 
+static td_void i2c_mod_close_fd(int index)
+{
+    int i, ret;
+    for (i = 0; i < index; i++) {
+        if (g_fd[i] >= 0) {
+            ret = close(g_fd[i]);
+            if (ret != 0) {
+                printf("[%s: %d] close /dev/i2c-%u error!\n", __FUNCTION__, __LINE__, i);
+            }
+        }
+        g_fd[i] = -1;
+    }
+}
+
 static td_s32 i2c_mod_init_user(td_void)
 {
     int i, ret;
@@ -170,6 +201,7 @@ static td_s32 i2c_mod_init_user(td_void)
         }
         g_fd[i] = open(acDevFile, O_RDWR, S_IRUSR | S_IWUSR);
         if (g_fd[i] < 0) {
+            i2c_mod_close_fd(i);
             printf("[%s: %d] Open /dev/hi_i2c_drv-%d error!\n", __FUNCTION__, __LINE__, i);
             return -1;
         }
@@ -185,16 +217,7 @@ static td_s32 i2c_mod_init_user(td_void)
 
 static td_void i2c_mod_exit_user(td_void)
 {
-    int i, ret;
-    for (i = 0; i < I2C_MAX_NUM; i++) {
-        if (g_fd[i] >= 0) {
-            ret = close(g_fd[i]);
-            if (ret != 0) {
-                printf("[%s: %d] close /dev/i2c-%u error!\n", __FUNCTION__, __LINE__, i);
-            }
-        }
-        g_fd[i] = -1;
-    }
+    i2c_mod_close_fd(I2C_MAX_NUM);
     ot_dev_isp_unregister();
     osal_printk("unload sensor_i2c ....OK!\n");
 }

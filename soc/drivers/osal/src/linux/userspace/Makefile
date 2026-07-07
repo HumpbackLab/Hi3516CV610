@@ -10,7 +10,7 @@ EXTRA_CFLAGS += -I$(src)/../../../include/
 EXTRA_CFLAGS += -Wno-format-nonliteral
 
 ifneq ($(CONFIG_DRIVER_SPACE_TYPE),user_space)
-csrcs_omit := osal_platform.c osal_interrupt.c
+csrcs_omit := osal_platform.c osal_interrupt.c osal_uds_client.c osal_uds_server.c
 endif
 csrcs = $(wildcard *.c)
 ifneq ($(CONFIG_DRIVER_SPACE_TYPE),user_space)
@@ -23,6 +23,13 @@ LIB_S = $(REL_LIB)/lib$(KO_PREFIX)_osal.so
 
 CFLAGS += $(EXTRA_CFLAGS) -fPIC
 CFLAGS += $(MPP_CFLAGS)
+
+ifeq ($(CONFIG_DRIVER_SPACE_TYPE),user_space)
+CFLAGS += -D_GNU_SOURCE
+ifeq ($(CONFIG_OSAL_UDS_TEST),y)
+CFLAGS += -DOSAL_UDS_TEST
+endif
+endif
 
 .PHONY: all osal_userspace clean
 

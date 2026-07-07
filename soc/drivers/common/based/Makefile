@@ -9,6 +9,7 @@ ifeq ($(CBB_PARAM_FILE), )
     CBB_PARAM_FILE:=$(CBB_ROOT)/Makefile.param
     include $(CBB_PARAM_FILE)
 endif
+
 #*************************************************************************
 # local header include
 MKP_CFLAGS += -I$(PWD)/mkp/include
@@ -28,6 +29,7 @@ include $(PWD)/mkp/src/Makefile
 INIT_FILE := $(BASE_ROOT)/init/$(OT_ARCH)/$(SPACE_TYPE_PATH)/src/base_init.c
 INIT_INC  := $(BASE_ROOT)/init/$(OT_ARCH)/$(SPACE_TYPE_PATH)/include/ot_base_mod_init.h
 MKP_CFLAGS += -I$(PWD)/init/$(OT_ARCH)/$(SPACE_TYPE_PATH)/include
+MKP_CFLAGS += -I$(PWD)/ext_inc
 
 SRCS_O := $(SRCS)
 SRCS   += $(INIT_FILE)

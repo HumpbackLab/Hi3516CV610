@@ -186,12 +186,7 @@ size_t foo__bar__baz_bah__pack_to_buffer
 #include <assert.h>
 #include <limits.h>
 #include <stddef.h>
-
-#if (defined(VXWORKS_LIBPROTOBUF) && defined(ESAP_PROTOBUF_C))
-    #include "stdint_local.h"
-#else
-    #include <stdint.h>
-#endif
+#include <stdint.h>
 
 #ifdef __cplusplus
 # define PROTOBUF_C__BEGIN_DECLS	extern "C" {
@@ -201,16 +196,6 @@ size_t foo__bar__baz_bah__pack_to_buffer
 # define PROTOBUF_C__END_DECLS
 #endif
 
-/*
- * The byte order of the data source code of the float type is converted in the large order. 
- * Therefore, the macro definition of the WordS_BIGENYAN needs to be released in the large order form.
- */
-#if defined(ESAP_PROTOBUF_C)
-#if (('1234' >> 24) == '1')
-    #define WORDS_BIGENDIAN
-#endif
-#endif
- 
 PROTOBUF_C__BEGIN_DECLS
 
 #if defined(_WIN32) && defined(PROTOBUF_C_USE_SHARED_LIB)

@@ -39,6 +39,8 @@ td_s32 isp_sensor_get_default(ot_vi_pipe vi_pipe, ot_isp_cmos_default **sns_dft)
 td_s32 isp_sensor_get_sns_reg(ot_vi_pipe vi_pipe, ot_isp_sns_regs_info **sns_reg_info);
 td_s32 isp_sensor_get_max_resolution(ot_vi_pipe vi_pipe, ot_isp_cmos_sns_max_resolution **sns_max_resolution);
 td_s32 isp_sensor_init_standby_cfg(ot_vi_pipe vi_pipe);
+td_s32 isp_sensor_init_restart_cfg(ot_vi_pipe vi_pipe);
+td_s32 isp_sensor_init_wrap_first_frame(ot_vi_pipe vi_pipe);
 
 td_s32 isp_sensor_ctx_init(ot_vi_pipe vi_pipe);
 td_s32 isp_sensor_update_all_yuv(ot_vi_pipe vi_pipe);

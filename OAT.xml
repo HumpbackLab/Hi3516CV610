@@ -33,7 +33,7 @@
                 <filteritem type="filename" name="README"/>
                 <filteritem type="filename" name="COPYRIGHT"/>
                 <filteritem type="filename" name="NOTICE"/>
-                <filteritem type="filename" name="*.xml|*.dtsi" desc="xml dtsi files"/>
+                <filteritem type="filename" name="*.xml|*.dtsi|*.dts" desc="xml dtsi files"/>
                 <filteritem type="filename" name="*.yuv|*.bgr|*.symvers" desc="Resource file of Hisilicon self-developed platform"/>
                 <filteritem type="filename" name="Makefile.*|*.mak|*.mk|Make.linux|*.its" desc="Project Configuration file"/>
                 <filteritem type="filename" name="fstab" desc="This type configuration file can not declare copyright"/>
@@ -44,7 +44,7 @@
             </filefilter>
             <filefilter name="copyrightPolicyFilter" desc="Filters for copyright header policies" >
                 <filteritem type="filename" name="README"/>
-                <filteritem type="filename" name="*.dox|*.xml|*.xsd|*.pdf|*.dtsi"/>
+                <filteritem type="filename" name="*.dox|*.xml|*.xsd|*.pdf|*.dtsi|*.dts"/>
                 <filteritem type="filename" name="*.yuv|*.bgr|*.symvers" desc="Resource file of Hisilicon self-developed platform"/>
                 <filteritem type="filename" name="Makefile.*|*.mak|*.mk|Make.linux" desc="Project Configuration file"/>
                 <filteritem type="filename" name="asm_macros.S|inittab|*.its"/>

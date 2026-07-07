@@ -49,6 +49,7 @@ typedef struct irq_hdl {
 
 static irq_handler_t *irq_hdl_head = NULL;
 static int g_irq_fd = -1;
+static int g_irq_mmapdev_fd = -1;
 static pthread_mutex_t g_irq_fd_mutex = PTHREAD_MUTEX_INITIALIZER;
 
 static int irq_check_open(void)
@@ -79,6 +80,30 @@ static int irq_check_open(void)
     do {                            \
         int ret_;                \
         ret_ = irq_check_open();    \
+        if (ret_ != OSAL_SUCCESS) {   \
+            return NULL;            \
+        }                           \
+    } while (0)
+
+static int irq_mmapdev_check_open(void)
+{
+    (void)pthread_mutex_lock(&g_irq_fd_mutex);
+    if (g_irq_mmapdev_fd < 0) {
+        g_irq_mmapdev_fd = open("/dev/" OT_IRQ_MMAPDEVNAME, O_RDWR);
+        if (g_irq_mmapdev_fd < 0) {
+            (void)pthread_mutex_unlock(&g_irq_fd_mutex);
+            perror("open irq_mmadev fail !");
+            return OSAL_FAILURE;
+        }
+    }
+    (void)pthread_mutex_unlock(&g_irq_fd_mutex);
+    return OSAL_SUCCESS;
+}
+
+#define irq_mmapdev_open_file_return_ptr()      \
+    do {                            \
+        int ret_;                \
+        ret_ = irq_mmapdev_check_open();    \
         if (ret_ != OSAL_SUCCESS) {   \
             return NULL;            \
         }                           \
@@ -189,7 +214,8 @@ int ot_irq_request_irq(unsigned int irq, osal_irq_handler handler, osal_irq_hand
     hdl_attr.run_flag = 1;
 
     irqdev.irq_num = irq;
-    irqdev.irq_mod = IRQ_TRIG_ONECE;
+    irqdev.irq_mod = IRQ_TRIG_AS_CNT;
+
     irqdev.enable_flag = 1;
     irqdev.dev = dev;
     irqdev.wait_mode = IRQ_WAIT_FOREVER;
@@ -287,11 +313,11 @@ int ot_irq_platform_get_irq_byname(td_irq_arg *dev, const char *name)
 
 void *ot_irq_mmapdev(void *addr, unsigned long length, int prot, int flags, int fd, unsigned long offset)
 {
-    irq_open_file_return_ptr();
+    irq_mmapdev_open_file_return_ptr();
     #ifdef CONFIG_CROSS_ANDROID
-    return mmap64(addr, length, prot, flags, g_irq_fd, offset);
+    return mmap64(addr, length, prot, flags, g_irq_mmapdev_fd, offset);
     #else
-    return mmap(addr, length, prot, flags, g_irq_fd, offset);
+    return mmap(addr, length, prot, flags, g_irq_mmapdev_fd, offset);
     #endif
 }
 

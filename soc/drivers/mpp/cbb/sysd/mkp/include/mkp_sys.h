@@ -176,6 +176,11 @@ typedef enum {
     IOC_NR_SYS_SET_DUMP_DEBUG_ATTR,
     IOC_NR_SYS_GET_DUMP_DEBUG_ATTR,
 #endif
+
+#ifdef CONFIG_OT_SYS_KOL_SUPPORT
+    IOC_NR_SYSKOL_PM_SUSPEND,
+    IOC_NR_SYSKOL_PM_RESUME,
+#endif
 } ioc_nr_sys;
 
 #define SYS_INIT_CTRL                   _IO(IOC_TYPE_SYS, IOC_NR_SYS_INIT)
@@ -253,6 +258,9 @@ typedef enum {
 
 #define SYS_KOL_SLEEP                   _IOWR(IOC_TYPE_SYS, IOC_NR_SYSKOL_SLEEP, sys_kol_sleep_args)
 #define SYS_KOL_WAKEUP                  _IO(IOC_TYPE_SYS, IOC_NR_SYSKOL_WAKEUP)
+
+#define SYSKOL_PM_SUSPEND               _IO(IOC_TYPE_SYS, IOC_NR_SYSKOL_PM_SUSPEND)
+#define SYSKOL_PM_RESUME                _IO(IOC_TYPE_SYS, IOC_NR_SYSKOL_PM_RESUME)
 #endif
 
 #ifdef CONFIG_OT_SYS_DUMP_DEBUG_SUPPORT

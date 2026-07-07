@@ -706,7 +706,7 @@ td_s32 ot_mmb_check_mem_share(const ot_mmb_t *mmb)
     struct mmb_share_info info = {0};
 
     mem_check_null_ptr_return(mmb);
-    info.phys_addr = mmb->phys_addr;
+    info.mem_handle = (void *)mmb;
 
     mem_check_mmz_userdev_open_return();
     mem_mutex_lock();
@@ -726,7 +726,7 @@ td_s32 ot_mmb_check_mem_share_with_pid(const ot_mmb_t *mmb, td_s32 pid)
     struct mmb_share_info info = {0};
 
     mem_check_null_ptr_return(mmb);
-    info.phys_addr = mmb->phys_addr;
+    info.mem_handle = (void *)mmb;
     info.shared_pid = pid;
 
     mem_check_mmz_userdev_open_return();

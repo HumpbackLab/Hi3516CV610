@@ -548,6 +548,22 @@ __inline static td_u32 ot_venc_get_h265_tmv_size(td_u32 width, td_u32 pic_height
     return (tmv_width * tmv_height) * 16; /* 16: algorithm param */
 }
 
+__inline static td_void ot_venc_get_frame_buf_ratio(td_u32 frame_buf_ratio,
+
+    td_u32 *frame_buf_ratio_y, td_u32 *frame_buf_ratio_c)
+{
+    if (frame_buf_ratio >= 70 && frame_buf_ratio < 100) { // 70 100: buf ratio
+        *frame_buf_ratio_y = frame_buf_ratio + 10; // 10: buf ratio
+        *frame_buf_ratio_c = frame_buf_ratio - 20; // 20: buf ratio
+    } else if (frame_buf_ratio >= 60 && frame_buf_ratio < 70) { // 60 70: buf ratio
+        *frame_buf_ratio_y = frame_buf_ratio + 5; // 5: buf ratio
+        *frame_buf_ratio_c = frame_buf_ratio - 10; // 10: buf ratio
+    } else {
+        *frame_buf_ratio_y = frame_buf_ratio;
+        *frame_buf_ratio_c = frame_buf_ratio;
+    }
+}
+
 __inline static td_u32 ot_venc_get_h264_pic_buf_size(const ot_venc_buf_attr *attr)
 {
     td_u32 y_header_stride, c_header_stride, y_stride, c_stride;
@@ -557,15 +573,15 @@ __inline static td_u32 ot_venc_get_h264_pic_buf_size(const ot_venc_buf_attr *att
     td_u32 pme_size, pme_ext_size;
     td_u32 width, height_align;
     td_bool share_buf;
-    td_u32 frame_buf_ratio;
     td_u32 pic_size;
     td_bool pme_share_en;
+    td_u32 frame_buf_ratio_y, frame_buf_ratio_c;
 
     width = attr->pic_buf_attr.width;
     height_align = OT_ALIGN_UP(attr->pic_buf_attr.height, 16); /* 16: align */
     share_buf = attr->share_buf_en;
     pme_share_en = (attr->share_buf_en && (attr->svc_version != OT_VENC_SVC_V2)) ? TD_TRUE : TD_FALSE;
-    frame_buf_ratio = attr->frame_buf_ratio;
+    ot_venc_get_frame_buf_ratio(attr->frame_buf_ratio, &frame_buf_ratio_y, &frame_buf_ratio_c);
 
     y_header_stride = OT_ALIGN_UP(width, 1024) / 1024 * 64; /* 1024 64: algorithm param */
     c_header_stride = y_header_stride / 2; /* 2: algorithm param */
@@ -583,11 +599,11 @@ __inline static td_u32 ot_venc_get_h264_pic_buf_size(const ot_venc_buf_attr *att
 
     y_stride = OT_ALIGN_UP(width, 64); /* 64: align */
     /* 100 256: algorithm param */
-    y_size = OT_ALIGN_UP(((y_stride * height_align * frame_buf_ratio / 100) + (y_stride * blk_height_y)), 256);
+    y_size = OT_ALIGN_UP(((y_stride * height_align * frame_buf_ratio_y / 100) + (y_stride * blk_height_y)), 256);
 
     c_stride = y_stride;
     /* 100 256 2: algorithm param */
-    c_size = OT_ALIGN_UP(((c_stride * (height_align / 2) * frame_buf_ratio / 100) + (c_stride * blk_height_c)), 256);
+    c_size = OT_ALIGN_UP(((c_stride * (height_align / 2) * frame_buf_ratio_c / 100) + (c_stride * blk_height_c)), 256);
 
     pme_size = ot_venc_get_h264_pme_size(width, attr->pic_buf_attr.height);
     pme_ext_size = OT_ALIGN_UP(width, 64) / 64 * 5 * 64; /* 64 5: algorithm param */
@@ -616,16 +632,16 @@ __inline static td_u32 ot_venc_get_h265_pic_buf_size(const ot_venc_buf_attr *att
     td_u32 pme_size, pme_ext_size;
     td_u32 width, height_align32, height_align16;
     td_bool share_buf;
-    td_u32 frame_buf_ratio;
     td_u32 pic_size;
     td_bool pme_share_en;
+    td_u32 frame_buf_ratio_y, frame_buf_ratio_c;
 
     width = attr->pic_buf_attr.width;
     height_align32 = OT_ALIGN_UP(attr->pic_buf_attr.height, 32); /* 32: align */
     height_align16 = OT_ALIGN_UP(attr->pic_buf_attr.height, 16); /* 16: align */
     share_buf = attr->share_buf_en;
     pme_share_en = (attr->share_buf_en && (attr->svc_version != OT_VENC_SVC_V2)) ? TD_TRUE : TD_FALSE;
-    frame_buf_ratio = attr->frame_buf_ratio;
+    ot_venc_get_frame_buf_ratio(attr->frame_buf_ratio, &frame_buf_ratio_y, &frame_buf_ratio_c);
 
     y_header_stride =   OT_ALIGN_UP(width, 1024) / 1024 * 128; /* 1024 128: algorithm param */
     c_header_stride = y_header_stride / 2; /* 2: algorithm param */
@@ -643,11 +659,11 @@ __inline static td_u32 ot_venc_get_h265_pic_buf_size(const ot_venc_buf_attr *att
 
     y_stride = OT_ALIGN_UP(width, 64); /* 64: align */
     /* 100 256: algorithm param */
-    y_size = OT_ALIGN_UP(((y_stride * height_align16 * frame_buf_ratio / 100) + (y_stride * blk_height_y)), 256);
+    y_size = OT_ALIGN_UP(((y_stride * height_align16 * frame_buf_ratio_y / 100) + (y_stride * blk_height_y)), 256);
 
     c_stride = y_stride;
     /* 100 256 2: algorithm param */
-    c_size = OT_ALIGN_UP(((c_stride * (height_align16 / 2) * frame_buf_ratio / 100) + (c_stride * blk_height_c)), 256);
+    c_size = OT_ALIGN_UP(((c_stride * (height_align16 / 2) * frame_buf_ratio_c / 100) + (c_stride * blk_height_c)), 256);
 
     pme_size = ot_venc_get_h265_pme_size(width, attr->pic_buf_attr.height);
     pme_ext_size = OT_ALIGN_UP(width, 32) / 32 * 4 * 64; /* 32 4 64: algorithm param */

@@ -9,7 +9,6 @@
 # CONFIG_HI3531DV200 is not set
 # CONFIG_HI3519DV500 is not set
 # CONFIG_HI3536AV100 is not set
-# CONFIG_SD3403V100 is not set
 export CONFIG_HI3516CV610=y
 # CONFIG_HI3511CV100 is not set
 export CONFIG_OT_CHIP_TYPE=0x3516c610
@@ -59,7 +58,7 @@ export CONFIG_OT_RLS_MODE=OT_RELEASE
 #
 # media audio config
 #
-# CONFIG_OT_AUDIO_SUPPORT is not set
+export CONFIG_OT_AUDIO_SUPPORT=y
 export CONFIG_OT_ACODEC_SUPPORT=y
 export CONFIG_OT_ACODEC_VERSION=V752
 export CONFIG_OT_ACODEC_MAX_GAIN=50
@@ -649,7 +648,7 @@ export CONFIG_OT_DEVSTAT_SUPPORT=y
 #
 # media bla config
 #
-export CONFIG_OT_BLA_SUPPORT=y
+# CONFIG_OT_BLA_SUPPORT is not set
 
 #
 # media vsips config

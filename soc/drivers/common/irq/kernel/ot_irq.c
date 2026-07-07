@@ -28,6 +28,14 @@
 #define SINGLE_REG_SIZE   4
 #define MAX_NODE_LIMIT    64
 #define OT_IRQ_PAGE_SHIFT  12
+#define MAX_INT_INFO_LIST 8  /* max cached interrupt info count */
+
+#define VEDU_MAX_FRAME_CNT_ABS_DIFF 252
+
+typedef struct {
+    td_int_state_info           int_info;
+    int                         used;
+} td_int_info_node;
 
 static int node_cnt = 0;
 static osal_spinlock g_irq_spin_lock = { 0 };
@@ -71,21 +79,50 @@ typedef struct {
 } td_irq_viproc_reg_map;
 
 typedef struct {
+    volatile unsigned int reg_num;
+    volatile unsigned int *raw_int_reg[MAX_STATE_NUM];
+    volatile unsigned int *mask_int_reg[MAX_STATE_NUM];
+    volatile unsigned int *clr_int_reg[MAX_STATE_NUM];
+    volatile unsigned int *stream_sta[MAX_STATE_NUM];
+    volatile unsigned int *stream_clr[SVP_STREAM_NUM];
+    volatile unsigned int *aicpu_start_status[MAX_STATE_NUM];
+    volatile unsigned int *aicpu_clr[MAX_STATE_NUM];
+    volatile unsigned int *aic_int0_sta[MAX_STATE_NUM];
+    volatile unsigned int *aic_int0_clr[MAX_STATE_NUM];
+} td_svp_int_reg_map;
+
+typedef struct {
+    volatile unsigned int reg_num;
+    volatile unsigned int reg_id;
+    volatile unsigned int *int_reg[VEDU_MAX_STATE_NUM];
+    volatile unsigned int *raw_int_reg[VEDU_MAX_STATE_NUM];
+    volatile unsigned int *frame_cnt_reg[VEDU_MAX_STATE_NUM];
+    volatile unsigned int *clr_int_reg[VEDU_MAX_STATE_NUM];
+} td_irq_vedu_reg_map;
+
+typedef struct {
     td_int_type type;
     union {
         td_irq_normal_reg_map normal;
         td_irq_vicap_reg_map vicap;
         td_irq_aio_reg_map aio;
         td_irq_viproc_reg_map viproc;
+        td_svp_int_reg_map svp;
+        td_irq_vedu_reg_map vedu;
     };
 } td_irq_reg_map_info;
 
 typedef struct irq_strct {
     int                  irq_cnt;
-    td_irq_attr       irq_attr;
+    td_irq_attr          irq_attr;
     osal_wait            irq_wait;
-    td_irq_reg_map_info   map_info;
-    td_int_state_info    int_info;
+    td_irq_reg_map_info  map_info;
+    td_int_info_node     int_info_array[MAX_INT_INFO_LIST];
+    td_int_info_node     *int_info_array_dyn;
+    int                  array_size;
+    int                  ring_write_idx;
+    int                  ring_read_idx;
+    int                  ring_count;
     struct irq_strct     *next;
 } td_irq_list;
 
@@ -94,6 +131,8 @@ static td_irq_list *head = NULL;
 static td_irq_list *add_list(td_irq_attr *irqattr)
 {
     td_irq_list *tmp;
+    int i;
+    int max_node_num;
 
     tmp = (td_irq_list *)osal_kmalloc(sizeof(td_irq_list), OSAL_GFP_KERNEL);
     if (tmp == NULL) {
@@ -103,6 +142,28 @@ static td_irq_list *add_list(td_irq_attr *irqattr)
     (void)memcpy_s(&(tmp->irq_attr), sizeof(td_irq_attr), irqattr, sizeof(td_irq_attr));
     tmp->irq_attr.enable_flag = 0;
     tmp->irq_cnt = 0;
+    tmp->ring_write_idx = 0;
+    tmp->ring_read_idx = 0;
+    tmp->ring_count = 0;
+    tmp->array_size = MAX_INT_INFO_LIST;
+    tmp->int_info_array_dyn = &(tmp->int_info_array[0]);
+    if (irqattr->dev->int_info.type == OT_INT_SVP) {
+        max_node_num = irqattr->dev->int_info.svp.max_node_num;
+        tmp->int_info_array_dyn = (td_int_info_node *)osal_kmalloc(sizeof(td_int_info_node) * max_node_num,
+            OSAL_GFP_KERNEL);
+        if (tmp->int_info_array_dyn) {
+            tmp->array_size = max_node_num;
+            (void)memset_s(tmp->int_info_array_dyn, sizeof(td_int_info_node) * max_node_num, 0,
+                sizeof(td_int_info_node) * max_node_num);
+        } else {
+            tmp->int_info_array_dyn = &(tmp->int_info_array[0]);
+            osal_printk("Warning: irq[%u] alloc memory failed, use default irq array.\n", irqattr->irq_num);
+        }
+    }
+    tmp->irq_attr.dev = NULL;
+    for (i = 0; i < tmp->array_size; i++) {
+        tmp->int_info_array_dyn[i].used = 0;
+    }
     osal_wait_init(&(tmp->irq_wait));
     tmp->next = head;
     head = tmp;
@@ -211,6 +272,40 @@ static void unmap_int_reg_for_vicap(td_irq_vicap_reg_map *map)
     return;
 }
 
+static void unmap_int_reg_for_vedu(td_irq_vedu_reg_map *map)
+{
+    int i;
+
+    for (i = 0; i < VEDU_MAX_STATE_NUM ; i++) {
+        if (map->raw_int_reg[i] != NULL) {
+            osal_iounmap((void *)map->raw_int_reg[i], SINGLE_REG_SIZE);
+            map->raw_int_reg[i] = NULL;
+        }
+    }
+
+    for (i = 0; i < VEDU_MAX_STATE_NUM; i++) {
+        if (map->int_reg[i] != NULL) {
+            osal_iounmap((void *)map->int_reg[i], SINGLE_REG_SIZE);
+            map->int_reg[i] = NULL;
+        }
+    }
+
+    for (i = 0; i < VEDU_MAX_STATE_NUM; i++) {
+        if (map->frame_cnt_reg[i] != NULL) {
+            osal_iounmap((void *)map->frame_cnt_reg[i], SINGLE_REG_SIZE);
+            map->frame_cnt_reg[i] = NULL;
+        }
+    }
+
+    for (i = 0; i < VEDU_MAX_STATE_NUM; i++) {
+        if (map->clr_int_reg[i] != NULL) {
+            osal_iounmap((void *)map->clr_int_reg[i], SINGLE_REG_SIZE);
+            map->clr_int_reg[i] = NULL;
+        }
+    }
+    return;
+}
+
 static void unmap_int_reg_for_normal(td_irq_normal_reg_map *map)
 {
     int i;
@@ -229,6 +324,57 @@ static void unmap_int_reg_for_normal(td_irq_normal_reg_map *map)
             map->clr_int_reg[i] = NULL;
         }
     }
+    map->reg_num = 0;
+
+    return;
+}
+
+static void unmap_int_reg_for_svp(td_svp_int_reg_map *map)
+{
+    int i;
+
+    for (i = 0; i < map->reg_num; i++) {
+        if (map->raw_int_reg[i] != NULL) {
+            osal_iounmap((void *)map->raw_int_reg[i], SINGLE_REG_SIZE);
+            map->raw_int_reg[i] = NULL;
+        }
+        if (map->mask_int_reg[i] != NULL) {
+            osal_iounmap((void *)map->mask_int_reg[i], SINGLE_REG_SIZE);
+            map->mask_int_reg[i] = NULL;
+        }
+        if (map->clr_int_reg[i] != NULL) {
+            osal_iounmap((void *)map->clr_int_reg[i], SINGLE_REG_SIZE);
+            map->clr_int_reg[i] = NULL;
+        }
+        if (map->stream_sta[i] != NULL) {
+            osal_iounmap((void *)map->stream_sta[i], SINGLE_REG_SIZE);
+            map->stream_sta[i] = NULL;
+        }
+        if (map->aicpu_start_status[i] != NULL) {
+            osal_iounmap((void *)map->aicpu_start_status[i], SINGLE_REG_SIZE);
+            map->aicpu_start_status[i] = NULL;
+        }
+        if (map->aicpu_clr[i] != NULL) {
+            osal_iounmap((void *)map->aicpu_clr[i], SINGLE_REG_SIZE);
+            map->aicpu_clr[i] = NULL;
+        }
+        if (map->aic_int0_sta[i] != NULL) {
+            osal_iounmap((void *)map->aic_int0_sta[i], SINGLE_REG_SIZE);
+            map->aic_int0_sta[i] = NULL;
+        }
+        if (map->aic_int0_clr[i] != NULL) {
+            osal_iounmap((void *)map->aic_int0_clr[i], SINGLE_REG_SIZE);
+            map->aic_int0_clr[i] = NULL;
+        }
+    }
+
+    for (i = 0; i < SVP_STREAM_NUM; i++) {
+        if (map->stream_clr[i] != NULL) {
+            osal_iounmap((void *)map->stream_clr[i], SINGLE_REG_SIZE);
+            map->stream_clr[i] = NULL;
+        }
+    }
+
     map->reg_num = 0;
 
     return;
@@ -269,6 +415,10 @@ static void unmap_int_reg(td_irq_reg_map_info *map_info)
         unmap_int_reg_for_aio(&map_info->aio);
     } else if (map_info->type == OT_INT_VIPROC) {
         unmap_int_reg_for_viproc(&map_info->viproc);
+    } else if (map_info->type == OT_INT_SVP) {
+        unmap_int_reg_for_svp(&map_info->svp);
+    } else if (map_info->type == OT_INT_VEDU) {
+        unmap_int_reg_for_vedu(&map_info->vedu);
     } else {
         unmap_int_reg_for_normal(&map_info->normal);
     }
@@ -278,6 +428,7 @@ static void unmap_int_reg(td_irq_reg_map_info *map_info)
 static void free_list(void)
 {
     td_irq_list *tmp = NULL;
+    int i;
     while (head != NULL) {
         tmp = head->next;
  
@@ -287,7 +438,13 @@ static void free_list(void)
             unmap_int_reg(&(head->map_info));
             osal_irq_free(head->irq_attr.irq_num, head->irq_attr.dev);
         }
- 
+        for (i = 0; i < head->array_size; i++) {
+            head->int_info_array_dyn[i].used = 0;
+        }
+        head->ring_write_idx = 0;
+        head->ring_read_idx = 0;
+        head->ring_count = 0;
+
         osal_kfree(head);
         head = tmp;
     }
@@ -326,6 +483,15 @@ static void read_int_status_for_aio(td_irq_aio_reg_map *map, td_aio_int_state *s
     return;
 }
 
+#define VI_VICAP_INT_CHN0 (0x1 << 8)
+static int vi_is_chn_int(unsigned int chn_id, unsigned int int_status)
+{
+    if (((int_status) & (VI_VICAP_INT_CHN0 << (chn_id))) != 0) {
+        return 1;
+    }
+    return 0;
+}
+
 static void read_int_status_for_vicap(td_irq_vicap_reg_map *map, td_vicap_int_state *state)
 {
     int i;
@@ -336,7 +502,9 @@ static void read_int_status_for_vicap(td_irq_vicap_reg_map *map, td_vicap_int_st
         state->pt_state[i] = *map->pt_int_reg[i];
     }
     for (i = 0; i < OT_VI_MAX_PHYS_PIPE_NUM; i++) {
-        state->ch_state[i] = *map->ch_int_reg[i];
+        if (vi_is_chn_int(i, state->cap_state)) {
+            state->ch_state[i] = *map->ch_int_reg[i];
+        }
     }
     for (i = 0; i < OT_VI_MAX_PHYS_PIPE_NUM; i++) {
         state->isp_fe_state[i] = *map->isp_fe_int_reg[i];
@@ -357,6 +525,27 @@ static void read_int_status_for_normal(td_irq_normal_reg_map *map, td_normal_int
     return;
 }
 
+static void read_int_status_for_svp(td_svp_int_reg_map *map, td_svp_int_state *state)
+{
+    int i;
+
+    state->state_num = map->reg_num;
+    for (i = 0; i < map->reg_num; i++) {
+        state->raw_state[i] = *(map->raw_int_reg[i]);
+        state->mask_state[i] = *(map->mask_int_reg[i]);
+        state->stream_sta[i] = *(map->stream_sta[i]);
+        state->aicpu_start_status[i] = *(map->aicpu_start_status[i]);
+        state->aicpu_clr[i] = *(map->aicpu_clr[i]);
+        state->aic_int0_sta[i] = *(map->aic_int0_sta[i]);
+        state->aic_int0_clr[i] = *(map->aic_int0_clr[i]);
+    }
+    for (i = 0; i < SVP_STREAM_NUM; i++) {
+        state->stream_clr[i] = *(map->stream_clr[i]);
+    }
+
+    return;
+}
+
 static void read_int_status_for_viproc(td_irq_viproc_reg_map *map, td_viproc_int_state *state)
 {
     int i;
@@ -371,6 +560,38 @@ static void read_int_status_for_viproc(td_irq_viproc_reg_map *map, td_viproc_int
     return;
 }
 
+static void read_int_status_for_vedu(td_irq_vedu_reg_map *map, td_vedu_int_state *state)
+{
+    int diff_abs, diff;
+    unsigned int reg_id, frame_cnt0, frame_cnt1, raw_int0, raw_int1;
+
+    frame_cnt0 = *(map->frame_cnt_reg[0]); /* 当一次中断，两次中断状态寄存器都有值时候，需要拆分为两个中断 */
+    frame_cnt1 = *(map->frame_cnt_reg[1]);
+    raw_int0 = *(map->raw_int_reg[0]);
+    raw_int1 = *(map->raw_int_reg[1]);
+
+    if (raw_int0 != 0 && raw_int1 != 0) {
+        diff = (unsigned char)frame_cnt0 - (unsigned char)frame_cnt1;
+        diff = abs((unsigned char)frame_cnt0 - (unsigned char)frame_cnt1);
+        if (diff_abs > VEDU_MAX_FRAME_CNT_ABS_DIFF) {
+            reg_id = diff > 0 ? 0 : 1; /* 回绕时cnt大的先完成 */
+        } else {
+            reg_id = diff > 0 ? 1 : 0; /* 不回绕时cnt小的先完成 */
+        }
+    } else if (raw_int0 != 0) {
+        reg_id = 0;
+    } else {
+        reg_id = 1;
+    }
+    map->reg_id = reg_id;
+
+    state->mask_state[reg_id] = *(map->int_reg[reg_id]);
+    state->raw_state[reg_id] = *(map->raw_int_reg[reg_id]);
+    state->state_num = map->reg_num;
+
+    return;
+}
+
 static void read_int_status(td_irq_list *irq_node, td_int_state_info *int_info)
 {
     int_info->type = irq_node->map_info.type;
@@ -380,6 +601,10 @@ static void read_int_status(td_irq_list *irq_node, td_int_state_info *int_info)
         read_int_status_for_aio(&irq_node->map_info.aio, &int_info->aio);
     } else if (irq_node->map_info.type == OT_INT_VIPROC) {
         read_int_status_for_viproc(&irq_node->map_info.viproc, &int_info->viproc);
+    } else if (irq_node->map_info.type == OT_INT_SVP) {
+        read_int_status_for_svp(&irq_node->map_info.svp, &int_info->svp);
+    } else if (irq_node->map_info.type == OT_INT_VEDU) {
+        read_int_status_for_vedu(&irq_node->map_info.vedu, &int_info->vedu);
     } else {
         read_int_status_for_normal(&irq_node->map_info.normal, &int_info->normal);
     }
@@ -411,7 +636,9 @@ static void clear_int_for_vicap(td_irq_vicap_reg_map *map, td_vicap_int_state *s
         *map->pt_int_reg[i] = state->pt_state[i];
     }
     for (i = 0; i < OT_VI_MAX_PHYS_PIPE_NUM; i++) {
-        *map->ch_int_reg[i] = state->ch_state[i];
+        if (vi_is_chn_int(i, state->cap_state)) {
+            *map->ch_int_reg[i] = state->ch_state[i];
+        }
     }
     for (i = 0; i < OT_VI_MAX_PHYS_PIPE_NUM; i++) {
         *map->isp_fe_int_reg[i] = state->isp_fe_state[i];
@@ -455,6 +682,29 @@ static void clear_int_for_normal(td_irq_normal_reg_map *map, td_normal_int_state
     return;
 }
 
+static void clear_int_for_svp(td_svp_int_reg_map *map, td_svp_int_state *state)
+{
+    int i;
+    int sq_status = 0;
+    int aicpu_status = 0;
+    for (i = 0; i < map->reg_num; i++) {
+        sq_status = *(map->stream_sta[i]);
+        aicpu_status = *(map->aicpu_start_status[i]);
+        *map->clr_int_reg[i] = state->raw_state[i];
+        *map->stream_sta[i] = 0;
+        if (aicpu_status != 0) {
+            *map->aicpu_clr[i] = aicpu_status;
+        }
+        *map->aic_int0_clr[i] = 0xFFFFFF;
+    }
+    for (i = 0; i < SVP_STREAM_NUM; i++) {
+        if ((sq_status & (0x1 << i)) != 0x0) {
+            *map->stream_clr[i] = 0x1F;
+        }
+    }
+    return;
+}
+
 static void clear_int_for_viproc(td_irq_viproc_reg_map *map, td_viproc_int_state *state)
 {
     int i;
@@ -463,6 +713,18 @@ static void clear_int_for_viproc(td_irq_viproc_reg_map *map, td_viproc_int_state
     }
     return;
 }
+
+static void clear_int_for_vedu(td_irq_vedu_reg_map *map, td_vedu_int_state *state)
+{
+    unsigned int reg_id = map->reg_id;
+    if (reg_id >= map->reg_num) {
+        osal_printk("[%s line:%u] reg id invalid, reg_id %u, num %u\n", OT_IRQ_PFX, __LINE__, reg_id, map->reg_num);
+        return;
+    }
+    *map->clr_int_reg[reg_id] = state->raw_state[reg_id];
+    return;
+}
+
 
 static void clear_int(td_irq_list *irq_node, td_int_state_info *int_info)
 {
@@ -478,6 +740,10 @@ static void clear_int(td_irq_list *irq_node, td_int_state_info *int_info)
         clear_int_for_nnie(&irq_node->map_info.normal, &int_info->normal);
     } else if (irq_node->map_info.type == OT_INT_VIPROC) {
         clear_int_for_viproc(&irq_node->map_info.viproc, &int_info->viproc);
+    } else if (irq_node->map_info.type == OT_INT_SVP) {
+        clear_int_for_svp(&irq_node->map_info.svp, &int_info->svp);
+    } else if (irq_node->map_info.type == OT_INT_VEDU) {
+        clear_int_for_vedu(&irq_node->map_info.vedu, &int_info->vedu);
     } else {
         clear_int_for_normal(&irq_node->map_info.normal, &int_info->normal);
     }
@@ -544,23 +810,72 @@ static void save_int_status_for_viproc(td_viproc_int_state *save, td_viproc_int_
     return;
 }
 
-static void save_int_status(td_irq_list *irq_node, td_int_state_info *int_info)
+static void save_int_status_for_svp(td_svp_int_state *save, td_svp_int_state *state)
 {
-    irq_node->int_info.type = int_info->type;
-    if (int_info->type == OT_INT_VICAP) {
-        save_int_status_for_vicap(&irq_node->int_info.vicap, &int_info->vicap);
-    } else if (int_info->type == OT_INT_AIO) {
-        save_int_status_for_aio(&irq_node->int_info.aio, &int_info->aio);
-    } else if (int_info->type == OT_INT_VIPROC) {
-        save_int_status_for_viproc(&irq_node->int_info.viproc, &int_info->viproc);
+    int i;
+
+    save->state_num = state->state_num;
+    for (i = 0; i < state->state_num; i++) {
+        save->raw_state[i] |= state->raw_state[i];
+        save->mask_state[i] |= state->mask_state[i];
+        save->stream_sta[i] |= state->stream_sta[i];
+        save->aicpu_clr[i] |= state->aicpu_clr[i];
+        save->aicpu_start_status[i] |= state->aicpu_start_status[i];
+        save->aic_int0_sta[i] |= state->aic_int0_sta[i];
+        save->aic_int0_clr[i] |= state->aic_int0_clr[i];
+    }
+    for (i = 0; i < SVP_STREAM_NUM; i++) {
+        save->stream_clr[i] |= state->stream_clr[i];
+    }
+    return;
+}
+
+static void save_int_status_for_vedu(td_vedu_int_state *save, td_vedu_int_state *state)
+{
+    int i;
+
+    save->state_num = state->state_num;
+    for (i = 0; i < state->state_num; i++) {
+        save->mask_state[i] |= state->mask_state[i];
+        save->raw_state[i] |= state->raw_state[i];
+        save->frame_cnt[i] |= state->frame_cnt[i];
+    }
+    return;
+}
+
+static void save_int_status(td_int_state_info *dest, td_int_state_info *src)
+{
+    dest->type = src->type;
+    if (src->type == OT_INT_VICAP) {
+        save_int_status_for_vicap(&dest->vicap, &src->vicap);
+    } else if (src->type == OT_INT_AIO) {
+        save_int_status_for_aio(&dest->aio, &src->aio);
+    } else if (src->type == OT_INT_VIPROC) {
+        save_int_status_for_viproc(&dest->viproc, &src->viproc);
+    } else if (src->type == OT_INT_SVP) {
+        save_int_status_for_svp(&dest->svp, &src->svp);
+    } else if (src->type == OT_INT_VEDU) {
+        save_int_status_for_vedu(&dest->vedu, &src->vedu);
     } else {
-        save_int_status_for_normal(&irq_node->int_info.normal, &int_info->normal);
+        save_int_status_for_normal(&dest->normal, &src->normal);
+    }
+}
+
+static void irq_int_info_node_free_judge(td_irq_list *irq_node, int remain_cnt)
+{
+    while (irq_node->ring_count > remain_cnt) {
+        irq_node->int_info_array_dyn[irq_node->ring_read_idx].used = 0;
+        irq_node->ring_read_idx = (irq_node->ring_read_idx + 1) % irq_node->array_size;
+        irq_node->ring_count--;
+        irq_node->irq_cnt--;
+        osal_dsb();
     }
 }
 
 static int irq_interrupt(int irq, void *dev_id)
 {
     td_irq_list *irq_node = NULL;
+    td_int_info_node *info_node = NULL;
     td_int_state_info int_info = { 0 };
     unsigned long flags;
 
@@ -572,9 +887,22 @@ static int irq_interrupt(int irq, void *dev_id)
         irq_spin_lock(flags);
         irq_node->irq_cnt++;
         read_int_status(irq_node, &int_info);
-        osal_isb();
         clear_int(irq_node, &int_info);
-        save_int_status(irq_node, &int_info);
+
+        if (irq_node->ring_count >= irq_node->array_size) {
+            irq_node->int_info_array_dyn[irq_node->ring_read_idx].used = 0;
+            irq_node->ring_read_idx = (irq_node->ring_read_idx + 1) % irq_node->array_size;
+            irq_node->ring_count--;
+            osal_printk("[%s,line:%d] irq(%d) %s dropping old int!\n", OT_IRQ_PFX, __LINE__,
+                irq, irq_node->irq_attr.irq_name);
+        }
+        info_node = &irq_node->int_info_array_dyn[irq_node->ring_write_idx];
+        (void)memset_s(info_node, sizeof(td_int_info_node), 0, sizeof(td_int_info_node));
+        save_int_status(&info_node->int_info, &int_info);
+        info_node->used = 1;
+        irq_node->ring_write_idx = (irq_node->ring_write_idx + 1) % irq_node->array_size;
+        irq_node->ring_count++;
+
         irq_spin_unlock(flags);
 
         osal_wait_wakeup(&(irq_node->irq_wait));
@@ -585,7 +913,14 @@ static int irq_interrupt(int irq, void *dev_id)
 static int irq_wait_condition_callback(const void *param)
 {
     td_irq_list *irq = (td_irq_list *)param;
-    return (irq->irq_cnt != 0);
+    unsigned int irq_cnt;
+    unsigned long flags;
+
+    irq_spin_lock(flags);
+    irq_cnt = irq->irq_cnt;
+    irq_spin_unlock(flags);
+
+    return irq_cnt != 0;
 }
 
 static void irq_set_irq_attr(td_irq_list *irq_node, unsigned int enable_flag, td_irq_trig_mode irq_mod,
@@ -612,7 +947,7 @@ int ot_irq_request_or_free_irq(uintptr_t arg, void *private_data)
 
     irq_node = get_list_node(p->irq_num, p->dev);
     if (irq_node == NULL) {
-        osal_printk("[%s,line:%d] not find irq_node.\n", OT_IRQ_PFX, __LINE__);
+        osal_printk("[%s,line:%d] %d not find irq_node.\n", OT_IRQ_PFX, __LINE__, p->irq_num);
         return -1;
     }
 
@@ -645,6 +980,42 @@ int ot_irq_request_or_free_irq(uintptr_t arg, void *private_data)
     return OSAL_SUCCESS;
 }
 
+static void get_int_info_from_irq_node(td_irq_list *irq_node, td_int_state_info *user_int_info)
+{
+    td_int_info_node *info_node = NULL;
+    if (!irq_node || !user_int_info) {
+        return;
+    }
+
+    if (irq_node->ring_count <= 0) {
+        (void)memset_s(user_int_info, sizeof(td_int_state_info), 0, sizeof(td_int_state_info));
+    } else {
+        irq_node->irq_cnt--;
+        info_node = &irq_node->int_info_array_dyn[irq_node->ring_read_idx];
+        (void)memcpy_s(user_int_info, sizeof(td_int_state_info), &info_node->int_info, sizeof(td_int_state_info));
+        info_node->used = 0;
+        irq_node->ring_read_idx = (irq_node->ring_read_idx + 1) % irq_node->array_size;
+        irq_node->ring_count--;
+    }
+}
+
+static void get_one_int_info_and_discard(td_irq_list *irq_node, td_int_state_info *user_int_info)
+{
+    td_int_info_node *info_node = NULL;
+    if (!irq_node || !user_int_info) {
+        return;
+    }
+    
+    if (irq_node->ring_count > 0) {
+        info_node = &irq_node->int_info_array_dyn[irq_node->ring_read_idx];
+        (void)memcpy_s(user_int_info, sizeof(td_int_state_info), &info_node->int_info,
+            sizeof(td_int_state_info));
+        irq_int_info_node_free_judge(irq_node, 0);
+    } else {
+        (void)memset_s(user_int_info, sizeof(td_int_state_info), 0, sizeof(td_int_state_info));
+    }
+}
+
 int ot_irq_wait_irq(uintptr_t arg, void *private_data)
 {
     td_irq_attr *para = (td_irq_attr *)arg;
@@ -667,8 +1038,8 @@ retry:
     if (irq_node->irq_cnt == 0) {
         ret = osal_wait_interruptible(&(irq_node->irq_wait), irq_wait_condition_callback, irq_node);
         if (ret != 0) {
-            osal_printk("[%s,line:%d]osal_wait_interruptible return error:%d, irq: %d, ret = %d\n", OT_IRQ_PFX, __LINE__,
-                ret, para->irq_num, ret);
+            osal_printk("[%s,line:%d]osal_wait_interruptible return error:%d, irq: %d, ret = %d\n",
+                OT_IRQ_PFX, __LINE__, ret, para->irq_num, ret);
             return ret;
         }
         if (irq_node->irq_cnt < 0) {
@@ -682,14 +1053,13 @@ retry:
             return -1;
         }
     }
+	
     irq_spin_lock(flags);
     if (irq_node->irq_attr.irq_mod == IRQ_TRIG_ONECE) { // clear irqcnt for trigger mode 0
-        irq_node->irq_cnt = 0;
+        get_one_int_info_and_discard(irq_node, &user_dev.int_info);
     } else {
-        irq_node->irq_cnt--;
+        get_int_info_from_irq_node(irq_node, &user_dev.int_info);
     }
-    (void)memcpy_s(&user_dev.int_info, sizeof(td_int_state_info), &irq_node->int_info, sizeof(td_int_state_info));
-    (void)memset_s(&irq_node->int_info, sizeof(td_int_state_info), 0, sizeof(td_int_state_info));
     irq_spin_unlock(flags);
 
     osal_copy_to_user(para->dev, &user_dev, sizeof(td_irq_arg));
@@ -784,6 +1154,46 @@ fail:
     return -1;
 }
 
+static int irq_map_irq_reg_for_vedu(td_irq_vedu_reg_map *map, td_vedu_int_reg *reg)
+{
+    int i;
+
+    for (i = 0; i < VEDU_MAX_STATE_NUM; i++) {
+        map->int_reg[i] = osal_ioremap(reg->int_reg[i], SINGLE_REG_SIZE);
+        if (map->int_reg[i] == NULL) {
+            osal_printk("[%s,line:%d] osal_ioremap failed\n", OT_IRQ_PFX, __LINE__);
+            goto fail;
+        }
+    }
+    for (i = 0; i < VEDU_MAX_STATE_NUM; i++) {
+        map->raw_int_reg[i] = osal_ioremap(reg->raw_int_reg[i], SINGLE_REG_SIZE);
+        if (map->raw_int_reg[i] == NULL) {
+            osal_printk("[%s,line:%d] osal_ioremap failed\n", OT_IRQ_PFX, __LINE__);
+            goto fail;
+        }
+    }
+    for (i = 0; i < VEDU_MAX_STATE_NUM; i++) {
+        map->frame_cnt_reg[i] = osal_ioremap(reg->frame_cnt_reg[i], SINGLE_REG_SIZE);
+        if (map->frame_cnt_reg[i] == NULL) {
+            osal_printk("[%s,line:%d] osal_ioremap failed\n", OT_IRQ_PFX, __LINE__);
+            goto fail;
+        }
+    }
+    for (i = 0; i < VEDU_MAX_STATE_NUM; i++) {
+        map->clr_int_reg[i] = osal_ioremap(reg->clr_int_reg[i], SINGLE_REG_SIZE);
+        if (map->clr_int_reg[i] == NULL) {
+            osal_printk("[%s,line:%d] osal_ioremap failed\n", OT_IRQ_PFX, __LINE__);
+            goto fail;
+        }
+    }
+    map->reg_num = reg->reg_num;
+    return OSAL_SUCCESS;
+
+fail:
+    unmap_int_reg_for_vedu(map);
+    return -1;
+}
+
 static int irq_map_irq_reg_for_normal(td_irq_normal_reg_map *map, td_normal_int_reg *reg)
 {
     int i;
@@ -820,6 +1230,94 @@ fail:
     unmap_int_reg_for_normal(map);
     return -1;
 }
+
+static int svp_map_irq_reg(td_svp_int_reg_map *map, td_svp_int_reg *reg)
+{
+    int i;
+    for (i = 0; i < reg->reg_num; i++) {
+        map->stream_sta[i] = osal_ioremap(reg->stream_sta[i], SINGLE_REG_SIZE);
+        if (map->stream_sta[i] == NULL) {
+            osal_printk("[%s,line:%d] osal_ioremap failed\n", OT_IRQ_PFX, __LINE__);
+            return -1;
+        }
+
+        map->aicpu_clr[i] = osal_ioremap(reg->aicpu_clr[i], SINGLE_REG_SIZE);
+        if (map->aicpu_clr[i] == NULL) {
+            osal_printk("[%s,line:%d] osal_ioremap failed\n", OT_IRQ_PFX, __LINE__);
+            return -1;
+        }
+
+        map->aicpu_start_status[i] = osal_ioremap(reg->aicpu_start_status[i], SINGLE_REG_SIZE);
+        if (map->aicpu_start_status[i] == NULL) {
+            osal_printk("[%s,line:%d] osal_ioremap failed\n", OT_IRQ_PFX, __LINE__);
+            return -1;
+        }
+
+        map->aic_int0_sta[i] = osal_ioremap(reg->aic_int0_sta[i], SINGLE_REG_SIZE);
+        if (map->aic_int0_sta[i] == NULL) {
+            osal_printk("[%s,line:%d] osal_ioremap failed\n", OT_IRQ_PFX, __LINE__);
+            return -1;
+        }
+
+        map->aic_int0_clr[i] = osal_ioremap(reg->aic_int0_clr[i], SINGLE_REG_SIZE);
+        if (map->aic_int0_clr[i] == NULL) {
+            osal_printk("[%s,line:%d] osal_ioremap failed\n", OT_IRQ_PFX, __LINE__);
+            return -1;
+        }
+    }
+    for (i = 0; i < SVP_STREAM_NUM; i++) {
+        map->stream_clr[i] = osal_ioremap(reg->stream_clr[i], SINGLE_REG_SIZE);
+        if (map->stream_clr[i] == NULL) {
+            osal_printk("[%s,line:%d] osal_ioremap failed\n", OT_IRQ_PFX, __LINE__);
+            return -1;
+        }
+    }
+    return OSAL_SUCCESS;
+}
+
+static int irq_map_irq_reg_for_svp(td_svp_int_reg_map *map, td_svp_int_reg *reg)
+{
+    int i;
+    int ret;
+
+    if (reg->reg_num > MAX_STATE_NUM) {
+        osal_printk("[%s,line:%d] error invalid reg_num:%d\n", OT_IRQ_PFX, __LINE__, reg->reg_num);
+        return -1;
+    }
+
+    for (i = 0; i < reg->reg_num; i++) {
+        map->raw_int_reg[i] = osal_ioremap(reg->raw_int_reg[i], SINGLE_REG_SIZE);
+        if (map->raw_int_reg[i] == NULL) {
+            osal_printk("[%s,line:%d] osal_ioremap failed\n", OT_IRQ_PFX, __LINE__);
+            goto fail;
+        }
+
+        map->mask_int_reg[i] = osal_ioremap(reg->mask_int_reg[i], SINGLE_REG_SIZE);
+        if (map->mask_int_reg[i] == NULL) {
+            osal_printk("[%s,line:%d] osal_ioremap failed\n", OT_IRQ_PFX, __LINE__);
+            goto fail;
+        }
+
+        map->clr_int_reg[i] = osal_ioremap(reg->clr_int_reg[i], SINGLE_REG_SIZE);
+        if (map->clr_int_reg[i] == NULL) {
+            osal_printk("[%s,line:%d] osal_ioremap failed\n", OT_IRQ_PFX, __LINE__);
+            goto fail;
+        }
+    }
+
+    ret = svp_map_irq_reg(map, reg);
+    if (ret != OSAL_SUCCESS) {
+        goto fail;
+    }
+
+    map->reg_num = reg->reg_num;
+    return OSAL_SUCCESS;
+
+fail:
+    unmap_int_reg_for_svp(map);
+    return -1;
+}
+
 
 static int irq_map_irq_reg_for_viproc(td_irq_viproc_reg_map *map, td_viproc_int_reg *reg)
 {
@@ -869,6 +1367,8 @@ int ot_irq_set_irq_reg(uintptr_t arg, void *private_data)
     td_irq_set_reg_info *para = (td_irq_set_reg_info *)arg;
     td_irq_list *irq_node = NULL;
     td_irq_attr irqattr = { 0 };
+    td_irq_arg irq_arg = { 0 };
+    td_int_state_info info = { 0 };
     int ret;
 
     if (para == NULL) {
@@ -883,6 +1383,12 @@ int ot_irq_set_irq_reg(uintptr_t arg, void *private_data)
             return -1;
         }
         irqattr.irq_num = para->irq_num;
+        info.type = para->reg_info.type;
+        if (para->reg_info.type == OT_INT_SVP) {
+            info.svp.max_node_num = para->reg_info.svp.max_node_num;
+        }
+        irq_arg.int_info = info;
+        irqattr.dev = &irq_arg;
         irq_node = add_list(&irqattr);
         if (irq_node == NULL) {
             osal_printk("irq: add irq node failed!\n");
@@ -897,6 +1403,10 @@ int ot_irq_set_irq_reg(uintptr_t arg, void *private_data)
         ret = irq_map_irq_reg_for_aio(&irq_node->map_info.aio, &para->reg_info.aio);
     } else if (para->reg_info.type == OT_INT_VIPROC) {
         ret = irq_map_irq_reg_for_viproc(&irq_node->map_info.viproc, &para->reg_info.viproc);
+    } else if (para->reg_info.type == OT_INT_SVP) {
+        ret = irq_map_irq_reg_for_svp(&irq_node->map_info.svp, &para->reg_info.svp);
+    } else if (para->reg_info.type == OT_INT_VEDU) {
+        ret = irq_map_irq_reg_for_vedu(&irq_node->map_info.vedu, &para->reg_info.vedu);
     } else {
         ret = irq_map_irq_reg_for_normal(&irq_node->map_info.normal, &para->reg_info.normal);
     }
@@ -927,45 +1437,13 @@ static int irq_ioctl(unsigned int cmd, void *para, void *private_data)
     return OSAL_SUCCESS;
 }
 
-static int irq_mmap(osal_vm *vm, unsigned long start, unsigned long end, unsigned long vm_pgoff, void *private_data)
-{
-    int size;
-    // unsigned long long phy_addr;
-
-    if (start > end) {
-        return -1;
-    }
-
-    size = (end - start) / 2;
-
-    /* it's necessary for the variable "size" to align 4k(page_size). */
-#define PAGE_SIZE_MASK 0xfffff000
-    if ((unsigned int)size & (~PAGE_SIZE_MASK)) {
-        return -1;
-    }
-#undef PAGE_SIZE_MASK
-
-    osal_pgprot_writecombine(vm);
-
-    if (osal_remap_pfn_range(vm, start, vm_pgoff, size)) {
-        return -1;
-    }
-    if (osal_remap_pfn_range(vm, start + size, vm_pgoff, size)) {
-        return -1;
-    }
-
-    return OSAL_SUCCESS;
-}
-
 static int irq_open(void *private_data)
 {
-    osal_printk("Enter irq_open\n");
     return OSAL_SUCCESS;
 }
 
 static int irq_release(void *private_data)
 {
-    osal_printk("Enter irq_release.\n");
     free_list();
     return OSAL_SUCCESS;
 }
@@ -992,7 +1470,7 @@ static osal_ioctl_cmd g_osal_ioctl_cmd[] = {
 static osal_fileops g_irq_fops = {
     open : irq_open,
     cmd_list : g_osal_ioctl_cmd,
-    mmap : irq_mmap,
+    mmap : NULL,
     release : irq_release,
     cmd_cnt : sizeof(g_osal_ioctl_cmd)/sizeof(g_osal_ioctl_cmd[0]),
 };

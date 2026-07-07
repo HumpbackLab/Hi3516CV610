@@ -118,3 +118,8 @@ long osal_get_current_pid(void)
 {
     return getpid();
 }
+
+long osal_get_current_tid(void)
+{
+    return getpid();
+}

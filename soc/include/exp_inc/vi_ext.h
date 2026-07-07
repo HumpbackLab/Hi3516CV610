@@ -22,7 +22,7 @@
 #include "ot_common_vi.h"
 #include "ot_common_isp.h"
 #ifdef CONFIG_USER_SPACE
-#include "ot_comm_irq.h"
+#include "irq_common.h"
 #endif
 
 #ifdef __cplusplus

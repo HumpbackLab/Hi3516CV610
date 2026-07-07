@@ -30,7 +30,7 @@ extern "C" {
 
 typedef struct {
     td_u32 spi_no;
-    td_u8  dev_addr;
+    td_u32  dev_addr;
     td_u32 dev_byte_num;
     td_u32 reg_addr;
     td_u32 addr_byte_num;

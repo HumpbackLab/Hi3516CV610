@@ -89,6 +89,7 @@ td_s32 isp_dng_param_check(const char *src, const ot_isp_dng_color_param *dng_co
 td_s32 isp_check_ir_auto_attr(ot_vi_pipe vi_pipe, ot_isp_ir_auto_attr *ir_attr);
 td_s32 isp_smart_info_param_check(ot_vi_pipe vi_pipe, const ot_isp_smart_info *smart_info);
 td_s32 isp_motion_stats_attr_check(ot_vi_pipe vi_pipe, const ot_isp_motion_stats_cfg *motion_cfg);
+td_s32 isp_motion_stats_md_en_check(ot_vi_pipe vi_pipe);
 #ifdef CONFIG_OT_VI_PIPE_FPN
 td_s32 isp_fpn_correction_attr_check(ot_vi_pipe vi_pipe, const ot_isp_fpn_attr *correction);
 td_s32 isp_fpn_calibrate_attr_check(ot_vi_pipe vi_pipe, const ot_isp_fpn_calibrate_attr *calibrate_attr);

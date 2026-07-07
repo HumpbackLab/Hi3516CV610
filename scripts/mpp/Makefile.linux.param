@@ -9,7 +9,11 @@ endif
 ifeq ($(LIBC),glibc)
     CVERY=2
 else
+ifeq ($(CONFIG_DRIVER_SPACE_TYPE),user_space)
+    CVERY=3
+else
     CVERY=1
+endif
 endif
 
 ifeq ($(FPGA),n)

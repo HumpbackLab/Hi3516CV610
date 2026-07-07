@@ -63,7 +63,7 @@ function hstrtol ()
 
 selfname=$(basename $0)
 
-if [ $# != 7 ] && [ $# != 6 ]; then
+if [ $# != 7 ] && [ $# != 6 ] && [ $# != 5 ]; then
 	usage;
 fi
 
@@ -91,10 +91,15 @@ ubiimg=${rootfs}_${chip}_${hpagesize}_${hblocksize}_${hpartsize}.ubiimg
 ubifsimg=${rootfs}_${chip}_${hpagesize}_${hblocksize}_${hpartsize}.ubifs
 ubicfg=${rootfs}_${chip}_${hpagesize}_${hblocksize}_${hpartsize}.ubicfg
 
-MKUBIFS=$(echo $(echo "${6} " | sed 's/\/ //'))/mkfs.ubifs
-MKUBI=$(echo $(echo "${6} " | sed 's/\/ //'))/ubinize
-chmod +x ${MKUBIFS}
-chmod +x ${MKUBI}
+if [ -n "${6}" ]; then
+    MKUBIFS=$(echo $(echo "${6} " | sed 's/\/ //'))/mkfs.ubifs
+    MKUBI=$(echo $(echo "${6} " | sed 's/\/ //'))/ubinize
+    chmod +x ${MKUBIFS}
+    chmod +x ${MKUBI}
+else
+    MKUBIFS=mkfs.ubifs
+    MKUBI=ubinize
+fi
 
 run "${MKUBIFS} -F -d ${rootdir} -m ${pagesize} -o ${ubiimg} -e ${LEB} -c ${MAX_LEB_CNT}"
 

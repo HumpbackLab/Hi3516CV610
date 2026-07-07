@@ -27,13 +27,19 @@ extern "C" {
 #endif
 #endif /* End of #ifdef __cplusplus */
 
+typedef td_s32 (*init_func_t)(void);
+typedef td_void (*exit_func_t)(void);
+
+typedef struct mod_init_entry {
+    init_func_t init_func;
+    exit_func_t exit_func;
+    const char* name;
+} mod_init_entry_t;
+
 static td_s32 base_init(td_void)
 {
-#ifdef VB_FORCE_RELEASE
-    return ot_base_mod_init(VB_FORCE_RELEASE_ENABLED);
-#else
-    return ot_base_mod_init(VB_FORCE_RELEASE_DISABLED);
-#endif
+    td_bool logmpp_show = TD_FALSE;
+    return ot_base_mod_init(logmpp_show);
 }
 
 static td_void base_exit(td_void)
@@ -63,7 +69,8 @@ static td_void vca_exit(td_void)
 
 static td_s32 sys_init(td_void)
 {
-    return ot_sys_mod_init();
+    td_u32 sys_profile = 0;
+    return ot_sys_mod_init(sys_profile);
 }
 
 static td_void sys_exit(td_void)
@@ -81,9 +88,39 @@ static td_void pm_exit(td_void)
     ot_pm_mod_exit();
 }
 
+static td_s32 vpp_init(td_void)
+{
+    return vpp_mod_init();
+}
+
+static td_void vpp_exit(td_void)
+{
+    return vpp_mod_exit();
+}
+
 static td_s32 vi_init(td_void)
 {
     return ot_vi_mod_init();
+}
+
+static td_s32 svp_npu_init(td_void)
+{
+    svp_npu_module_params_s mod_param;
+    mod_param.power_save_en = 1;
+    mod_param.max_stream_num = OT_SVP_NPU_DEF_STREAM_NUM;
+    mod_param.max_task_node_num = OT_SVP_NPU_DEF_TASK_NODE_NUM;
+    mod_param.max_event_num = OT_SVP_NPU_DEF_EVENT_NUM;
+    mod_param.prof_buf_size = OT_SVP_NPU_DEF_PROF_MEM_KB;
+    mod_param.ops_sel = OT_SVP_NPU_DEF_OPS_SEL;
+    return ot_svp_npu_mod_init(&mod_param);
+}
+
+static td_s32 ive_init(td_void)
+{
+    ive_module_params_s mod_param;
+    mod_param.power_save_en = 1;
+    mod_param.mod_node_num = OT_IVE_DEFAULT_NODE_NUM;
+    return ot_ive_mod_init(&mod_param);
 }
 
 static td_s32 isp_init(td_void)
@@ -95,9 +132,50 @@ static td_void isp_exit(td_void)
 {
     return ot_isp_mod_exit();
 }
+
+static td_s32 aiisp_init(td_void)
+{
+    return ot_aiisp_init();
+}
+
+static td_s32 pwm_init(td_void)
+{
+    return ot_pwm_module_init();
+}
+
+static td_s32 piris_init(td_void)
+{
+    return ot_piris_module_init();
+}
+
+static td_void piris_exit(td_void)
+{
+    return ot_piris_module_exit();
+}
+
+static td_void pwm_exit(td_void)
+{
+    return ot_pwm_module_exit();
+}
+
+static td_void aiisp_exit(td_void)
+{
+    return ot_aiisp_exit();
+}
+
 static td_void vi_exit(td_void)
 {
     return ot_vi_mod_exit();
+}
+
+static td_void svp_npu_exit(td_void)
+{
+    return ot_svp_npu_mod_exit();
+}
+
+static td_void ive_exit(td_void)
+{
+    return ot_ive_mod_exit();
 }
 
 static td_s32 vpss_init(td_void)
@@ -109,6 +187,22 @@ static td_void vpss_exit(td_void)
 {
     return ot_vpss_mod_exit();
 }
+
+static td_s32 vgs_init(td_void)
+{
+    vgs_module_params_s st_vgs_module_param;
+    st_vgs_module_param.max_vgs_job  = 64;  /* 64 -- max job num */
+    st_vgs_module_param.max_vgs_task = 200; /* 200 -- max task num */
+    st_vgs_module_param.max_vgs_node = 200; /* 200 -- max node num */
+    st_vgs_module_param.max_vgs_ver_split_handle = 5; /* 5 -- max vertical split handle num */
+    return ot_vgs_mod_init(&st_vgs_module_param);
+}
+
+static td_void vgs_exit(td_void)
+{
+    return ot_vgs_mod_exit();
+}
+
 static td_s32 sensor_i2c_init()
 {
     return ot_i2c_module_init();
@@ -131,7 +225,7 @@ static td_void chnl_exit(td_void)
 
 static td_s32 venc_init(td_void)
 {
-    td_s32 venc_max_chn_num = 64;
+    td_u32 venc_max_chn_num = 16;
     return ot_venc_mod_init(venc_max_chn_num);
 }
 
@@ -142,7 +236,7 @@ static td_void venc_exit(td_void)
 
 static td_s32 h265e_init(td_void)
 {
-    td_s32 feature_en = 1;
+    td_u32 feature_en = 1;
     return ot_h265e_mod_init(feature_en);
 }
 
@@ -201,6 +295,7 @@ static td_void rgn_exit(td_void)
 {
     ot_rgn_mod_exit();
 }
+
 static td_s32 basic_mod_init01(td_void)
 {
     td_s32 ret;
@@ -221,7 +316,7 @@ static td_s32 basic_mod_init01(td_void)
         sample_print("base init error.\n");
         goto vb_init_fail;
     }
-    
+
     ret = vca_init();
     if (ret != 0) {
         sample_print("vca init error.\n");
@@ -354,48 +449,56 @@ venc_init_fail:
 static td_s32 business_mod_init()
 {
     td_s32 ret;
+    td_s32 init_count, i, j;
+    static const mod_init_entry_t init_list[] = {
+        {rgn_init, rgn_exit, "region"},
+        {vgs_init, vgs_exit, "vgs"},
+        {vpp_init, vpp_exit, "vpp"},
+        {vpss_init, vpss_exit, "vpss"},
+        {vi_init, vi_exit, "vi"},
+        {isp_init, isp_exit, "isp"},
+        {svp_npu_init, svp_npu_exit, "svp_npu"},
+        {ive_init, ive_exit, "ive"},
+        {aiisp_init, aiisp_exit, "aiisp"},
+        {pwm_init, pwm_exit, "pwm"},
+        {piris_init, piris_exit, "piris"},
+    };
 
-    ret = rgn_init();
-    if (ret != 0) {
-        sample_print("region init error.\n");
-        goto rgn_init_fail;
-    }
-    ret = vpss_init();
-    if (ret != 0) {
-        sample_print("vpss init error.\n");
-        goto vpss_init_fail;
-    }
-    ret = vi_init();
-    if (ret != 0) {
-        sample_print("vi init error.\n");
-        goto vi_init_fail;
-    }
-    ret = isp_init();
-    if (ret != 0) {
-        sample_print("isp init error.\n");
-        goto isp_init_fail;
+    init_count = sizeof(init_list) / sizeof(init_list[0]);
+    for (i = 0; i < init_count; i++) {
+        ret = init_list[i].init_func();
+        if (ret != 0) {
+            sample_print("%s init error: %d\n", init_list[i].name, ret);
+
+            /* roll back */
+            for (j = i - 1; j >= 0; j--) {
+                init_list[j].exit_func();
+            }
+            return ret;
+        }
     }
 
     ret = business_mod_encode_init();
     if (ret != 0) {
-        goto vcodec_init_fail;
+        sample_print("encode init error: %d\n", ret);
+
+        /* roll back all */
+        for (int j = init_count - 1; j >= 0; j--) {
+            init_list[j].exit_func();
+        }
+        return ret;
     }
 
     return 0;
-vcodec_init_fail:
-    isp_exit();
-isp_init_fail:
-    vi_exit();
-vi_init_fail:
-    vpss_exit();
-vpss_init_fail:
-    rgn_exit();
-rgn_init_fail:
-    return ret;
 }
 
 static td_void business_mod_exit()
 {
+    piris_exit();
+    pwm_exit();
+    aiisp_exit();
+    ive_exit();
+    svp_npu_exit();
     rc_exit();
     jpege_exit();
     h264e_exit();
@@ -405,6 +508,8 @@ static td_void business_mod_exit()
     isp_exit();
     vi_exit();
     vpss_exit();
+    vpp_exit();
+    vgs_exit();
     rgn_exit();
 }
 

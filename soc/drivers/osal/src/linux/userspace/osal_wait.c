@@ -99,7 +99,8 @@ static int osal_wait_timeout_handle(osal_userspace_wait *uw, const struct timesp
     return OSAL_FAILURE;
 }
 
-int osal_wait_timeout_interruptible(osal_wait *wait, osal_wait_condition_func func, const void *param, unsigned long ms)
+static int osal_wait_timeout_interruptible_impl(osal_wait *wait, osal_wait_condition_func func,
+    const void *param, unsigned long ms)
 {
     osal_userspace_wait *uw = NULL;
     unsigned long timeout_us;
@@ -152,19 +153,88 @@ int osal_wait_timeout_interruptible(osal_wait *wait, osal_wait_condition_func fu
 
 int osal_wait_interruptible(osal_wait *wait, osal_wait_condition_func func, const void *param)
 {
-    return osal_wait_timeout_interruptible(wait, func, param, WAIT_FOREVER);
+    int ret = 0;
+    for (; ;) {
+        if (func(param) != 0) {
+            ret = 0;
+            break;
+        }
+        ret = osal_wait_timeout_interruptible_impl(wait, func, param, 100); /* 100 for default timeout */
+        if (ret < 0) {
+            break;
+        }
+    }
+    return ret;
+}
+
+int osal_wait_timeout_interruptible(osal_wait *wait, osal_wait_condition_func func,
+    const void *param, unsigned long timeout)
+{
+    int ret = (int)timeout;
+    if ((func(param) != 0) && (timeout == 0)) {
+        ret = 1;
+    }
+
+    for (; ;) {
+        if (func(param) != 0) {
+            ret = (int)osal_msecs_to_jiffies((unsigned long)ret);
+            break;
+        }
+        ret = osal_wait_timeout_interruptible_impl(wait, func, param, (unsigned long)ret);
+        if ((ret == 0) || (ret == -ERESTARTSYS)) {
+            break;
+        }
+    }
+    return ret;
+}
+
+static int osal_wait_uninterruptible_impl(osal_wait *wait, osal_wait_condition_func func, const void *param)
+{
+    return osal_wait_timeout_interruptible_impl(wait, func, param, WAIT_FOREVER);
 }
 
 int osal_wait_uninterruptible(osal_wait *wait, osal_wait_condition_func func, const void *param)
 {
-    return osal_wait_timeout_interruptible(wait, func, param, WAIT_FOREVER);
+    int ret = 0;
+    for (; ;) {
+        if (func(param) != 0) {
+            ret = 0;
+            break;
+        }
+        ret = osal_wait_uninterruptible_impl(wait, func, param);
+        if (ret < 0) {
+            break;
+        }
+    }
+    return ret;
 }
 
-
-int osal_wait_timeout_uninterruptible(osal_wait *wait, osal_wait_condition_func func, const void *param,
+static int osal_wait_timeout_uninterruptible_impl(osal_wait *wait, osal_wait_condition_func func, const void *param,
     unsigned long ms)
 {
-    return osal_wait_timeout_interruptible(wait, func, param, ms);
+    return osal_wait_timeout_interruptible_impl(wait, func, param, ms);
+}
+
+int osal_wait_timeout_uninterruptible(osal_wait *wait, osal_wait_condition_func func,
+    const void *param, unsigned long timeout)
+{
+    int ret = (int)timeout;
+
+    if ((func(param) != 0) && (timeout == 0)) {
+        ret = 1;
+    }
+
+    for (; ;) {
+        if (func(param) != 0) {
+            ret = (int)osal_msecs_to_jiffies((unsigned long)ret);
+            break;
+        }
+        ret = osal_wait_timeout_uninterruptible_impl(wait, func, param, (unsigned long)ret);
+        if ((ret == 0) || (ret == -ERESTARTSYS)) {
+            break;
+        }
+    }
+    return ret;
 }
 
 void osal_wait_wakeup(osal_wait *wait)

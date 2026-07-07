@@ -76,10 +76,10 @@ typedef struct {
     ot_audio_snd_mode snd_mode;       /* sound mode of inferent audio frame */
 } ot_adec_attr_opus;
 
-td_s32 ot_mpi_adec_opus_init(td_void);
-td_s32 ot_mpi_adec_opus_deinit(td_void);
+td_s32 ss_mpi_adec_opus_init(td_void);
+td_s32 ss_mpi_adec_opus_deinit(td_void);
 
-td_s32 ot_mpi_aenc_opus_init(td_void);
-td_s32 ot_mpi_aenc_opus_deinit(td_void);
+td_s32 ss_mpi_aenc_opus_init(td_void);
+td_s32 ss_mpi_aenc_opus_deinit(td_void);
 
 #endif

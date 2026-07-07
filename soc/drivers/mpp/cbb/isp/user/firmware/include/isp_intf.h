@@ -144,9 +144,6 @@ td_void isp_demosaic_arch_attr_read(ot_vi_pipe vi_pipe, ot_isp_demosaic_attr *dm
 
 td_s32 isp_expander_attr_update(ot_vi_pipe vi_pipe, const ot_isp_expander_attr *expander_attr);
 td_s32 isp_set_noise_calibration(ot_vi_pipe vi_pipe, const ot_isp_noise_calibration *noise_calibration);
-td_s32 isp_set_motion_stats_config(ot_vi_pipe vi_pipe, const ot_isp_motion_stats_cfg *motion_cfg);
-td_s32 isp_get_motion_stats_config(ot_vi_pipe vi_pipe, ot_isp_motion_stats_cfg *motion_cfg);
-td_s32 isp_get_motion_stats(ot_vi_pipe vi_pipe, ot_isp_motion_stats *motion_stats);
 td_s32 isp_set_algs_update(ot_vi_pipe vi_pipe);
 #ifdef __cplusplus
 #if __cplusplus

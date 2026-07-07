@@ -51,7 +51,7 @@ CONFIG_CROSS_COMPILER_PREFIX=""
 CONFIG_SYSROOT=""
 CONFIG_EXTRA_CFLAGS="-mcpu=cortex-a7 -mfloat-abi=softfp -mfpu=neon-vfpv4 -fno-aggressive-loop-optimizations -fstack-protector-strong -fPIE -static"
 CONFIG_EXTRA_LDFLAGS="-Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -pie -static"
-CONFIG_EXTRA_LDLIBS="tirpc"
+CONFIG_EXTRA_LDLIBS=""
 # CONFIG_USE_PORTABLE_CODE is not set
 # CONFIG_STACK_OPTIMIZATION_386 is not set
 CONFIG_STATIC_LIBGCC=y

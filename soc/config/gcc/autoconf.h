@@ -13,11 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 #ifndef __AUTOCONF_H__
 #define __AUTOCONF_H__
 
-#define AUTOCONF_TIMESTAMP "2026-03-17 22:46:51 CST"
+#define AUTOCONF_TIMESTAMP "2026-06-23 09:26:33 CST"
 
 /*
  * General Setup
@@ -57,6 +56,7 @@
 /*
  * media audio config
  */
+#define CONFIG_OT_AUDIO_SUPPORT 1
 #define CONFIG_OT_ACODEC_SUPPORT 1
 #define CONFIG_OT_ACODEC_VERSION "V752"
 #define CONFIG_OT_ACODEC_MAX_GAIN 50
@@ -475,7 +475,6 @@
 /*
  * media bla config
  */
-#define CONFIG_OT_BLA_SUPPORT 1
 
 /*
  * media vsips config

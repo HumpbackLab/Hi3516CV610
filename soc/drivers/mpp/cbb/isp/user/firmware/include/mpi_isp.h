@@ -126,7 +126,6 @@ td_s32 mpi_isp_get_expander_attr(ot_vi_pipe vi_pipe, ot_isp_expander_attr *expan
 td_s32 mpi_isp_set_be_frame_pos_attr(ot_vi_pipe vi_pipe, const ot_isp_be_frame_attr *be_frame_attr);
 td_s32 mpi_isp_get_be_frame_pos_attr(ot_vi_pipe vi_pipe, ot_isp_be_frame_attr *be_frame_attr);
 td_s32 mpi_isp_get_noise_calibration(ot_vi_pipe vi_pipe, ot_isp_noise_calibration *noise_calibration);
-
 #ifdef __cplusplus
 #if __cplusplus
 }

@@ -1,0 +1,40 @@
+#*************************************************************************
+
+ifeq ($(CBB_PARAM_FILE), )
+    CBB_PARAM_FILE:=$(shell dirname $(AUDIO_MKP_PARAM_FILE))/../../Makefile.param
+    include $(CBB_PARAM_FILE)
+endif
+
+#*******************************************************************************
+
+#Set the source code and include path
+
+############### AUDIO ################
+export AUDIO_ROOT       := $(MPP_PATH)/cbb/audio
+export AUDIO_ARCH_ROOT  := $(AUDIO_ROOT)/arch/$(ARCH_DIR)
+export AUDIO_ARCH_HAL   := $(AUDIO_ROOT)/arch/$(ARCH_DIR)/hal
+export AUDIO_ARCH_COMM  := $(AUDIO_ROOT)/arch/comm
+
+#*******************************************************************************
+
+# local header
+
+MKP_CFLAGS +=-I $(PWD)/mkp/include
+MKP_CFLAGS +=-I $(PWD)/arch/include
+MKP_CFLAGS +=-I $(PWD)/arch/$(OT_ARCH)/include
+
+############### AUDIO ################
+MKP_CFLAGS += -I$(AUDIO_ROOT)/ext_inc/
+MKP_CFLAGS += -I$(AUDIO_ROOT)/arch/include
+MKP_CFLAGS += -I$(AUDIO_ROOT)/arch/$(ARCH_DIR)/include
+MKP_CFLAGS += -I$(AUDIO_ROOT)/mkp/ai
+MKP_CFLAGS += -I$(AUDIO_ROOT)/mkp/ao/
+MKP_CFLAGS += -I$(AUDIO_ROOT)/mkp/aenc/
+MKP_CFLAGS += -I$(AUDIO_ROOT)/mkp/adec/
+MKP_CFLAGS += -I$(AUDIO_ROOT)/mkp/comm/
+MKP_CFLAGS += -I$(AUDIO_ROOT)/mkp/acodec/$(CONFIG_OT_ACODEC_VERSION)/
+MKP_CFLAGS += -I$(AUDIO_ROOT)/mkp/acodec/$(CONFIG_OT_ACODEC_VERSION)/adapt/
+MKP_CFLAGS += -I$(AUDIO_ROOT)/mkp/alsa/comm/
+
+
+

@@ -20,10 +20,11 @@
 #define __MKP_IRQ_H__
 
 #include "ot_osal.h"
-#include "ot_comm_irq.h"
+#include "irq_common.h"
 
 /* define device name */
 #define OT_IRQ_DEVICE_NAME "ot_irq"
+#define OT_IRQ_MMAPDEVNAME "ot_irq_mmapdev"
 #define OT_ERR_IRQ_UNEXIST -2
 
 #define IOC_TYPE_IRQ 'Z'

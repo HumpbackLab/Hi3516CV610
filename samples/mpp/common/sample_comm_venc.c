@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -2772,22 +2771,21 @@ td_void *sample_comm_venc_get_venc_stream_proc(td_void *p)
     }
 
     while (para->thread_start == TD_TRUE) {
-        OSAL_FD_ZERO(&read_fds);
         for (i = 0; (i < stream_proc_info->chn_total) && (i < OT_VENC_MAX_CHN_NUM); i++) {
+            OSAL_FD_ZERO(&read_fds);
             OSAL_FD_SET(stream_proc_info->venc_fd[i], &read_fds);
-        }
-
-        timeout_val.tv_sec = 2; /* 2 is a number */
-        timeout_val.tv_usec = 0;
-        ret = OSAL_SELECT(stream_proc_info->maxfd + 1, &read_fds, TD_NULL, TD_NULL, &timeout_val);
-        if (ret < 0) {
-            sample_print("select failed!\n");
-            break;
-        } else if (ret == 0) {
-            sample_print("get venc stream time out, exit thread\n");
-            continue;
-        } else {
-            sample_comm_fd_isset(stream_proc_info, &read_fds, stream_buf_info, payload_type, para);
+            timeout_val.tv_sec = 2; /* 2 is a number */
+            timeout_val.tv_usec = 0;
+            ret = OSAL_SELECT(stream_proc_info->maxfd + 1, &read_fds, TD_NULL, TD_NULL, &timeout_val);
+            if (ret < 0) {
+                sample_print("select failed!\n");
+                break;
+            } else if (ret == 0) {
+                sample_print("get venc stream time out, exit thread\n");
+                continue;
+            } else {
+                sample_comm_fd_isset(stream_proc_info, &read_fds, stream_buf_info, payload_type, para);
+            }
         }
     }
 

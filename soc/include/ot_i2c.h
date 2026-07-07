@@ -38,7 +38,6 @@ extern "C" {
  * are NOT supported! (due to code brokenness)
  * */
 #define OT_I2C_SLAVE       0x0703  /* Use this slave address */
-#define OT_I2C_SLAVE_FORCE 0x0706  /* Use this slave address, even if it is already in use by a driver! */
 #define OT_I2C_TENBIT      0x0704  /* 0 for 7 bit addrs, != 0 for 10 bit */
 
 #define OT_I2C_FUNCS       0x0705  /* Get the adapter functionality mask */
@@ -49,6 +48,9 @@ extern "C" {
 #define OT_I2C_SMBUS       0x0720  /* SMBus transfer */
 #define OT_I2C_16BIT_REG   0x0709  /* 16BIT REG WIDTH */
 #define OT_I2C_16BIT_DATA  0x070a  /* 16BIT DATA WIDTH */
+#define OT_I2C_SLAVE_FORCE 0x0706  /* Use this slave address, even if it is already in use by a driver! */
+#define OT_I2C_CONFIG_FLAGS 0x070d /* Use this slave address, even if it is already in use by a driver! */
+#define OT_I2C_CONFIG_MUL_REG 0x070c /* Use this slave address, even if it is already in use by a driver! */
 
 typedef struct {
     td_u8  dev_addr;

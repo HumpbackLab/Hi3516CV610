@@ -3,6 +3,6 @@ export CHIP_FAMILY ?= hi3516cv610
 export OSDRV_CROSS ?= arm-openeuler-linux-musleabi
 export ARCH_TYPE ?= arm
 export CROSS_COMPILE ?= $(OSDRV_CROSS)-
-export OSDRV_DIR ?= ../../boards/dmeb/
+export OSDRV_DIR ?= ../../smp/a7_linux/source/bsp/
 export BUSYBOX_CFG ?= config_arm_a7_softfp_neon
 export BOOT_MEDIA ?= spi

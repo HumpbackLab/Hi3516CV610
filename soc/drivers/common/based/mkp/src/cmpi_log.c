@@ -86,6 +86,58 @@ td_void base_set_logmpp_show(td_bool logmpp_show)
     g_logmpp_show = logmpp_show;
 }
 
+#if (defined(CONFIG_USER_SPACE) && defined(CONFIG_OT_LOG_TRACE_SUPPORT))
+static int log_device_write(const char *buf, int count, long *offset, td_void *private_data)
+{
+    unsigned long lock_flag;
+    td_char *addr = TD_NULL;
+    td_s32 new_len;
+    td_u32 old_wp, old_rp, new_wp, new_rp, remain_len;
+
+    ot_unused(offset);
+    ot_unused(private_data);
+
+    if (buf == NULL || count <= 0) {
+        return 0;
+    }
+
+    if ((g_log_buf.addr == NULL) || (g_log_buf.write_pos > g_log_buf.max_len) ||
+        (g_log_buf.read_pos > g_log_buf.max_len)) {
+        return 0;
+    }
+
+    osal_spin_lock_irqsave(&(g_log_buf.lock), &lock_flag);
+    old_wp = new_wp = g_log_buf.write_pos;
+    old_rp = new_rp = g_log_buf.read_pos;
+    addr = g_log_buf.addr + old_wp;
+    remain_len = g_log_buf.max_len - old_wp;
+
+    new_len = snprintf_s(addr, remain_len, count, "%s", buf);
+    if (new_len <= 0) {
+        osal_printk("empty message!!\n");
+        return 0;
+    }
+
+    if (new_len >= LOG_MAX_ITEMLEN) {
+        osal_printk("log message len %d is too long !!\n", new_len);
+    } else {
+        new_wp = old_wp + new_len;
+        if (new_wp >= old_rp && old_wp < old_rp) {
+            new_rp = new_wp + 1;
+        }
+    }
+    if (new_wp > g_log_buf.butt_pos || g_log_buf.max_len - new_wp <= LOG_MAX_ITEMLEN) {
+        g_log_buf.butt_pos = new_wp; /* butt_pos必须大于等于write_pos */
+        g_log_buf.write_pos = 0;
+    } else {
+        g_log_buf.write_pos = new_wp;
+    }
+    g_log_buf.read_pos = new_rp;
+    osal_spin_unlock_irqrestore(&(g_log_buf.lock), &lock_flag);
+    osal_wait_wakeup(&(g_log_buf.block_wait));
+    return new_len;
+}
+#endif /* CONFIG_USER_SPACE */
 #if (defined(CONFIG_OT_PROC_SHOW_SUPPORT) && defined(CONFIG_OT_LOG_TRACE_SUPPORT))
 static td_u32 search_mod(const char *s)
 {
@@ -584,6 +636,9 @@ static osal_fileops g_log_file_op = {
     .open = log_open,
     .release = log_close,
     .read = log_read,
+#if (defined(CONFIG_USER_SPACE) && defined(CONFIG_OT_LOG_TRACE_SUPPORT))
+    .write = log_device_write,
+#endif
     .cmd_list = g_log_ioctl_cmd_list,
     .cmd_cnt = sizeof(g_log_ioctl_cmd_list) / sizeof(g_log_ioctl_cmd_list[0]),
 };
@@ -672,11 +727,7 @@ td_s32 cmpi_log_create_proc_entry(td_void)
 {
 #ifdef CONFIG_OT_PROC_SHOW_SUPPORT
     osal_proc_entry *item = NULL;
-#ifdef CONFIG_USER_SPACE
-    item = osal_create_proc_entry(PROC_ENTRY_LOG_USER, NULL);
-#else
     item = osal_create_proc_entry(PROC_ENTRY_LOG, NULL);
-#endif
     if (item == NULL) {
         return TD_FAILURE;
     }
@@ -689,11 +740,7 @@ td_s32 cmpi_log_create_proc_entry(td_void)
 static td_void cmpi_log_remove_proc_entry(td_void)
 {
 #ifdef CONFIG_OT_PROC_SHOW_SUPPORT
-#ifdef CONFIG_USER_SPACE
-    osal_remove_proc_entry(PROC_ENTRY_LOG_USER, NULL);
-#else
     osal_remove_proc_entry(PROC_ENTRY_LOG, NULL);
-#endif
 #endif
 }
 

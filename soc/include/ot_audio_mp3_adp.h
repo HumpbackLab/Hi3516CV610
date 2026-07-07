@@ -74,10 +74,10 @@ typedef struct {
                              0:  Highest quality, very slow; 9:  Poor quality, but fast. default 7. */
 } ot_aenc_attr_mp3;
 
-td_s32 ot_mpi_adec_mp3_init(td_void);
-td_s32 ot_mpi_adec_mp3_deinit(td_void);
+td_s32 ss_mpi_adec_mp3_init(td_void);
+td_s32 ss_mpi_adec_mp3_deinit(td_void);
 
-td_s32 ot_mpi_aenc_mp3_init(td_void);
-td_s32 ot_mpi_aenc_mp3_deinit(td_void);
+td_s32 ss_mpi_aenc_mp3_init(td_void);
+td_s32 ss_mpi_aenc_mp3_deinit(td_void);
 
 #endif

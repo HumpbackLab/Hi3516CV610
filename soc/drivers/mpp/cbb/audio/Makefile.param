@@ -1,0 +1,349 @@
+ifeq ($(PARAM_FILE), )
+	PARAM_FILE:=../../Makefile.param
+	include $(PARAM_FILE)
+endif
+
+AUDIO_MINIATURIZE_ARCH = hi3516cv500
+## AUDIO_STATIC_REGISTER_ARCH = hi3516ev200 hi3531dv200 hi3521dv200 hi3516cv500 sd3403v100 hi3536av100
+
+ifeq ($(CONFIG_OT_AUDIO_ONLY_DRIVER_SUPPORT), y)
+#开启只提供音频驱动的选项#
+AUDIO_LIBS :=
+AUDIO_LIBA :=
+VQE_LIB :=
+
+else
+#不开启只提供音频驱动的选项#
+ifeq ($(CONFIG_OT_AUDIO_STATIC_REGISTER_SUPPORT), y)
+##支持静态库注册的芯片
+ifeq ($(OSTYPE),liteos)
+##Liteos系统
+AUDIO_LIBS := $(AUDIO_PATH)/VoiceEngine/lib/libvoice_engine.so
+
+ifeq ($(CONFIG_OT_ADEC_MP3_SUPPORT), y)
+AUDIO_LIBS += $(AUDIO_PATH)/mp3dec/lib/libmp3_dec.so
+endif
+ifeq ($(CONFIG_OT_AENC_MP3_SUPPORT), y)
+AUDIO_LIBS += $(AUDIO_PATH)/mp3enc/lib/libmp3_enc.so
+AUDIO_LIBS += $(AUDIO_PATH)/mp3enc/lib/libmp3_lame.so
+endif
+ifneq ($(findstring y, $(CONFIG_OT_AENC_OPUS_SUPPORT) $(CONFIG_OT_ADEC_OPUS_SUPPORT)), )
+AUDIO_LIBS += $(AUDIO_PATH)/opus/lib/libopus.so
+endif
+
+AUDIO_LIBA := $(AUDIO_PATH)/VoiceEngine/lib/libvoice_engine.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libupvqe.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libdnvqe.a   \
+		$(AUDIO_PATH)/aacenc/lib/libaac_comm.a   \
+		$(AUDIO_PATH)/aacenc/lib/libaac_enc.a   \
+		$(AUDIO_PATH)/aacenc/lib/libaac_sbr_enc.a   \
+		$(AUDIO_PATH)/aacdec/lib/libaac_dec.a   \
+		$(AUDIO_PATH)/aacdec/lib/libaac_sbr_dec.a
+
+ifeq ($(CONFIG_OT_ADEC_MP3_SUPPORT), y)
+AUDIO_LIBA += $(AUDIO_PATH)/mp3dec/lib/libmp3_dec.a
+endif
+ifneq ($(findstring y, $(CONFIG_OT_AENC_OPUS_SUPPORT) $(CONFIG_OT_ADEC_OPUS_SUPPORT)), )
+AUDIO_LIBA += $(AUDIO_PATH)/opus/lib/libopus.a
+endif
+
+VQE_LIB := $(AUDIO_PATH)/vqe/lib/static/libvqe_res.a
+
+ifeq ($(CONFIG_OT_DOWNVQE_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/static/libvqe_hpf.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_anr.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_agc.a  \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_eq.a \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_hs.a
+endif
+
+ifeq ($(CONFIG_OT_TALKVQE_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/static/libvqe_hpf.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_aec.a  \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_anr.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_agc.a  \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_eq.a
+endif
+
+ifeq ($(CONFIG_OT_HIFIVQE_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/static/libvqe_hpf.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_rnr.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_hdr.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_drc.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_peq.a
+endif
+
+ifeq ($(CONFIG_OT_RECORDVQE_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/static/libvqe_record.a
+endif
+
+ifeq ($(CONFIG_OT_AUDIO_BCD_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/static/libot_bcd.a
+endif
+
+ifeq ($(CONFIG_OT_TALKVQEV2_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/static/libvqe_talkv2.a
+endif
+
+else
+##Linux系统或者OHOS系统
+AUDIO_LIBS := $(AUDIO_PATH)/VoiceEngine/lib/libvoice_engine.so   \
+		$(AUDIO_PATH)/aacenc/lib/libaac_comm.so   \
+		$(AUDIO_PATH)/aacenc/lib/libaac_enc.so   \
+		$(AUDIO_PATH)/aacenc/lib/libaac_sbr_enc.so   \
+		$(AUDIO_PATH)/aacdec/lib/libaac_dec.so   \
+		$(AUDIO_PATH)/aacdec/lib/libaac_sbr_dec.so
+
+ifeq ($(CONFIG_OT_ADEC_MP3_SUPPORT), y)
+AUDIO_LIBS += $(AUDIO_PATH)/mp3dec/lib/libmp3_dec.so
+endif
+ifeq ($(CONFIG_OT_AENC_MP3_SUPPORT), y)
+AUDIO_LIBS += $(AUDIO_PATH)/mp3enc/lib/libmp3_enc.so
+AUDIO_LIBS += $(AUDIO_PATH)/mp3enc/lib/libmp3_lame.so
+endif
+ifneq ($(findstring y, $(CONFIG_OT_AENC_OPUS_SUPPORT) $(CONFIG_OT_ADEC_OPUS_SUPPORT)), )
+AUDIO_LIBS += $(AUDIO_PATH)/opus/lib/libopus.so
+endif
+
+
+AUDIO_LIBA := $(AUDIO_PATH)/VoiceEngine/lib/libvoice_engine.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libupvqe.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libdnvqe.a   \
+		$(AUDIO_PATH)/aacenc/lib/libaac_comm.a   \
+		$(AUDIO_PATH)/aacenc/lib/libaac_enc.a   \
+		$(AUDIO_PATH)/aacenc/lib/libaac_sbr_enc.a   \
+		$(AUDIO_PATH)/aacdec/lib/libaac_dec.a   \
+		$(AUDIO_PATH)/aacdec/lib/libaac_sbr_dec.a
+
+ifeq ($(CONFIG_OT_ADEC_MP3_SUPPORT), y)
+AUDIO_LIBA += $(AUDIO_PATH)/mp3dec/lib/libmp3_dec.a
+endif
+ifneq ($(findstring y, $(CONFIG_OT_AENC_OPUS_SUPPORT) $(CONFIG_OT_ADEC_OPUS_SUPPORT)), )
+AUDIO_LIBA += $(AUDIO_PATH)/opus/lib/libopus.a
+endif
+
+VQE_LIB := $(AUDIO_PATH)/vqe/lib/static/libvqe_res.a
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libvqe_res.so \
+		$(AUDIO_PATH)/vqe/lib/share/libupvqe.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libdnvqe.so
+
+ifeq ($(CONFIG_OT_DOWNVQE_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/static/libvqe_hpf.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_anr.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_agc.a  \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_eq.a \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_hs.a
+
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libvqe_hpf.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_anr.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_agc.so  \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_eq.so	\
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_common.so \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_hs.so
+endif
+
+ifeq ($(CONFIG_OT_TALKVQE_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/static/libvqe_hpf.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_aec.a  \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_anr.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_agc.a  \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_eq.a
+
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libvqe_hpf.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_aec.so  \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_anr.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_agc.so  \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_eq.so    \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_common.so
+endif
+
+ifeq ($(CONFIG_OT_HIFIVQE_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/static/libvqe_hpf.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_rnr.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_hdr.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_drc.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libvqe_peq.a
+
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libvqe_hpf.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_rnr.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_hdr.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_drc.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_peq.so	\
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_common.so
+endif
+
+ifeq ($(CONFIG_OT_RECORDVQE_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/static/libvqe_record.a
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libvqe_record.so
+endif
+
+ifeq ($(CONFIG_OT_AUDIO_BCD_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/static/libot_bcd.a
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libot_bcd.so
+endif
+
+ifeq ($(CONFIG_OT_TALKVQEV2_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/static/libvqe_talkv2.a
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libvqe_talkv2.so
+endif
+
+endif
+
+else
+ifeq ($(OT_ARCH),$(filter $(AUDIO_MINIATURIZE_ARCH), $(OT_ARCH)))
+##支持小型化的芯片
+AUDIO_LIBS := $(AUDIO_PATH)/VoiceEngine/lib/libvoice_engine.so   \
+		$(AUDIO_PATH)/aacenc/lib/libaac_comm.so   \
+		$(AUDIO_PATH)/aacenc/lib/libaac_enc.so   \
+		$(AUDIO_PATH)/aacenc/lib/libaac_sbr_enc.so   \
+		$(AUDIO_PATH)/aacdec/lib/libaac_dec.so   \
+		$(AUDIO_PATH)/aacdec/lib/libaac_sbr_dec.so
+
+ifeq ($(CONFIG_OT_ADEC_MP3_SUPPORT), y)
+AUDIO_LIBS += $(AUDIO_PATH)/mp3dec/lib/libmp3_dec.so
+endif
+ifeq ($(CONFIG_OT_AENC_MP3_SUPPORT), y)
+AUDIO_LIBS += $(AUDIO_PATH)/mp3enc/lib/libmp3_enc.so
+AUDIO_LIBS += $(AUDIO_PATH)/mp3enc/lib/libmp3_lame.so
+endif
+ifneq ($(findstring y, $(CONFIG_OT_AENC_OPUS_SUPPORT) $(CONFIG_OT_ADEC_OPUS_SUPPORT)), )
+AUDIO_LIBS += $(AUDIO_PATH)/opus/lib/libopus.so
+endif
+
+AUDIO_LIBA := $(AUDIO_PATH)/VoiceEngine/lib/libvoice_engine.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libupvqe.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libdnvqe.a
+
+ifeq ($(OSTYPE),liteos)
+AUDIO_LIBA += $(AUDIO_PATH)/aacenc/lib/libaac_comm.a   \
+		$(AUDIO_PATH)/aacenc/lib/libaac_enc.a   \
+		$(AUDIO_PATH)/aacdec/lib/libaac_dec.a
+
+ifeq ($(CONFIG_OT_ADEC_MP3_SUPPORT), y)
+AUDIO_LIBA += $(AUDIO_PATH)/mp3dec/lib/libmp3_dec.a
+endif
+ifneq ($(findstring y, $(CONFIG_OT_AENC_OPUS_SUPPORT) $(CONFIG_OT_ADEC_OPUS_SUPPORT)), )
+AUDIO_LIBA += $(AUDIO_PATH)/opus/lib/libopus.a
+endif
+endif
+
+ifeq ($(OSTYPE),liteos)
+VQE_LIB := $(AUDIO_PATH)/vqe/lib/share/libvqe_res.so \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_res_ext.so
+else
+VQE_LIB := $(AUDIO_PATH)/vqe/lib/share/libvqe_res.so \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_res_ext.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libupvqe.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libdnvqe.so
+endif
+
+ifeq ($(CONFIG_OT_DOWNVQE_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libvqe_hpf.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_anr.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_agc.so  \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_eq.so	\
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_common.so \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_hs.so
+
+endif
+
+ifeq ($(CONFIG_OT_TALKVQE_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libvqe_hpf.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_aec.so  \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_anr.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_agc.so  \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_eq.so    \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_common.so
+endif
+
+ifeq ($(CONFIG_OT_HIFIVQE_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libvqe_hpf.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_rnr.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_hdr.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_drc.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_peq.so	\
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_common.so
+endif
+
+ifeq ($(CONFIG_OT_RECORDVQE_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libvqe_record.so
+endif
+
+ifeq ($(CONFIG_OT_AUDIO_BCD_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libot_bcd.so
+endif
+
+ifeq ($(CONFIG_OT_TALKVQEV2_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libvqe_talkv2.so
+endif
+
+else
+##老芯片
+AUDIO_LIBS := $(AUDIO_PATH)/VoiceEngine/lib/libvoice_engine.so   \
+		$(AUDIO_PATH)/aacenc/lib/libaac_enc.so   \
+		$(AUDIO_PATH)/aacdec/lib/libaac_dec.so
+
+AUDIO_LIBA := $(AUDIO_PATH)/VoiceEngine/lib/libvoice_engine.a \
+		$(AUDIO_PATH)/vqe/lib/static/libupvqe.a   \
+		$(AUDIO_PATH)/vqe/lib/static/libdnvqe.a   \
+		$(AUDIO_PATH)/aacenc/lib/libaac_enc.a   \
+		$(AUDIO_PATH)/aacdec/lib/libaac_dec.a
+
+ifeq ($(OSTYPE),liteos)
+VQE_LIB :=
+else
+VQE_LIB := $(AUDIO_PATH)/vqe/lib/share/libvqe_res.so \
+		$(AUDIO_PATH)/vqe/lib/share/libupvqe.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libdnvqe.so
+
+ifeq ($(CONFIG_OT_DOWNVQE_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libvqe_hpf.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_anr.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_agc.so  \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_eq.so	\
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_common.so \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_hs.so
+
+endif
+
+ifeq ($(CONFIG_OT_TALKVQE_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libvqe_hpf.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_aec.so  \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_anr.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_agc.so  \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_eq.so    \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_common.so
+endif
+
+ifeq ($(CONFIG_OT_HIFIVQE_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libvqe_hpf.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_rnr.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_hdr.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_drc.so   \
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_peq.so	\
+		$(AUDIO_PATH)/vqe/lib/share/libvqe_common.so
+endif
+
+ifeq ($(CONFIG_OT_RECORDVQE_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libvqe_record.so
+endif
+
+ifeq ($(CONFIG_OT_AUDIO_BCD_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libot_bcd.so
+endif
+
+ifeq ($(CONFIG_OT_TALKVQEV2_SUPPORT), y)
+VQE_LIB += $(AUDIO_PATH)/vqe/lib/share/libvqe_talkv2.so
+endif
+
+endif
+
+endif
+
+endif
+
+endif
+
+export AUDIO_LIBS
+export AUDIO_LIBA
+export VQE_LIB

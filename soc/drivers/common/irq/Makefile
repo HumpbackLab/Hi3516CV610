@@ -5,6 +5,7 @@ endif
 ifeq ($(CONFIG_OT_IRQ_SUPPORT), y)
 local_dir := kernel
 local_dir += user
+local_dir += mmapdev
 
 .PHONY: all clean $(local_dir) $(clean_dir)
 
