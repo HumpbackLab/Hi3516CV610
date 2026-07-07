@@ -138,8 +138,8 @@ endif
 
 define build_arm_kernel
 	rm $(MKIMAGE_DIR) -rf
-	$(MAKE) -C $(BUILD_DIR)/$(KERNEL_VER) ARCH=$(ARCH_TYPE) LLVM=$(LLVM) LLVM_IAS=$(LLVM) $(CROSS) zImage;
-	$(MAKE) -C $(BUILD_DIR)/$(KERNEL_VER) ARCH=$(ARCH_TYPE) LLVM=$(LLVM) LLVM_IAS=$(LLVM) $(CROSS) dtbs;
+	+$(MAKE) -C $(BUILD_DIR)/$(KERNEL_VER) ARCH=$(ARCH_TYPE) LLVM=$(LLVM) LLVM_IAS=$(LLVM) $(CROSS) zImage;
+	+$(MAKE) -C $(BUILD_DIR)/$(KERNEL_VER) ARCH=$(ARCH_TYPE) LLVM=$(LLVM) LLVM_IAS=$(LLVM) $(CROSS) dtbs;
 	mkdir $(MKIMAGE_DIR)
 	cp $(BUILD_DIR)/$(KERNEL_VER)/arch/$(ARCH_TYPE)/boot/$(IMAGE_NAME) $(MKIMAGE_DIR)/
 	cp $(BUILD_DIR)/$(KERNEL_VER)/arch/$(ARCH_TYPE)/boot/dts/$(DTB_NAME) $(MKIMAGE_DIR)/devicetree.dtb
