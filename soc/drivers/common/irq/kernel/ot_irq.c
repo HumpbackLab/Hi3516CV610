@@ -123,6 +123,7 @@ typedef struct irq_strct {
     int                  ring_write_idx;
     int                  ring_read_idx;
     int                  ring_count;
+    int                  drop_warned;
     struct irq_strct     *next;
 } td_irq_list;
 
@@ -892,9 +893,13 @@ static int irq_interrupt(int irq, void *dev_id)
         if (irq_node->ring_count >= irq_node->array_size) {
             irq_node->int_info_array_dyn[irq_node->ring_read_idx].used = 0;
             irq_node->ring_read_idx = (irq_node->ring_read_idx + 1) % irq_node->array_size;
+            irq_node->irq_cnt--;
             irq_node->ring_count--;
-            osal_printk("[%s,line:%d] irq(%d) %s dropping old int!\n", OT_IRQ_PFX, __LINE__,
-                irq, irq_node->irq_attr.irq_name);
+            if (!irq_node->drop_warned) {
+                irq_node->drop_warned = 1;
+                osal_printk("[%s,line:%d] irq(%d) %s dropping old int!\n", OT_IRQ_PFX, __LINE__,
+                    irq, irq_node->irq_attr.irq_name);
+            }
         }
         info_node = &irq_node->int_info_array_dyn[irq_node->ring_write_idx];
         (void)memset_s(info_node, sizeof(td_int_info_node), 0, sizeof(td_int_info_node));

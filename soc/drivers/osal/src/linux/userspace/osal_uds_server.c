@@ -337,7 +337,12 @@ static void *osal_uds_heartbeat_monitor(void *arg)
 
         osal_mutex_lock(&g_server.pid_heartbeat_mutex);
         osal_list_for_each_entry_safe(entry, tmp, (struct osal_list_head *)&g_server.pid_heartbeat_list, node) {
-            if (difftime(now, entry->last_heartbeat) > OSAL_UDS_HEARTBEAT_TIMEOUT) {
+            double elapsed = difftime(now, entry->last_heartbeat);
+            if (elapsed > OSAL_UDS_HEARTBEAT_TIMEOUT) {
+                if (elapsed > OSAL_UDS_HEARTBEAT_TIMEOUT * 2) { /* 2x timeout */
+                    entry->last_heartbeat = now;
+                    continue;
+                }
                 pid_t expired_pid = entry->client_pid;
                 osal_mutex_unlock(&g_server.pid_heartbeat_mutex);
 
