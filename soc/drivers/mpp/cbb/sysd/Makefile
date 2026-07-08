@@ -36,8 +36,8 @@ SRCS += $(INIT_FILE)
 
 #*************************************************************************
 # release header
-MKP_CFLAGS :=$(subst $(COMMON_ROOT)/base/,$(COMMON_ROOT)/based/,$(MKP_CFLAGS))
-MKP_CFLAGS :=$(subst $(CBB_ROOT)/sys/,$(CBB_ROOT)/sysd/,$(MKP_CFLAGS))
+MKP_CFLAGS :=$(subst base/,based/,$(MKP_CFLAGS))
+MKP_CFLAGS :=$(subst sys/,sysd/,$(MKP_CFLAGS))
 
 TARGET   := $(KO_PREFIX)_sys
 #*************************************************************************
