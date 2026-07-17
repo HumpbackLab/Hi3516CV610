@@ -153,8 +153,13 @@ OUTPUT_KO="${OUTPUT_DIR}/ko"
 
 # Board pub directory (where board Makefile outputs its build results)
 BOARD_PUB_DIR="${BOARD_DIR}/pub"
-PUB_IMAGE_DIR="${BOARD_PUB_DIR}/${CHIP}_image_${DEBUG:+debug_}${LIB_TYPE}"
-ROOTFS_DIR="${BOARD_PUB_DIR}/rootfs_${DEBUG:+debug_}${LIB_TYPE}_arm"
+DEBUG_SUFFIX=""
+if [ "${DEBUG}" -eq 1 ]; then
+    DEBUG_SUFFIX="debug_"
+fi
+
+PUB_IMAGE_DIR="${BOARD_PUB_DIR}/${CHIP}_image_${DEBUG_SUFFIX}${LIB_TYPE}"
+ROOTFS_DIR="${BOARD_PUB_DIR}/rootfs_${DEBUG_SUFFIX}${LIB_TYPE}_arm"
 
 #################################################################################
 # Clean functions
@@ -363,7 +368,7 @@ regenerate_rootfs_images() {
 
     # rootfs tarball
     pushd "${BOARD_PUB_DIR}" > /dev/null
-    tar czf "rootfs_${DEBUG:+debug_}${LIB_TYPE}_arm.tgz" "rootfs_${DEBUG:+debug_}${LIB_TYPE}_arm"
+    tar czf "rootfs_${DEBUG_SUFFIX}${LIB_TYPE}_arm.tgz" "rootfs_${DEBUG_SUFFIX}${LIB_TYPE}_arm"
     popd > /dev/null
 
     log_info "Rootfs images regenerated."
@@ -409,8 +414,8 @@ collect_output() {
             cp -v "${rootfs_img}" "${OUTPUT_IMAGE}/"
         fi
     done
-    if [ -f "${BOARD_PUB_DIR}/rootfs_${DEBUG:+debug_}${LIB_TYPE}_arm.tgz" ]; then
-        cp -v "${BOARD_PUB_DIR}/rootfs_${DEBUG:+debug_}${LIB_TYPE}_arm.tgz" "${OUTPUT_IMAGE}/"
+    if [ -f "${BOARD_PUB_DIR}/rootfs_${DEBUG_SUFFIX}${LIB_TYPE}_arm.tgz" ]; then
+        cp -v "${BOARD_PUB_DIR}/rootfs_${DEBUG_SUFFIX}${LIB_TYPE}_arm.tgz" "${OUTPUT_IMAGE}/"
     fi
     log_info "Collected rootfs images"
 
