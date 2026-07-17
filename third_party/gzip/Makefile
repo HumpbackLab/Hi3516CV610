@@ -21,7 +21,7 @@ endif
 all: gzip
 
 gzip:
-ifneq ($(GZIP_VER_DIR), $(wildcard $(GZIP_VER_DIR)))
+ifeq ($(wildcard $(GZIP_VER_DIR)/configure.ac),)
 	tar -xf $(GZIP_VER_DIR).tar.xz
 ifneq ($(wildcard hi_gzip.patch),)
 	pushd $(GZIP_VER_DIR);patch -p1 < ../hi_gzip.patch;popd
@@ -33,6 +33,6 @@ endif
 	strip bin/gzip;
 
 clean:
-	@$(RM) -rf *.bak *~ bin
+	@$(RM) -rf *.bak *~ bin $(GZIP_VER_DIR)
 
 .PHONY: all clean
