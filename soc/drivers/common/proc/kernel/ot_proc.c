@@ -333,7 +333,7 @@ static int proc_read(osal_proc_entry *entry)
         if (entry->seqfile != TD_NULL) {
             osal_seq_printf(entry->seqfile, "%s", (char *)proc_wait->para.entry.read);
         }
-        osal_kfree(proc_wait->para.entry.read);
+        osal_vfree(proc_wait->para.entry.read);
         proc_wait->para.entry.read = TD_NULL;
     }
     (td_void)memset_s(&proc_wait->para.entry, sizeof(osal_proc_entry), 0, sizeof(osal_proc_entry));
@@ -495,8 +495,8 @@ static td_s32 proc_user_wake_read_task(td_proc_show_buf *show_buf, td_u32 privat
         proc_err_trace("show_buf is NULL\n");
         return TD_FAILURE;
     }
-    if (show_buf->size > OT_PROC_BUF_SIZE) {
-        proc_err_trace("show_buf (size = %u) is overflow\n", show_buf->size);
+    if (show_buf->size > OT_PROC_BUF_SIZE || show_buf->size == 0) {
+        proc_err_trace("show_buf (size = %u) is overflow or zero\n", show_buf->size);
         return TD_FAILURE;
     }
     if (show_buf->buf == TD_NULL) {
@@ -504,11 +504,11 @@ static td_s32 proc_user_wake_read_task(td_proc_show_buf *show_buf, td_u32 privat
         return TD_FAILURE;
     }
 
-    proc_wait->para.entry.read = osal_kmalloc(show_buf->size, OSAL_GFP_KERNEL);
+    proc_wait->para.entry.read = osal_vmalloc(show_buf->size);
     /* 显示proc信息 */
     if (proc_wait->para.entry.read) {
         if (osal_copy_from_user(proc_wait->para.entry.read, (void __user *)show_buf->buf, show_buf->size)) {
-            osal_kfree(proc_wait->para.entry.read);
+            osal_vfree(proc_wait->para.entry.read);
             proc_wait->para.entry.read = TD_NULL;
         }
     }
