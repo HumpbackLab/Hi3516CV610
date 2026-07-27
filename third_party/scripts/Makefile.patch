@@ -1,0 +1,70 @@
+##########################################################################################
+# CVE/CVE Security Patch Module
+#
+# 使用方法：在组件 Makefile 中 include 此文件
+# 前置条件: 需要已定义 MODULE_NAME, TOP_DIR, $(MODULE_NAME)-version
+#
+# 补丁文件命名规范: NNNN-brief-description.patch
+#   NNNN 为4位数字序号，排序后按顺序 apply，序号可以从0001开始
+#   例如: 0001-CVE-2024-58251-netstat-escape-fix.patch
+#   序号用于控制打补丁顺序，解决补丁间依赖或冲突时的人为排序
+#
+# 补丁目录: $(TOP_DIR)/patches/
+# stamp 文件: $(TOP_DIR)/.patch_applied (防重复)
+##########################################################################################
+
+PATCH_DIR     := $(TOP_DIR)/patches
+SRC_DIR       := $(TOP_DIR)/$(MODULE_NAME)-$($(MODULE_NAME)-version)
+PATCH_STAMP   := $(TOP_DIR)/.patch_applied
+
+# 自动检测 patches/ 下所有 .patch 文件
+ifneq ($(wildcard $(PATCH_DIR)),)
+PATCHES       := $(sort $(wildcard $(PATCH_DIR)/*.patch))
+endif
+
+.PHONY: apply-patches show-patches
+
+# 始终声明 apply-patches 为可执行目标，即使没有补丁
+apply-patches: $(PATCH_STAMP)
+
+# 只有存在 patches/ 目录且有 .patch 文件时才创建 stamp
+$(PATCH_STAMP): $(PATCHES)
+	@first=$$(echo $(PATCHES) | awk '{print $$1}'); \
+	if [ -n "$$first" ] && patch -d $(SRC_DIR) -p1 -N --dry-run < $$first 2>&1 | grep -q "Skipping patch"; then \
+		echo "============================================================"; \
+		echo "  Patches already applied to $(MODULE_NAME)-$($(MODULE_NAME)-version)"; \
+		echo "  (stamp was missing, restoring it now)"; \
+		echo "============================================================"; \
+	else \
+		echo "============================================================"; \
+		echo "  Applying patches for $(MODULE_NAME)-$($(MODULE_NAME)-version)"; \
+		echo "============================================================"; \
+		for p in $(PATCHES); do \
+			echo -n "  "; \
+			output=$$(patch -d $(SRC_DIR) -p1 -N < $$p 2>&1); \
+			if echo "$$output" | grep -q "FAILED"; then \
+				echo "[FAIL]  $$(basename $$p)"; \
+				echo "$$output"; \
+				exit 1; \
+			else \
+				echo "[APPLY] $$(basename $$p)"; \
+			fi; \
+		done; \
+	fi
+	@touch $@
+
+# 列出所有补丁及其序号
+show-patches:
+	@echo "Patches for $(MODULE_NAME)-$($(MODULE_NAME)-version):"
+ifneq ($(PATCHES),)
+	@for p in $(PATCHES); do \
+		echo "  $$(basename $$p)"; \
+	done
+else
+	@echo "  (none)"
+endif
+	@if [ -f "$(PATCH_STAMP)" ]; then \
+		echo "  Status: patches already applied (stamp exists)"; \
+	else \
+		echo "  Status: patches not yet applied"; \
+	fi
