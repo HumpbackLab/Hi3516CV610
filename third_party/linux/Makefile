@@ -4,6 +4,7 @@ TOP_DIR:=$(BUILD_DIR)
 MODULE_NAME:=linux
 
 include ../scripts/Makefile.opensource
+include ../scripts/Makefile.patch
 
 KERNEL_ORIGIN_VER:=linux-$(linux-version)
 KERNEL_VER:=linux-5.10.y
@@ -95,7 +96,7 @@ endif
 GREEN = "\e[32;1m"
 DONE    = "\033[0m"
 
-all:
+all: apply-patches
 	@echo -e $(GREEN)"-------- kernel : $(KERNEL_ORIGIN_VER) "  $(DONE)
 	rm -f $(BUILD_DIR)/$(KERNEL_VER)/str_firmware.bin
 	$(MAKE) -C $(BUILD_DIR)/$(KERNEL_VER) ARCH=$(ARCH_TYPE) LLVM=$(LLVM) LLVM_IAS=$(LLVM) $(CROSS) distclean
