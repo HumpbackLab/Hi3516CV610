@@ -29,21 +29,28 @@ apply-patches: $(PATCH_STAMP)
 
 # 只有存在 patches/ 目录且有 .patch 文件时才创建 stamp
 $(PATCH_STAMP): $(PATCHES)
-	@echo "============================================================"
-	@echo "  Applying security patches for $(MODULE_NAME)-$($(MODULE_NAME)-version)"
-	@echo "============================================================"
-	@for p in $(PATCHES); do \
-		echo -n "  "; \
-		output=$$(patch -d $(SRC_DIR) -p1 -N < $$p 2>&1 </dev/null); \
-		if echo "$$output" | grep -q "FAILED"; then \
-			echo "[FAIL]  $$(basename $$p)"; \
-			echo "$$output"; \
-			exit 1; \
-		else \
-			echo "[APPLY] $$(basename $$p)"; \
-		fi; \
-	done
-	@echo "  All patches applied successfully."
+	@first=$$(echo $(PATCHES) | awk '{print $$1}'); \
+	if [ -n "$$first" ] && patch -d $(SRC_DIR) -p1 -N --dry-run < $$first 2>&1 | grep -q "Skipping patch"; then \
+		echo "============================================================"; \
+		echo "  Patches already applied to $(MODULE_NAME)-$($(MODULE_NAME)-version)"; \
+		echo "  (stamp was missing, restoring it now)"; \
+		echo "============================================================"; \
+	else \
+		echo "============================================================"; \
+		echo "  Applying patches for $(MODULE_NAME)-$($(MODULE_NAME)-version)"; \
+		echo "============================================================"; \
+		for p in $(PATCHES); do \
+			echo -n "  "; \
+			output=$$(patch -d $(SRC_DIR) -p1 -N < $$p 2>&1); \
+			if echo "$$output" | grep -q "FAILED"; then \
+				echo "[FAIL]  $$(basename $$p)"; \
+				echo "$$output"; \
+				exit 1; \
+			else \
+				echo "[APPLY] $$(basename $$p)"; \
+			fi; \
+		done; \
+	fi
 	@touch $@
 
 # 列出所有补丁及其序号
