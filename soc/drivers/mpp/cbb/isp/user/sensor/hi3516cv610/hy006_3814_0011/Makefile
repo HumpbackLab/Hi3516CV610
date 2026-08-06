@@ -68,7 +68,7 @@ $(TARGETLIB):$(OBJS)
 clean:
 	@$(RM) -rf $(TARGETLIB) $(OBJS)
 	@$(RM) -rf $(LIBPATH) $(OBJPATH)
-	@echo "$(RM) -rf $(REL_LIB)/$(LIB_NAME).a"
-	@echo "$(RM) -rf $(REL_LIB)/$(LIB_NAME).so"
+	@$(RM) -rf $(REL_LIB)/$(LIB_NAME).a
+	@$(RM) -rf $(REL_LIB)/$(LIB_NAME).so
 aa:
 	echo "$(INC)"

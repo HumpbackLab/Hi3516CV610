@@ -120,10 +120,13 @@ td_s32 piris_gpio_update(td_s32 dev, const td_s32 *piris_pos)
     piris_dev_s *piris = TD_NULL;
     td_s32 dev_id;
     dev_id = MAX2(MIN2(dev, (PIRIS_MAX_DEV_NUM - 1)), 0);
-    g_dev = dev_id;
 
     piris = g_piris_dev[dev_id];
+    if (piris == TD_NULL) {
+        return -1;
+    }
     osal_spin_lock_irqsave(&piris->lock, &flags);
+    g_dev = dev_id;
     piris->dest_pos = MAX2(MIN2(*piris_pos, 200), -200); /* range:[-200,200] */
     piris->pps = PIRIS_PPS;
     piris->pps = MAX2(MIN2(piris->pps, OSAL_HZ), 1);
@@ -297,7 +300,10 @@ static long piris_ioctl_set_act_args(td_s32 dev, struct file *file, td_ulong arg
     if (osal_copy_from_user(&piris_pos, (td_s32 __user *)(td_uintptr_t)arg, sizeof(td_s32))) {
         return -EFAULT;
     }
-    piris_gpio_update(dev, &piris_pos);
+
+    if (piris_gpio_update(dev, &piris_pos) != OSAL_SUCCESS) {
+        return -EFAULT;
+    }
 
     return 0;
 }

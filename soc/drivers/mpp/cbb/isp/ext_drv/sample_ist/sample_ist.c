@@ -187,7 +187,10 @@ static td_s32 sample_ist_close(td_void *private_data)
 static td_s32 sample_ist_add_node(td_s32 node_index)
 {
     if (ckfn_isp_register_sync_task()) {
-        call_isp_register_sync_task(g_vi_pipe, &g_sync_node[node_index]);
+        if (call_isp_register_sync_task(g_vi_pipe, &g_sync_node[node_index]) != TD_SUCCESS) {
+            sync_task_info_trace("register sync task failed!\n");
+            return -1;
+        }
     } else {
         sync_task_info_trace("register sample_ist failed!\n");
         return -1;
@@ -345,9 +348,19 @@ td_void sample_ist_mod_exit(td_void)
 #endif
 
 #ifdef CONFIG_USER_SPACE
+static td_void ot_sample_ist_unregister(td_s32 dev)
+{
+    int i;
+    for (i = 0; i < dev; i++) {
+        if (ckfn_isp_unregister_sync_task()) {
+            call_isp_unregister_sync_task(g_vi_pipe, &g_sync_node[i]);
+        }
+    }
+}
+
 td_s32 sample_ist_mod_init(td_void)
 {
-    td_s32  i, j, ret;
+    td_s32  i, ret;
 
     g_sample_ist_device = osal_dev_create("sample_ist");
     if (g_sample_ist_device == TD_NULL) {
@@ -363,27 +376,25 @@ td_s32 sample_ist_mod_init(td_void)
         return -1;
     }
 
-    j = 0;
     for (i = 0; i < MAX_TEST_NODES; i++) {
         if (ckfn_isp_register_sync_task()) {
             ret = call_isp_register_sync_task(g_vi_pipe, &g_sync_node[i]);
             if (ret != TD_SUCCESS) {
                 osal_printk("register sync_task to isp[%d] failed!\n", i);
-                j++;
+                ot_sample_ist_unregister(i);
+                goto OUT1;
             }
         } else {
             goto OUT1;
         }
     }
 
-    if (j == MAX_TEST_NODES) {
-        goto OUT1;
-    }
     osal_printk("load sample_ist.ko ....OK!\n");
 
     return 0;
 
 OUT1:
+    osal_dev_unregister(g_sample_ist_device);
     osal_dev_destroy(g_sample_ist_device);
     g_sample_ist_device = TD_NULL;
     return -1;

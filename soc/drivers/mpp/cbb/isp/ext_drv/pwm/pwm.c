@@ -328,7 +328,7 @@ td_s32 pwm_mod_init(td_void)
 
     ret = misc_register(&g_pwm_dev);
     if (ret != 0) {
-        osal_printk("register i2c device failed with %#x!\n", ret);
+        osal_printk("register pwm device failed with %#x!\n", ret);
         goto OUT1;
     }
 
