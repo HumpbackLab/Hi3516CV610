@@ -1,5 +1,5 @@
 ifeq ($(PARAM_FILE), )
-    PARAM_FILE := ../../../../Makefile.param
+    export PARAM_FILE := ../../../../soc/drivers/Makefile.param
     include $(PARAM_FILE)
 endif
 

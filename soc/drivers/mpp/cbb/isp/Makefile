@@ -22,9 +22,9 @@ ALL_ISP_INC += $(PWM_INC)/pwm.h
 ALL_ISP_INC_NO_DIR := $(notdir ${ALL_ISP_INC})
 CLEAN_ALL_ISP_INC := $(addprefix $(REL_INC)/,$(ALL_ISP_INC_NO_DIR))
 
-.PHONY: clean all show user extdrv
+.PHONY: clean all show kernel user extdrv
 
-all: show user extdrv
+all: show kernel user extdrv
 
 show:
 	@echo -e "\e[0;32;1m--Compiling 'isp'... Configs as follow:\e[0;36;1m"
@@ -35,6 +35,8 @@ show:
 	@echo -e "\e[0m"
 	@mkdir -p $(REL_INC)
 	@$(call maco_cp,$(ALL_ISP_INC),$(REL_INC))
+kernel:
+	@cd kernel && make
 
 user:
 	@cd user && make
@@ -43,7 +45,8 @@ extdrv:
 	@cd ext_drv && make
 
 clean:
-	@echo "rm $(CLEAN_ALL_ISP_INC) -f"
+	@rm $(CLEAN_ALL_ISP_INC) -f
+	@cd kernel && make clean
 	@cd user && make clean
 	@cd ext_drv && make clean
 

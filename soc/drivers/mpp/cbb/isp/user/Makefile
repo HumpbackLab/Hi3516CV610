@@ -7,12 +7,15 @@ ifeq ($(PARAM_FILE), )
 endif
 
 
-.PHONY:clean all sensor
+.PHONY:clean all firmware sensor
 
-all: sensor
+all: firmware sensor
 
+firmware:
+	@cd firmware && make
 sensor:
 	@cd sensor/$(OT_ARCH) && make
 	
 clean:
+	@cd firmware && make clean
 	@cd sensor/$(OT_ARCH) && make clean
