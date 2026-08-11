@@ -332,7 +332,7 @@ td_s32 cis_write_reg(cis_i2c *i2c, td_u32 addr, td_u32 data)
         idx++;
         buf[idx] = addr & 0xff;
         idx++;
-    } else if (i2c->addr_byte_num == 4) {
+    } else if (i2c->addr_byte_num == 4) { /* 4 byte */
         buf[idx] = (addr >> 24) & 0xff;  /* shift 24 */
         idx++;
         buf[idx] = (addr >> 16) & 0xff;  /* shift 16 */
@@ -351,7 +351,7 @@ td_s32 cis_write_reg(cis_i2c *i2c, td_u32 addr, td_u32 data)
         idx++;
         buf[idx] = data & 0xff;
         idx++;
-    } else if (i2c->data_byte_num == 4) {
+    } else if (i2c->data_byte_num == 4) { /* 4 byte */
         buf[idx] = (data >> 24) & 0xff;
         idx++;
         buf[idx] = (data >> 16) & 0xff;
