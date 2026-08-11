@@ -110,12 +110,7 @@ static int sensor_i2c_write_user(unsigned char i2c_dev, unsigned char dev_addr, 
         unsigned int off = 0;
         while (off + pair_len <= data_len) {
             ret = write(g_fd[i2c_dev], data_buf + off, pair_len);
-            ret = write(g_fd[i2c_dev], data_buf + off, pair_len);
             if (ret != (int)pair_len) {
-                printf("[%s:%d] I2C_WRITE(4byte) error! ret:%d, dev: %d, fd: %d.\n",
-                    __FUNCTION__, __LINE__, ret, i2c_dev, g_fd[i2c_dev]);
-                return TD_FAILURE;
-            }
                 printf("[%s:%d] I2C_WRITE(4byte) error! dev: %d, fd: %d.\n",
                     __FUNCTION__, __LINE__, i2c_dev, g_fd[i2c_dev]);
                 return TD_FAILURE;
