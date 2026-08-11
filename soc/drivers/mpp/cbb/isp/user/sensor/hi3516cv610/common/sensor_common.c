@@ -359,6 +359,7 @@ td_s32 cis_write_reg(cis_i2c *i2c, td_u32 addr, td_u32 data)
         buf[idx] = (data >> 8) & 0xff;
         idx++;
         buf[idx] = (data) & 0xff;
+        idx++;
     } else {
         buf[idx] = data & 0xff;
         idx++;
