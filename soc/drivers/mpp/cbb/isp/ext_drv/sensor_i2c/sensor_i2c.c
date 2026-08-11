@@ -98,17 +98,33 @@ static int sensor_i2c_write_user(unsigned char i2c_dev, unsigned char dev_addr, 
     if (i2c_dev >= I2C_MAX_NUM) {
         return TD_FAILURE;
     }
-    if (data_byte_num == 2) { /* 2 byte */
-        arg |= OT_I2C_16BIT_DATA;
-    }
-    if (reg_addr_num == 2) { /* 2 byte */
-        arg |= OT_I2C_16BIT_REG;
-    }
     ret = ioctl(g_fd[i2c_dev], OT_I2C_SLAVE_FORCE, (dev_addr >> 1));
     if (ret != 0) {
         printf("[%s:%d] OT_I2C_SLAVE_FORCE error:0x%x! dev: %d, fd: %d.\n", __FUNCTION__, __LINE__, ret, i2c_dev,
             g_fd[i2c_dev]);
         return TD_FAILURE;
+    }
+
+    if (reg_addr_num == 4 && data_byte_num == 4) {
+        unsigned int pair_len = reg_addr_num + data_byte_num;
+        unsigned int off = 0;
+        while (off + pair_len <= data_len) {
+            ret = write(g_fd[i2c_dev], data_buf + off, pair_len);
+            if (ret < 0) {
+                printf("[%s:%d] I2C_WRITE(4byte) error! dev: %d, fd: %d.\n",
+                    __FUNCTION__, __LINE__, i2c_dev, g_fd[i2c_dev]);
+                return TD_FAILURE;
+            }
+            off += pair_len;
+        }
+        return TD_SUCCESS;
+    }
+
+    if (data_byte_num == 2) { /* 2 byte */
+        arg |= OT_I2C_16BIT_DATA;
+    }
+    if (reg_addr_num == 2) { /* 2 byte */
+        arg |= OT_I2C_16BIT_REG;
     }
     ret = ioctl(g_fd[i2c_dev], OT_I2C_CONFIG_FLAGS, arg);
     if (ret != 0) {

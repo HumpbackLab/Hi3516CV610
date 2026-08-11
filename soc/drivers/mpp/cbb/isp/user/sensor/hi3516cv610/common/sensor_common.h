@@ -76,6 +76,11 @@ typedef struct {
 } cis_reg_cfg;
 
 typedef struct {
+    td_u32 addr;
+    td_u32 data;
+} cis_reg_cfg_with_32bits;
+
+typedef struct {
     ot_isp_3a_alg_lib *ae_lib;
     ot_isp_3a_alg_lib *awb_lib;
     ot_isp_sns_register isp_register;
