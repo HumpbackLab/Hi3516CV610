@@ -1982,7 +1982,7 @@ td_void isp_drv_write_i2c_data_buf(ot_isp_i2c_data *i2c_data, td_s8 *tmp_buf, td
             isp_err_trace("idx:%d, idx or idx+1 is larger than arry_size:%d\n", idx, array_size);
             goto exit;
         }
-        tmp_buf[idx++] = (i2c_data->reg_addr >> 8) & 0xff; /* reg-addr shift by 8 */
+        tmp_buf[idx++] = (i2c_data->reg_addr >> 8) & 0xff; /* data shift by 8 */
         tmp_buf[idx++] = i2c_data->reg_addr & 0xff;
     }
 
