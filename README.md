@@ -138,6 +138,12 @@ cd build
 
 本代码仓编译镜像基于开发板主板提供基础功能，相关扩展板功能的使用可以参考[aiot](https://gitcode.com/HiSpark/hi_aiot_solution)仓库。
 
+## 支持Sensor列表
+
+| Sensor          | 简介                                                         | resolution   | WDR mode | FPS  | source |
+| --------------- | ------------------------------------------------------------ | ------------ | -------- | ---- | ------ |
+| HY006-3814-0011 | 这是一款MIPI接口的CMOS图像传感器，在海思Hi3516CV610平台上作为默认双目sensor使用（sns0、sns1均配置为该型号），驱动库为libsns_hy006_3814_0011。 | 2560x1440@30<br>1920x1080@30 | linear | 2.5-30 |[驱动代码](https://gitcode.com/HiSpark/Hi3516CV610/tree/main/soc/drivers/mpp/cbb/isp/user/sensor/hi3516cv610/hy006_3814_0011)|
+
 
 
 ## 快速运行
