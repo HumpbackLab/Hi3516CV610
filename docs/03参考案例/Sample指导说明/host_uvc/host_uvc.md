@@ -17,6 +17,8 @@
 
 ## 2. 执行准备
 
+在编译本样例之前，请参照[Hi3516CV610环境搭建指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/02%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/Hi3516CV610%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/Hi3516CV610%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97.md)和[快速上手指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/02%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/%E5%BF%AB%E9%80%9F%E5%90%AF%E5%8A%A8/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97.md)完成编译环境的搭建。
+
 ### 2.1 编译
 
 进入样例目录执行 make 即可完成编译：
@@ -31,7 +33,7 @@ cd samples/mpp/host_uvc && make
 
 
 
-### 2.2 加载 KO 
+### 2.2 加载 KO
 
 UVC host 走内核驱动（`uvcvideo.ko` 通常内置），标准 MPP KO 非必需。
 
@@ -118,6 +120,8 @@ example of setting USB device format:
 
 默认 640x480 YUYV 25fps 不输出文件，保存文件需要保证当前目录的可用空间足够大，持续采集（`nframes=-1`）直到 SIGINT/SIGTERM 触发退出。
 
+> nframes 为采集帧数，-1 表示不限
+
 
 
 ### 查看摄像头支持的格式
@@ -166,9 +170,9 @@ Device `HT-UC400: HT-UC400' on `usb-xhci-hcd.0.auto-1' (driver 'uvcvideo') suppo
 
 
 
-## 4. 执行结果验证
+### 执行结果验证
 
-### 4.1 执行用例
+#### 执行用例
 
 选择一个设备支持的视频格式执行采集，例如：
 
@@ -205,13 +209,13 @@ Buffer 0/0 mapped
 
 
 
-### 4.2 输出文件
+#### 输出文件
 
 仅当指定 `-F` 时，通过 `fopen(file_name, "w+")` 与 `fwrite` 写入落盘文件；无 `-F` 时不写文件。
 
 
 
-### 4.3 控制台日志
+#### 控制台日志
 
 启动时：`Device ... opened.`、`video format set: ...`、`Buffer N/N mapped`。
 停止时：`media exit...`。
@@ -219,7 +223,7 @@ Buffer 0/0 mapped
 
 
 
-### 4.4 正确性判断
+#### 正确性判断
 
 - `ls -l test.h264` 文件大小 ≈ frame_size × fps × duration。
 - `ffplay` / `vlc` 能正常播放 H264/H265 文件。
@@ -229,13 +233,15 @@ Buffer 0/0 mapped
 
 
 
-### 4.5 常见问题说明
+## 4. 其他
+
+### 常见问题说明
 
 1. sample可能会因系统内存不足被杀掉，可以通过增大OS内存和减小MMZ内存来解决，参考`docs/04参考案例/调试调优/BSP/内存布局调整指南`对内存大小进行调整。
 
 2. 内核默认不支持NV21，参考`samples/mpp/host_uvc/readme.txt`修改，并重新编译烧写内核；
 
-3. 拉取YUV数据流时，如果CPU占用率较高，可以在third\_party/linux/linux-5.10.y/drivers/media/usb/uvc/uvc\_video.c文件的前面添加如下一行，确保USB驱动分配使用的内存带Cache属性，然后编译烧写内核。
+3. 拉取YUV数据流时，如果CPU占用率较高，可以在`third_party`/linux/linux-5.10.y/drivers/media/usb/uvc/`uvc_video`.c文件的前面添加如下一行，确保USB驱动分配使用的内存带Cache属性，然后编译烧写内核。
 
    ```
    #define CONFIG_DMA_NONCOHERENT

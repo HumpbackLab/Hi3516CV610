@@ -2,7 +2,7 @@
 
 ## 1. 概述与作用
 
-本样例演示 Hi3516CV610 上 AIISP（AI Image Signal Processing）子系统的 AIBNR 算法调用流程，隶属于 AI 图像处理域，解决低照度、高 ISO 场景下 RAW 域噪声难以用传统滤波消除的问题，通过 AI 模型对时域参考帧与当前帧联合降噪，输出 4K H.265 码流。
+本样例演示 Hi3516CV610 上 AIISP（AI Image Signal Processing）子系统的 AIBNR 算法调用流程，隶属于 AI 图像处理域，解决低照度、高 ISO 场景下 RAW 域噪声难以用传统滤波消除的问题，通过 AI 模型对时域参考帧与当前帧联合降噪，输出 H.265 码流。
 
 专业名词与缩写：
 
@@ -17,9 +17,11 @@
 
 说明：
 
-> <font color='red'>本文默认`sensor`为`HY006-3814-0011`，如需适配新`sensor`，请参考《Sensor适配说明》。</font>
+> <font color='red'>本文默认`sensor`为`HY006-3814-0011`，如需适配新`sensor`，请参考[《Sensor 调试指南》和《Sensor适配说明》](https://gitcode.com/HiSpark/Hi3516CV610/tree/main/docs/03%E5%8F%82%E8%80%83%E6%A1%88%E4%BE%8B/%E8%B0%83%E8%AF%95%E8%B0%83%E4%BC%98/PQ)</font>
 
 ## 2. 执行准备
+
+在编译本样例之前，请参照[Hi3516CV610环境搭建指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/02%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/Hi3516CV610%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/Hi3516CV610%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97.md)和[快速上手指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/02%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/%E5%BF%AB%E9%80%9F%E5%90%AF%E5%8A%A8/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97.md)完成编译环境的搭建。
 
 ### 2.1 编译
 
@@ -31,17 +33,36 @@ cd samples/mpp/aiisp && make
 
 编译成功之后，在当前目录下会生成一个`sample_aiisp`的可执行文件，可以放社区支持的开发板上运行。
 
-### 2.2 加载 KO 
+### 2.2 加载 KO
 
 ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_20s`和`load3516cv610_20s_debug`。区别为`load3516cv610_20s_debug`脚本会打开 `logmpp_show=1`（日志记录）、`proc_show=1`（proc信息打印），并将 `mem_process_isolation` 置为 0（不启用进程间mmz隔离）。
 
-由于当前版本不支持进程间mmz隔离，因此需要在`load3516cv610_20s`脚本中将 `mem_process_isolation` 置为 0或者使用`load3516cv610_20s_debug`脚本，此处以`load3516cv610_20s_debug`脚本为例，20s内存大小为128M，默认分配为 32M os、96M mmz，加载命令为：
+由于当前版本不支持进程间mmz隔离，因此需要在`load3516cv610_20s`脚本中将 `mem_process_isolation` 置为 0或者使用`load3516cv610_20s_debug`脚本，此处以`load3516cv610_20s_debug`脚本为例，20s内存大小为128MB，默认分配为 32MB OS、96MB MMZ，加载命令为：
 
 ```
 ./load3516cv610_20s_debug -i
 ```
 
-如果需要调整os和mmz的大小，需要参考`docs/04参考案例/调试调优/BSP/内存布局调整指南`对内存大小进行调整。
+可以通过`-h`命令查看具体用法：
+
+```shell
+./load3516cv610_20s_debug -h
+Usage:  ./load3516cv610_20s_debug [-option] [-sensor0~1] 
+options:
+    -i                       insert modules
+    -r                       remove modules
+    -a                       remove modules first, then insert modules
+    -sensor0~1 sensor_name   config sensor type    [default: hy006_3814_0011]
+    -mmz_start               config MMZ start addr [default: 0x42000000]
+    -mmz_size                config MMZ mem size [unit: M, default: 96M]
+    -ir_auto                 config ir_auto enable [default: 0]
+    -profile                 config sys_profile [default: 0]
+    -h                       help information
+Available sensors:hy006_3814_0011 bt1120/bt656/bt601
+for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy006_3814_0011 -mmz_start 0x42000000 -mmz_size 96M -ir_auto 1
+```
+
+如果需要调整os和mmz的大小，需要参考[《内存布局调整指南》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/03%E5%8F%82%E8%80%83%E6%A1%88%E4%BE%8B/%E8%B0%83%E8%AF%95%E8%B0%83%E4%BC%98/BSP/%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80%E8%B0%83%E6%95%B4%E6%8C%87%E5%8D%97/%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80%E8%B0%83%E6%95%B4%E6%8C%87%E5%8D%97.md)对内存大小进行调整。
 
 > 如果是使用社区默认提供的[镜像](https://gitcode.com/HiSpark/Hi3516CV610/releases/tag_V1.0.1)，这些ko已经打包到文件系统中，烧录到单板上后位于`/ko`目录下，在系统启动后会自动加载这些ko。
 
@@ -74,7 +95,7 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 
 - 样例运行时候需要的资源文件
 
-  运行时所需要的模型文件位于`output\mpp\model\aiisp\aibnr`目录下，模型文件按照如下规则命名：
+  运行时所需要的模型文件位于`output/mpp/model/aiisp/aibnr`目录下，模型文件按照如下规则命名：
 
   `output/mpp/model/aiisp/aibnr/aibnr_model_<W>x<H>.bin`
 
@@ -86,7 +107,7 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 
 ### 2.4 运行样例
 
-调用语法为 `./sample_aiisp <case_id>`，index 为单数字 0–1。可以执行`./sample_aiisp -h`查看用法。
+调用语法为 `./sample_aiisp <case_id>`，case_id 取值为 0–1。可以执行`./sample_aiisp -h`查看用法。
 
 ![image-20260807183353065](figures/image-20260807183353065.png)
 
@@ -99,7 +120,6 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 | 0 | `./sample_aiisp 0` | 普通模式，加载xxx.bin和xxx_high_iso.bin，FPS 12 | 默认 case |
 | 1 | `./sample_aiisp 1` | pro模式，加载xxx_pro.bin，FPS 5 | 高 ISO 场景 |
 
-无交互菜单；运行中按回车正常退出。
 
 
 
@@ -107,21 +127,21 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 
 1. 启动数据流通路，从前往后分别启动各媒体模块（VI、VPSS、VENC......）。
 
-2. 初始化aibnr模块，详细使用参考接口ss\_mpi\_aibnr\_init。
+2. 初始化aibnr模块，详细使用参考接口`ss_mpi_aibnr_init`。
 
-3. 加载aibnr的模型文件，详细使用参考接口ss\_mpi\_aibnr\_load\_model。
+3. 加载aibnr的模型文件，详细使用参考接口`ss_mpi_aibnr_load_model`。
 
-4. 设置aibnr的算法相关配置参数，详细使用请参考接口ss\_mpi\_aibnr\_set\_cfg。
+4. 设置aibnr的算法相关配置参数，详细使用请参考接口`ss_mpi_aibnr_set_cfg`。
 
-5. 使能aibnr的数据流开关，详细使用请参考接口ss\_mpi\_aibnr\_enable。
+5. 使能aibnr的数据流开关，详细使用请参考接口`ss_mpi_aibnr_enable`。
 
-6. 设置aibnr的属性，详细使用请参考接口ss\_mpi\_aibnr\_set\_attr。
+6. 设置aibnr的属性，详细使用请参考接口`ss_mpi_aibnr_set_attr`。
 
-7. 停止业务时，需要先关闭aibnr数据流开关，再卸载aibnr的模型文件，最后去初始化aibnr模块，详细使用请参考接口ss\_mpi\_aibnr\_disable、ss\_mpi\_aibnr\_unload\_model、ss\_mpi\_aibnr\_exit。
+7. 停止业务时，需要先关闭aibnr数据流开关，再卸载aibnr的模型文件，最后去初始化aibnr模块，详细使用请参考接口`ss_mpi_aibnr_disable`、`ss_mpi_aibnr_unload_model`、`ss_mpi_aibnr_exit`。
 
    >说明
    >
-   >1. 本章节涉及的相关接口均参考《AIISP 开发参考》“AIBNR API参考”章节。
+   >1. 本章节涉及的相关接口均参考[《AIISP开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/04API%E5%8F%82%E8%80%83/ISP/AIISP%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/AIISP%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83.md)“AIBNR API参考”章节。
    >
    >2. 需要配置profile=0或者profile=2，配置方法为
    >
@@ -141,11 +161,11 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
    >
    >   3）将新的`sdk_server`替换掉单板当前运行的`sdk_server`后，重新启动`sdk_server`
    >
-   >3. 线性普通模型推荐在12帧场景下应用，线性时域pro模型推荐在5帧场景下应用。
+   >3. 线性普通模型推荐用于12帧场景，线性时域pro模型推荐用于5帧场景。
 
-具体操作流程如[图1](#fig2341207137)所示。
+具体操作流程如下图所示。
 
-**图 1**  代码操作流程图<a name="fig2341207137"></a>  
+代码操作流程图<a name="fig2341207137"></a>  
 ![](figures/代码操作流程图.png "代码操作流程图")
 
 
@@ -160,17 +180,36 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 ./sample_aiisp 0
 ```
 
+第一次按回车键使能AIBNR
 
+第二次按回车键选择模型0
+
+第三次按回车键选择模型1
+
+第四次按回车键选择auto模式
+
+第五次按回车键去使能AIBNR
+
+第六次按回车键退出用例
+
+#### 执行结果验证
+1.sample同级目录下会生成码流文件stream_chn0.h265；
+
+2.控制台串口无报错打印，输出：
+
+```shell
+program exit normally!
+```
 
 #### 软件配置流程
 
-可参考[代码流程](#ZH-CN_TOPIC_0000002238282873)章节，其中加载的aibnr模型包含高ISO和低ISO两种模型，既可以手动指定使用高ISO模型或低ISO模型，又可以根据配置的ISO段自动选择模型，参考接口ss\_mpi\_aibnr\_set\_model\_attr。
+可参考[代码流程](#ZH-CN_TOPIC_0000002238282873)章节，其中加载的aibnr模型包含高ISO和低ISO两种模型，既可以手动指定使用高ISO模型或低ISO模型，又可以根据配置的ISO段自动选择模型，参考接口`ss_mpi_aibnr_set_model_attr`。
 
 
 
 #### 数据流
 
-**图 1**  数据流图<a name="fig122011362354"></a>  
+数据流图<a name="fig122011362354"></a>  
 ![](figures/数据流图.png "数据流图")
 
 
@@ -185,6 +224,21 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 ./sample_aiisp 1
 ```
 
+第一次按回车键使能AIBNR
+
+第二次按回车键去使能AIBNR
+
+第三次按回车键退出用例
+
+#### 执行结果验证
+1.sample同级目录下会生成码流文件stream_chn0.h265；
+
+2.控制台串口无报错打印，输出：
+
+```shell
+program exit normally!
+```
+
 
 
 #### 软件配置流程
@@ -195,37 +249,6 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 
 #### 数据流
 
-**图 1**  数据流图<a name="fig3821184993512"></a>  
+数据流图<a name="fig3821184993512"></a>  
 ![](figures/数据流图-0.png "数据流图-0")
 
-
-
-## 4. 执行结果验证
-
-### 4.1 输出文件
-
-H.265 编码流：`<cwd>/stream_chn0.h265`（VENC 通用机制，实现位于 `common/sample_comm_venc.c:2497-2509`）。
-
-即在执行目录下生成 `stream_chn0.h265`。
-
-
-
-### 4.2 控制台日志
-
-正常序列：
-```
-open aibnr_model_<W>x<H>.bin success
-model list info: num: X
-id: X  is wdr: 0
----------------press enter key to enable!---------------
-program exit normally!   # 绿色
-```
-异常时显示红色 `program exit abnormally!` 及 `0x...` 错误码。
-
-
-
-### 4.3 正确性判断
-
-1. 检查 `./stream_chn0.h265` 文件存在且非空，使用 `ffprobe` 或 `ffplay` 播放应识别为 H.265 4K 视频。
-2. 控制台无 `0x...` 错误码，最终绿色 `program exit normally!`。
-3. 若 model list `num` 为 0，说明模型未加载成功，检查模型文件路径与 W/H 匹配。

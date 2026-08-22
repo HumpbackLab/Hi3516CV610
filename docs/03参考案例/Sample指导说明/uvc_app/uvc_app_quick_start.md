@@ -1,12 +1,10 @@
-# uvc_app 快速入门（sample_uvc 与 sample_uvc_v4l2）
+# uvc_app 快速入门（sample_uvc_v4l2）
 
 ## 1. 概述与作用
 
-`uvc_app` 目录下产出两个二进制：
-- **`sample_uvc`** — 使用 HiSilicon 私有 `hi_mpi_uvc_*` API（依赖 `ot_uvc.ko`、链接 `libhi_mpi_uvc.a`），还可选支持 UAC（USB Audio Class），把板子模拟为 USB 麦克风（需 ALSA userspace 支持）。
-- **`sample_uvc_v4l2`** — 使用纯 V4L2 框架（直接操作 `/dev/video0/1`，不调 `hi_mpi_uvc_*`）。
+该示例的作用是把 Hi3516CV610 模拟成 USB Video Class（UVC）设备，让 USB host 端把它识别为标准摄像头，host 端 Cheese/OBS/v4l2-ctl 即可看到实时画面，支持最多 2 个 UVC 设备同时枚举。
 
-两者都把 Hi3516CV610 模拟成 USB Video Class（UVC）设备，让 USB host 端把它识别为标准摄像头，host 端 Cheese/OBS/v4l2-ctl 即可看到实时画面。两个二进制都支持最多 2 个 UVC 设备同时枚举。
+当前sample默认未开启UAC（USB Audio Class）功能，可以参考`uvc_app`目录下`readme.txt`和`alsa_readme.txt`文件开启和配置UAC功能。
 
 专业名词与缩写：
 
@@ -21,6 +19,8 @@
 
 ## 2. 执行准备
 
+在编译本样例之前，请参照[Hi3516CV610环境搭建指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/02%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/Hi3516CV610%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/Hi3516CV610%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97.md)和[快速上手指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/02%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/%E5%BF%AB%E9%80%9F%E5%90%AF%E5%8A%A8/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97.md)完成编译环境的搭建。
+
 ### 2.1 编译
 
 进入样例目录执行 make 即可完成编译：
@@ -29,26 +29,46 @@
 cd samples/mpp/uvc_app && make
 ```
 
-编译成功之后，在当前目录下会生成一个`sample_uvc`的可执行文件，可以放社区支持的开发板上运行。
+编译成功之后，在当前目录下会生成一个`sample_uvc_v4l2`的可执行文件，可以放社区支持的开发板上运行。
 
 > 说明：
 >
 > 1. 编译路径为 `uvc_app`，不是 `host_uvc`；
-> 2. kernel 默认已开启 UVC 支持。如需详细配置项描述，参考《外围设备驱动 操作指南》。
+> 1. `sample_uvc_v4l2` 使用纯 V4L2 框架（直接操作 `/dev/video0/1`，不调 `ss_mpi_uvc_*`等`MPP`接口）。
+> 2. kernel 默认已开启 UVC 支持。如需详细配置项描述，参考[《外围设备驱动 操作指南》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/04API%E5%8F%82%E8%80%83/BSP/%E5%A4%96%E5%9B%B4%E8%AE%BE%E5%A4%87%E9%A9%B1%E5%8A%A8%20%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97/%E5%A4%96%E5%9B%B4%E8%AE%BE%E5%A4%87%E9%A9%B1%E5%8A%A8%20%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97.md)。
 
 
 
-### 2.2 加载 KO 
+### 2.2 加载 KO
 
 ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_20s`和`load3516cv610_20s_debug`。区别为`load3516cv610_20s_debug`脚本会打开 `logmpp_show=1`（日志记录）、`proc_show=1`（proc信息打印），并将 `mem_process_isolation` 置为 0（不启用进程间mmz隔离）。
 
-由于当前版本不支持进程间mmz隔离，因此需要在`load3516cv610_20s`脚本中将 `mem_process_isolation` 置为 0或者使用`load3516cv610_20s_debug`脚本，此处以`load3516cv610_20s_debug`脚本为例，20s内存大小为128M，默认分配为 32M os、96M mmz，加载命令为：
+由于当前版本不支持进程间mmz隔离，因此需要在`load3516cv610_20s`脚本中将 `mem_process_isolation` 置为 0或者使用`load3516cv610_20s_debug`脚本，此处以`load3516cv610_20s_debug`脚本为例，20s内存大小为128MB，默认分配为 32MB OS、96MB MMZ，加载命令为：
 
 ```
 ./load3516cv610_20s_debug -i
 ```
 
-如果需要调整os和mmz的大小，需要参考`docs/04参考案例/调试调优/BSP/内存布局调整指南`对内存大小进行调整。
+可以通过`-h`命令查看具体用法：
+
+```shell
+./load3516cv610_20s_debug -h
+Usage:  ./load3516cv610_20s_debug [-option] [-sensor0~1] 
+options:
+    -i                       insert modules
+    -r                       remove modules
+    -a                       remove modules first, then insert modules
+    -sensor0~1 sensor_name   config sensor type    [default: hy006_3814_0011]
+    -mmz_start               config MMZ start addr [default: 0x42000000]
+    -mmz_size                config MMZ mem size [unit: M, default: 96M]
+    -ir_auto                 config ir_auto enable [default: 0]
+    -profile                 config sys_profile [default: 0]
+    -h                       help information
+Available sensors:hy006_3814_0011 bt1120/bt656/bt601
+for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy006_3814_0011 -mmz_start 0x42000000 -mmz_size 96M -ir_auto 1
+```
+
+如果需要调整os和mmz的大小，需要参考[《内存布局调整指南》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/03%E5%8F%82%E8%80%83%E6%A1%88%E4%BE%8B/%E8%B0%83%E8%AF%95%E8%B0%83%E4%BC%98/BSP/%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80%E8%B0%83%E6%95%B4%E6%8C%87%E5%8D%97/%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80%E8%B0%83%E6%95%B4%E6%8C%87%E5%8D%97.md)对内存大小进行调整。
 
 > 如果是使用社区默认提供的[镜像](https://gitcode.com/HiSpark/Hi3516CV610/releases/tag_V1.0.1)，这些ko已经打包到文件系统中，烧录到单板上后位于`/ko`目录下，在系统启动后会自动加载这些ko。
 
@@ -67,8 +87,6 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
   ```
 
   > 如果是使用社区默认提供的[镜像](https://gitcode.com/HiSpark/Hi3516CV610/releases/tag_V1.0.1)，这些so库已经打包到文件系统中，烧录到单板上后位于`/usr/lib`目录下，该目录是系统默认搜索目录，不需要执行`export LD_LIBRARY_PATH`命令去指定。
-
-  <font color='red'>UAC 路径额外依赖（见 `samples/mpp/uvc_app/alsa_readme.txt`）：下载 `alsa-lib-1.2.7.tar.bz2` 交叉编译，`libasound.so.2` 拷到板 `/lib/`，配置到 `/home/audio/alsa/`。</font>
 
 - 启动MPP服务
 
@@ -91,7 +109,7 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 
 ### 2.4 确认执行模式
 
-执行 sample 前，需将设备为 device 模式（默认为 device 模式）。
+执行 sample 前，需设置为 device 模式（默认为 device 模式）。
 
 ```bash
 # 查询当前模式
@@ -480,7 +498,7 @@ fi
 
 ./ConfigUVC.sh
 
-# 加载脚本所在的代码目录是 output/mpp/ko/load_ko，单板上的目录需要根据实际情况指定
+# 本示例中加载脚本所在的代码目录是 output/mpp/ko/load_ko，单板上的目录需要根据实际情况指定
 cd output/mpp/ko/load_ko
 ./load3516cv610_20s_debug -i
 cd -
@@ -513,19 +531,17 @@ sleep 3
 
 
 
-### 3.2 run_uvc.sh 一键执行
+### 3.2 一键执行
 
-```bash
-./run_uvc.sh
-```
+执行`./run_uvc.sh `可以完成一键运行
 
 脚本依次完成：环境变量配置 → ConfigUVC.sh 构建 ConfigFS 描述符 → 加载 KO（`load3516cv610_20s_debug -i`）→ 启动 `sdk_server` → 启动 `sample_uvc_v4l2`。
 
 
 
-## 4. 执行结果验证
+### 3.3 执行结果验证
 
-### 4.1 执行 run_uvc.sh
+#### 3.3.1 执行 run_uvc.sh
 
 ```bash
 ./run_uvc.sh
@@ -674,13 +690,13 @@ configfs-gadget gadget: uvc: uvc_function_set_alt(1, 0)
 
 
 
-### 4.2 输出文件
+#### 3.3.2 输出文件
 
 默认无文件输出；USB host 端可见 UVC 设备枚举。可选 `output/` 缓存 dump（运行时按需写入）。
 
 
 
-### 4.3 控制台日志
+#### 3.3.3 控制台日志
 
 正常序列：
 ```
@@ -693,7 +709,7 @@ exit app normally
 
 
 
-### 4.4 正确性判断
+#### 3.3.4 正确性判断
 
 1. USB host 端 `lsusb` 看到 HiSilicon UVC 设备（Vendor ID `0x1D6B` / Product ID `0x0004`，与 `run_uvc.sh` 配置一致）。
 2. host 端 `v4l2-ctl --list-devices` 列出 `/dev/video*`，Cheese/OBS 打开能看到实时画面。
