@@ -12,7 +12,7 @@
 
 
 
-此样例需要参考《Hi3516CV610 硬件设计用户指南（QFN）》搭建硬件环境，lcd屏幕管脚与单板连接管脚对应关系如[表1](#table7551151173711)所示：
+此样例需要参考[《Hi3516CV610 硬件设计用户指南（QFN）》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/05%E7%A1%AC%E4%BB%B6%E6%8C%87%E5%8D%97/%E5%8D%95%E6%9D%BF/Hi3516CV610%20%E7%A1%AC%E4%BB%B6%E8%AE%BE%E8%AE%A1%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97%EF%BC%88QFN%EF%BC%89/Hi3516CV610%20%E7%A1%AC%E4%BB%B6%E8%AE%BE%E8%AE%A1%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97%EF%BC%88QFN%EF%BC%89.md)搭建硬件环境，lcd屏幕管脚与单板连接管脚对应关系如[表1](#table7551151173711)所示：
 
 **表 1**  硬件环境搭建适配
 
@@ -107,7 +107,7 @@
 </td>
 <td class="cellrowborder" valign="top" width="26.042604260426046%" headers="mcps1.2.4.1.2 "><p id="p131361122103717"><a name="p131361122103717"></a><a name="p131361122103717"></a>K</p>
 </td>
-<td class="cellrowborder" valign="top" width="43.85438543854385%" headers="mcps1.2.4.1.3 "><p id="p413642263710"><a name="p413642263710"></a><a name="p413642263710"></a>接4.3欧姆电阻到地</p>
+<td class="cellrowborder" valign="top" width="43.85438543854385%" headers="mcps1.2.4.1.3 "><p id="p413642263710"><a name="p413642263710"></a><a name="p413642263710"></a>接4.3Ω电阻到地</p>
 </td>
 </tr>
 <tr id="row105541711103710"><td class="cellrowborder" valign="top" width="30.103010301030103%" headers="mcps1.2.4.1.1 "><p id="p13136132203711"><a name="p13136132203711"></a><a name="p13136132203711"></a>13</p>
@@ -156,11 +156,12 @@
 
 
 
+
 专业名词与缩写：
 
 > - SPI — Serial Peripheral Interface，串行外设接口，用于把像素数据发送到 LCD
 > - LCD — Liquid Crystal Display，液晶显示屏
-> - DC — Data/Command，LCD 数据/命令切换引脚
+> - DC — Data/Command，LCD 数据/命令切换引脚（表中RS即DC引脚）
 > - TE — Tear-Effect，LCD tear-effect GPIO 信号，用于帧同步
 > - IVE — Intelligent Video Engine，海思硬件 CV 加速器，本样例用于 YUV→RGB CSC
 > - CSC — Color Space Conversion，NV12→RGB888 通过 `hi_mpi_ive_csc` 完成
@@ -177,23 +178,27 @@
 
 ## 2. 执行准备
 
+在编译本样例之前，请参照[Hi3516CV610环境搭建指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/02%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/Hi3516CV610%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/Hi3516CV610%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97.md)和[快速上手指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/02%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/%E5%BF%AB%E9%80%9F%E5%90%AF%E5%8A%A8/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97.md)完成编译环境的搭建。
+
 ### 2.1 编译
 
-进入样例目录执行 make 即可完成编译：
+1、在FFmpeg官网下载ffmpeg-7.1.tar.gz软件包, 存到目录 open_source/ffmpeg/ffmpeg-7.1.tar.gz。
+
+2、进入样例目录执行 make 即可完成编译：
 
 ```shell
 cd samples/mpp/spi_lcd && make
 ```
 
-编译成功之后，在当前目录下会生成一个`sample_spi_lcd `的可执行文件，可以放社区支持的开发板上运行。
+编译成功之后，在当前目录下会生成一个`sample_spi_lcd`的可执行文件，可以放社区支持的开发板上运行。
 
 
 
-### 2.2 加载 KO 
+### 2.2 加载公共驱动
 
 ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_20s`和`load3516cv610_20s_debug`。区别为`load3516cv610_20s_debug`脚本会打开 `logmpp_show=1`（日志记录）、`proc_show=1`（proc信息打印），并将 `mem_process_isolation` 置为 0（不启用进程间mmz隔离）。
 
-由于当前版本不支持进程间mmz隔离，因此需要在`load3516cv610_20s`脚本中将 `mem_process_isolation` 置为 0或者使用`load3516cv610_20s_debug`脚本，此处以`load3516cv610_20s_debug`脚本为例，20s内存大小为128M，默认分配为 32M os、96M mmz，加载命令为：
+由于当前版本不支持进程间mmz隔离，因此需要在`load3516cv610_20s`脚本中将 `mem_process_isolation` 置为 0或者使用`load3516cv610_20s_debug`脚本，此处以`load3516cv610_20s_debug`脚本为例，20s内存大小为128MB，默认分配为 32MB OS、96MB MMZ，加载命令为：
 
 ```
 ./load3516cv610_20s_debug -i
@@ -205,18 +210,32 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 
 
 
-除了上述公共的ko之外，还需要加载LCD屏相关的ko，主要有：
+### 2.3 配置管脚复用
+
+加载完公共驱动后，接下来需要配置管脚复用，使 sensor 能够正常工作：
+
+```bash
+bspmm 0x11130034 0x1233
+bspmm 0x11130030 0x1233
+```
+
+
+
+### 2.4 加载LCD屏相关驱动
+
+配置完管脚复用后，最后还需要加载LCD屏相关的ko，主要有：
 
 1. LCD 屏 peripheral 驱动 `spi_xxx.ko` ： 具体 ko 名因屏型号而异，由屏厂提供，[这里](https://gitcode.com/HiSpark/hi_aiot_solution_adapter/tree/master/drivers/lcd)已经提供了一部分LCD屏幕驱动源码。
-2. `ot_spi_dma_transfer.ko`： 位于 `output/mpp/ko/`下，使用inmod加载即可。
+2. DMA驱动`ot_spi_dma_transfer.ko`： 位于 `out/ko/`下，使用insmod加载即可。
+2. 按顺序先加载 `spi_xxx.ko`, 然后加载 `ot_spi_dma_transfer.ko`。
 
 
 
-### 2.3 运行时依赖
+### 2.5 运行时依赖
 
 在运行样例前，需要提前准备：
 
-- 硬件：参考《Hi3516CV610 硬件设计用户指南（QFN）》，保证lcd屏幕管脚与单板连接管脚对应。同时保证引脚复用配置正确：在 `sysconfig` 中配置 SPI_SCL/SPI_MISO/SPI_CSN/DC/TE 引脚到 LCD 屏对应的 GPIO 功能，否则 SPI 时钟与数据/命令切换、TE 帧同步无法工作。
+- 硬件：参考[《Hi3516CV610 硬件设计用户指南（QFN）》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/05%E7%A1%AC%E4%BB%B6%E6%8C%87%E5%8D%97/%E5%8D%95%E6%9D%BF/Hi3516CV610%20%E7%A1%AC%E4%BB%B6%E8%AE%BE%E8%AE%A1%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97%EF%BC%88QFN%EF%BC%89/Hi3516CV610%20%E7%A1%AC%E4%BB%B6%E8%AE%BE%E8%AE%A1%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97%EF%BC%88QFN%EF%BC%89.md)，保证lcd屏幕管脚与单板连接管脚对应。同时保证引脚复用配置正确：在 `sysconfig` 中配置 SPI_SCL/SPI_MISO/SPI_CSN/DC/TE 引脚到 LCD 屏对应的 GPIO 功能，否则 SPI 时钟与数据/命令切换、TE 帧同步无法工作。
 
 - 指定运行时依赖的so库路径
 
@@ -247,7 +266,7 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 
 
 
-### 2.4 运行样例
+### 2.6 运行样例
 
 调用语法：`./sample_spi_lcd <index>`。启动后程序交互式提示用户选择 VI/VPSS 模式（0=ONLINE/ONLINE，1=ONLINE/OFFLINE，2=OFFLINE/ONLINE，3=OFFLINE/OFFLINE）。可以执行`./sample_spi_lcd -h`查看用法。
 
@@ -255,18 +274,55 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 
 ## 3. 支持的 Case 列表
 
+对完整 2 个 case 说明如下：
+
+### 3.1 case 0 sensor in  -> spi lcd
+
+对接 SENSOR，启动 VI→VPSS→IVE CSC→NEON RGB565→SPI DMA 数据流通路。
+
 #### 调用命令
 
-调用语法：`./sample_spi_lcd <index>`，具体说明如下：
+```shell
+./sample_spi_lcd 0
+```
 
-| index | 名称 | 数据通路 | 说明 |
-|-------|------|---------|------|
-| 0 | sensor→SPI LCD | sensor→VI→VPSS→IVE CSC→NEON RGB565→SPI DMA | 实时 sensor 采集，旋转 270° 显示，按回车停止 |
-| 1 | stream→SPI LCD | input.h265→FFmpeg/H.265 VDEC→SPI LCD | 解码本地 H.265 文件后推送 LCD，按回车停止 |
+会出现VI/VPSS在线/离线模式选择，如下提示，根据实际需要进行选择即可。
 
-无交互菜单；运行中按回车正常退出。
+```shell
+vi vpss mode list: 
+    (0) VI_ONLINE_VPSS_ONLINE
+    (1) VI_ONLINE_VPSS_OFFLINE
+    (2) VI_OFFLINE_VPSS_ONLINE
+    (3) VI_OFFLINE_VPSS_OFFLINE
+please select mode:
+```
 
+实时 sensor 采集，旋转 270° 显示，按回车停止。
 
+##### 输出文件
+
+- LCD 屏显示 sensor 实时画面（旋转 270°）
+
+- 首帧额外 dump：`rgb565`（大小 = width*height*2 字节，RGB565 原始像素），文件位于样例的运行目录。
+
+##### 控制台日志
+
+正常序列：
+
+```
+Saving video stream .....
+sum cost X, spi_send_cnt:Y, every frame cost Z, average frame rate Nfps   # 每 50 帧打印一次
+program exit normally!   # 绿色
+```
+
+异常时显示红色 `program exit abnormally!`。
+
+##### 正确性判断
+
+1. LCD 屏有画面（sensor 画面），无明显撕裂（TE 同步生效）。
+2. `rgb565` 文件存在且大小 = width*height*2 字节。
+3. 每 50 帧日志中 `average frame rate` 接近屏 TE 帧率（一般 30~60fps），`spi_send_cnt` 持续递增。
+4. 按回车后程序正常退出，日志显示绿色 `program exit normally!`。
 
 #### 数据流
 
@@ -275,37 +331,46 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 
 
 
+### 3.2 case 1 stream in  -> spi lcd
 
+启动 input.h265→FFmpeg/H.265 VDEC→SPI LCD 数据流通路。
 
-## 4. 执行结果验证
+#### 调用命令
 
-### 4.1 输出文件
+```shell
+./sample_spi_lcd 1
+```
 
-- LCD 屏实时显示
+解码本地 H.265 文件后推送 LCD，按回车停止。
 
-  case 0 显示 sensor 实时画面（旋转 270°）
+##### 输出文件
 
-  case 1 显示 H.265 解码视频。
+- LCD 屏显示 H.265 解码视频。
 
 - 首帧额外 dump：`rgb565`（大小 = width*height*2 字节，RGB565 原始像素），文件位于样例的运行目录。
 
-
-
-### 4.2 控制台日志
+##### 控制台日志
 
 正常序列：
+
 ```
 Saving video stream .....
 sum cost X, spi_send_cnt:Y, every frame cost Z, average frame rate Nfps   # 每 50 帧打印一次
 program exit normally!   # 绿色
 ```
+
 异常时显示红色 `program exit abnormally!`。
 
+##### 正确性判断
 
-
-### 4.3 正确性判断
-
-1. LCD 屏有画面（case 0 sensor 画面，case 1 H.265 解码画面），无明显撕裂（TE 同步生效）。
+1. LCD 屏有画面（H.265 解码画面），无明显撕裂（TE 同步生效）。
 2. `rgb565` 文件存在且大小 = width*height*2 字节。
 3. 每 50 帧日志中 `average frame rate` 接近屏 TE 帧率（一般 30~60fps），`spi_send_cnt` 持续递增。
 4. 按回车后程序正常退出，日志显示绿色 `program exit normally!`。
+
+#### 数据流
+
+**图 2** **数据流程**<a name="fig142018488147"></a>  
+![](figures/数据流程.png "数据流程")
+
+

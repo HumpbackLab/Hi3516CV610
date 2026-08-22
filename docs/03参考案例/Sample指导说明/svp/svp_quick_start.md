@@ -7,6 +7,10 @@
 - `ive` ：对应`samples/mpp/svp/ive`，演示 HiSilicon IVE（Intelligent Video Engine）固定功能 CV 加速器的各种算子
 - `svp_npu` ：对应`samples/mpp/svp/svp_npu`，演示通过 SVP_ACL 接口调用 NPU 。
 
+
+
+在编译样例之前，请参照[Hi3516CV610环境搭建指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/02%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/Hi3516CV610%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/Hi3516CV610%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97.md)和[快速上手指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/02%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/%E5%BF%AB%E9%80%9F%E5%90%AF%E5%8A%A8/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97.md)完成编译环境的搭建。
+
 # ive
 
 ## A.1 概述与作用
@@ -43,17 +47,36 @@ cd samples/mpp/svp/ive && make
 
 
 
-### A.2.2 加载 KO 
+### A.2.2 加载 KO
 
 ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_20s`和`load3516cv610_20s_debug`。区别为`load3516cv610_20s_debug`脚本会打开 `logmpp_show=1`（日志记录）、`proc_show=1`（proc信息打印），并将 `mem_process_isolation` 置为 0（不启用进程间mmz隔离）。
 
-由于当前版本不支持进程间mmz隔离，因此需要在`load3516cv610_20s`脚本中将 `mem_process_isolation` 置为 0或者使用`load3516cv610_20s_debug`脚本，此处以`load3516cv610_20s_debug`脚本为例，20s内存大小为128M，默认分配为 32M os、96M mmz，加载命令为：
+由于当前版本不支持进程间mmz隔离，因此需要在`load3516cv610_20s`脚本中将 `mem_process_isolation` 置为 0或者使用`load3516cv610_20s_debug`脚本，此处以`load3516cv610_20s_debug`脚本为例，20s内存大小为128MB，默认分配为 32MB OS、96MB MMZ，加载命令为：
 
 ```
 ./load3516cv610_20s_debug -i
 ```
 
-如果需要调整os和mmz的大小，需要参考`docs/04参考案例/调试调优/BSP/内存布局调整指南`对内存大小进行调整。
+可以通过`-h`命令查看具体用法：
+
+```shell
+./load3516cv610_20s_debug -h
+Usage:  ./load3516cv610_20s_debug [-option] [-sensor0~1] 
+options:
+    -i                       insert modules
+    -r                       remove modules
+    -a                       remove modules first, then insert modules
+    -sensor0~1 sensor_name   config sensor type    [default: hy006_3814_0011]
+    -mmz_start               config MMZ start addr [default: 0x42000000]
+    -mmz_size                config MMZ mem size [unit: M, default: 96M]
+    -ir_auto                 config ir_auto enable [default: 0]
+    -profile                 config sys_profile [default: 0]
+    -h                       help information
+Available sensors:hy006_3814_0011 bt1120/bt656/bt601
+for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy006_3814_0011 -mmz_start 0x42000000 -mmz_size 96M -ir_auto 1
+```
+
+如果需要调整os和mmz的大小，需要参考[《内存布局调整指南》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/03%E5%8F%82%E8%80%83%E6%A1%88%E4%BE%8B/%E8%B0%83%E8%AF%95%E8%B0%83%E4%BC%98/BSP/%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80%E8%B0%83%E6%95%B4%E6%8C%87%E5%8D%97/%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80%E8%B0%83%E6%95%B4%E6%8C%87%E5%8D%97.md)对内存大小进行调整。
 
 > 如果是使用社区默认提供的[镜像](https://gitcode.com/HiSpark/Hi3516CV610/releases/tag_V1.0.1)，这些ko已经打包到文件系统中，烧录到单板上后位于`/ko`目录下，在系统启动后会自动加载这些ko。
 
@@ -90,11 +113,11 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 
   对于本样例，依赖文件位于`samples/mpp/svp/ive/data/ `，包括：
 
-  > - `input/canny/canny.yuv` — 414720 字节，720x576 sp420
-  > - `input/gmm2/gmm2_352x288_sp400_frm1000.yuv` — 约 97MB，1000 帧序列
-  > - `input/resize/resize_720x576_420sp.yuv` — 6MB
+  > - `input/canny/canny.yuv` — 414720 字节
+  > - `input/gmm2/gmm2_352x288_sp400_frm1000.yuv` — 约 97MB
+  > - `input/resize/resize_720x576_420sp.yuv` — 约6MB
   > - `input/sobel/sobel.yuv` — 414720 字节
-  > - `input/stlk/st_lk_720x576_420sp.yuv` — 6MB
+  > - `input/stlk/st_lk_720x576_420sp.yuv` — 约6MB
   > - `input/testmem/test_mem_in.yuv` — 414720 字节
   > - `input/psp/src/box_640x480_420sp_nv21.yuv` — persp trans 输入
   > - `output/{canny,gmm2,resize,sobel,stlk,testmem,psp}/` — 空目录用于结果输出
@@ -134,36 +157,44 @@ Canny 操作是一种经典的边缘检测算法，Sample中共提供了两种�
 
   核心步骤：
 
-  ①梯度计算 ss\_mpi\_ive\_mag\_and\_ang；
+  ①梯度计算 `ss_mpi_ive_mag_and_ang`；
 
-  ②阈值化处理 ss\_mpi\_ive\_threshold\_u16。
+  ②阈值化处理 `ss_mpi_ive_threshold_u16`。
 
   part canny边缘检测效果如[图2](#fig1566154516577)所示。
 
   **图 2**  part canny<a name="fig1566154516577"></a>  
   ![](figures/part-canny.png "part-canny")
 
+  执行命令：`./sample_ive_main 0 0`
+
+  执行结果验证： 执行无报错，执行结果输出在`samples/mpp/svp/ive/data/output/canny/cannyout_complete_0.yuv`。
+
+  
+
 - complete canny 严格遵循了Canny算法的所有步骤，包括高斯滤波、梯度计算、非极大值抑制、双阈值检测和边缘连接。特点是实现复杂，计算量较大，边缘检测效果较好，能够提取出连续、清晰的边缘。
 
   核心步骤：
 
-  ① ss\_mpi\_ive\_canny\_hys\_edge 灰度图的Canny边缘提取的前半部：求梯度、计算梯度幅值幅角、磁滞阈值化及非极大抑制。
+  ① `ss_mpi_ive_canny_hys_edge` 灰度图的Canny边缘提取的前半部：求梯度、计算梯度幅值幅角、磁滞阈值化及非极大抑制。
 
-  ② ss\_mpi\_ive\_canny\_edge 灰度图的Canny边缘提取的后半部：连接边缘点，形成Canny边缘图。
+  ② `ss_mpi_ive_canny_edge` 灰度图的Canny边缘提取的后半部：连接边缘点，形成Canny边缘图。
 
   complete canny边缘检测效果如[图3](#fig14934831175910)所示。
 
   **图 3**  complete canny<a name="fig14934831175910"></a>  
   ![](figures/complete-canny.png "complete-canny")
-
-
+  
+  执行命令：`./sample_ive_main 0 1`
+  
+  执行结果验证: 执行无报错，执行结果输出在`samples/mpp/svp/ive/data/output/canny/cannyout_complete_1.yuv`。
 
 ### A.3.2 case 1 - Gmm2
 
 Gmm2背景建模示例。主要演示了如何利用Gmm2实现建模，提取前景。Gmm2建模提取前景流程如[图4](#fig773824413816)所示。
 
 **图 4**  Gmm2建模提取前景流程<a name="fig773824413816"></a>  
-![](figures/Gmm2建模提取前景流程.png "Gmm2建模提取前景流程")
+<img src="figures/Gmm2建模提取前景流程.png" title="Gmm2建模提取前景流程&quot; style=&quot;max-width: 100%; height: auto;" style="zoom:20%;" />
 
 Gmm2效果如[图5](#fig10612153665612)和[图6](#fig1929845805619)所示。
 
@@ -173,7 +204,9 @@ Gmm2效果如[图5](#fig10612153665612)和[图6](#fig1929845805619)所示。
 **图 6**  识别到的背景和前景<a name="fig1929845805619"></a>  
 ![](figures/识别到的背景和前景.png "识别到的背景和前景")
 
+执行命令：`./sample_ive_main 1`
 
+执行结果验证: 执行无报错，执行结果输出在`samples/mpp/svp/ive/data/output/gmm2/`下，`bg_352x288_sp400.yuv`（背景识别）和`fg_352x288_sp400.yuv`(前景提取)。
 
 ### A.3.3 case 2 - Memory test
 
@@ -182,16 +215,20 @@ DMA操作示例。主要演示了如何创建直接内存访问任务。sample�
 **图 7**  MemoryTest流程<a name="fig1424454192014"></a>  
 ![](figures/MemoryTest流程.png "MemoryTest流程")
 
+执行命令：`./sample_ive_main 2`
 
+执行结果验证: 执行无报错，执行结果输出在`samples/mpp/svp/ive/data/output/testmem/test_mem_out.yuv`。
 
 ### A.3.4 case 3 - Sobel
 
-Sobel示例，主要演示了Sobel的用法，同时演示了mmz\_alloc\_cache、flush\_cache的正确用法。主要流程如[图8](#fig1677182372815)所示。
+Sobel示例，主要演示了Sobel的用法，同时演示了`mmz_alloc_cache`、`flush_cache`的正确用法。主要流程如[图8](#fig1677182372815)所示。
 
 **图 8**  Sobel流程<a name="fig1677182372815"></a>  
 ![](figures/Sobel流程.png "Sobel流程")
 
+执行命令：`./sample_ive_main 3`
 
+执行结果验证: 执行无报错，执行结果输出在`samples/mpp/svp/ive/data/output/sobel/`下。
 
 ### A.3.5 case 4 - St&LK
 
@@ -200,76 +237,61 @@ ShiTomasi + LK 示例。主要演示了如何利用角点提取及LK跟踪，具
 **图 9**  ShiTomasi + LK 流程<a name="fig129705500430"></a>  
 ![](figures/ShiTomasi-+-LK-流程.png "ShiTomasi-+-LK-流程")
 
+执行命令：`./sample_ive_main 4`
 
+执行结果验证: 执行无报错，执行结果输出在`samples/mpp/svp/ive/data/output/stlk/`下。
 
 ### A.3.6 case 5 - PerspTrans
 
 透视变换示例。主要演示了如何根据输入源图的区域位置和点对信息做相应的透视变换，透视变换流程如下[图10](#fig157141320183016)所示。
 
-核心API：ss\_mpi\_ive\_persp\_trans，详细API接口描述及配置参数可参考《IVE API 参考》。
-
 **图 10**  透视变换流程<a name="fig157141320183016"></a>  
-![](figures/透视变换流程.png "透视变换流程")
+<img src="figures/透视变换流程.png" style="zoom:20%;" />
 
+执行命令：`./sample_ive_main 5`
 
+执行结果验证: 执行无报错，执行结果输出在`samples/mpp/svp/ive/data/output/psp/`下。
 
 ### A.3.7 case 6 - OD
 
 检测摄像头是否被遮挡的示例实现，通过检测VI传入的视频帧，识别摄像头是否有遮挡，当检测到遮挡时在控制台打印告警信息，检测流程如[图11](#fig193781186114)所示。
 
-核心代码：sample\_ive\_od\_proc，演示了实现遮挡检测的接口调用。
+核心代码：`sample_ive_od_proc`，演示了实现遮挡检测的接口调用。
 
 **图 11**  遮挡检测流程<a name="fig193781186114"></a>  
-![](figures/遮挡检测流程.png "遮挡检测流程")
+<img src="figures/遮挡检测流程.png" title="遮挡检测流程" style="zoom:20%;" />
 
+执行命令：`./sample_ive_main 6`
 
+执行结果验证: 执行无报错，摄像头采集画面会保存在`samples/mpp/svp/ive/stream_chn0.h264`, 当镜头出现遮挡时，控制台打印 “Occlusion detected!”。
 
 ### A.3.8 case 7 - MD
 
 移动侦测示例，移动侦测是通过分析图像或视频序列来检测场景中的运动目标。sample演示了如何利用md实现移动侦测，通过检测VI传入的视频帧，对运动物体进行画框，并编码保存成文件。移动侦测流程如下[图12](#fig192801216269)所示。
 
 **图 12**  移动侦测流程<a name="fig192801216269"></a>  
-![](figures/移动侦测流程.png "移动侦测流程")
+<img src="figures/移动侦测流程.png" title="移动侦测流程" style="zoom:20%;" />
 
+执行命令：`./sample_ive_main 7`
 
+执行结果验证：执行无报错， 摄像头采集画面会保存在`samples/mpp/svp/ive/stream_chn0.h264`，会对移动物体进行画框。
 
 ### A.3.9 case 8 - Resize
 
 图像大小缩放示例，示例演示了对YUV420SP格式的图像大小镜像缩小并保存输出图像。
 
-核心API：ss\_mpi\_ive\_resize，详细API接口描述及配置参数可参考《IVE API 参考》。
+核心API：`ss_mpi_ive_resize`，详细API接口描述及配置参数可参考[《IVE API 参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/04API%E5%8F%82%E8%80%83/SVP/IVE%20API%20%E5%8F%82%E8%80%83/IVE%20API%20%E5%8F%82%E8%80%83.md)。
 
 Sample Resize效果如[图13](#fig14822205175012)所示。
 
 **图 13**  Resize效果<a name="fig14822205175012"></a>  
 ![](figures/Resize效果.png "Resize效果")
 
+执行命令：`./sample_ive_main 8`
 
+执行结果验证：执行无报错， 执行结果输出在`samples/mpp/svp/ive/data/output/resize/resize_out_360x288_420sp.yuv`。
 
-如需根据业务调整以上Sample对应配置的接口参数，请参考《IVE API 参考》进行配置。
-
-
-
-## A.4 执行结果验证
-
-### A.4.1 输出文件
-
-- case 0–5/8 结果写入 `data/output/<case>/` 下 YUV 文件（如 `output/canny/`、`output/gmm2/` 等），文件名与 case 名对应。
-- case 6/7 在 VENC 侧输出 `<cwd>/stream_chn<N>.<ext>`（VENC 通用机制，实现位于 `common/sample_comm_venc.c:2497-2509`）。
-
-
-
-### A.4.2 控制台日志
-
-每个 case 打印 `Func:%s, Line:%d` 风格进度，IVE query 完成后打印耗时。成功后绿色 `program exit normally!`，失败红色 `program exit abnormally!`。
-
-
-
-### A.4.3 正确性判断
-
-1. `data/output/<case>/` 下生成了对应大小的 YUV 结果文件，文件大小与输入分辨率匹配。
-2. case 6/7：`<cwd>/stream_chnN.<ext>` 可被 H.264/H.265 播放器打开，case 6 当检测到遮挡时，控制台打印红色 `Occlusion detected!`；case 7 VGS region 画了MD 检测框。
-3. 控制台无 `ss_mpi_ive_*` 报错，退出为绿色 `program exit normally!`。
+如需根据业务调整以上Sample对应配置的接口参数，请参考[《IVE API 参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/04API%E5%8F%82%E8%80%83/SVP/IVE%20API%20%E5%8F%82%E8%80%83/IVE%20API%20%E5%8F%82%E8%80%83.md)进行配置。
 
 
 
@@ -308,17 +330,17 @@ cd samples/mpp/svp/svp_npu && make
 
 
 
-### B.2.2 加载 KO 
+### B.2.2 加载 KO
 
 ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_20s`和`load3516cv610_20s_debug`。区别为`load3516cv610_20s_debug`脚本会打开 `logmpp_show=1`（日志记录）、`proc_show=1`（proc信息打印），并将 `mem_process_isolation` 置为 0（不启用进程间mmz隔离）。
 
-由于当前版本不支持进程间mmz隔离，因此需要在`load3516cv610_20s`脚本中将 `mem_process_isolation` 置为 0或者使用`load3516cv610_20s_debug`脚本，此处以`load3516cv610_20s_debug`脚本为例，20s内存大小为128M，默认分配为 32M os、96M mmz，加载命令为：
+由于当前版本不支持进程间mmz隔离，因此需要在`load3516cv610_20s`脚本中将 `mem_process_isolation` 置为 0或者使用`load3516cv610_20s_debug`脚本，此处以`load3516cv610_20s_debug`脚本为例，20s内存大小为128MB，默认分配为 32MB OS、96MB MMZ，加载命令为：
 
 ```
 ./load3516cv610_20s_debug -i
 ```
 
-如果需要调整os和mmz的大小，需要参考`docs/04参考案例/调试调优/BSP/内存布局调整指南`对内存大小进行调整。
+如果需要调整os和mmz的大小，需要参考[《内存布局调整指南》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/03%E5%8F%82%E8%80%83%E6%A1%88%E4%BE%8B/%E8%B0%83%E8%AF%95%E8%B0%83%E4%BC%98/BSP/%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80%E8%B0%83%E6%95%B4%E6%8C%87%E5%8D%97/%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80%E8%B0%83%E6%95%B4%E6%8C%87%E5%8D%97.md)对内存大小进行调整。
 
 > 如果是使用社区默认提供的[镜像](https://gitcode.com/HiSpark/Hi3516CV610/releases/tag_V1.0.1)，这些ko已经打包到文件系统中，烧录到单板上后位于`/ko`目录下，在系统启动后会自动加载这些ko。
 
@@ -391,21 +413,25 @@ resnet50模型示例代码，主要演示了NPU加载resnet50模型，并推理�
 
 应用场景：NPU 分类网模型的加载推理，以及如何处理分类网模型的推理结果。
 
-核心代码：sample\_common\_svp\_npu\_output\_classification\_result，通过获取分类网输出结果，对每种类的分值进行排序，并输出分值最高的前五个分类。
+核心代码：`sample_common_svp_npu_output_classification_result`，通过获取分类网输出结果，对每种类的分值进行排序，并输出分值最高的前五个分类。
 
+执行命令：`./sample_svp_npu_main 0`
 
+执行结果验证：控制台输出ResNet50 top-5 类别及置信度。
 
 ### B.3.2 case 1 - svp_acl_resnet50_multi_thread
 
-NPU推理多线程示例代码，在svp\_acl\_resnet50的基础上，加入了多线程的实现。
+NPU推理多线程示例代码，在`svp_acl_resnet50`的基础上，加入了多线程的实现。
 
-核心代码：sample\_svp\_npu\_acl\_model\_execute\_multithread，通过创建多个NPU task, 将任务分发给不同线程，从而达到多线程调用NPU任务的效果。
+核心代码：`sample_svp_npu_acl_model_execute_multithread`，通过创建多个NPU task, 将任务分发给不同线程，从而达到多线程调用NPU任务的效果。
 
+执行命令：`./sample_svp_npu_main 1`
 
+执行结果：控制台输出ResNet50 top-5 类别及置信度。
 
 ### B.3.3 case 2 - svp_acl_resnet50_dynamic_batch_with_mem_cached
 
-动态batch示例代码，主要演示了如何调用接口动态配置batch，并完成多batch推理。svp\_acl\_resnet50输入数据为一张单batch图片，该用例在svp\_acl\_resnet50基础上，通过配置模型batch\_size，使模型每次处理图片的数量达到8张。同时，该sample演示了如何配置NPU task是否带cache调用。
+动态batch示例代码，主要演示了如何调用接口动态配置batch，并完成多batch推理。`svp_acl_resnet50`输入数据为一张单batch图片，该用例在`svp_acl_resnet50`基础上，通过配置模型`batch_size`，使模型每次处理图片的数量达到8张。同时，该sample演示了如何配置NPU task是否带cache调用。
 
 核心参数配置：
 
@@ -414,13 +440,15 @@ g_svp_npu_task[0].cfg.max_batch_num = 8;
 g_svp_npu_task[0].cfg.is_cached = TD_TRUE;
 ```
 
-核心代码：sample\_common\_svp\_npu\_set\_dynamic\_batch， 通过调用svp\_acl\_mdl\_set\_dynamic\_batch\_size接口，配置模型batch\_num。batch\_num值约束请查看《ATC工具使用指南》中batch\_num参数说明。
+核心代码：`sample_common_svp_npu_set_dynamic_batch`， 通过调用`svp_acl_mdl_set_dynamic_batch_size`接口，配置模型`batch_num`。`batch_num`值约束请查看[《ATC工具使用指南》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/06%E5%B7%A5%E5%85%B7%E4%B8%AD%E5%BF%83/SVP_NPU/ATC%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/ATC%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.md)中`batch_num`参数说明。
 
+执行命令：`./sample_svp_npu_main 2`
 
+执行结果验证：控制台输出ResNet50 top-5 类别及置信度。
 
 ### B.3.4 case 3 - svp_acl_lstm
 
-lstm模型实例代码，主要演示了如何配置lstm模型推理所需的参数。lstm具有两路输入，且lstm模型推理需要额外配置total\_t参数\(Recurrent网络包含LSTM/RNN/GRU层每一句话的最大帧数\)，该sample演示了lstm模型推理的参数配置。
+lstm模型实例代码，主要演示了如何配置lstm模型推理所需的参数。lstm具有两路输入，且lstm模型推理需要额外配置`total_t`参数\(Recurrent网络包含LSTM/RNN/GRU层每一句话的最大帧数\)，该sample演示了lstm模型推理的参数配置。
 
 特殊参数配置：
 
@@ -428,15 +456,17 @@ lstm模型实例代码，主要演示了如何配置lstm模型推理所需的参
 g_svp_npu_task[0].cfg.total_t = 3;
 ```
 
-核心代码：svp\_acl\_mdl\_set\_total\_t，调用ACL接口配置模型所需的total\_t参数。
+核心代码：`svp_acl_mdl_set_total_t`，调用ACL接口配置模型所需的`total_t`参数。
 
+执行命令：`./sample_svp_npu_main 3`
 
+执行结果验证：执行无报错。
 
 ### B.3.5 case 4 - svp_acl_preemption
 
-模型抢占示例代码，主要演示了当开启模型抢占时，高优先级的模型推理任务可以打断低优先级的推理任务，从而抢占NPU资源优先执行。该sample中加载的模型为可抢占模型（模型是否可被抢占参考《ATC工具使用指南》“--hwts\_preemption\_enable”章节）, NPU通过两次加载该模型，并配置其中一个模型的抢占级别更高，进而使高优先级的模型可以抢占低优先级的模型，获取对应NPU资源优先执行。
+模型抢占示例代码，主要演示了当开启模型抢占时，高优先级的模型推理任务可以打断低优先级的推理任务，从而抢占NPU资源优先执行。该sample中加载的模型为可抢占模型（模型是否可被抢占参考[《ATC工具使用指南》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/06%E5%B7%A5%E5%85%B7%E4%B8%AD%E5%BF%83/SVP_NPU/ATC%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/ATC%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.md)“--`hwts_preemption_enable`”章节）, NPU通过两次加载该模型，并配置其中一个模型的抢占级别更高，进而使高优先级的模型可以抢占低优先级的模型，获取对应NPU资源优先执行。
 
-核心代码：sample\_svp\_npu\_set\_model\_prior\_info，通过配置抢占参数，使分别加载进来的模型拥有不同的抢占优先级，进而在推理任务开始时，优先执行抢占优先级高的模型推理任务
+核心代码：`sample_svp_npu_set_model_prior_info`，通过配置抢占参数，使分别加载进来的模型拥有不同的抢占优先级，进而在推理任务开始时，优先执行抢占优先级高的模型推理任务
 
 核心参数示例：
 
@@ -446,7 +476,9 @@ g_svp_npu_model.prior_cfg.prior_preemp_en = 1; // 是否开启优先级抢占
 g_svp_npu_model.prior_cfg.prior_up_step_timeout = 1200; // 优先级提升超时值
 ```
 
+执行命令：`./sample_svp_npu_main 4`
 
+执行结果验证：执行无报错，打印线程调度推理时对应的model_index和完成推理的数量complete cnt。
 
 ### B.3.6 case a - 端到端 YOLO pipeline
 
@@ -464,35 +496,8 @@ yolov8模型示例代码，主要演示了如何全流程跑通VI、VPSS、NPU�
 -   VGS模块根据推理结果，在展示帧上进行画框。
 -   VENC模块将展示帧进行编码。
 
-核心代码：sample\_common\_svp\_npu\_start\_vi\_vpss\_venc，示例代码中描述了如何配置vi参数、创建vb、启动vi、绑定vpss、启动vpss、vpss连接vb、启动venc等。
+核心代码：`sample_common_svp_npu_start_vi_vpss_venc`，示例代码中描述了如何配置vi参数、创建vb、启动vi、绑定vpss、启动vpss、vpss连接vb、启动venc等。
 
+执行命令：`./sample_svp_npu_main a 8`
 
-
-## B.4 执行结果验证
-
-### B.4.1 输出文件
-
-- case 0–4 仅控制台输出（ResNet50 top-5 类别、LSTM 输出），无文件。
-- case `a 8` 输出 `<cwd>/stream_chnN.h265`（VENC 保存，含 VGS region 画的 YOLOv8 检测框）。
-
-
-
-### B.4.2 控制台日志
-
-正常序列：
-```
-svp acl init success!
-open device N success!
-get run mode success!
-end to reset device is N
-end to finalize acl
-```
-case `a` 额外打印检测框信息（类别、坐标、置信度）。成功返回 0；信号/错误时红色 `program termination abnormally!`。
-
-
-
-### B.4.3 正确性判断
-
-1. case 0–4：控制台出现 `svp acl init success!` 与 `end to finalize acl`，ResNet50 top-5 类别合理（如 case 0 单张图分类结果稳定）。
-2. case `a 8`：`<cwd>/stream_chnN.h265` 可被 H.265 播放器打开，画面含 YOLOv8 检测框；控制台打印检测框信息。
-3. 退出码为 0，无红色 `program termination abnormally!`。
+执行结果验证：执行无报错。输出结果文件在`samples/mpp/svp/svp_npu/stream_chn0.h264`，对摄像头采集画面的物体进行识别画框。
