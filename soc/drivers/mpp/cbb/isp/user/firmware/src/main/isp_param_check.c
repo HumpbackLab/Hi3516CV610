@@ -1018,7 +1018,7 @@ static td_s32 isp_rgbir_cfg_check(const char *src, const ot_isp_rgbir_attr *rgbi
 
     for (i = 0; i < OT_ISP_RGBIR_CVTMAT_NUM; i++) {
         if (rgbir_attr->cvt_matrix[i] < -16384 || rgbir_attr->cvt_matrix[i] > 16383) { /* [-16384, 16383] */
-            isp_err_trace("Err %s cvt_matrix[%u] %d, range: [%d, %d]!\n", src, i, gbir_attr->cvt_matrix[i],
+            isp_err_trace("Err %s cvt_matrix[%u] %d, range: [%d, %d]!\n", src, i, rgbir_attr->cvt_matrix[i],
                 -16384, 16383); /* [-16384, 16383] */
             return OT_ERR_ISP_ILLEGAL_PARAM;
         }
@@ -2284,6 +2284,16 @@ td_s32 isp_dcf_info_check(const char *src, const ot_isp_dcf_info *dcf_info)
     if (dcf_info->isp_dcf_const_info.saturation > OT_ISP_DCF_SATURATION_MAX) {
         isp_err_trace("Err %s saturation %u, range: [%u, %u]!\n", src, dcf_info->isp_dcf_const_info.saturation,
             0, OT_ISP_DCF_SATURATION_MAX);
+        return OT_ERR_ISP_ILLEGAL_PARAM;
+    }
+    return TD_SUCCESS;
+}
+
+td_s32 isp_isp_frame_info_check(const char *src, const ot_isp_frame_info *isp_frame)
+{
+    isp_check_pointer_return(isp_frame);
+    if (isp_frame->fs_wdr_mode >= OT_ISP_FSWDR_MODE_BUTT) {
+        isp_err_trace("Err %s fs_wdr_mode :%u >= %u!\n", src, isp_frame->fs_wdr_mode, OT_ISP_FSWDR_MODE_BUTT);
         return OT_ERR_ISP_ILLEGAL_PARAM;
     }
     return TD_SUCCESS;

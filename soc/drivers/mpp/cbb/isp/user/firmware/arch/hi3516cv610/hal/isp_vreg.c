@@ -785,7 +785,7 @@ td_s32 io_write32(td_u32 addr, td_u32 value)
 
     virt_addr = vreg_get_virt_addr(addr);
     if (virt_addr == TD_NULL) {
-        return 0;
+        return TD_FAILURE;
     }
 
     addr_tmp = (td_u32 *)(td_uintptr_t)((td_uintptr_t)virt_addr & IO_MASK_BITXX);

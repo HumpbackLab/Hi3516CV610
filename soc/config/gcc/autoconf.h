@@ -16,7 +16,7 @@
 #ifndef __AUTOCONF_H__
 #define __AUTOCONF_H__
 
-#define AUTOCONF_TIMESTAMP "2026-06-23 09:26:33 CST"
+#define AUTOCONF_TIMESTAMP "2026-08-18 18:46:30 CST"
 
 /*
  * General Setup
@@ -39,12 +39,12 @@
 #define CONFIG_GCC 1
 #define CONFIG_LINUX_5_10_y 1
 #define CONFIG_KERNEL_VERSION "linux-5.10.y"
-#define CONFIG_KERNEL_ARM_OPENEULER_LINUX_MUSLEABI 1
-#define CONFIG_OT_CROSS "arm-openeuler-linux-musleabi-"
+#define CONFIG_KERNEL_ARM_V01C02_LINUX_MUSLEABI 1
+#define CONFIG_OT_CROSS "arm-v01c02-linux-musleabi-"
 #define CONFIG_LIBC_TYPE "musl"
 #define CONFIG_KERNEL_BIT "KERNEL_BIT_32"
-#define CONFIG_USER_ARM_OPENEULER_LINUX_MUSLEABI 1
-#define CONFIG_OT_CROSS_LIB "arm-openeuler-linux-musleabi-"
+#define CONFIG_USER_ARM_V01C02_LINUX_MUSLEABI 1
+#define CONFIG_OT_CROSS_LIB "arm-v01c02-linux-musleabi-"
 #define CONFIG_USER_BIT "USER_BIT_32"
 #define CONFIG_RELEASE_TYPE_RELEASE 1
 #define CONFIG_OT_RLS_MODE "OT_RELEASE"

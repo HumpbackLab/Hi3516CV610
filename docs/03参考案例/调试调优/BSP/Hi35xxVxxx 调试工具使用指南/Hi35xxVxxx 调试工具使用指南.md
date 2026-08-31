@@ -189,7 +189,7 @@ binutils是一组用于创建、操作和转换二进制文件的工具集。它
     ├── elfutils-0.188/
     └── binutils-2.38/
     
-    perf_tool_openeuler/
+    perf_tool_open/
     ├── build_musl_perf.sh          # 编译脚本
     ├── FEATURE-DUMP                # feature 检测绕过文件
     └── output/                     # 编译输出目录
@@ -247,13 +247,13 @@ binutils是一组用于创建、操作和转换二进制文件的工具集。它
     feature-file-handle := 1
     ```
 
-4.  新建一个build\_musl\_perf.sh放到perf\_tool\_openeuler/build目录下，将下面的“脚本内容”拷贝到build\_musl\_perf.sh脚本中。
+4.  新建一个build\_musl\_perf.sh放到perf\_tool\_open/build目录下，将下面的“脚本内容”拷贝到build\_musl\_perf.sh脚本中。
 
     ```
     #!/bin/bash
     # user modify compile parameter
     # cross compiler
-    CROSS_PERF=arm-openeuler-linux-musleabi
+    CROSS_PERF=arm-v01c02-linux-musleabi
     # linux-5.10 kernel root directory
     KERNEL_DIR=xxx/open_source/linux/linux-5.10.y
     # pre-built dependency libraries directory
@@ -269,7 +269,7 @@ binutils是一组用于创建、操作和转换二进制文件的工具集。它
     BUILD_DIR=${CUR_DIR}
     OUPUT_DIR=${BUILD_DIR}/output
     PERF_DIR=${KERNEL_DIR}/tools/perf
-    FEATURES_DUMP=/tmp/perf_tool_openeuler_openeuler/FEATURE-DUMP
+    FEATURES_DUMP=/tmp/perf_tool_open/FEATURE-DUMP
     
     function build_perf(){
     cd ${PERF_DIR}
@@ -319,9 +319,9 @@ binutils是一组用于创建、操作和转换二进制文件的工具集。它
     fi
     ```
 
-5.  进入perf\_tool\_openeuler/build/的目录：修改脚本build\_musl\_perf.sh中四个参数为当前环境对应值
+5.  进入perf\_tool\_open/build/的目录：修改脚本build\_musl\_perf.sh中四个参数为当前环境对应值
 
-    **CROSS\_PERF=arm-openeuler-linux-musleabi**
+    **CROSS\_PERF=arm-v01c02-linux-musleabi**
 
     **KERNEL\_DIR=xxx/open\_source/linux/linux-5.10.y**
 
@@ -345,7 +345,7 @@ binutils是一组用于创建、操作和转换二进制文件的工具集。它
 
     ./build\_musl\_perf.sh all
 
-5.  执行整体编译后，会在perf\_tool\_openeuler/output/bin下生成perf工具
+5.  执行整体编译后，会在perf\_tool\_open/output/bin下生成perf工具
 
 ## 打开perf配置选项，重编linux内核<a name="ZH-CN_TOPIC_0000002663023919"></a>
 
@@ -353,7 +353,7 @@ binutils是一组用于创建、操作和转换二进制文件的工具集。它
 
 1.  进入linux-5.10内核源码目录后，执行：
 
-    make ARCH=arm CROSS\_COMPILE=arm-openeuler-linux-musleabi menuconfig
+    make ARCH=arm CROSS\_COMPILE=arm-v01c02-linux-musleabi menuconfig
 
     注：当使用gnu工具链时，需将musl替换成gnu。
 
@@ -378,8 +378,8 @@ binutils是一组用于创建、操作和转换二进制文件的工具集。它
 
     注：由于开了perf后，内核镜像会变大，uboot可能无法正常启动内核，因此，需要根据当前大小情况修改uboot的bootargs和bootcmd，以确保内核能正常起来。
 
-2.  重启单板，mount当前perf\_tool\_openeuler/output/bin文件夹所在服务器。
-3.  mount完成后，将perf\_tool\_openeuler/output/bin导出到单板的PATH，lib导出到单板的LD\_LIBRARY\_PATH环境变量中，即可执行perf命令，参考[perf使用方式](#ZH-CN_TOPIC_0000002632704724)章节。
+2.  重启单板，mount当前perf\_tool\_open/output/bin文件夹所在服务器。
+3.  mount完成后，将perf\_tool\_open/output/bin导出到单板的PATH，lib导出到单板的LD\_LIBRARY\_PATH环境变量中，即可执行perf命令，参考[perf使用方式](#ZH-CN_TOPIC_0000002632704724)章节。
 
     **export PATH="xxx/bin:$PATH"**
 
@@ -466,7 +466,7 @@ binutils是一组用于创建、操作和转换二进制文件的工具集。它
         1.  编译选项加-g
         2.  使用相应工具链的objdump，查看相应.o文件的函数汇编对应关系，如：
 
-            arm-openeuler-linux-musleabi-objdump -d -l xxx/xxx.o \> test1
+            arm-v01c02-linux-musleabi-objdump -d -l xxx/xxx.o \> test1
 
         注：当使用musl工具链时，需将gnu替换成musl。
 

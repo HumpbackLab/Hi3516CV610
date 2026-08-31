@@ -18,7 +18,7 @@ TARGET_PATH := $(PWD)
 
 ifeq ($(CONFIG_OT_AIISP_SUPPORT), y)
 ifeq ($(CONFIG_OT_AIBNR_SUPPORT), y)
-MPI_LIBS += -lss_mpi_aibnr
+MPI_LIBS += $(REL_LIB)/libss_mpi_aibnr.a
 CFLAGS += -DCONFIG_SCENEAUTO_AIBNR_SUPPORT
 endif
 endif

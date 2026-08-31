@@ -135,7 +135,7 @@ static td_irq_list *add_list(td_irq_attr *irqattr)
     int i;
     int max_node_num;
 
-    tmp = (td_irq_list *)osal_kmalloc(sizeof(td_irq_list), OSAL_GFP_KERNEL);
+    tmp = (td_irq_list *)osal_vmalloc(sizeof(td_irq_list));
     if (tmp == NULL) {
         return NULL;
     }
@@ -150,8 +150,7 @@ static td_irq_list *add_list(td_irq_attr *irqattr)
     tmp->int_info_array_dyn = &(tmp->int_info_array[0]);
     if (irqattr->dev->int_info.type == OT_INT_SVP) {
         max_node_num = irqattr->dev->int_info.svp.max_node_num;
-        tmp->int_info_array_dyn = (td_int_info_node *)osal_kmalloc(sizeof(td_int_info_node) * max_node_num,
-            OSAL_GFP_KERNEL);
+        tmp->int_info_array_dyn = (td_int_info_node *)osal_vmalloc(sizeof(td_int_info_node) * max_node_num);
         if (tmp->int_info_array_dyn) {
             tmp->array_size = max_node_num;
             (void)memset_s(tmp->int_info_array_dyn, sizeof(td_int_info_node) * max_node_num, 0,
@@ -446,7 +445,7 @@ static void free_list(void)
         head->ring_read_idx = 0;
         head->ring_count = 0;
 
-        osal_kfree(head);
+        osal_vfree(head);
         head = tmp;
     }
 }
@@ -460,7 +459,7 @@ static void del_list(void)
         tmp2 = tmp->next;
         osal_wait_destroy(&(tmp->irq_wait));
         unmap_int_reg(&(tmp->map_info));
-        osal_kfree(tmp);
+        osal_vfree(tmp);
         tmp = tmp2;
     }
     head = NULL;
@@ -685,7 +684,7 @@ static void clear_int_for_normal(td_irq_normal_reg_map *map, td_normal_int_state
 
 static void clear_int_for_svp(td_svp_int_reg_map *map, td_svp_int_state *state)
 {
-    int i;
+    int i, j;
     int sq_status = 0;
     int aicpu_status = 0;
     for (i = 0; i < map->reg_num; i++) {
@@ -697,10 +696,10 @@ static void clear_int_for_svp(td_svp_int_reg_map *map, td_svp_int_state *state)
             *map->aicpu_clr[i] = aicpu_status;
         }
         *map->aic_int0_clr[i] = 0xFFFFFF;
-    }
-    for (i = 0; i < SVP_STREAM_NUM; i++) {
-        if ((sq_status & (0x1 << i)) != 0x0) {
-            *map->stream_clr[i] = 0x1F;
+        for (j = 0; j < SVP_STREAM_NUM; j++) {
+            if ((sq_status & (0x1 << j)) != 0x0) {
+                *map->stream_clr[j] = 0x1F;
+            }
         }
     }
     return;
@@ -897,8 +896,8 @@ static int irq_interrupt(int irq, void *dev_id)
             irq_node->ring_count--;
             if (!irq_node->drop_warned) {
                 irq_node->drop_warned = 1;
-                osal_printk("[%s,line:%d] irq(%d) %s dropping old int!\n", OT_IRQ_PFX, __LINE__,
-                    irq, irq_node->irq_attr.irq_name);
+                osal_printk("[%s,line:%d] irq(%d) %s dropping old int!\n",
+                    OT_IRQ_PFX, __LINE__, irq, irq_node->irq_attr.irq_name);
             }
         }
         info_node = &irq_node->int_info_array_dyn[irq_node->ring_write_idx];
@@ -1208,6 +1207,7 @@ static int irq_map_irq_reg_for_normal(td_irq_normal_reg_map *map, td_normal_int_
         return -1;
     }
 
+    map->reg_num = reg->reg_num;
     for (i = 0; i < reg->reg_num; i++) {
         map->raw_int_reg[i] = osal_ioremap(reg->raw_int_reg[i], SINGLE_REG_SIZE);
         if (map->raw_int_reg[i] == NULL) {
@@ -1228,7 +1228,6 @@ static int irq_map_irq_reg_for_normal(td_irq_normal_reg_map *map, td_normal_int_
         }
     }
 
-    map->reg_num = reg->reg_num;
     return OSAL_SUCCESS;
 
 fail:
@@ -1333,6 +1332,7 @@ static int irq_map_irq_reg_for_viproc(td_irq_viproc_reg_map *map, td_viproc_int_
         return -1;
     }
 
+    map->reg_num = reg->reg_num;
     for (i = 0; i < reg->reg_num; i++) {
         map->int_reg[i] = osal_ioremap(reg->int_reg[i], SINGLE_REG_SIZE);
         if (map->int_reg[i] == NULL) {
@@ -1359,7 +1359,6 @@ static int irq_map_irq_reg_for_viproc(td_irq_viproc_reg_map *map, td_viproc_int_
         }
     }
 
-    map->reg_num = reg->reg_num;
     return OSAL_SUCCESS;
 
 fail:
@@ -1486,6 +1485,7 @@ int ot_irq_init(struct platform_device *pdev)
     g_irq_dev = osal_dev_create(OT_IRQ_DEVICE_NAME);
     if (g_irq_dev == NULL) {
         osal_printk("[%s,line:%d]Error: can't create dev\n", OT_IRQ_PFX, __LINE__);
+        osal_spin_lock_destroy(&g_irq_spin_lock);
         return -1;
     }
 
@@ -1494,6 +1494,7 @@ int ot_irq_init(struct platform_device *pdev)
     if (osal_dev_register(g_irq_dev) != 0) {
         osal_printk("[%s,line:%d]Error: can't register\n", OT_IRQ_PFX, __LINE__);
         osal_dev_destroy(g_irq_dev);
+        osal_spin_lock_destroy(&g_irq_spin_lock);
         return -1;
     }
     g_irq_pdev = pdev;

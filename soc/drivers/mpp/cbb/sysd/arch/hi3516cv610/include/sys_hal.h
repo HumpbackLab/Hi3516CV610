@@ -137,7 +137,8 @@ td_u64 sys_hal_get_local_sys_cnt(td_void);
 td_s32 sys_hal_init(td_void);
 td_void sys_hal_exit(td_void);
 
-td_s32 sys_hal_aio_clk_sel(td_u32 clk_sel);
+td_s32 sys_hal_set_aio_clk_sel(td_u32 clk_sel);
+td_s32 sys_hal_get_aio_clk_sel(td_u32 *clk_sel);
 td_s32 sys_hal_aio_reset_sel(td_bool reset);
 td_s32 sys_hal_aio_clk_en(td_bool clk_en);
 td_s32 sys_hal_acodec_apb_clk_en(td_bool clk_en);

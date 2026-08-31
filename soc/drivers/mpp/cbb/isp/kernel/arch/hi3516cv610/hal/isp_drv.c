@@ -97,7 +97,8 @@ td_u32 isp_drv_get_pre_proc_fstart_status(td_void)
 #ifdef CONFIG_USER_SPACE
     td_irq_arg *vi_proc_irq_arg = TD_NULL;
     if (ckfn_vi_proc_get_irq_arg()) {
-        vi_proc_irq_arg = call_vi_proc_get_irq_arg(proc_id);
+        td_u32 proc_id = 0;
+        vi_proc_irq_arg = call_vi_proc_get_irq_arg(proc_id, 0);
         int_status = vi_proc_irq_arg->int_info.normal.raw_state[0];
     }
 #else

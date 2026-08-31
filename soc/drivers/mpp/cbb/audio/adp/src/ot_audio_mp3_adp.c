@@ -62,6 +62,7 @@ typedef td_s32 (*mp3dec_find_sync_header_callback)(ot_mp3dec_handle mp3_decoder,
 typedef td_void (*mp3dec_free_decoder_callback)(ot_mp3dec_handle mp3_decoder);
 
 typedef struct {
+    td_s32 open_cnt;
     td_void *lib_handle;
 
     mp3enc_create_callback mp3enc_create_call;
@@ -70,6 +71,7 @@ typedef struct {
 } mp3enc_fun;
 
 typedef struct {
+    td_s32 open_cnt;
     td_void *lib_handle;
 
     mp3dec_init_decoder_callback mp3dec_init_decoder_call;
@@ -526,24 +528,27 @@ static td_s32 mp3_enc_lib_dlsym(mp3enc_fun *mp3_enc_fun)
 
 static td_s32 mp3_aenc_init_lib(void)
 {
-    td_s32 ret;
-    mp3enc_fun mp3_enc_fun;
+    if (g_mp3enc_func.open_cnt == 0) {
+        td_s32 ret;
+        mp3enc_fun mp3_enc_fun = {0};
 
-    ret = ot_audio_dlopen(&(mp3_enc_fun.lib_handle), MP3_ENC_LIB_NAME);
-    if (ret != TD_SUCCESS) {
-        printf("[func]:%s [line]:%d [info]:%s\n", __FUNCTION__, __LINE__, "load aenc lib fail!\n");
-        return OT_ERR_AENC_NOT_SUPPORT;
+        ret = ot_audio_dlopen(&(mp3_enc_fun.lib_handle), MP3_ENC_LIB_NAME);
+        if (ret != TD_SUCCESS) {
+            printf("[func]:%s [line]:%d [info]:%s\n", __FUNCTION__, __LINE__, "load aenc lib fail!\n");
+            return OT_ERR_AENC_NOT_SUPPORT;
+        }
+
+        ret = mp3_enc_lib_dlsym(&mp3_enc_fun);
+        if (ret != TD_SUCCESS) {
+            printf("[func]:%s [line]:%d [info]:%s\n", __FUNCTION__, __LINE__, "find symbol error!\n");
+            ot_audio_dlclose(mp3_enc_fun.lib_handle);
+            mp3_enc_fun.lib_handle = TD_NULL;
+            return ret;
+        }
+
+        (td_void)memcpy_s(&g_mp3enc_func, sizeof(g_mp3enc_func), &mp3_enc_fun, sizeof(mp3_enc_fun));
     }
-
-    ret = mp3_enc_lib_dlsym(&mp3_enc_fun);
-    if (ret != TD_SUCCESS) {
-        printf("[func]:%s [line]:%d [info]:%s\n", __FUNCTION__, __LINE__, "find symbol error!\n");
-        ot_audio_dlclose(mp3_enc_fun.lib_handle);
-        mp3_enc_fun.lib_handle = TD_NULL;
-        return ret;
-    }
-
-    (td_void)memcpy_s(&g_mp3enc_func, sizeof(g_mp3enc_func), &mp3_enc_fun, sizeof(mp3_enc_fun));
+    g_mp3enc_func.open_cnt++;
 
     return TD_SUCCESS;
 }
@@ -556,6 +561,29 @@ td_s32 mp3_aenc_init_lib(void)
     return TD_SUCCESS;
 }
 #endif
+
+td_void mp3_aenc_deinit_lib(td_void)
+{
+    td_s32 ret;
+    if (g_mp3enc_func.open_cnt != 0) {
+        g_mp3enc_func.open_cnt--;
+    }
+
+    if (g_mp3enc_func.open_cnt == 0) {
+#ifdef OT_MP3_USE_DYNAMIC_LOAD
+        if (g_mp3enc_func.lib_handle != TD_NULL) {
+            ot_audio_dlclose(g_mp3enc_func.lib_handle);
+        }
+#endif
+        ret = memset_s(&g_mp3enc_func, sizeof(mp3enc_fun), 0, sizeof(mp3enc_fun));
+        if (ret != EOK) {
+            printf("[func]:%s [line]:%d [info]:%s\n", __FUNCTION__, __LINE__, "memset_s aenc fun fail!\n");
+            return;
+        }
+    }
+
+    return;
+}
 
 #ifdef OT_MP3_USE_DYNAMIC_LOAD
 static td_s32 mp3_dec_lib_dlsym(mp3dec_fun *mp3_dec_fun)
@@ -597,24 +625,27 @@ static td_s32 mp3_dec_lib_dlsym(mp3dec_fun *mp3_dec_fun)
 
 static td_s32 mp3_adec_init_lib(void)
 {
-    td_s32 ret;
-    mp3dec_fun mp3_dec_fun;
+    if (g_mp3dec_func.open_cnt == 0) {
+        td_s32 ret;
+        mp3dec_fun mp3_dec_fun = {0};
 
-    ret = ot_audio_dlopen(&(mp3_dec_fun.lib_handle), MP3_DEC_LIB_NAME);
-    if (ret != TD_SUCCESS) {
-        printf("[func]:%s [line]:%d [info]:%s\n", __FUNCTION__, __LINE__, "load adec lib fail!\n");
-        return OT_ERR_ADEC_NOT_SUPPORT;
+        ret = ot_audio_dlopen(&(mp3_dec_fun.lib_handle), MP3_DEC_LIB_NAME);
+        if (ret != TD_SUCCESS) {
+            printf("[func]:%s [line]:%d [info]:%s\n", __FUNCTION__, __LINE__, "load adec lib fail!\n");
+            return OT_ERR_ADEC_NOT_SUPPORT;
+        }
+
+        ret = mp3_dec_lib_dlsym(&mp3_dec_fun);
+        if (ret != TD_SUCCESS) {
+            printf("[func]:%s [line]:%d [info]:%s\n", __FUNCTION__, __LINE__, "find symbol error!\n");
+            ot_audio_dlclose(mp3_dec_fun.lib_handle);
+            mp3_dec_fun.lib_handle = TD_NULL;
+            return ret;
+        }
+
+        (td_void)memcpy_s(&g_mp3dec_func, sizeof(g_mp3dec_func), &mp3_dec_fun, sizeof(mp3_dec_fun));
     }
-
-    ret = mp3_dec_lib_dlsym(&mp3_dec_fun);
-    if (ret != TD_SUCCESS) {
-        printf("[func]:%s [line]:%d [info]:%s\n", __FUNCTION__, __LINE__, "find symbol error!\n");
-        ot_audio_dlclose(mp3_dec_fun.lib_handle);
-        mp3_dec_fun.lib_handle = TD_NULL;
-        return ret;
-    }
-
-    (td_void)memcpy_s(&g_mp3dec_func, sizeof(g_mp3dec_func), &mp3_dec_fun, sizeof(mp3_dec_fun));
+    g_mp3dec_func.open_cnt++;
 
     return TD_SUCCESS;
 }
@@ -629,6 +660,29 @@ static td_s32 mp3_adec_init_lib(void)
     return TD_SUCCESS;
 }
 #endif
+
+td_void mp3_adec_deinit_lib(td_void)
+{
+    td_s32 ret;
+    if (g_mp3dec_func.open_cnt != 0) {
+        g_mp3dec_func.open_cnt--;
+    }
+
+    if (g_mp3dec_func.open_cnt == 0) {
+#ifdef OT_MP3_USE_DYNAMIC_LOAD
+        if (g_mp3dec_func.lib_handle != TD_NULL) {
+            ot_audio_dlclose(g_mp3dec_func.lib_handle);
+        }
+#endif
+        ret = memset_s(&g_mp3dec_func, sizeof(mp3dec_fun), 0, sizeof(mp3dec_fun));
+        if (ret != EOK) {
+            printf("[func]:%s [line]:%d [info]:%s\n", __FUNCTION__, __LINE__, "memset_s adec fun fail!\n");
+            return;
+        }
+    }
+
+    return;
+}
 
 td_s32 ss_mpi_aenc_mp3_init(td_void)
 {
@@ -652,6 +706,19 @@ td_s32 ss_mpi_aenc_mp3_init(td_void)
     mp3_encoder.func_close_encoder = close_mp3_encoder;
 
     return ss_mpi_aenc_register_encoder(&g_mp3_encoder_handle, &mp3_encoder);
+}
+
+td_s32 ss_mpi_aenc_mp3_deinit(td_void)
+{
+    td_s32 ret;
+    ret = ss_mpi_aenc_unregister_encoder(g_mp3_encoder_handle);
+    if (ret != TD_SUCCESS) {
+        return ret;
+    }
+
+    mp3_aenc_deinit_lib();
+
+    return TD_SUCCESS;
 }
 
 td_s32 ss_mpi_adec_mp3_init(td_void)
@@ -678,12 +745,15 @@ td_s32 ss_mpi_adec_mp3_init(td_void)
     return ss_mpi_adec_register_decoder(&g_mp3_decoder_handle, (const ot_adec_decoder *)&mp3_decoder);
 }
 
-td_s32 ss_mpi_aenc_mp3_deinit(td_void)
-{
-    return ss_mpi_aenc_unregister_encoder(g_mp3_encoder_handle);
-}
-
 td_s32 ss_mpi_adec_mp3_deinit(td_void)
 {
-    return ss_mpi_adec_unregister_decoder(g_mp3_decoder_handle);
+    td_s32 ret;
+    ret = ss_mpi_adec_unregister_decoder(g_mp3_decoder_handle);
+    if (ret != TD_SUCCESS) {
+        return ret;
+    }
+
+    mp3_adec_deinit_lib();
+
+    return TD_SUCCESS;
 }

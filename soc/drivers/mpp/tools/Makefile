@@ -3,10 +3,8 @@ ifeq ($(PARAM_FILE), )
      include $(PARAM_FILE)
 endif
 
-LIBS += -L$(REL_LIB)
-
 ifeq ($(CONFIG_OT_GDC_FISHEYE_SUPPORT), y)
-     LIBS += -lss_mpi_fisheye_calibrate
+     LIBS += $(REL_LIB)/libss_mpi_fisheye_calibrate.a
      SRC += fisheye_calibration.c
 endif
 
@@ -22,15 +20,15 @@ endif
 
 ifeq ($(CONFIG_OT_AUDIO_SUPPORT), y)
     SRC += ai_dump.c ao_dump.c
-	LIBS += -lss_mpi_audio
-	LIBS += -lvoice_engine
-	LIBS += -lupvqe
-	LIBS += -ldnvqe
+	LIBS += $(REL_LIB)/libss_mpi_audio.a
+	LIBS += $(REL_LIB)/libvoice_engine.a
+	LIBS += $(REL_LIB)/libupvqe.a
+	LIBS += $(REL_LIB)/libdnvqe.a
 endif
 
 ifeq ($(CONFIG_OT_MCF_SUPPORT), y)
 	SRC += mcf_chn_dump.c mcf_grp_dump.c
-	LIBS += -lss_mpi_mcf
+	LIBS += $(REL_LIB)/libss_mpi_mcf.a
 endif
 
 ifeq ($(CONFIG_OT_AIISP_SUPPORT), y)
@@ -38,22 +36,22 @@ ifeq ($(CONFIG_OT_AIISP_SUPPORT), y)
 	CFLAGS += -I$(SDK_PATH)/source/mpp/cbb/vb/include/inner
 ifeq ($(CONFIG_OT_AIBNR_SUPPORT), y)
 	CFLAGS += -DOT_AIBNR_SUPPORT
-	LIBS += -lss_mpi_aibnr
+	LIBS += $(REL_LIB)/libss_mpi_aibnr.a
 endif
 ifeq ($(CONFIG_OT_AI3DNR_SUPPORT), y)
 	CFLAGS += -DOT_AI3DNR_SUPPORT
-	LIBS += -lss_mpi_ai3dnr
+	LIBS += $(REL_LIB)/libss_mpi_ai3dnr.a
 endif
 ifeq ($(CONFIG_OT_SVP_SUPPORT), y)
-	LIBS += -lsvp_acl
-	LIBS += -lss_mpi_km
-	LIBS += -lprotobuf-c
+	LIBS += $(REL_LIB)/libsvp_acl.a
+	LIBS += $(REL_LIB)/libss_mpi_km.a
+	LIBS += $(REL_LIB)/libprotobuf-c.a
 endif
 endif
 
 ifeq ($(CONFIG_OT_DIS_SUPPORT), y)
 	SRC += dis_dump.c dis_send.c
-	LIBS += -lss_mpi_motionfusion
+	LIBS += $(REL_LIB)/libss_mpi_motionfusion.a
 endif
 
 ifeq ($(CONFIG_OT_VPSS_SUPPORT), y)
@@ -73,17 +71,17 @@ endif
 
 ifeq ($(CONFIG_OT_SVP_DPU_MATCH), y)
 	SRC += dpu_match_dump.c
-	LIBS += -lss_mpi_dpu_match
+	LIBS += $(REL_LIB)/libss_mpi_dpu_match.a
 endif
 
 ifeq ($(CONFIG_OT_UVC_HOST_SUPPORT), y)
 	SRC += uvc_host_chn_dump.c
-	LIBS += -lss_mpi_uvc_host
+	LIBS += $(REL_LIB)/libss_mpi_uvc_host.a
 endif
 
 ifeq ($(CONFIG_OT_PCIV_SUPPORT), y)
 	SRC += pciv_dump.c
-	LIBS += -lss_mpi_pciv
+	LIBS += $(REL_LIB)/libss_mpi_pciv.a
 endif
 
 OBJ := $(SRC:%.c=%.o)
@@ -94,34 +92,34 @@ CFLAGS += -Wall -g $(INC_FLAGS)
 CFLAGS += $(LIBS_CFLAGS)
 CFLAGS += $(LIBS_EXEC_CFLAGS)
 
-LIBS += -lss_mpi
-LIBS += -lss_mpi_sysbind
-LIBS += -lss_mpi_sysmem
-LIBS += -lsecurec
+LIBS += $(REL_LIB)/libss_mpi.a
+LIBS += $(REL_LIB)/libss_mpi_sysbind.a
+LIBS += $(REL_LIB)/libss_mpi_sysmem.a
+LIBS += $(REL_LIB)/libsecurec.a
 
 ifeq ($(CONFIG_OT_ISP_SUPPORT), y)
-LIBS += -lss_mpi_ae
-LIBS += -lss_mpi_isp
-LIBS += -lot_mpi_isp
-LIBS += -lss_mpi_awb
-LIBS += -ldehaze
-LIBS += -lextend_stats
-LIBS += -ldrc
-LIBS += -lldci
-LIBS += -lbnr
-LIBS += -lcalcflicker
-LIBS += -lir_auto
-LIBS += -lacs
+LIBS += $(REL_LIB)/libss_mpi_ae.a
+LIBS += $(REL_LIB)/libss_mpi_isp.a
+LIBS += $(REL_LIB)/libot_mpi_isp.a
+LIBS += $(REL_LIB)/libss_mpi_awb.a
+LIBS += $(REL_LIB)/libdehaze.a
+LIBS += $(REL_LIB)/libextend_stats.a
+LIBS += $(REL_LIB)/libdrc.a
+LIBS += $(REL_LIB)/libldci.a
+LIBS += $(REL_LIB)/libbnr.a
+LIBS += $(REL_LIB)/libcalcflicker.a
+LIBS += $(REL_LIB)/libir_auto.a
+LIBS += $(REL_LIB)/libacs.a
 ifeq ($(CONFIG_OT_ISP_DUMP_DEBUG_SUPPORT), y)
-LIBS += -ldump_dbg
+LIBS += $(REL_LIB)/libdump_dbg.a
 endif
 endif
 
 ifeq ($(CONFIG_DRIVER_SPACE_TYPE),user_space)
-LIBS += -lot_osal
-LIBS += -lot_irq
-LIBS += -lot_sys
-LIBS += -lot_base
+LIBS += $(REL_LIB)/libot_osal.a
+LIBS += $(REL_LIB)/libot_irq.a
+LIBS += $(REL_LIB)/libot_sys.a
+LIBS += $(REL_LIB)/libot_base.a
 endif
 
 LIBS += $(LIBS_LD_CFLAGS)

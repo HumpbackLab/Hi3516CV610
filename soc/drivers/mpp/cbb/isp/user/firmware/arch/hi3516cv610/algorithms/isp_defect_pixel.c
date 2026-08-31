@@ -683,7 +683,7 @@ static td_u16 sorting_dp_calib_lut(td_u32 *lut0, size_t bpt_size, td_u32 *lut1, 
 
     temp_lut = (td_u32 *)isp_malloc((cnt0 + cnt1) * sizeof(td_u32));
     if (temp_lut == TD_NULL) {
-        return TD_FAILURE;
+        return TD_FALSE;
     }
 
     while ((i < cnt0) && (j < cnt1)) {

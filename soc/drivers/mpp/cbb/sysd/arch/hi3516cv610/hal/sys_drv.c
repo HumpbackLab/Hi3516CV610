@@ -69,10 +69,17 @@ td_u32 sys_drv_get_chip_version(td_void)
     return 0;
 }
 
-static td_s32 sys_drv_aio_clk_sel(const ot_mpp_chn *mpp_chn, td_void *io_args)
+static td_s32 sys_drv_set_aio_clk_sel(const ot_mpp_chn *mpp_chn, td_void *io_args)
 {
     td_u32 *clk_sel = (td_u32 *)io_args;
-    sys_hal_aio_clk_sel(*clk_sel);
+    sys_hal_set_aio_clk_sel(*clk_sel);
+    return TD_SUCCESS;
+}
+
+static td_s32 sys_drv_get_aio_clk_sel(const ot_mpp_chn *mpp_chn, td_void *io_args)
+{
+    td_u32 *clk_sel = (td_u32 *)io_args;
+    sys_hal_get_aio_clk_sel(clk_sel);
     return TD_SUCCESS;
 }
 
@@ -139,7 +146,8 @@ sys_drv_ioctl_info g_sys_drv_ioctl_info[] = {
     {SYS_DMIC_CLK_EN, sys_drv_dmic_clk_en},
 #endif
 #endif
-    {SYS_AIO_CLK_SEL, sys_drv_aio_clk_sel},
+    {SYS_SET_AIO_CLK_SEL, sys_drv_set_aio_clk_sel},
+    {SYS_GET_AIO_CLK_SEL, sys_drv_get_aio_clk_sel},
     {SYS_AIO_RESET_SEL, sys_drv_aio_reset_sel},
     {SYS_ACODEC_RESET_SEL, sys_drv_acodec_reset_sel},
 #ifdef CONFIG_OT_AUDIO_DMIC_SUPPORT

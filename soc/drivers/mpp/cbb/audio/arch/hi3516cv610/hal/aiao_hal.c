@@ -120,7 +120,7 @@ td_s32 aiao_hal_set_clk_sel_private(ot_audio_clk_select clk_sel, aiao_clk_info *
         return OT_ERR_AIO_NOT_READY;
     }
 
-    if (call_sys_drv_ioctrl(&mpp_chn, SYS_AIO_CLK_SEL, &pll_sel) != TD_SUCCESS) {
+    if (call_sys_drv_ioctrl(&mpp_chn, SYS_SET_AIO_CLK_SEL, &pll_sel) != TD_SUCCESS) {
         aio_err_trace("set aio clk failed.\n");
         return OT_ERR_AIO_NOT_PERM;
     }
@@ -132,11 +132,34 @@ td_s32 aiao_hal_set_clk_sel_private(ot_audio_clk_select clk_sel, aiao_clk_info *
     return TD_SUCCESS;
 }
 
+td_u32 aiao_hal_get_pll_freq_private(ot_audio_clk_select clk_select)
+{
+    if (clk_select == OT_AUDIO_CLK_SELECT_BASE) {
+        return AIO_PLL_2376M;
+    } else {
+        return AIO_PLL_1900M;
+    }
+}
+
 td_s32 aiao_hal_set_mod_param_private(const ot_audio_mod_param *aio_mod_param)
 {
     /* HI3516CV610音频源头时钟有2个PLL */
     ot_unused(aio_mod_param);
     return TD_SUCCESS;
+}
+
+td_bool aiao_hal_check_crg_support_private(td_u32 crg_id)
+{
+    td_u32 i;
+    const td_u32 crg_support[] = {AIO_CRG_ID_0, AIO_CRG_ID_8, AIO_CRG_ID_9};
+
+    for (i = 0; i < sizeof(crg_support) / sizeof(td_u32); i++) {
+        if (crg_id == crg_support[i]) {
+            return TD_TRUE;
+        }
+    }
+
+    return TD_FALSE;
 }
 
 td_s32 aip_get_bclk_id_private(ot_audio_dev dev_id, const ot_aio_attr *attr)

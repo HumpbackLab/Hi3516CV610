@@ -7,7 +7,7 @@ TARGET := $(SMP_SRCS:%.c=%)
 
 TARGET_PATH := $(PWD)
 
-MPI_LIBS += -lss_bcd
+MPI_LIBS += $(REL_LIB)/libss_bcd.a
 
 ifeq ($(CONFIG_OT_AUDIO_BCD_SUPPORT),y)
 # compile linux or liteos

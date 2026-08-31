@@ -10,7 +10,7 @@ ifndef CHIP
 CHIP = HI3516CV610
 endif
 
-OSDRV_CROSS ?= arm-openeuler-linux-musleabi
+OSDRV_CROSS ?= arm-v01c02-linux-musleabi
 
 TOOL_BIN := bin
 TARGET=ARM

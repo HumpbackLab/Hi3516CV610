@@ -57,7 +57,7 @@ extern void bsp_flush_tlb_kernel_range(unsigned long start, unsigned long end);
 static void dma_remap(struct page *page, size_t size, pgprot_t prot)
 {
     unsigned long start = (unsigned long)page_address(page);
-    unsigned end = start + size;
+    unsigned long end = start + size;
 
     apply_to_page_range(&init_mm, start, size, dma_update_pte, &prot);
     dsb();

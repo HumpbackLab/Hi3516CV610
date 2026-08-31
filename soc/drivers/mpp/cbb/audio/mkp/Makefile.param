@@ -36,5 +36,8 @@ MKP_CFLAGS += -I$(AUDIO_ROOT)/mkp/acodec/$(CONFIG_OT_ACODEC_VERSION)/
 MKP_CFLAGS += -I$(AUDIO_ROOT)/mkp/acodec/$(CONFIG_OT_ACODEC_VERSION)/adapt/
 MKP_CFLAGS += -I$(AUDIO_ROOT)/mkp/alsa/comm/
 
-
-
+#由于生态版本的Audio驱动依然为内核态，所以仅依赖内核态sysd和based驱动
+ifeq ($(CONFIG_DRIVER_SPACE_TYPE),user_space)
+    MKP_CFLAGS := $(subst $(COMMON_ROOT)/base/,$(COMMON_ROOT)/based/,$(MKP_CFLAGS))
+    MKP_CFLAGS := $(subst $(CBB_ROOT)/sys/,$(CBB_ROOT)/sysd/,$(MKP_CFLAGS))
+endif

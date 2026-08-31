@@ -11,7 +11,7 @@ MPI_LIBS += $(LIBS_LD_CFLAGS)
 all: $(TARGET)
 
 $(TARGET):$(COMM_OBJ) $(OBJS)
-	@$(CC) $(CFLAGS) -o $(TARGET_PATH)/$@ $^ -Wl,--start-group $(MPI_LIBS) $(SENSOR_LIBS) $(AUDIO_LIBSO) -lsecurec -lm -lc -Wl,--end-group
+	@$(CC) $(CFLAGS) -o $(TARGET_PATH)/$@ $^ -Wl,--start-group $(MPI_LIBS) $(SENSOR_LIBS) $(AUDIO_LIBA) $(REL_LIB)/libsecurec.a -lm -lc -Wl,--end-group
 
 clean:
 	@rm -f $(TARGET_PATH)/$(TARGET)

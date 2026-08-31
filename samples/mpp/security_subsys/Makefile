@@ -5,9 +5,9 @@ include ../Makefile.param
 SMP_SRCS := $(wildcard $(PWD)/*.c)
 
 CFLAGS += -I$(REL_INC)
-MPI_LIBS += -lss_mpi_otp
-MPI_LIBS += -lss_mpi_km
-MPI_LIBS += -lss_mpi_cipher
+MPI_LIBS += $(REL_LIB)/libss_mpi_otp.a
+MPI_LIBS += $(REL_LIB)/libss_mpi_km.a
+MPI_LIBS += $(REL_LIB)/libss_mpi_cipher.a
 
 TARGET := sample_cipher
 

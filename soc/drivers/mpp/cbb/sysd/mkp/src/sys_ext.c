@@ -453,6 +453,11 @@ static td_void sys_init_video_mem_cnt(td_void)
     g_mem_ctx[OT_ID_UVC].max_chn_cnt = OT_UVC_MAX_CHN_NUM;
 #endif
 
+#ifdef CONFIG_OT_AIISP_SUPPORT
+    g_mem_ctx[OT_ID_AIISP].max_dev_cnt = 1;
+    g_mem_ctx[OT_ID_AIISP].max_chn_cnt = 1;
+#endif
+
 #ifdef CONFIG_OT_UVC_HOST_SUPPORT
     g_mem_ctx[OT_ID_UVC_HOST].max_dev_cnt = 1;
     g_mem_ctx[OT_ID_UVC_HOST].max_chn_cnt = OT_UVC_HOST_MAX_CHN_NUM;

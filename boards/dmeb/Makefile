@@ -25,9 +25,9 @@ export CHIP?=hi3516cv610
 export CHIP_FAMILY=hi3516cv610
 export MINI_COMPILE ?=
 ifeq ($(LIB_TYPE), musl)
-export OSDRV_CROSS ?= arm-openeuler-linux-musleabi
+export OSDRV_CROSS ?= arm-v01c02-linux-musleabi
 else ifeq ($(LIB_TYPE), glibc)
-export OSDRV_CROSS ?= arm-openeuler-linux-gnueabi
+export OSDRV_CROSS ?= arm-v01c02-linux-gnueabi
 else
 $(warning "---------------------------------------------------------------------")
 $(warning "   LIB_TYPE Input Is ERR!!       ")
@@ -104,7 +104,7 @@ endif
 export KERNEL_CFG:=$(CHIP)$(MEDIUM_FLAG)$(BSP_KOL_FLAG)$(BSP_DEBUG_FLAG)defconfig
 export SECURE_DIR:=$(OSDRV_DIR)/../../soc/platform/securec
 
-TOOLCHAIN_VERSION-musl=12.3.1
+TOOLCHAIN_VERSION-musl=CS71.26.06.1
 TOOLCHAIN_VERSION-glibc=V12CS61.007.010
 
 TOOLCHAIN_VERSION?=$(TOOLCHAIN_VERSION-$(LIB_TYPE))
@@ -131,7 +131,7 @@ SECURE_BOOT_TAR:=$(SECURE_BOOT).tgz
 CROSS_CC :=
 
 CROSS_CC = $(OSDRV_CROSS)-gcc
-GCC_INSTALL_TOOL:=$(OPEN_SOURCE)/scripts/install_dynamic_basic_library.sh
+GCC_INSTALL_TOOL:=$(TOOLCHAIN_DIR)/tools/install_dynamic_basic_library.sh
 
 BUSYBOX_DIR := $(OPEN_SOURCE)/busybox
 

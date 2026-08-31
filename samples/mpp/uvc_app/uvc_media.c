@@ -240,7 +240,7 @@ static td_s32 sample_uvc_vi_init(uvc_media_cfg *media_cfg)
 
     for (td_s32 i = 0; i < OT_VI_MAX_PHYS_PIPE_NUM; i++) {
         if (media_cfg->vi_cfg.pipe_info[i].pipe_need_start == TD_TRUE) {
-            media_cfg->vi_cfg.pipe_info[i].nr_attr.nr_type = OT_NR_TYPE_VIDEO_SPATIAL;
+            media_cfg->vi_cfg.pipe_info[i].nr_attr.nr_type = OT_NR_TYPE_VIDEO_NORM;
             if (g_encoder_property[dev_no].format == VIDEO_IMG_FORMAT_YUYV) {
                 media_cfg->vi_cfg.pipe_info[i].chn_info[0].chn_attr.pixel_format = OT_PIXEL_FORMAT_YVU_SEMIPLANAR_422;
             } else {

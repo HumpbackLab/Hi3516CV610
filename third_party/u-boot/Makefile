@@ -43,7 +43,7 @@ endif
 GZIP_TOOL ?= gzip
 GZIP_DIR ?= ../gzip
 GZIP_VER ?= gzip-$(gzip-version)
-OSDRV_CROSS ?= arm-openeuler-linux-musleab
+OSDRV_CROSS ?= arm-v01c02-linux-musleabi
 UBOOT_CONFIG ?=$(CHIP)$(MEDIUM_FLAG)defconfig
 PUB_IMAGE ?=$(CHIP)$(MEDIUM_FLAG)image_$(LIB_TYPE)
 BUILD ?= part

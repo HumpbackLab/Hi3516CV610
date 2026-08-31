@@ -34,8 +34,8 @@ MKP_CFLAGS += -I$(PWD)/ext_inc
 SRCS_O := $(SRCS)
 SRCS   += $(INIT_FILE)
 
-MKP_CFLAGS :=$(subst $(COMMON_ROOT)/base/,$(COMMON_ROOT)/based/,$(MKP_CFLAGS)) 
-MKP_CFLAGS :=$(subst $(CBB_ROOT)/sys/,$(CBB_ROOT)/sysd/,$(MKP_CFLAGS))
+MKP_CFLAGS := $(subst $(COMMON_ROOT)/base/,$(COMMON_ROOT)/based/,$(MKP_CFLAGS))
+MKP_CFLAGS := $(subst $(CBB_ROOT)/sys/,$(CBB_ROOT)/sysd/,$(MKP_CFLAGS))
 
 #*************************************************************************
 TARGET := $(KO_PREFIX)_base

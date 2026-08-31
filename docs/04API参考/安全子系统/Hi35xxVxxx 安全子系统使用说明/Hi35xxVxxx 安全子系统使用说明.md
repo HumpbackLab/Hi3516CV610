@@ -1301,10 +1301,10 @@ Linux启动后，内核熵池处于未满的状态，此时读取/dev/random节�
 
         cd  third\_party/linux/linux-5.10.y
 
-        make ARCH=arm CROSS\_COMPILE=arm-openeuler-linux-musleabi- menuconfig  //使能Hardware Random Number Generator Core support
+        make ARCH=arm CROSS\_COMPILE=arm-v01c02-linux-musleabi- menuconfig  //使能Hardware Random Number Generator Core support
 
     -   进入配置选择页面，依次进入Device Drivers-\>Character devices-\>Hardware Random Number Generator Core support，按Y选中保存并退出
-    -   make ARCH=arm CROSS\_COMPILE=arm-openeuler-linux-musleabi- savedefconfig  //生成defconfig文件
+    -   make ARCH=arm CROSS\_COMPILE=arm-v01c02-linux-musleabi- savedefconfig  //生成defconfig文件
     -   cp defconfig arch/arm/configs/hi35xxvxx\_new\_defconfig   //将生成的defconfig文件拷贝为新的defconfig文件
     -   编译内核
 
@@ -1468,7 +1468,7 @@ Linux启动后，内核熵池处于未满的状态，此时读取/dev/random节�
 
     将上述文件命名为sample.c
 
-    arm-openeuler-linux-musleabi-gcc sample.c -o sample  //编译sample
+    arm-v01c02-linux-musleabi-gcc sample.c -o sample  //编译sample
 
 3.  启动流程添加执行sample文件操作：将编译得到的可执行文件sample拷贝到/usr/bin目录下，并在启动文件/etc/init.d/S00devs文件尾部添加“sample”，保存后退出。
 

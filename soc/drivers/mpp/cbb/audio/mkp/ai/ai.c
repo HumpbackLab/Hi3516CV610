@@ -1626,7 +1626,7 @@ static td_s32 ai_get_save_file(ot_audio_dev aio_dev, ot_ai_chn ai_chn, ot_audio_
         return -ERESTARTSYS;
     }
 
-    if (chn_ctx->chn_state != AIO_CHN_ENABLE) {
+    if ((chn_ctx->chn_state != AIO_CHN_ENABLE) && (chn_ctx->chn_state != AIO_CHN_PAUSE)) {
         osal_sem_up(&chn_ctx->sem);
         ai_err_trace("ai_chn(%d,%d) is not enabled.\n", aio_dev, ai_chn);
         return OT_ERR_AI_NOT_ENABLED;

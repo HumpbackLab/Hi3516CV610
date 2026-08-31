@@ -93,7 +93,7 @@ td_s32 linear_inter(td_s32 v, td_s32 x0, td_s32 y0, td_s32 x1, td_s32 y1)
         return y1;
     }
 
-    res = (td_s32)((td_s64)(y1 - y0) * (td_s64)(v - x0) / (x1 - x0) + y0);
+    res = (td_s32)((td_s64)(y1 - y0) * (td_s64)(v - x0) / div_0_to_1(x1 - x0) + y0);
     return res;
 }
 
@@ -279,7 +279,7 @@ td_u32 div_fixed(td_u32 a, td_u32 b, const td_u16 fraction_size)
 td_s32 solving_nth_root_045(td_s32 x, const td_u8 fraction_size)
 {
     td_s32 value = (td_s32)signed_left_shift(x, fraction_size);
-    td_s32 y = (1 << fraction_size) + (value / 4) - (value / 8); /* const value 4 and 8 */
+    td_s32 y = (1U << fraction_size) + (value / 4) - (value / 8); /* const value 4 and 8 */
     return y;
 }
 

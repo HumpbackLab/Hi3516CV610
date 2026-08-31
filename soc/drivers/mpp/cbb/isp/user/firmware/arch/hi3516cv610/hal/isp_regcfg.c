@@ -6024,7 +6024,7 @@ static td_s32 isp_be_last_reg_config(ot_vi_pipe vi_pipe, isp_reg_cfg *reg_cfg_in
     isp_be_last_reg_config_enable(vi_pipe, lut2stt_sync_cfg, i);
 
     if (lut2stt_sync_cfg->dpc_en[0] == TD_FALSE) {
-        isp_dpc_mode_write(post_be_reg, reg_cfg_info->alg_reg_cfg->dp_reg_cfg.dyna_reg_cfg.dpcc_mode[0] & 0xfffc);
+        isp_dpc_mode_write(post_be_reg, reg_cfg_info->alg_reg_cfg[i].dp_reg_cfg.dyna_reg_cfg.dpcc_mode[0] & 0xfffc);
     }
 
     /* ldci */

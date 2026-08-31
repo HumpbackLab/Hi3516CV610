@@ -717,6 +717,7 @@ static td_s32 isp_drv_get_sync_ctrl_info(ot_vi_pipe vi_pipe, isp_sync_cfg *sync_
 
     if (sync_cfg->vc_num > sync_cfg->vc_num_max) {
         isp_err_trace("err VC number(%d), can't be large than VC total(%d)!\n", sync_cfg->vc_num, sync_cfg->vc_num_max);
+        return TD_FAILURE;
     }
 
     /* get Cfg2VldDlyMAX */
@@ -3600,6 +3601,7 @@ td_s32 isp_drv_reset_ctx(ot_vi_pipe vi_pipe)
     ret = isp_drv_mem_share_exit(vi_pipe);
     if (ret != TD_SUCCESS) {
         isp_err_trace("mem_share exit failed!\n");
+        return ret;
     }
 
     osal_spin_lock_irqsave(&g_isp_lock[vi_pipe], &flags);

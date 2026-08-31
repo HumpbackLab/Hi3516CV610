@@ -1015,7 +1015,7 @@ void main_entry(void)
 	save_cur_point_syscnt(GSL_START_TIME);
 	start_flow_prepare();
 
-	log_serial_puts("ddr param version 20251205\n");
+	log_serial_puts((const s8 *)"ddr param version 20251205\n");
 
 	ret = set_customer_id_lock();
 	if (ret != EXT_SEC_SUCCESS) {
