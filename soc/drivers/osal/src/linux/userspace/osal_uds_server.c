@@ -340,6 +340,7 @@ static void *osal_uds_heartbeat_monitor(void *arg)
             double elapsed = difftime(now, entry->last_heartbeat);
             if (elapsed > OSAL_UDS_HEARTBEAT_TIMEOUT) {
                 if (elapsed > OSAL_UDS_HEARTBEAT_TIMEOUT * 2) { /* 2x timeout */
+                    /* System clock jumped (e.g. NTP sync on boot). Refresh instead of timeout. */
                     entry->last_heartbeat = now;
                     continue;
                 }

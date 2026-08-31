@@ -47,6 +47,7 @@ extern "C" {
 #define AIO_CLK_SEL_SEPARATE    0x0
 #define AIO_CLK_SEL_INSEPARATE  0x1
 
+#define AIO_BCLK_TO_FSCLK_RATIO_8   8
 #define AIO_BCLK_TO_FSCLK_RATIO_16  16
 #define AIO_BCLK_TO_FSCLK_RATIO_32  32
 #define AIO_BCLK_TO_FSCLK_RATIO_48  48
@@ -129,7 +130,10 @@ extern "C" {
 #define AOP0_INTMASK 1
 #define AOP1_INTMASK 1
 
+#define MCLK_DIV_SCALE 27
+
 /* 2376M */
+#define AIO_PLL_2376M 2376000000U
 /* (MCLK0/AIO 时钟源头频率) x 2^27 */
 #define AIO_MCLK_48K_256FS_2376M    0x000A9778 /* 48k * 256 */
 #define AIO_MCLK_44P1K_256FS_2376M  0x0009BB2A /* 44.1k * 256 */
@@ -148,6 +152,7 @@ extern "C" {
 #define AIO_MCLK_128K_256FS_2376M   0x001C3E96 /* 128k * 256 */
 
 /* 1900M */
+#define AIO_PLL_1900M 1900000000U
 /* (MCLK0/AIO 时钟源头频率) x 2^27 */
 #define AIO_MCLK_48K_256FS_1900M     0x000D3EC3 /* 48k * 256 */
 #define AIO_MCLK_44P1K_256FS_1900M   0x000C2B44 /* 44.1k * 256 */
@@ -166,6 +171,7 @@ extern "C" {
 #define AIO_MCLK_128K_256FS_1900M    0x00235209 /* 128k * 256 */
 
 /* 1800M */
+#define AIO_PLL_1800M 1800000000U
 /* (MCLK0/AIO 时钟源头频率) x 2^27 */
 #define AIO_MCLK_48K_256FS_1800M    0x000DFB24 /* 48k * 256 */
 #define AIO_MCLK_44P1K_256FS_1800M  0x000CD856 /* 44.1k * 256 */
@@ -184,6 +190,7 @@ extern "C" {
 #define AIO_MCLK_128K_256FS_1800M   0x0025485F /* 128k * 256 */
 
 /* 1400M */
+#define AIO_PLL_1400M 1400000000U
 /* (MCLK0/AIO 时钟源头频率) x 2^27 */
 #define AIO_MCLK_48K_256FS_1400M    0x0011F9C0 /* 48k * 256 */
 #define AIO_MCLK_44P1K_256FS_1400M  0x001083DC /* 44.1k * 256 */
@@ -202,6 +209,7 @@ extern "C" {
 #define AIO_MCLK_128K_256FS_1400M   0x002FEF56 /* 128k * 256 */
 
 /* 1188M */
+#define AIO_PLL_1188M 1188000000U
 /* (MCLK0/AIO 时钟源头频率) x 2^27 */
 #define AIO_MCLK_48K_256FS_1188M    0x00152EF0 /* 48k * 256 */
 #define AIO_MCLK_44P1K_256FS_1188M  0x00137653 /* 44.1k * 256 */
@@ -220,6 +228,7 @@ extern "C" {
 #define AIO_MCLK_128K_256FS_1188M   0x00387D2B /* 128k * 256 */
 
 /* 786.432M */
+#define AIO_PLL_786M 786432000U
 /* (MCLK0/AIO 时钟源头频率) x 2^27 */
 #define AIO_MCLK_48K_256FS_786M     0x00200000 /* 48k * 256 */
 #define AIO_MCLK_44P1K_256FS_786M   0x001D6666 /* 44.1k * 256 */
@@ -324,14 +333,10 @@ typedef struct {
 } aio_crg_state;
 
 /* 寄存器读写，对外接口，对内使用aio_hal.c中定义的宏 */
-td_u32 aio_hal_read_reg(td_u32 offset);
-td_void aio_hal_write_reg(td_u32 offset, td_u32 value);
-/* 物理地址映射为虚拟地址 */
-td_s32 aio_hal_sys_init(td_void);
-td_void aio_hal_sys_deinit(td_void);
+td_u32 aiao_hal_read_reg(td_u32 offset);
 
-/* 返回aio中断状态寄存器内容，本函数并没有丰富处理，简单的将数值返回 */
-td_u32 aio_hal_get_int_status(td_void);
+td_u32 aiao_hal_get_bclk_div(td_u32 div_idx);
+td_u32 aiao_hal_get_fsclk_div(td_u32 div_idx);
 
 /* 接收通道使能操作 */
 td_void aip_hal_int_en(ot_audio_dev dev_id, td_bool en);

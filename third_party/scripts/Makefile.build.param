@@ -1,6 +1,6 @@
 export CHIP ?= hi3516cv610
 export CHIP_FAMILY ?= hi3516cv610
-export OSDRV_CROSS ?= arm-openeuler-linux-musleabi
+export OSDRV_CROSS ?= arm-v01c02-linux-musleabi
 export ARCH_TYPE ?= arm
 export CROSS_COMPILE ?= $(OSDRV_CROSS)-
 export OSDRV_DIR ?= ../../smp/a7_linux/source/bsp/

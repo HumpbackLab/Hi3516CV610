@@ -249,7 +249,7 @@ static inline td_u8 *aiao_hal_get_i2s_mux_reg(i2s_mux_type type)
     }
 }
 
-static td_u32 aiao_hal_read_reg(td_u32 offset)
+td_u32 aiao_hal_read_reg(td_u32 offset)
 {
     if (g_aio_base == TD_NULL) {
         aio_err_trace("g_aio_base is null.\n");
@@ -698,6 +698,52 @@ static td_s32 aiao_get_bclk_sel(td_u32 bclk_div, td_u32 *bclk_sel)
     }
 
     return TD_SUCCESS;
+}
+
+td_u32 aiao_hal_get_bclk_div(td_u32 div_idx)
+{
+    const td_u32 bclk_div[] = {
+        AIO_MCLK_TO_BCLK_RATIO_1,
+        AIO_MCLK_TO_BCLK_RATIO_3,
+        AIO_MCLK_TO_BCLK_RATIO_2,
+        AIO_MCLK_TO_BCLK_RATIO_4,
+        AIO_MCLK_TO_BCLK_RATIO_6,
+        AIO_MCLK_TO_BCLK_RATIO_8,
+        AIO_MCLK_TO_BCLK_RATIO_12,
+        AIO_MCLK_TO_BCLK_RATIO_16,
+        AIO_MCLK_TO_BCLK_RATIO_24,
+        AIO_MCLK_TO_BCLK_RATIO_32,
+        AIO_MCLK_TO_BCLK_RATIO_48,
+        AIO_MCLK_TO_BCLK_RATIO_64
+    };
+
+    if (div_idx < sizeof(bclk_div) / sizeof(td_u32)) {
+        return bclk_div[div_idx];
+    }
+
+    /* 其余配置值时BCLK是MCLK的8分频 */
+    return AIO_MCLK_TO_BCLK_RATIO_8;
+}
+
+td_u32 aiao_hal_get_fsclk_div(td_u32 div_idx)
+{
+    const td_u32 fsclk_div[] = {
+        AIO_BCLK_TO_FSCLK_RATIO_16,
+        AIO_BCLK_TO_FSCLK_RATIO_32,
+        AIO_BCLK_TO_FSCLK_RATIO_48,
+        AIO_BCLK_TO_FSCLK_RATIO_64,
+        AIO_BCLK_TO_FSCLK_RATIO_128,
+        AIO_BCLK_TO_FSCLK_RATIO_256,
+        AIO_BCLK_TO_FSCLK_RATIO_320,
+        AIO_BCLK_TO_FSCLK_RATIO_384,
+    };
+
+    if (div_idx < sizeof(fsclk_div) / sizeof(td_u32)) {
+        return fsclk_div[div_idx];
+    }
+
+    /* 其余配置值时FSCLK是BCLK的8分频 */
+    return AIO_BCLK_TO_FSCLK_RATIO_8;
 }
 
 static td_s32 aiao_get_lrclk_sel(td_u32 lrclk_div, td_u32 *lrclk_sel)

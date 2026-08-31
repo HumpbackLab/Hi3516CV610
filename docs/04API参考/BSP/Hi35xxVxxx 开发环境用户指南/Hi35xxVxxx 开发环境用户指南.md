@@ -7,7 +7,7 @@
 本文档主要提供让客户更快地了解Linux开发环境指导。
 
 >![](public_sys-resources/icon-note.gif) **说明：** 
->本文以musl库工具链arm-openeuler-linux-musleabi-gcc描述为例，使用glibc库工具链时，请使用arm-v01c02-linux-gnueabi-gcc替换arm-v01c02-linux-musleabi-gcc即可。
+>本文以musl库工具链arm-v01c02-linux-musleabi-gcc描述为例。
 >Hi3516CV610/Hi3516CV608/Hi3511CV100 只支持 musl 工具链。
 >Hi3511CV100只支持SPI NAND和SPI NOR作为启动介质。
 >**Hi3511CV100不支持optee。**
@@ -311,7 +311,7 @@ Ubuntu 22.04 LTS
 >![](public_sys-resources/icon-notice.gif) **须知：** 
 >使用从网络等渠道得到的交叉编译工具可能存在与使用的内核并不配套，造成开发过程中出现一些不可预料的问题。
 
-发布包提供编译工具链arm-openeuler-linux-musleabi- 。arm-openeuler-linux-musleabi-为基于32bit操作系统musl的工具链。
+发布包提供编译工具链arm-v01c02-linux-musleabi- 。arm-v01c02-linux-musleabi-为基于32bit操作系统musl的工具链。
 
 安装步骤如下：
 
@@ -453,7 +453,7 @@ busybox的配置界面和内核配置相似，其功能选项容易理解，可�
 [ ] Build position independent executable
 [ ] Force NOMMU build
 [ ] Build shared libbusybox
-(arm-openeuler-linux-musleabi-) Cross compiler prefix
+(arm-v01c02-linux-musleabi-) Cross compiler prefix
 ()  Path to sysroot
 ```
 
@@ -658,7 +658,7 @@ squashfs具有如下特点：
 
     ```
     cp arch/arm/configs/hi35xxvxxx_defconfig .config
-    make ARCH=arm CROSS_COMPILE=arm-openeuler-linux-musleabi- menuconfig（保存退出即可）
+    make ARCH=arm CROSS_COMPILE=arm-v01c02-linux-musleabi- menuconfig（保存退出即可）
     打开支持xz压缩算法选项，或其他需要支持的压缩算法选项：
     File systems  --->
     [*] Miscellaneous filesystems  --->

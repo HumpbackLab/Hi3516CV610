@@ -486,6 +486,11 @@ press enter key to disable pipe low delay!
 
 - 执行`cat /proc/umap/vi` 命令观察 pipe 与 VPSS 行模式生效，line_cnt为300，端到端延时显著低于常规模式。
 
+  ![line 模式生效的 /proc/umap/vi 输出示例](figures/image-20260820162541701.png)
+
+
+
+
 
 #### 软件配置流程
 

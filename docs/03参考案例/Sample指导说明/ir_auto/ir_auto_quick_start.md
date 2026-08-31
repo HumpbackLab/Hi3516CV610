@@ -47,7 +47,7 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 
 ```shell
 ./load3516cv610_20s_debug -h
-Usage:  ./load3516cv610_20s_debug [-option] [-sensor0~1] 
+Usage:  ./load3516cv610_20s_debug [-option] [-sensor0~1]
 options:
     -i                       insert modules
     -r                       remove modules
@@ -126,7 +126,7 @@ for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy00
 ```
 
 > 1. 必须在红外滤光片 + IR LED 点亮环境下运行
-> 2. 若 KO 未带 `-ir_auto 1` 加载，`ss_mpi_isp_ir_auto` 调用会失败，打印错误码并退出。
+> 2. 若 KO 未带 `-ir_auto 1` 加载，`sample_ir_cut_gpio_write` 调用会失败，并打印错误码，但不会退出。
 
 ##### 输出文件
 
@@ -136,12 +136,13 @@ for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy00
 
 日志中会打印如下值：`rg_max:%u, rg_min:%u, bg_max:%u, bg_min:%u`。
 
-退出时候绿色 `program exit normally!` 表示正常退出， 红色 `program exit abnormally!`表示异常退出。
+按回车退出，退出时候绿色 `program exit normally!` 表示正常退出， 红色 `program exit abnormally!`表示异常退出。
 
 ##### 正确性判断
 
 1. 记录打印的 4 个值，供 case 1 使用；4 个值应满足 `rg_max > rg_min`、`bg_max > bg_min`；
-2. IR-CUT GPIO 写值应与硬件接线一致（开/关电平对应正确）。
+2. IR-CUT GPIO 写值应与硬件接线一致（开/关电平对应正确），例如gpio1_0 = 1 -> gpio1_0 = 0。
+3. 在[normal -> IR]时，滤光片成功切换为红外滤光片。（可通过观察或听电机是否工作来确认。）
 
 
 
@@ -165,7 +166,7 @@ for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy00
 
 > 1. 请将ir calibaration中获取到的Rgain和Bgain范围值作为ir auto的参数输入。
 > 2. 默认 normal_to_ir_iso=16000、ir_to_normal_iso=400、rg/bg_max=280、min=190、ir_status=IR
-> 2. 若 KO 未带 `-ir_auto 1` 加载，`ss_mpi_isp_ir_auto` 调用会失败，打印错误码并退出。
+> 2. 若 KO 未带 `-ir_auto 1` 加载，`sample_ir_cut_gpio_write` 调用会失败，并打印错误码，但不会退出。
 
 
 
@@ -180,15 +181,17 @@ for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy00
 ```shell
 [normal -> IR] / [IR -> normal]
 sample_ir_cut_gpio_write: gpioX_Y = Z
+input anything to continue....
 ISP is now running normally
 ```
 
-退出时候绿色 `program exit normally!` 表示正常退出， 红色 `program exit abnormally!`表示异常退出。
+按回车退出，退出时候绿色 `program exit normally!` 表示正常退出， 红色 `program exit abnormally!`表示异常退出。
 
 ##### 正确性判断
 
 1. 在 IR LED 亮（可见光弱）环境下应见 `normal -> IR` 切换、CCM 退化为对角矩阵、饱和度下降；在可见光恢复时应见 `IR -> normal`。
-2. IR-CUT GPIO 写值应与硬件接线一致（开/关电平对应正确）。
+2. IR-CUT GPIO 写值应与硬件接线一致（开/关电平对应正确），例如gpio1_0 = 1 -> gpio1_0 = 0 / gpio7_7 = 1 -> gpio7_7 = 0。
+3. 在[normal -> IR]时，滤光片成功切换为红外滤光片；在[IR -> normal]时，滤光片成功切换为普通滤光片。（可通过观察或听电机是否工作来确认。）
 
 
 

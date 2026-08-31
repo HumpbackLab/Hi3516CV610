@@ -1481,7 +1481,7 @@ static td_void isp_drv_be_check_sum_offline_read(isp_stat *stat,
     td_u64 sum_y_high32, sum_uv_high32;
     for (k = 0; k < blk_num; k++) {
         sum_y_low32 = be_stt[k]->isp_yuv422_y_sum0_rstt.u32;
-        sum_y_high32 = be_stt[k]->isp_yuv422_y_sum0_rstt.u32;
+        sum_y_high32 = be_stt[k]->isp_yuv422_y_sum1_rstt.u32;
         stat->sum_stat.sum_y[k] = (((sum_y_high32 << 32)) + sum_y_low32) >> 12; /* left shift 32, shift 12 */
 
         sum_uv_low32 = be_stt[k]->isp_yuv422_c_sum0_rstt.u32;

@@ -458,6 +458,7 @@ static td_s32 isp_drv_fe_stat_buf_busy_get(ot_vi_pipe vi_pipe, td_u64 target_pts
         ret = isp_drv_get_fe_stat_for_tolerance(vi_pipe, stat, stat_key);
         if (ret != TD_SUCCESS) {
             isp_warn_trace("vi_pipe %d, get fe stat buf failed!\n", vi_pipe);
+            return TD_FAILURE;
         }
     }
 

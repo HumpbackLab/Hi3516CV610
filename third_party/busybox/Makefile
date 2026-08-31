@@ -9,7 +9,7 @@ TOOL_TAR_BALL := $(TOOL_NAME).tar.bz2
 TOOL_BIN := bin
 ARCH ?= arm64
 
-OSDRV_CROSS ?= arm-openeuler-linux-musleabi
+OSDRV_CROSS ?= arm-v01c02-linux-musleabi
 OSDRV_DIR ?= ../../boards/dmeb
 BUSYBOX_CFG ?= config_aarch64_a55_softfp_neon
 CROSS = CROSS_COMPILE=$(OSDRV_CROSS)-

@@ -304,10 +304,10 @@ static td_void mesh_scale_test(const ls_data *ls_grid_data, td_u32 lsc_grid_poin
     /* for r channel */
     r_min_data  = get_min_data(ls_grid_data->r_data, lsc_grid_points);
 
-    b_max_gain  = (td_float)b_max_data  / (td_float)b_min_data;
-    gb_max_gain = (td_float)gb_max_data / (td_float)gb_min_data;
-    gr_max_gain = (td_float)gr_max_data / (td_float)gr_min_data;
-    r_max_gain  = (td_float)r_max_data  / (td_float)r_min_data;
+    b_max_gain  = (td_float)b_max_data  / div_0_to_1_float((td_float)b_min_data);
+    gb_max_gain = (td_float)gb_max_data / div_0_to_1_float((td_float)gb_min_data);
+    gr_max_gain = (td_float)gr_max_data / div_0_to_1_float((td_float)gr_min_data);
+    r_max_gain  = (td_float)r_max_data  / div_0_to_1_float((td_float)r_min_data);
 
     max_gain = MAX2(MAX3(b_max_gain, gb_max_gain, gr_max_gain), r_max_gain);
     if (max_gain > g_max_gain_array[mesh_scale]) {

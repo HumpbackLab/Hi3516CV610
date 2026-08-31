@@ -5,7 +5,7 @@
 本文档主要介绍在Hi3516CV610单板上如何移植和烧写U-boot（Hi3516CV610单板的Bootloader）的相关操作及如何使用ARM调试工具。
 
 >![](public_sys-resources/icon-note.gif) **说明：** 
->本文仅支持musl库工具链arm-openeuler-linux-musleabi-gcc
+>本文仅支持musl库工具链arm-v01c02-linux-musleabi-gcc
 >本文描述以Hi3516CV610为例，无特殊说明，Hi3516CV608的描述与Hi3516CV610一致。
 
 **产品版本<a name="section146mcpsimp"></a>**

@@ -13,10 +13,9 @@ lsc标定旨在减少由于镜头光学特性导致的图像边缘暗角现象�
 > - MLSC — Mesh LSC，网格状 LSC，按 N×N 网格存储 R/Gr/Gb/B 增益查表
 > - RAW — sensor 输出的原始 Bayer 数据，未去马赛克
 > - Bayer — 4 通道 R/Gr/Gb/B 马赛克排列
-> - BLc — Black Level Correction，黑电平校正，本 sample 读取 BLC offset 用于校准
+> - BLC — Black Level Correction，黑电平校正，本 sample 读取 BLC offset 用于校准
 > - Mesh scale — 网格缩放因子 [0,7]，对应不同分辨率/精度的 LSC 表
 > - WDR — Wide Dynamic Range，本 sensor 默认 `OT_WDR_MODE_NONE`
-> - VI pipe / VI dev — 视频输入 pipe 与 device 通道
 
 
 
@@ -50,7 +49,7 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 
 ```shell
 ./load3516cv610_20s_debug -h
-Usage:  ./load3516cv610_20s_debug [-option] [-sensor0~1] 
+Usage:  ./load3516cv610_20s_debug [-option] [-sensor0~1]
 options:
     -i                       insert modules
     -r                       remove modules
@@ -144,17 +143,19 @@ for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy00
 
   `------done!, ret:%d`
 
+  `input anything to exit....`
+
   `setting parameter ==> mesh_scale =%u`
 
 - 运行结果
-
-  成功：绿色 `program exit normally!`；失败：红色 `program exit abnormally!`。
+  按回车退出，退出时，成功：绿色 `program exit normally!`；失败：红色 `program exit abnormally!`。
 
 ### 正确性判断
 
+- `saving......dump data......stride[0]: %u, width: %u`中，width应与sensor 输出分辨率宽度一致；`done time_ref: %u!`中time_ref不为0或-1；`------done!, ret:%d`中ret为0。
 - `ls -l lsc.raw` 大小非空，≈ W×H×2 字节（与 sensor 输出分辨率一致）。
 - `gain.txt` 含合法网格（`au32_x_grid_width` / `au32_y_grid_height` 各 `OT_ISP_LSC_GRID_COL-1` / `ROW-1` 项）与 R/Gr/Gb/B 矩阵；增益值应 > 256（1x）且周边大于中心。
-- 控制台 `------done!, ret:0` 表示 `ss_mpi_isp_mesh_shading_calibration` 成功；非 0 表示标定失败，需检查 RAW 抓帧、BLc、WDR 模式。
+- 控制台 `------done!, ret:0` 表示 `ss_mpi_isp_mesh_shading_calibration` 成功；非 0 表示标定失败，需检查 RAW 抓帧、BLC。
 - 用户回车触发抓帧前，VENC 预览画面应正常显示 sensor 图像，证明 VI/VPSS/VENC 通路无异常。
 - 若 `ss_mpi_vi_get_pipe_frame` 超时（4000ms），会打印 `get pipe frame timeout` 并以 `program exit abnormally!` 退出，需检查 sensor 是否出图、VI pipe 是否在线。
 

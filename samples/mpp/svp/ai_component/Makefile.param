@@ -1,0 +1,7 @@
+ifeq ($(PARAM_FILE), )
+    export PARAM_FILE := ../../../../../soc/drivers/Makefile.param
+    include $(PARAM_FILE)
+endif
+
+COMMON_DIR:=$(PWD)/../../../common
+include ../../../Makefile.param

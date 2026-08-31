@@ -1337,7 +1337,7 @@ static td_s32 ao_get_save_file(ot_audio_dev aio_dev, ot_ao_chn ao_chn, ot_audio_
         return -ERESTARTSYS;
     }
 
-    if (chn_ctx->chn_state != AIO_CHN_ENABLE) {
+    if ((chn_ctx->chn_state != AIO_CHN_ENABLE) && (chn_ctx->chn_state != AIO_CHN_PAUSE)) {
         osal_sem_up(&chn_ctx->sem);
         ao_err_trace("ao_chn(%d,%d) is disabled.\n", aio_dev, ao_chn);
         return OT_ERR_AO_NOT_ENABLED;

@@ -49,7 +49,7 @@ TARGET := sample_uvc_v4l2
 
 TARGET_PATH := $(PWD)
 
-MPI_LIBS += -lss_mpi_uvc
+MPI_LIBS += $(REL_LIB)/libss_mpi_uvc.a
 
 # compile linux or LITEOS
 include $(PWD)/../$(ARM_ARCH)_$(OSTYPE).mak

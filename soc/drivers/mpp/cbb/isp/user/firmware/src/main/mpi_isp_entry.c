@@ -1710,6 +1710,11 @@ td_s32 ot_mpi_isp_set_frame_info(ot_vi_pipe vi_pipe, const ot_isp_frame_info *is
     mpi_isp_check_pointer_return(isp_frame);
     isp_check_open_return(vi_pipe);
 
+    ret = isp_isp_frame_info_check("mpi", isp_frame);
+    if (ret != TD_SUCCESS) {
+        return ret;
+    }
+
     ret = OSAL_IOCTL(isp_get_fd(vi_pipe), ISP_FRAME_INFO_SET, isp_frame);
     if (ret != TD_SUCCESS) {
         return ret;

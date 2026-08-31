@@ -13,7 +13,7 @@ This document briefly describes how to port and use alsa-lib.
 	tar -xjvf alsa-lib-1.2.7.tar.bz2
 	cd ./alsa-lib-1.2.7/
 	mkdir -p /home/install/alsa-lib-1.2.7/
-	./configure --host=arm-openeuler-linux-musleabi --prefix=/home/install/alsa-lib-1.2.7/ --enable-static=no --enable-shared=yes --with-configdir=/home/audio/alsa/ --disable-python
+	./configure --host=arm-v01c02-linux-musleabi --prefix=/home/install/alsa-lib-1.2.7/ --enable-static=no --enable-shared=yes --with-configdir=/home/audio/alsa/ --disable-python
 	make
 	make install
 	cp -r /home/install/alsa-lib-1.2.7/lib/ ../../

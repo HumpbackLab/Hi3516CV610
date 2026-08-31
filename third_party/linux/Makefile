@@ -78,9 +78,9 @@ INITRD_END       ?= 0x43000000
 endif
 
 ifeq ($(LIB_TYPE), musl)
-export OSDRV_CROSS ?= arm-openeuler-linux-musleabi
+OSDRV_CROSS ?= arm-v01c02-linux-musleabi
 else ifeq ($(LIB_TYPE), glibc)
-export OSDRV_CROSS ?= arm-openeuler-linux-gnueabi
+OSDRV_CROSS ?= aarch64-v01c01-linux-gnu
 else
 $(warning "---------------------------------------------------------------------")
 $(warning "   LIB_TYPE Input Is ERR!!       ")

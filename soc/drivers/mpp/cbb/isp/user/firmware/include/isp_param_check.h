@@ -84,6 +84,7 @@ td_s32 isp_expander_attr_check(const char *src, ot_vi_pipe vi_pipe, const ot_isp
 td_s32 isp_dp_dynamic_attr_check(const char *src, const ot_isp_dp_dynamic_attr *dp_dynamic_attr);
 
 td_s32 isp_dcf_info_check(const char *src, const ot_isp_dcf_info* dcf_info);
+td_s32 isp_isp_frame_info_check(const char *src, const ot_isp_frame_info *isp_frame);
 
 td_s32 isp_dng_param_check(const char *src, const ot_isp_dng_color_param *dng_color_param);
 td_s32 isp_check_ir_auto_attr(ot_vi_pipe vi_pipe, ot_isp_ir_auto_attr *ir_attr);

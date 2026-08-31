@@ -761,7 +761,11 @@ td_ulong ot_mmz_get_phys(const td_char *zone_name)
 {
     td_s32 ret;
     struct mmb_info mmi = {0};
-    mem_check_mmz_userdev_open_return();
+    ret = mem_check_mmz_userdev_open();
+    if (ret != TD_SUCCESS) {
+        return 0;
+    }
+
     if (zone_name != TD_NULL) {
         (td_void)memcpy_s(mmi.mmz_name, OT_MMZ_NAME_LEN, zone_name, strlen(zone_name));
     }
@@ -771,7 +775,7 @@ td_ulong ot_mmz_get_phys(const td_char *zone_name)
     ret = mpi_sys_mem_convert_mmz_errno(ret);
     if (ret != TD_SUCCESS) {
         mem_err_trace("get mem process isolation failed!\n");
-        return ret;
+        return 0;
     }
-    return TD_SUCCESS;
+    return mmi.phys_addr;
 }

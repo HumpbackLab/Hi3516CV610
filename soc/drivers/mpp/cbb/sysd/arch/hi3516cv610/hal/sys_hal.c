@@ -171,11 +171,23 @@ td_phys_addr_t sys_hal_get_sys_base_addr(td_void)
     return (td_phys_addr_t)(td_uintptr_t)g_reg_sys_base_addr;
 }
 
-td_s32 sys_hal_aio_clk_sel(td_u32 clk_sel)
+td_s32 sys_hal_set_aio_clk_sel(td_u32 clk_sel)
 {
     ot_reg_set_bit(clk_sel, 12, io_crg_address(CRG_PERCTL10784_ADDR)); /* 12: AIAO 时钟选择配置 */
 
     return 0;
+}
+
+td_s32 sys_hal_get_aio_clk_sel(td_u32 *clk_sel)
+{
+    td_u32 value;
+
+    if (clk_sel == TD_NULL) {
+        return TD_FAILURE;
+    }
+    ot_reg_read(&value, io_crg_address(CRG_PERCTL10784_ADDR));
+    *clk_sel = (value >> 12) & 0x1; /* 12: offset, 0x1: mask */
+    return TD_SUCCESS;
 }
 
 td_s32 sys_hal_aio_reset_sel(td_bool reset)

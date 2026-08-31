@@ -21,68 +21,68 @@ BOARD_TYPE ?= DMEB_QFN
 CFLAGS += -D$(SENSOR0_TYPE)_SELECT=y
 CFLAGS += -D$(SENSOR1_TYPE)_SELECT=y
 
-MPI_LIBS := -L$(REL_LIB) -lss_mpi
-MPI_LIBS += -lss_mpi_sysbind
-MPI_LIBS += -lss_mpi_sysmem
+MPI_LIBS := $(REL_LIB)/libss_mpi.a
+MPI_LIBS += $(REL_LIB)/libss_mpi_sysbind.a
+MPI_LIBS += $(REL_LIB)/libss_mpi_sysmem.a
 
 ifeq ($(CONFIG_OT_SVP_SUPPORT), y)
-MPI_LIBS += -lss_mpi_ive
-MPI_LIBS += -lss_ivs_md
+MPI_LIBS += $(REL_LIB)/libss_mpi_ive.a
+MPI_LIBS += $(REL_LIB)/libss_ivs_md.a
 endif
 
 ifeq ($(CONFIG_OT_ISP_SUPPORT), y)
-MPI_LIBS += -lss_mpi_ae
-MPI_LIBS += -lss_mpi_isp
-MPI_LIBS += -l$(KO_PREFIX)_mpi_isp
-MPI_LIBS += -lss_mpi_awb
-MPI_LIBS += -ldehaze
-MPI_LIBS += -lextend_stats
-MPI_LIBS += -ldrc
-MPI_LIBS += -lldci
-MPI_LIBS += -lbnr
-MPI_LIBS += -lcalcflicker
-MPI_LIBS += -lir_auto
-MPI_LIBS += -lacs
-MPI_LIBS += -lsns_hy006_3814_0011
+MPI_LIBS += $(REL_LIB)/libss_mpi_ae.a
+MPI_LIBS += $(REL_LIB)/libss_mpi_isp.a
+MPI_LIBS += $(REL_LIB)/libot_mpi_isp.a
+MPI_LIBS += $(REL_LIB)/libss_mpi_awb.a
+MPI_LIBS += $(REL_LIB)/libdehaze.a
+MPI_LIBS += $(REL_LIB)/libextend_stats.a
+MPI_LIBS += $(REL_LIB)/libdrc.a
+MPI_LIBS += $(REL_LIB)/libldci.a
+MPI_LIBS += $(REL_LIB)/libbnr.a
+MPI_LIBS += $(REL_LIB)/libcalcflicker.a
+MPI_LIBS += $(REL_LIB)/libir_auto.a
+MPI_LIBS += $(REL_LIB)/libacs.a
+MPI_LIBS += $(REL_LIB)/libsns_hy006_3814_0011.a
 ifeq ($(CONFIG_OT_ISP_THERMO_SUPPORT),y)
-MPI_LIBS += -lss_mpi_thermo
+MPI_LIBS += $(REL_LIB)/libss_mpi_thermo.a
 endif
 ifeq ($(CONFIG_OT_ISP_DUMP_DEBUG_SUPPORT), y)
-MPI_LIBS += -l$(KO_PREFIX)dump_dbg
+MPI_LIBS += $(REL_LIB)/libdump_dbg.a
 endif
 endif
 
 ifeq ($(CONFIG_OT_AIISP_SUPPORT), y)
 ifeq ($(CONFIG_OT_AIDESTRIP_SUPPORT), y)
-MPI_LIBS += -lss_mpi_aidestrip
+MPI_LIBS += $(REL_LIB)/libss_mpi_aidestrip.a
 endif
 
 ifeq ($(CONFIG_OT_AIBNR_SUPPORT), y)
-MPI_LIBS += -lss_mpi_aibnr
+MPI_LIBS += $(REL_LIB)/libss_mpi_aibnr.a
 endif
 endif
 ifeq ($(CONFIG_OT_SVP_SUPPORT), y)
 ifeq ($(CONFIG_OT_SVP_SEC_SUPPORT), y)
-    MPI_LIBS += -lsvp_acl_sec
+    MPI_LIBS += $(REL_LIB)/libsvp_acl_sec.a
 else
-    MPI_LIBS += -lsvp_acl
+    MPI_LIBS += $(REL_LIB)/libsvp_acl.a
 endif
-    MPI_LIBS += -lss_mpi_km
-    MPI_LIBS += -lprotobuf-c
+    MPI_LIBS += $(REL_LIB)/libss_mpi_km.a
+    MPI_LIBS += $(REL_LIB)/libprotobuf-c.a
 endif
 
 ifeq ($(CONFIG_OT_HEIF_SUPPORT), y)
-    MPI_LIBS += -l$(KO_PREFIX)heif
-    MPI_LIBS += -l$(KO_PREFIX)fileformat
+    MPI_LIBS += $(REL_LIB)/libheif.a
+    MPI_LIBS += $(REL_LIB)/libfileformat.a
 endif
 
 ifeq ($(CONFIG_OT_AUDIO_SUPPORT), y)
-AUDIO_LIBSO := -lss_mpi_audio
-AUDIO_LIBSO += -lvoice_engine
-AUDIO_LIBSO += -lupvqe
-AUDIO_LIBSO += -ldnvqe
-AUDIO_LIBSO += -lss_mpi_audio_adp
-AUDIO_LIBSO += -lopus
+AUDIO_LIBA := $(REL_LIB)/libss_mpi_audio.a
+AUDIO_LIBA += $(REL_LIB)/libvoice_engine.a
+AUDIO_LIBA += $(REL_LIB)/libupvqe.a
+AUDIO_LIBA += $(REL_LIB)/libdnvqe.a
+AUDIO_LIBA += $(REL_LIB)/libss_mpi_audio_adp.a
+AUDIO_LIBA += $(REL_LIB)/libopus.a
 AUDIO_LIBSO += -lmp3_enc
 AUDIO_LIBSO += -lmp3_lame
 AUDIO_LIBSO += -lmp3_dec
@@ -125,20 +125,20 @@ ifeq ($(CONFIG_OT_AUDIO_SUPPORT), y)
 ifeq ($(AUDIO_MODULE_LIB_TYPE), AUDIO_LIB_TYPE_STATIC)
 ##### VQE #####
 	CFLAGS += -DOT_VQE_USE_STATIC_MODULE_REGISTER
-	AUDIO_LIBSO += -lvqe_res
-	AUDIO_LIBSO += -lvqe_record
-	AUDIO_LIBSO += -lvqe_hpf
-	AUDIO_LIBSO += -lvqe_anr
-	AUDIO_LIBSO += -lvqe_aec
-	AUDIO_LIBSO += -lvqe_agc
-	AUDIO_LIBSO += -lvqe_eq
-	AUDIO_LIBSO += -lvqe_talkv2
+	AUDIO_LIBA += $(REL_LIB)/libvqe_res.a
+	AUDIO_LIBA += $(REL_LIB)/libvqe_record.a
+	AUDIO_LIBA += $(REL_LIB)/libvqe_hpf.a
+	AUDIO_LIBA += $(REL_LIB)/libvqe_anr.a
+	AUDIO_LIBA += $(REL_LIB)/libvqe_aec.a
+	AUDIO_LIBA += $(REL_LIB)/libvqe_agc.a
+	AUDIO_LIBA += $(REL_LIB)/libvqe_eq.a
+	AUDIO_LIBA += $(REL_LIB)/libvqe_talkv2.a
 ##### AAC #####
-	AUDIO_LIBSO += -laac_dec
-	AUDIO_LIBSO += -laac_enc
-	AUDIO_LIBSO += -laac_comm
-	AUDIO_LIBSO += -laac_sbr_dec
-	AUDIO_LIBSO += -laac_sbr_enc
+	AUDIO_LIBA += $(REL_LIB)/libaac_dec.a
+	AUDIO_LIBA += $(REL_LIB)/libaac_enc.a
+	AUDIO_LIBA += $(REL_LIB)/libaac_comm.a
+	AUDIO_LIBA += $(REL_LIB)/libaac_sbr_dec.a
+	AUDIO_LIBA += $(REL_LIB)/libaac_sbr_enc.a
 endif
 endif
 
@@ -176,7 +176,7 @@ endif
 
 ###################  add user space libs ###########################
 ifeq ($(CONFIG_DRIVER_SPACE_TYPE),user_space)
-MPI_LIBS += -L$(REL_LIB) -lsvp_acl
+MPI_LIBS += $(REL_LIB)/libsvp_acl.a
 MPI_LIBS += -L$(REL_LIB) -lprotobuf-c
 USER_SPACE_LIBS := -L$(REL_LIB) -L$(REL_LIB)/extdrv
 USER_SPACE_LIBS += -l$(KO_PREFIX)_osal

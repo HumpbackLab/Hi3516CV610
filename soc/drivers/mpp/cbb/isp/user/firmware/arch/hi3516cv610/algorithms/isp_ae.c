@@ -1295,7 +1295,7 @@ static td_void ae_wdr_result_check(isp_usr_ctx *isp_ctx, ot_isp_ae_result *ae_re
                       OT_AE_SNS_GAIN_MIN, OT_AE_SNS_GAIN_MAX, ae_result->dgain_sf);
     }
     for (i = 0; i < frm_num; i++) {
-        if (ae_result->int_time[i] <= 0) {
+        if (ae_result->int_time[i] < 1) {
             isp_err_trace("int_time[%u] should not be less than 1, current is %u\n", i, ae_result->int_time[i]);
         }
         if (ae_result->wdr_gain[i] < OT_AE_ISPDGAIN_MIN || ae_result->wdr_gain[i] > OT_AE_ISPDGAIN_MAX) {

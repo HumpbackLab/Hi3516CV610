@@ -9,7 +9,7 @@
 >![](public_sys-resources/icon-note.gif) **说明：** 
 >本文以Hi3519DV500描述为例，未有特殊说明，Hi3519DV500与Hi3516DV500内容一致。
 >-   Hi3519DV500以musl库工具链aarch64-v01c01-linux-musl-gcc描述为例，使用glibc库工具链时，请使用aarch64-v01c01-linux-gnu-gcc替换aarch64-v01c01-linux-musl-gcc即可。
->-   Hi3516CV610/Hi3516CV608/Hi3511CV100仅支持musl库工具链arm-openeuler-linux-musleabi-gcc。
+>-   Hi3516CV610/Hi3516CV608/Hi3511CV100仅支持musl库工具链arm-v01c02-linux-musleabi-gcc。
 
 **产品版本<a name="section837mcpsimp"></a>**
 
@@ -401,7 +401,7 @@ warning: gids truncated to 8 bits \(this may be a security concern\)
 2.  在gdb-10.2的同一级目录创建build目录，并进入build目录：mkdir build; cd build
 3.  配置gdb：../gdb-10.2/configure --host=aarch64-v01c01-linux-gnu --prefix=/home/xxx/gdb\_output
 
-    注意：host参数需要根据实际使用的工具链来设置，prefix参数需要根据实际需求指定gdb的安装目录。如果使用arm-openeuler-linux-musleabi工具链，需使用-DOK\_TO\_USE\_1S\_CLOCK选项编译gdb，如 ../configure --host=arm-openeuler-linux-musleabi --prefix=/home/xxx/gdb\_output CFLAGS="-DOK\_TO\_USE\_1S\_CLOCK"。
+    注意：host参数需要根据实际使用的工具链来设置，prefix参数需要根据实际需求指定gdb的安装目录。如果使用arm-v01c02-linux-musleabi工具链，需使用-DOK\_TO\_USE\_1S\_CLOCK选项编译gdb，如 ../configure --host=arm-v01c02-linux-musleabi --prefix=/home/xxx/gdb\_output CFLAGS="-DOK\_TO\_USE\_1S\_CLOCK"。
 
 4.  如果使用的工具链是aarch64-v01c01-linux-musl，则需要修改../gdb-10.2/gdbserver/Makefile.in，在第391行添加$\(INTL\)，修改后的Makefile脚本第391行如下：-o $\(IPA\_LIB\) $\{IPA\_OBJS\} $\(INTL\)  -ldl -pthread。
 5.  执行编译和安装：make -j；make install

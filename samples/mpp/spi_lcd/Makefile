@@ -20,7 +20,7 @@ endif
 LIBS_LD_CFLAGS += $(FFMPEG_OUT)/lib/libavcodec.a
 LIBS_LD_CFLAGS += $(FFMPEG_OUT)/lib/libavformat.a
 LIBS_LD_CFLAGS += $(FFMPEG_OUT)/lib/libavutil.a
-LIBS_LD_CFLAGS += -lss_mpi_ive
+LIBS_LD_CFLAGS += $(REL_LIB)/libss_mpi_ive.a
 
 SMP_SRCS := $(wildcard $(PWD)/*.c)
 SMP_SRCS += $(wildcard $(PWD)/video/*.c)

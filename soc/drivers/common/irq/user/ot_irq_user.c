@@ -23,6 +23,7 @@
 #include <sys/ioctl.h>
 #include <string.h>
 #include <pthread.h>
+#include <sys/prctl.h>
 #include <sched.h>
 #include <stdbool.h>
 #include <sys/mman.h>
@@ -31,6 +32,8 @@
 #include "securec.h"
 #include "ot_osal.h"
 #include "ot_irq_user.h"
+
+#define IRQ_THREAD_NAME_LEN 32
 
 typedef struct {
     int dev_fd;
@@ -161,12 +164,15 @@ void *irq_handl_routine(void *arg)
 {
     int ret;
     td_irq_attr irqdev = { 0 };
+    char pt_name[IRQ_THREAD_NAME_LEN] = {0};
     irq_handler_t *hdl = (irq_handler_t *)arg;
     irq_handler_attr *hdl_attr = &hdl->hdl_attr;
 
     irq_open_file_return_ptr();
     irqdev.irq_num = hdl_attr->irq_num;
     irqdev.dev = hdl_attr->dev;
+    (void)sprintf_s(pt_name, IRQ_THREAD_NAME_LEN - 1, "ot_user_irq_%d", irqdev.irq_num);
+    prctl(PR_SET_NAME, pt_name, 0, 0, 0);
     while (hdl_attr->run_flag) {
         ret = ioctl(g_irq_fd, IRQ_WAIT_IRQ_CTRL, &irqdev);
         if (ret == 0) {
@@ -236,6 +242,7 @@ int ot_irq_request_irq(unsigned int irq, osal_irq_handler handler, osal_irq_hand
     ret = pthread_create(&(irq_hdl->hdl_attr.thread), &attr, irq_handl_routine, irq_hdl);
     if (ret != 0) {
         osal_printk("create pthread1 failed:%d\n", ret);
+        (void)del_list_node(irq, dev);
         return -1;
     }
     pthread_attr_destroy(&attr);

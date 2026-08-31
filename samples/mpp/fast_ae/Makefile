@@ -11,6 +11,7 @@ ifeq (${CONFIG_SUPPORT_VI_ONLY},y)
 CFLAGS += -DCONFIG_SUPPORT_VI_ONLY
 endif
 
+CFLAGS += -static
 CFLAGS += -ffunction-sections -fdata-sections -Wl,--gc-sections
 TARGET := sample_fast_ae
 

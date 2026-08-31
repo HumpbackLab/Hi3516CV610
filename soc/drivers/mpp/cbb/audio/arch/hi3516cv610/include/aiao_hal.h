@@ -47,8 +47,11 @@
 #define AOP_SUPPORT_MULTI_SLOT  TD_FALSE
 
 td_s32 aiao_hal_set_clk_sel_private(ot_audio_clk_select clk_sel, aiao_clk_info *audio_clk_info);
+td_u32 aiao_hal_get_pll_freq_private(ot_audio_clk_select clk_select);
 
 td_s32 aiao_hal_set_mod_param_private(const ot_audio_mod_param *aio_mod_param);
+
+td_bool aiao_hal_check_crg_support_private(td_u32 crg_id);
 
 td_s32 aip_get_bclk_id_private(ot_audio_dev dev_id, const ot_aio_attr *attr);
 td_s32 aop_get_bclk_id_private(ot_audio_dev dev_id, const ot_aio_attr *attr);
