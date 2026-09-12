@@ -4,47 +4,6 @@
 
 本文档主要介绍BurnTool烧写工具的使用方法，适用于一键烧写所有程序镜像到单板flash上的场景、单板已有boot可按地址烧写其他程序镜像到单板flash上的场景，以及在空板上只烧写boot到单板flash上的场景。
 
->![](public_sys-resources/icon-note.gif) **说明：** 
->本文未有特殊说明，Hi3516CV610、Hi3516CV608、Hi3516DV500、Hi3519DV500和Hi3511CV100内容完全一致。
-
-**产品版本<a name="section1241074213"></a>**
-
-与本文档相对应的产品版本如下。
-
-<a name="table16437719210"></a>
-<table><thead align="left"><tr id="row75927132112"><th class="cellrowborder" valign="top" width="31.759999999999998%" id="mcps1.1.3.1.1"><p id="p135997202113"><a name="p135997202113"></a><a name="p135997202113"></a>产品名称</p>
-</th>
-<th class="cellrowborder" valign="top" width="68.24%" id="mcps1.1.3.1.2"><p id="p145917742113"><a name="p145917742113"></a><a name="p145917742113"></a>产品版本</p>
-</th>
-</tr>
-</thead>
-<tbody><tr id="row155916713213"><td class="cellrowborder" valign="top" width="31.759999999999998%" headers="mcps1.1.3.1.1 "><p id="p13591471219"><a name="p13591471219"></a><a name="p13591471219"></a>Hi3519D</p>
-</td>
-<td class="cellrowborder" valign="top" width="68.24%" headers="mcps1.1.3.1.2 "><p id="p18594716219"><a name="p18594716219"></a><a name="p18594716219"></a>V500</p>
-</td>
-</tr>
-<tr id="row4960122982419"><td class="cellrowborder" valign="top" width="31.759999999999998%" headers="mcps1.1.3.1.1 "><p id="p486653217248"><a name="p486653217248"></a><a name="p486653217248"></a>Hi3516D</p>
-</td>
-<td class="cellrowborder" valign="top" width="68.24%" headers="mcps1.1.3.1.2 "><p id="p1786616322247"><a name="p1786616322247"></a><a name="p1786616322247"></a>V500</p>
-</td>
-</tr>
-<tr id="row18998122011221"><td class="cellrowborder" valign="top" width="31.759999999999998%" headers="mcps1.1.3.1.1 "><p id="p63331555172315"><a name="p63331555172315"></a><a name="p63331555172315"></a>Hi3516C</p>
-</td>
-<td class="cellrowborder" valign="top" width="68.24%" headers="mcps1.1.3.1.2 "><p id="p141352132417"><a name="p141352132417"></a><a name="p141352132417"></a>V608</p>
-</td>
-</tr>
-<tr id="row1065616328394"><td class="cellrowborder" valign="top" width="31.759999999999998%" headers="mcps1.1.3.1.1 "><p id="p122296813558"><a name="p122296813558"></a><a name="p122296813558"></a>Hi3516C</p>
-</td>
-<td class="cellrowborder" valign="top" width="68.24%" headers="mcps1.1.3.1.2 "><p id="p152294865520"><a name="p152294865520"></a><a name="p152294865520"></a>V610</p>
-</td>
-</tr>
-<tr id="row387431772913"><td class="cellrowborder" valign="top" width="31.759999999999998%" headers="mcps1.1.3.1.1 "><p id="p9874121710296"><a name="p9874121710296"></a><a name="p9874121710296"></a>Hi3511C</p>
-</td>
-<td class="cellrowborder" valign="top" width="68.24%" headers="mcps1.1.3.1.2 "><p id="p168747177299"><a name="p168747177299"></a><a name="p168747177299"></a>V100</p>
-</td>
-</tr>
-</tbody>
-</table>
 
 **读者对象<a name="section18436710211"></a>**
 
