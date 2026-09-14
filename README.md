@@ -1,6 +1,6 @@
 
 # 项目介绍
-本代码仓为非正式发布版，当前为beta测试版，提供Hi3516CV610 的 SDK 解决方案用于尝鲜体验。提供多媒体处理基本功能，主要功能有：音视频采集、音视频编解码、音视频输出、视频处理、智能处理、日志系统等，以及对应sample示例。可以参考《[版本说明](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/docs-zh-CN/-overall-architecture/%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E.md)》获取更多规格和功能支持信息，参考《[Hi3516CV610 FAQ](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/docs-zh-CN/-FAQ/Hi3516CV610%20FAQ.md)》查询使用过程中的问题。
+本代码仓为非正式发布版，当前为beta测试版，提供Hi3516CV610 的 SDK 解决方案用于尝鲜体验。提供多媒体处理基本功能，主要功能有：音视频采集、音视频编解码、音视频输出、视频处理、智能处理、日志系统等，以及对应sample示例。可以参考《[版本说明](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/docs-zh-CN/overall-architecture/%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E.md)》获取更多规格和功能支持信息，参考《[Hi3516CV610 FAQ](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/docs-zh-CN/FAQ/Hi3516CV610%20FAQ.md)》查询使用过程中的问题。
 
 如果您有其他任何问题，请在社区提交issue，我们会及时处理。
 
@@ -148,7 +148,7 @@ cd build
 
 ## 快速运行
 
-可以参考[快速上手指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/docs-zh-CN/-get-started/%E5%BF%AB%E9%80%9F%E5%90%AF%E5%8A%A8/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97.md)来快速将第一个媒体样例在开发板上运行起来，快速上手指南以sample_vie为例演示了图像采集到编码的完整通路。
+可以参考[快速上手指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/docs-zh-CN/get-started/%E5%BF%AB%E9%80%9F%E5%90%AF%E5%8A%A8/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97.md)来快速将第一个媒体样例在开发板上运行起来，快速上手指南以sample_vie为例演示了图像采集到编码的完整通路。
 
 
 ## 许可证说明
