@@ -134,7 +134,7 @@ cd build
 
 | 开发板名称            | 资料下载链接                                                 | 获取方式 | 开发板介绍                                                   |
 | :-------------------- | :----------------------------------------------------------- | :------- | :----------------------------------------------------------- |
-| HiPi CV610 生态开发板 | [硬件使用指南](https://docs.hisilicon.com/projects/hi_aiot_solution/master/hardware-guide/hi3516cv610/sunniwell-cv610/product-introduction.html) | 待补充   | HiPi CV610 生态开发板由主板、WIFI 扩展板、4G Cat1 扩展板、MCU 扩展板、屏接口板、Sensor 镜头板六部分组成，用于展示 Hi3516CV610 芯片的多媒体功能与外围接口，并提供基于 Hi3516CV610 的硬件设计参考。 |
+| HiPi CV610 生态开发板 | [硬件使用指南](https://docs.hisilicon.com/projects/hi_aiot_solution/master/hardware-guide/hi3516cv610/sunniwell-cv610/product-introduction.html) | [获取渠道](https://docs.hisilicon.com/projects/hi_aiot_solution/master/hardware-guide/hi3516cv610/sunniwell-cv610/product-introduction.html#%E8%B4%AD%E4%B9%B0%E6%B8%A0%E9%81%93)   | Sunniwell CV610 DevBoard 生态开发套件（生态板）采用海思Hi3516CRNCV610媒体处理芯片（双核ARM Cortex-A7@950MHz，内置128MB DDR3）。通过串口与网口连接PC，可构建基础开发环境；并可扩展无线、屏显及Sensor等模块，系统展示芯片多媒体功能与丰富接口，为客户提供硬件设计参考，有效缩短开发周期。 |
 
 本代码仓编译镜像基于开发板主板提供基础功能，相关扩展板功能的使用可以参考[aiot](https://gitcode.com/HiSpark/hi_aiot_solution)仓库。
 
