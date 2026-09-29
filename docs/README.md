@@ -4,8 +4,8 @@
 .
 ├── LICENSE
 ├── README.md
-├── docs-en
-└── docs-zh-CN
+├── en
+└── zh-CN
     ├── FAQ					    # FAQ
     ├── api-reference			# 各个子模块的API参考文档，适合深入学习使用
     ├── get-started				# 环境搭建 和 快速上手指南
