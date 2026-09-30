@@ -125,8 +125,24 @@ struct cipher_aes_ctx {
     u8 key[AES_MAX_KEY_SIZE];
 };
 
+enum hash_tx_op {
+    HASH_OP_INIT,
+    HASH_OP_UPDATE,
+    HASH_OP_FINAL,
+    HASH_OP_FINUP,
+    HASH_OP_DIGEST,
+};
+
+struct hash_async_req_ctx {
+    struct work_struct work;
+    struct ahash_request *req;
+    u8 *data;
+    unsigned int len;
+    enum hash_tx_op op;
+};
+
 extern struct skcipher_alg aes_algs[2];
-extern struct shash_alg shash_alges[4];
+extern struct ahash_alg ahash_algs[4];
 extern struct aead_alg aes_aead_algs[2];
 extern osal_mutex hash_channel_lock;
 extern osal_mutex aes_lock;

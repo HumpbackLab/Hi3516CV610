@@ -53,47 +53,6 @@
 -   熟悉Linux基本命令。
 -   对_图像分析方法_有一定的了解。
 
-**符号约定<a name="section133020216410"></a>**
-
-在本文中可能出现下列标志，它们所代表的含义如下。
-
-<a name="table2622507016410"></a>
-<table><thead align="left"><tr id="row1530720816410"><th class="cellrowborder" valign="top" width="20.580000000000002%" id="mcps1.1.3.1.1"><p id="p6450074116410"><a name="p6450074116410"></a><a name="p6450074116410"></a><strong id="b2136615816410"><a name="b2136615816410"></a><a name="b2136615816410"></a>符号</strong></p>
-</th>
-<th class="cellrowborder" valign="top" width="79.42%" id="mcps1.1.3.1.2"><p id="p5435366816410"><a name="p5435366816410"></a><a name="p5435366816410"></a><strong id="b5941558116410"><a name="b5941558116410"></a><a name="b5941558116410"></a>说明</strong></p>
-</th>
-</tr>
-</thead>
-<tbody><tr id="row1372280416410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p3734547016410"><a name="p3734547016410"></a><a name="p3734547016410"></a><a name="image2670064316410"></a><a name="image2670064316410"></a><span><img class="" id="image2670064316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001447150006.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p1757432116410"><a name="p1757432116410"></a><a name="p1757432116410"></a>表示如不避免则将会导致死亡或严重伤害的具有高等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row466863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1432579516410"><a name="p1432579516410"></a><a name="p1432579516410"></a><a name="image4895582316410"></a><a name="image4895582316410"></a><span><img class="" id="image4895582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001496950065.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p959197916410"><a name="p959197916410"></a><a name="p959197916410"></a>表示如不避免则可能导致死亡或严重伤害的具有中等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row123863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1232579516410"><a name="p1232579516410"></a><a name="p1232579516410"></a><a name="image1235582316410"></a><a name="image1235582316410"></a><span><img class="" id="image1235582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001496829877.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p123197916410"><a name="p123197916410"></a><a name="p123197916410"></a>表示如不避免则可能导致轻微或中度伤害的具有低等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row5786682116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p2204984716410"><a name="p2204984716410"></a><a name="p2204984716410"></a><a name="image4504446716410"></a><a name="image4504446716410"></a><span><img class="" id="image4504446716410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001446670182.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4388861916410"><a name="p4388861916410"></a><a name="p4388861916410"></a>用于传递设备或环境安全警示信息。如不避免则可能会导致设备损坏、数据丢失、设备性能降低或其它不可预知的结果。</p>
-<p id="p1238861916410"><a name="p1238861916410"></a><a name="p1238861916410"></a>“须知”不涉及人身伤害。</p>
-</td>
-</tr>
-<tr id="row2856923116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p5555360116410"><a name="p5555360116410"></a><a name="p5555360116410"></a><a name="image799324016410"></a><a name="image799324016410"></a><span><img class="" id="image799324016410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001446830110.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4612588116410"><a name="p4612588116410"></a><a name="p4612588116410"></a>对正文中重点信息的补充说明。</p>
-<p id="p1232588116410"><a name="p1232588116410"></a><a name="p1232588116410"></a>“说明”不是安全警示信息，不涉及人身、设备及环境伤害信息。</p>
-</td>
-</tr>
-</tbody>
-</table>
-
 **修改记录<a name="section2467512116410"></a>**
 
 <a name="table1557726816410"></a>
@@ -196,9 +155,9 @@ AMCT使用场景如[图1](#fig530421204511)所示，AMCT当前仅支持在Ubuntu
 
 ### 量化感知训练<a name="ZH-CN_TOPIC_0000001496829837"></a>
 
-量化感知训练，是指借助用户完整训练数据集，在训练过程中引入量化操作，通过在训练前向计算中对数据和权重进行量化反量化，引入量化误差损失，从而在训练过程中提高模型对量化效应的适应能力，提高最终的量化模型精度。
+量化感知训练，是指借助用户完整训练数据集，在训练过程中引入量化操作，通过在训练前向计算中对数据和权重进行量化反量化，引入量化误差，从而在训练过程中提高模型对量化效应的适应能力，提高最终的量化模型精度。
 
-量化感知训练缺点是较为耗时，同时需要大量数据。量化过程请参见“[量化感知训练](#ZH-CN_TOPIC_0000001496550473)”。
+量化感知训练缺点是较为耗时，同时对计算资源消耗较高。量化过程请参见“[量化感知训练](#ZH-CN_TOPIC_0000001496550473)”。
 
 -   **训练数据集**
 
@@ -698,7 +657,7 @@ python -m pip --trusted-host=download.pytorch.org install torch==2.1.0+cu121 tor
     pipX.X.X install hotwheels_amct_pytorch-{version}-py3-none-linux_{arch}.tar.gz
     ```
 
-    其中：_\{version\}_表示AMCT具体版本号和CUDA的版本，_\{arch\}_表示软件包支持的安装服务器具体架构形态。如果用户使用root用户安装AMCT，并且使用了--target参数，请确保--target参数指定的路径为当前用户的路径，避免指定到其他非root用户。
+    其中：_\{version\}_表示AMCT具体版本号和CUDA的版本，_\{arch\}_表示软件包支持的安装服务器具体架构形态。如果用户使用root用户安装AMCT，并且使用了--target参数，请确保--target参数指定的路径为当前用户的路径，避免指定到其他非root用户。当pip版本大于或等于25.0时，安装AMCT需添加--no-build-isolation参数。
 
 2.  若出现如下信息则说明工具安装成功。
 
@@ -796,7 +755,7 @@ AMCT量化过程中的日志信息以及日志级别，可以通过环境变量�
 
 若用户不再使用AMCT时，可以参见该章节将其卸载。
 
-1.  以AMCT的安装用户在Linux服务器任意目录执行如下命令进行卸载：
+1.  AMCT的安装用户在Linux服务器任意目录执行如下命令进行卸载：
 
     ```
     pipX.X.X uninstall hotwheels-amct-pytorch
@@ -863,7 +822,7 @@ AMCT量化过程中的日志信息以及日志级别，可以通过环境变量�
 
 ##### 模型准备<a name="ZH-CN_TOPIC_0000001447149962"></a>
 
-以AMCT的安装用户将需要量化的pytorch模型上传到Linux服务器任意目录下，模型初始化时指定pretrained=True时，会自动下载预训练权重，如因网络问题下载失败，请根据控制台信息手动下载，并复制到对应路径。本手册以下载的resnet50网络模型为例进行说明（sample中提供的mobilenet\_v2模型量化脚本和resnet50网络模型量化脚本一样，仅模型不同，不再介绍）。
+AMCT的安装用户将需要量化的pytorch模型上传到Linux服务器任意目录下，模型初始化时指定pretrained=True时，会自动下载预训练权重，如因网络问题下载失败，请根据控制台信息手动下载，并复制到对应路径。本手册以下载的resnet50网络模型为例进行说明（sample中提供的mobilenet\_v2模型量化脚本和resnet50网络模型量化脚本一样，仅模型不同，不再介绍）。
 
 用户准备的模型，建议先在pytorch环境中执行推理，并确保能成功运行，精度没有异常。
 
@@ -871,7 +830,7 @@ AMCT量化过程中的日志信息以及日志级别，可以通过环境变量�
 
 使用AMCT对模型完成量化后，需要对模型进行推理，以测试量化数据的精度。推理过程中需要使用和模型相匹配的数据集。
 
-以AMCT的安装用户将和模型相匹配的数据集上传到Linux服务器任意目录下。
+AMCT的安装用户将和模型相匹配的数据集上传到Linux服务器任意目录下。
 
 当前calibration的sample提供160张的images数据集，继承torch.utils.data.Dataset，读取images数据集中的image\_label.txt的图片路径和标签，自定义ImagesDataset，方便用户快速上手使用。
 
@@ -1558,14 +1517,14 @@ import hotwheels.amct_pytorch as amct
 model = resnet50(pretrained=True) 
 model.eval() 
 # Step1. 调用自动混合精度量化接口生成简易量化配置文件
-CONFIG_DEFINATION = "./configs/custom_quantize.yml"
+CONFIG_DEFINITION = "./configs/custom_quantize.yml"
 mix_precision_config = {
     'mode': 'auto'
 }
-amct.auto_mixed_precision_search(model, images, mix_precision_config, CONFIG_DEFINATION)
+amct.auto_mixed_precision_search(model, images, mix_precision_config, CONFIG_DEFINITION)
 # Step2.生成量化配置文件
 config_file="./configs/config.json"
-amct.create_quant_config_fx(config_file, model, config_definition=CONFIG_DEFINATION)
+amct.create_quant_config_fx(config_file, model, config_definition=CONFIG_DEFINITION)
 ```
 
 ## 高级离线量化<a name="ZH-CN_TOPIC_0000001503311005"></a>
@@ -1614,14 +1573,14 @@ import hotwheels.amct_pytorch as amct
 model = resnet50(pretrained=True) 
 model.eval() 
 # Step1. 调用自动混合精度量化接口生成简易量化配置文件
-CONFIG_DEFINATION = "./configs/custom_quantize.yml"
+CONFIG_DEFINITION = "./configs/custom_quantize.yml"
 mix_precision_config = {
     'mode': 'auto'
 }
-amct.auto_mixed_precision_search(model, images, mix_precision_config, CONFIG_DEFINATION)
+amct.auto_mixed_precision_search(model, images, mix_precision_config, CONFIG_DEFINITION)
 # Step2.生成量化配置文件
 config_file="./configs/config.json"
-amct.create_quant_config_fx(config_file, model, config_definition=CONFIG_DEFINATION)
+amct.create_quant_config_fx(config_file, model, config_definition=CONFIG_DEFINITION)
 # Step3.生成量化模型
 quantized_model = amct.create_quant_model_fx(config_file, model)
 # Step4. 使用aptq高级离线量化进行推理，默认迭代次数为20000
@@ -3279,7 +3238,7 @@ LearnableFakeQuantize分为数据和权重量化算法，数据量化算法支�
 
 当前该工具主要实现的融合功能包括：
 
--   Conv2d+Batchnorm2d/SyncBatchnorm2d融合：在模型保存阶段进行融合成Conv2d算子。
+-   Conv2d+BatchNorm2d/SyncBatchNorm2d融合：在模型保存阶段融合成Conv2d算子。
 -   量化层之间的融合比如：Dequant反量化和Quant量化算子会融合成ReQuant重量化算子。
 
 ## 量化误差分析<a name="ZH-CN_TOPIC_0000001847125189"></a>
@@ -3313,7 +3272,7 @@ AMCT提供量化误差分析功能，可对模型进行单层量化敏感度分�
     **图 3**  graphwise\_analyze余弦相似度结果图<a name="fig462913247485"></a>  
     ![](figures/graphwise_analyze余弦相似度结果图.png "graphwise_analyze余弦相似度结果图")
 
-3.  statistical\_analyze：遍历量化前后模型的每层输出，并统计每一层量化前后的输出以及权重的统计分布情况和可视化直方图，会在对应路径生成statistic.csv和statistic\_analysis\_report.html，推荐在使用graphwise\_analyze时，需要查看输出层里面详细的值，可调用statistical\_analyse 辅助分析，接口使用可参考[QuantAnalyzer](#ZH-CN_TOPIC_0000001849905137)。
+3.  statistical\_analyze：遍历量化前后模型的每层输出，并统计每一层量化前后的输出以及权重的统计分布情况和可视化直方图，会在对应路径生成statistic.csv和statistic\_analysis\_report.html，推荐在使用graphwise\_analyze时，需要查看输出层里面详细的值，可调用statistical\_analyze 辅助分析，接口使用可参考[QuantAnalyzer](#ZH-CN_TOPIC_0000001849905137)。
 
     **图 4**  statistical\_analyze对应量化前后模型每层输出csv<a name="fig391952817157"></a>  
     
@@ -3431,7 +3390,7 @@ AMCT提供量化误差分析功能，可对模型进行单层量化敏感度分�
 
 以mobilenetv3\_small网络为例，先使用layerwise\_analyze得到单层量化误差的分析结果：
 
--   点击 Sensetive Analysis 页面，查看单层敏感度分析报告，报告分为折线图和对应数据表图，数据表图会有详细的名称和对应评估值。
+-   点击 Sensitive Analysis 页面，查看单层敏感度分析报告，报告分为折线图和对应数据表图，数据表图会有详细的名称和对应评估值。
 -   在误差分析中，首先看敏感度分析的折线图：
 
     折线图的x轴是量化的层名称，y轴是开启此层量化前后输出结果的评估值，该方法分析的误差不是累计的，会遍历量化模型中的一层，并计算量化该层后模型的输出。
@@ -3457,7 +3416,7 @@ AMCT提供量化误差分析功能，可对模型进行单层量化敏感度分�
     <td class="cellrowborder" valign="top" width="71.06%" headers="mcps1.2.3.1.2 "><p id="p182824616596"><a name="p182824616596"></a><a name="p182824616596"></a>进行余弦相似度算法比对出来的结果，范围：[-1,1]，比对的结果如果越接近1，表示两者的值越相近，越接近-1意味着两者的值越相反</p>
     </td>
     </tr>
-    <tr id="row1628546195914"><td class="cellrowborder" valign="top" width="28.939999999999998%" headers="mcps1.2.3.1.1 "><p id="p228146145912"><a name="p228146145912"></a><a name="p228146145912"></a>敏感度评估 Sensetive Analysis</p>
+    <tr id="row1628546195914"><td class="cellrowborder" valign="top" width="28.939999999999998%" headers="mcps1.2.3.1.1 "><p id="p228146145912"><a name="p228146145912"></a><a name="p228146145912"></a>敏感度评估 Sensitive Analysis</p>
     </td>
     <td class="cellrowborder" valign="top" width="71.06%" headers="mcps1.2.3.1.2 "><p id="p142874655916"><a name="p142874655916"></a><a name="p142874655916"></a>使用的是KL散度（ KullbackLeiblerDivergence ）敏感度分析：</p>
     <p id="p171811455162114"><a name="p171811455162114"></a><a name="p171811455162114"></a>衡量两个概率分布之间的相似性，两个概率分布越相近，KL散度越小，取值范围是0到无穷大。KL 散度越小，真实分布与近似分布之间的匹配越好</p>
@@ -3483,7 +3442,7 @@ AMCT提供量化误差分析功能，可对模型进行单层量化敏感度分�
 **图 2**  量化误差<a name="fig137723213418"></a>  
 ![](figures/量化误差.png "量化误差")
 
-常规情况位宽越低，量化误差越大。
+常规情况下位宽越低，量化误差越大。
 
 但低比特量化有一个明显的缺点，那就是有离群值（outlier）时不太好处理。
 
@@ -3545,14 +3504,14 @@ clip\(round\(-126.06\)，-128, 127\) = -126
 数据高精时，数据量化系数的倒数会变小，反量化系数（dequant\_scale）等于数据量化系数倒数乘以权重量化系数的倒数也会跟着变小。
 
 1.  定点bias类型为INT32，浮点bias除以反量化系数就有可能超出INT32的范围从而被截断导致量化误差。
-2.  反量化系数如果超过FLT\_EPSILON（浮点小数能表示的最小值1.19209290 \* 1e-7），会被截断在FLT\_EPSILON。
+2.  反量化系数如果超过FLT\_EPSILON（浮点小数能表示的最小值1.1920929 \* 1e-7），会被截断在FLT\_EPSILON。
 
 解决方法：
 
 1.  数据高精位宽可以选择\[9-15\]bit，避免16bit可能出现的溢出。
 2.  权重量化配置使用pertensor量化（channel\_wise: False），一般perchannel量化的精度较高。
-3.  当bias较大时提高权重量化配置的的eps（最小截断值）。
-4.  将下一个的算子的量化开关打开，反量化与下一个算子的量化将会变为重量化，从而降低溢出风险。
+3.  当bias较大时提高权重量化配置的eps（最小截断值）。
+4.  将下一个算子的量化开关打开，反量化与下一个算子的量化将会变为重量化，从而降低溢出风险。
 
 # Transformer加速<a name="ZH-CN_TOPIC_0000001738115477"></a>
 
@@ -3695,7 +3654,7 @@ _\{version\}_表示Picovision具体版本号。
 </td>
 <td class="cellrowborder" valign="top" width="26.83%" headers="mcps1.2.4.1.2 "><p id="p216mcpsimp"><a name="p216mcpsimp"></a><a name="p216mcpsimp"></a>MOTRv2中的MSDeformAttn</p>
 </td>
-<td class="cellrowborder" valign="top" width="34.55%" headers="mcps1.2.4.1.3 "><p id="p218mcpsimp"><a name="p218mcpsimp"></a><a name="p218mcpsimp"></a>使用4x bilinear upsample + nearest gridsample 替代 bilinear gridsample，精度与开源实现有差别，重训后可恢复精度。</p>
+<td class="cellrowborder" valign="top" width="34.55%" headers="mcps1.2.4.1.3 "><p id="p218mcpsimp"><a name="p218mcpsimp"></a><a name="p218mcpsimp"></a>使用4x bilinear upsample + nearest GridSample 替代 bilinear GridSample，精度与开源实现有差别，重训后可恢复精度。</p>
 </td>
 </tr>
 <tr id="row1387231214361"><td class="cellrowborder" valign="top" width="38.62%" headers="mcps1.2.4.1.1 "><p id="p8872101218366"><a name="p8872101218366"></a><a name="p8872101218366"></a>picovision.nn.BiMultiHeadConvAttention</p>
@@ -3930,7 +3889,7 @@ create_quant_config_fx(config_file: str, model: torch.nn.Module, config_definiti
 </td>
 <td class="cellrowborder" valign="top" width="41.09%" headers="mcps1.1.5.1.3 "><p id="p3295mcpsimp"><a name="p3295mcpsimp"></a><a name="p3295mcpsimp"></a>待量化的模型，已加载权重。</p>
 </td>
-<td class="cellrowborder" valign="top" width="34.99%" headers="mcps1.1.5.1.4 "><p id="p3297mcpsimp"><a name="p3297mcpsimp"></a><a name="p3297mcpsimp"></a>数据类型：torch.nn.module</p>
+<td class="cellrowborder" valign="top" width="34.99%" headers="mcps1.1.5.1.4 "><p id="p3297mcpsimp"><a name="p3297mcpsimp"></a><a name="p3297mcpsimp"></a>数据类型：torch.nn.Module</p>
 </td>
 </tr>
 <tr id="row3298mcpsimp"><td class="cellrowborder" valign="top" width="13.040000000000001%" headers="mcps1.1.5.1.1 "><p id="p178620214312"><a name="p178620214312"></a><a name="p178620214312"></a>config_definition</p>
@@ -3987,7 +3946,7 @@ create_quant_model_fx(config_file: str, model: torch.nn.Module)
 </td>
 <td class="cellrowborder" valign="top" width="45.45454545454545%" headers="mcps1.1.5.1.3 "><p id="p3426mcpsimp"><a name="p3426mcpsimp"></a><a name="p3426mcpsimp"></a>待量化的模型，已加载权重。</p>
 </td>
-<td class="cellrowborder" valign="top" width="25.252525252525253%" headers="mcps1.1.5.1.4 "><p id="p3428mcpsimp"><a name="p3428mcpsimp"></a><a name="p3428mcpsimp"></a>数据类型：torch.nn.module</p>
+<td class="cellrowborder" valign="top" width="25.252525252525253%" headers="mcps1.1.5.1.4 "><p id="p3428mcpsimp"><a name="p3428mcpsimp"></a><a name="p3428mcpsimp"></a>数据类型：torch.nn.Module</p>
 </td>
 </tr>
 <tr id="row3469mcpsimp"><td class="cellrowborder" valign="top" width="15.151515151515152%" headers="mcps1.1.5.1.1 "><p id="p68126364311"><a name="p68126364311"></a><a name="p68126364311"></a>量化后的GraphModule</p>
@@ -4162,7 +4121,7 @@ enable_quantization(model: torch.fx.GraphModule, calibration=False, fake_quant=F
 函数原型：
 
 ```
-auto_mixed_precision_search(model: torch.nn.Module, input_data: torch.Tesnor, mixed_precision_config: Dict, save_path: str)
+auto_mixed_precision_search(model: torch.nn.Module, input_data: torch.Tensor, mixed_precision_config: Dict, save_path: str)
 ```
 
 参数说明：
@@ -4374,7 +4333,7 @@ optimized\_model：torch.fx.GraphModule （经过高级离线量化后生成的f
 
 ## enable\_dump<a name="ZH-CN_TOPIC_0000001497408969"></a>
 
-功能说明：调用此函数，该函数会把下一次量化模型推理过程每一层的输出保存为一个文件，有效期仅一次forword。
+功能说明：调用此函数，该函数会把下一次量化模型推理过程每一层的输出保存为一个文件，有效期仅一次forward。
 
 函数原型：
 
@@ -4486,7 +4445,7 @@ restore_quant_model_fx(config_file: str, model: torch.nn.Module, pth_file: str, 
 <td class="cellrowborder" valign="top" width="43.01%" headers="mcps1.1.5.1.3 "><p id="p0949132112469"><a name="p0949132112469"></a><a name="p0949132112469"></a>权重文件中的权重对应的键值</p>
 </td>
 <td class="cellrowborder" valign="top" width="27%" headers="mcps1.1.5.1.4 "><p id="p3549mcpsimp"><a name="p3549mcpsimp"></a><a name="p3549mcpsimp"></a>默认值：None</p>
-<p id="p13310112317315"><a name="p13310112317315"></a><a name="p13310112317315"></a>数据类型：字符串</p>
+<p id="p13310112317315"><a name="p13310112317315"></a><a name="p13310112317315"></a>数据类型：<span id="ph194931127124713"><a name="ph194931127124713"></a><a name="ph194931127124713"></a>string</span></p>
 </td>
 </tr>
 </tbody>
@@ -4501,7 +4460,7 @@ restore_quant_model_fx(config_file: str, model: torch.nn.Module, pth_file: str, 
 函数原型：
 
 ```
-quant_analyzer = amct.QuantAnalyzer(model: torch.nn.Module, input_data: Union[torch.Tensor, Tuple, List], save_path: str)
+quant_analyzer = amct.QuantAnalyzer(model: torch.nn.Module, inputs: Union[torch.Tensor, Tuple, List], save_dir: str)
 
 # quant_analyzer.layerwise_analyze() # 分析网络中单独的量化层对网络输出的影响情况
 # quant_analyzer.graphwise_analyze() # 分析网络中的每层的量化输出对浮点的余弦相似度误差情况
@@ -4583,7 +4542,7 @@ quant_analyzer.analyze() # 总分析接口，包含layerwise_analyze、graphwise
 >    # out is tuple list
 >    # return out[1]
 >setattr(quant_analyzer, '_model_forward', custom_model_forward)
->quant_analyzer = amct.QuantAnalyzer(model: torch.nn.Module, input_data: Union[torch.Tensor, Tuple, List], save_path: str)
+>quant_analyzer = amct.QuantAnalyzer(model: torch.nn.Module, inputs: Union[torch.Tensor, Tuple, List], save_dir: str)
 >quant_analyzer.analyze()
 >```
 
@@ -4606,7 +4565,7 @@ AMCT基于模型中float32类型的数据进行量化，如果使用torch的自�
 >![](public_sys-resources/icon-note.gif) **说明：** 
 >Hi3516CV610不支持动态图版本。
 
-amct动态图版本的功能和API在静态图版本中仍能够正常使用。动态图版本的模型压缩量化工具在该场景下需借助通过pytorch导出onnx的方式构建图结构，并添加拓展标记层记录层名，以此建立pytorch和onnx层名的映射。量化工具通过该方式，实现模型的量化配置的生成、量化层的插入和量化参数的保存。但是，由于pytorch与onnx的算子映射不能一一对应，例如pytorch中的GlobalAvgPooling算子，在onnx中会被拆分为Pad+Pool的算子组合，因此，动态图版本中的量化策略需要对上述转换的场景进行特殊适配。此外，动态图版本中用户的量化model如果存在function类型算子，如torch.nn.functional.sigmoid，需要手动替换成module实现，以保证量化层名的标记。上述特点均易导致工具代码的灵活性和扩展性差，用户使用不方便，不易维护等问题。
+amct动态图版本的功能和API在静态图版本中仍能够正常使用。动态图版本的模型压缩量化工具在该场景下需通过pytorch导出onnx的方式构建图结构，并添加拓展标记层记录层名，以此建立pytorch和onnx层名的映射。量化工具通过该方式，实现模型的量化配置的生成、量化层的插入和量化参数的保存。但是，由于pytorch与onnx的算子映射不能一一对应，例如pytorch中的GlobalAvgPooling算子，在onnx中会被拆分为Pad+Pool的算子组合，因此，动态图版本中的量化策略需要对上述转换的场景进行特殊适配。此外，动态图版本中用户的量化model如果存在function类型算子，如torch.nn.functional.sigmoid，需要手动替换成module实现，以保证量化层名的标记。上述特点均易导致工具代码的灵活性和扩展性差，用户使用不方便，不易维护等问题。
 
 -   **[接口说明](#ZH-CN_TOPIC_0000001773773176)**  
 
@@ -4673,7 +4632,7 @@ create_quant_config(config_file, model, input_data, skip_layers=None, batch_num=
 </td>
 <td class="cellrowborder" valign="top" width="33.08%" headers="mcps1.1.5.1.3 "><p id="p3295mcpsimp"><a name="p3295mcpsimp"></a><a name="p3295mcpsimp"></a>待量化的模型，已加载权重。</p>
 </td>
-<td class="cellrowborder" valign="top" width="43%" headers="mcps1.1.5.1.4 "><p id="p3297mcpsimp"><a name="p3297mcpsimp"></a><a name="p3297mcpsimp"></a>数据类型：torch.nn.module</p>
+<td class="cellrowborder" valign="top" width="43%" headers="mcps1.1.5.1.4 "><p id="p3297mcpsimp"><a name="p3297mcpsimp"></a><a name="p3297mcpsimp"></a>数据类型：torch.nn.Module</p>
 </td>
 </tr>
 <tr id="row3298mcpsimp"><td class="cellrowborder" valign="top" width="11%" headers="mcps1.1.5.1.1 "><p id="p3300mcpsimp"><a name="p3300mcpsimp"></a><a name="p3300mcpsimp"></a>input_data</p>
@@ -4807,12 +4766,12 @@ amct.create_quant_config(config_file="./configs/config.json",
 
 #### quantize\_model<a name="ZH-CN_TOPIC_0000001773932840"></a>
 
-功能说明：训练后量化接口，将输入的待量化的图结构按照给定的量化配置文件进行量化处理，在传入的图结构中插入量化相关的算子，生成量化因子记录文件record\_file，返回修改后的torch.nn.module校准模型。
+功能说明：训练后量化接口，将输入的待量化的图结构按照给定的量化配置文件进行量化处理，在传入的图结构中插入量化相关的算子，生成量化因子记录文件record\_file，返回修改后的torch.nn.Module校准模型。
 
 函数原型：
 
 ```
-calibration_torch_model = quantize_model(config_file, modfied_onnx_file, record_file, model, input_data, input_names=None, output_names=None, dynamic_axes=None)
+calibration_torch_model = quantize_model(config_file, modified_onnx_file, record_file, model, input_data, input_names=None, output_names=None, dynamic_axes=None)
 ```
 
 参数说明：
@@ -4837,7 +4796,7 @@ calibration_torch_model = quantize_model(config_file, modfied_onnx_file, record_
 <td class="cellrowborder" valign="top" width="25.252525252525253%" headers="mcps1.1.5.1.4 "><p id="p3401mcpsimp"><a name="p3401mcpsimp"></a><a name="p3401mcpsimp"></a>数据类型：string</p>
 </td>
 </tr>
-<tr id="row3402mcpsimp"><td class="cellrowborder" valign="top" width="15.151515151515152%" headers="mcps1.1.5.1.1 "><p id="p3404mcpsimp"><a name="p3404mcpsimp"></a><a name="p3404mcpsimp"></a>modfied_onnx_file</p>
+<tr id="row3402mcpsimp"><td class="cellrowborder" valign="top" width="15.151515151515152%" headers="mcps1.1.5.1.1 "><p id="p3404mcpsimp"><a name="p3404mcpsimp"></a><a name="p3404mcpsimp"></a>modified_onnx_file</p>
 </td>
 <td class="cellrowborder" valign="top" width="14.14141414141414%" headers="mcps1.1.5.1.2 "><p id="p3406mcpsimp"><a name="p3406mcpsimp"></a><a name="p3406mcpsimp"></a>输入</p>
 </td>
@@ -4861,7 +4820,7 @@ calibration_torch_model = quantize_model(config_file, modfied_onnx_file, record_
 </td>
 <td class="cellrowborder" valign="top" width="45.45454545454545%" headers="mcps1.1.5.1.3 "><p id="p3426mcpsimp"><a name="p3426mcpsimp"></a><a name="p3426mcpsimp"></a>待量化的模型，已加载权重。</p>
 </td>
-<td class="cellrowborder" valign="top" width="25.252525252525253%" headers="mcps1.1.5.1.4 "><p id="p3428mcpsimp"><a name="p3428mcpsimp"></a><a name="p3428mcpsimp"></a>数据类型：torch.nn.module</p>
+<td class="cellrowborder" valign="top" width="25.252525252525253%" headers="mcps1.1.5.1.4 "><p id="p3428mcpsimp"><a name="p3428mcpsimp"></a><a name="p3428mcpsimp"></a>数据类型：torch.nn.Module</p>
 </td>
 </tr>
 <tr id="row3429mcpsimp"><td class="cellrowborder" valign="top" width="15.151515151515152%" headers="mcps1.1.5.1.1 "><p id="p3431mcpsimp"><a name="p3431mcpsimp"></a><a name="p3431mcpsimp"></a>input_data</p>
@@ -4877,7 +4836,7 @@ calibration_torch_model = quantize_model(config_file, modfied_onnx_file, record_
 </td>
 <td class="cellrowborder" valign="top" width="14.14141414141414%" headers="mcps1.1.5.1.2 "><p id="p3442mcpsimp"><a name="p3442mcpsimp"></a><a name="p3442mcpsimp"></a>输入</p>
 </td>
-<td class="cellrowborder" valign="top" width="45.45454545454545%" headers="mcps1.1.5.1.3 "><p id="p3444mcpsimp"><a name="p3444mcpsimp"></a><a name="p3444mcpsimp"></a>模型的输入的名称，用于modfied_onnx_file中显示。</p>
+<td class="cellrowborder" valign="top" width="45.45454545454545%" headers="mcps1.1.5.1.3 "><p id="p3444mcpsimp"><a name="p3444mcpsimp"></a><a name="p3444mcpsimp"></a>模型的输入的名称，用于modified_onnx_file中显示。</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.252525252525253%" headers="mcps1.1.5.1.4 "><p id="p3446mcpsimp"><a name="p3446mcpsimp"></a><a name="p3446mcpsimp"></a>默认值：None</p>
 <p id="p3447mcpsimp"><a name="p3447mcpsimp"></a><a name="p3447mcpsimp"></a>数据类型：list(string)</p>
@@ -4887,7 +4846,7 @@ calibration_torch_model = quantize_model(config_file, modfied_onnx_file, record_
 </td>
 <td class="cellrowborder" valign="top" width="14.14141414141414%" headers="mcps1.1.5.1.2 "><p id="p3452mcpsimp"><a name="p3452mcpsimp"></a><a name="p3452mcpsimp"></a>输入</p>
 </td>
-<td class="cellrowborder" valign="top" width="45.45454545454545%" headers="mcps1.1.5.1.3 "><p id="p3454mcpsimp"><a name="p3454mcpsimp"></a><a name="p3454mcpsimp"></a>模型的输出的名称，用于modfied_onnx_file中显示。</p>
+<td class="cellrowborder" valign="top" width="45.45454545454545%" headers="mcps1.1.5.1.3 "><p id="p3454mcpsimp"><a name="p3454mcpsimp"></a><a name="p3454mcpsimp"></a>模型的输出的名称，用于modified_onnx_file中显示。</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.252525252525253%" headers="mcps1.1.5.1.4 "><p id="p3456mcpsimp"><a name="p3456mcpsimp"></a><a name="p3456mcpsimp"></a>默认值：None</p>
 <p id="p3457mcpsimp"><a name="p3457mcpsimp"></a><a name="p3457mcpsimp"></a>数据类型：list(string)</p>
@@ -4907,10 +4866,10 @@ calibration_torch_model = quantize_model(config_file, modfied_onnx_file, record_
 </td>
 <td class="cellrowborder" valign="top" width="14.14141414141414%" headers="mcps1.1.5.1.2 "><p id="p3473mcpsimp"><a name="p3473mcpsimp"></a><a name="p3473mcpsimp"></a>返回值</p>
 </td>
-<td class="cellrowborder" valign="top" width="45.45454545454545%" headers="mcps1.1.5.1.3 "><p id="p3475mcpsimp"><a name="p3475mcpsimp"></a><a name="p3475mcpsimp"></a>修改后的torch.nn.module校准模型。</p>
+<td class="cellrowborder" valign="top" width="45.45454545454545%" headers="mcps1.1.5.1.3 "><p id="p3475mcpsimp"><a name="p3475mcpsimp"></a><a name="p3475mcpsimp"></a>修改后的torch.nn.Module校准模型。</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.252525252525253%" headers="mcps1.1.5.1.4 "><p id="p3477mcpsimp"><a name="p3477mcpsimp"></a><a name="p3477mcpsimp"></a>默认值：None</p>
-<p id="p3478mcpsimp"><a name="p3478mcpsimp"></a><a name="p3478mcpsimp"></a>数据类型：torch.nn.module</p>
+<p id="p3478mcpsimp"><a name="p3478mcpsimp"></a><a name="p3478mcpsimp"></a>数据类型：torch.nn.Module</p>
 </td>
 </tr>
 </tbody>
@@ -4918,7 +4877,7 @@ calibration_torch_model = quantize_model(config_file, modfied_onnx_file, record_
 
 返回值说明：
 
-返回修改后的torch.nn.module校准模型和原始图结构。
+返回修改后的torch.nn.Module校准模型和原始图结构。
 
 调用示例：
 
@@ -4956,7 +4915,7 @@ calibration_torch_model = amct.quantize_model(config_json_file,
 函数原型：
 
 ```
-save_model(modfied_onnx_file, record_file, save_path, calibration_torch_model)
+save_model(modified_onnx_file, record_file, save_path, calibration_torch_model)
 ```
 
 参数说明：
@@ -4972,7 +4931,7 @@ save_model(modfied_onnx_file, record_file, save_path, calibration_torch_model)
 </th>
 </tr>
 </thead>
-<tbody><tr id="row3512mcpsimp"><td class="cellrowborder" valign="top" width="17%" headers="mcps1.1.5.1.1 "><p id="p3514mcpsimp"><a name="p3514mcpsimp"></a><a name="p3514mcpsimp"></a>modfied_onnx_file</p>
+<tbody><tr id="row3512mcpsimp"><td class="cellrowborder" valign="top" width="17%" headers="mcps1.1.5.1.1 "><p id="p3514mcpsimp"><a name="p3514mcpsimp"></a><a name="p3514mcpsimp"></a>modified_onnx_file</p>
 </td>
 <td class="cellrowborder" valign="top" width="13%" headers="mcps1.1.5.1.2 "><p id="p3516mcpsimp"><a name="p3516mcpsimp"></a><a name="p3516mcpsimp"></a>输入</p>
 </td>
@@ -5029,7 +4988,7 @@ import hotwheels.amct_pytorch as amct
 for i in batch_num: 
     output = calibration_model(input_batch) 
 # 插入API，将量化的模型存为onnx文件 
-amct.save_model(modfied_onnx_file="./tmp/modified_model.onnx", 
+amct.save_model(modified_onnx_file="./tmp/modified_model.onnx", 
 record_file=”./tmp/scale_offset_record.txt”,
                 save_path="./results/model",
                 calibration_torch_model)
@@ -5064,7 +5023,7 @@ update_bn_status(calibration_model, training=True)
 </td>
 <td class="cellrowborder" valign="top" width="42%" headers="mcps1.1.5.1.3 "><p id="p3588mcpsimp"><a name="p3588mcpsimp"></a><a name="p3588mcpsimp"></a>待修改BN状态的模型文件</p>
 </td>
-<td class="cellrowborder" valign="top" width="30%" headers="mcps1.1.5.1.4 "><p id="p3590mcpsimp"><a name="p3590mcpsimp"></a><a name="p3590mcpsimp"></a>数据类型：torch.nn.module</p>
+<td class="cellrowborder" valign="top" width="30%" headers="mcps1.1.5.1.4 "><p id="p3590mcpsimp"><a name="p3590mcpsimp"></a><a name="p3590mcpsimp"></a>数据类型：torch.nn.Module</p>
 </td>
 </tr>
 <tr id="row3591mcpsimp"><td class="cellrowborder" valign="top" width="15.740000000000002%" headers="mcps1.1.5.1.1 "><p id="p3593mcpsimp"><a name="p3593mcpsimp"></a><a name="p3593mcpsimp"></a>training</p>
@@ -5142,7 +5101,7 @@ create_quant_retrain_config(config_file, model, input_data, config_defination=No
 </td>
 <td class="cellrowborder" valign="top" width="46%" headers="mcps1.1.5.1.3 "><p id="p3643mcpsimp"><a name="p3643mcpsimp"></a><a name="p3643mcpsimp"></a>待进行量化感知训练的模型，已加载权重。</p>
 </td>
-<td class="cellrowborder" valign="top" width="30%" headers="mcps1.1.5.1.4 "><p id="p3645mcpsimp"><a name="p3645mcpsimp"></a><a name="p3645mcpsimp"></a>数据类型：torch.nn.module</p>
+<td class="cellrowborder" valign="top" width="30%" headers="mcps1.1.5.1.4 "><p id="p3645mcpsimp"><a name="p3645mcpsimp"></a><a name="p3645mcpsimp"></a>数据类型：torch.nn.Module</p>
 </td>
 </tr>
 <tr id="row3646mcpsimp"><td class="cellrowborder" valign="top" width="13%" headers="mcps1.1.5.1.1 "><p id="p3648mcpsimp"><a name="p3648mcpsimp"></a><a name="p3648mcpsimp"></a>input_data</p>
@@ -5261,7 +5220,7 @@ amct.create_quant_retrain_config(config_file="./configs/config.json",
 
 #### create\_quant\_retrain\_model<a name="ZH-CN_TOPIC_0000001773773184"></a>
 
-功能说明：量化感知训练接口，将输入的待量化的图结构按照给定的量化配置文件进行量化处理，在传入的图结构中插入量化相关的算子（数据和权重的量化感知训练层以及找N的层），生成量化因子记录文件record\_file，返回修改后可用于量化感知训练的torch.nn.module模型。
+功能说明：量化感知训练接口，将输入的待量化的图结构按照给定的量化配置文件进行量化处理，在传入的图结构中插入量化相关的算子（数据和权重的量化感知训练层以及找N的层），生成量化因子记录文件record\_file，返回修改后可用于量化感知训练的torch.nn.Module模型。
 
 函数原型：
 
@@ -5297,7 +5256,7 @@ quant_retrain_model = create_quant_retrain_model (config_file, model, record_fil
 </td>
 <td class="cellrowborder" valign="top" width="44.53445344534453%" headers="mcps1.1.5.1.3 "><p id="p3772mcpsimp"><a name="p3772mcpsimp"></a><a name="p3772mcpsimp"></a>待进行量化感知训练的模型，已加载权重。</p>
 </td>
-<td class="cellrowborder" valign="top" width="29.7029702970297%" headers="mcps1.1.5.1.4 "><p id="p3774mcpsimp"><a name="p3774mcpsimp"></a><a name="p3774mcpsimp"></a>数据类型：torch.nn.module</p>
+<td class="cellrowborder" valign="top" width="29.7029702970297%" headers="mcps1.1.5.1.4 "><p id="p3774mcpsimp"><a name="p3774mcpsimp"></a><a name="p3774mcpsimp"></a>数据类型：torch.nn.Module</p>
 </td>
 </tr>
 <tr id="row3775mcpsimp"><td class="cellrowborder" valign="top" width="17.82178217821782%" headers="mcps1.1.5.1.1 "><p id="p3777mcpsimp"><a name="p3777mcpsimp"></a><a name="p3777mcpsimp"></a>record_file</p>
@@ -5322,10 +5281,10 @@ quant_retrain_model = create_quant_retrain_model (config_file, model, record_fil
 </td>
 <td class="cellrowborder" valign="top" width="7.940794079407941%" headers="mcps1.1.5.1.2 "><p id="p3797mcpsimp"><a name="p3797mcpsimp"></a><a name="p3797mcpsimp"></a>返回值</p>
 </td>
-<td class="cellrowborder" valign="top" width="44.53445344534453%" headers="mcps1.1.5.1.3 "><p id="p3799mcpsimp"><a name="p3799mcpsimp"></a><a name="p3799mcpsimp"></a>修改后可用于量化感知训练的torch.nn.module模型。</p>
+<td class="cellrowborder" valign="top" width="44.53445344534453%" headers="mcps1.1.5.1.3 "><p id="p3799mcpsimp"><a name="p3799mcpsimp"></a><a name="p3799mcpsimp"></a>修改后可用于量化感知训练的torch.nn.Module模型。</p>
 </td>
 <td class="cellrowborder" valign="top" width="29.7029702970297%" headers="mcps1.1.5.1.4 "><p id="p3801mcpsimp"><a name="p3801mcpsimp"></a><a name="p3801mcpsimp"></a>默认值：None</p>
-<p id="p3802mcpsimp"><a name="p3802mcpsimp"></a><a name="p3802mcpsimp"></a>数据类型：torch.nn.module</p>
+<p id="p3802mcpsimp"><a name="p3802mcpsimp"></a><a name="p3802mcpsimp"></a>数据类型：torch.nn.Module</p>
 </td>
 </tr>
 </tbody>
@@ -5355,7 +5314,7 @@ quant_retrain_model = amct.create_quant_retrain_model(
 
 #### restore\_quant\_retrain\_model<a name="ZH-CN_TOPIC_0000001820572865"></a>
 
-功能说明：量化感知训练接口，将输入的待量化的图结构按照给定的量化感知训练配置文件进行量化处理，在传入的图结构中插入量化感知训练相关的算子（数据和权重的量化感知训练层以及找N的层），生成量化因子记录文件record\_file，加载训练过程中保存的checkpoint权重参数，返回修改后的torch.nn.module量化感知训练模型。
+功能说明：量化感知训练接口，将输入的待量化的图结构按照给定的量化感知训练配置文件进行量化处理，在传入的图结构中插入量化感知训练相关的算子（数据和权重的量化感知训练层以及找N的层），生成量化因子记录文件record\_file，加载训练过程中保存的checkpoint权重参数，返回修改后的torch.nn.Module量化感知训练模型。
 
 函数原型：
 
@@ -5392,7 +5351,7 @@ quant_retrain_model = restore_quant_retrain_model (config_file, model, record_fi
 </td>
 <td class="cellrowborder" valign="top" width="33.39%" headers="mcps1.1.5.1.3 "><p id="p3846mcpsimp"><a name="p3846mcpsimp"></a><a name="p3846mcpsimp"></a>待进行量化感知训练的原始模型，未加载权重。</p>
 </td>
-<td class="cellrowborder" valign="top" width="37.61000000000001%" headers="mcps1.1.5.1.4 "><p id="p3848mcpsimp"><a name="p3848mcpsimp"></a><a name="p3848mcpsimp"></a>数据类型：torch.nn.module</p>
+<td class="cellrowborder" valign="top" width="37.61000000000001%" headers="mcps1.1.5.1.4 "><p id="p3848mcpsimp"><a name="p3848mcpsimp"></a><a name="p3848mcpsimp"></a>数据类型：torch.nn.Module</p>
 </td>
 </tr>
 <tr id="row3849mcpsimp"><td class="cellrowborder" valign="top" width="18.000000000000004%" headers="mcps1.1.5.1.1 "><p id="p3851mcpsimp"><a name="p3851mcpsimp"></a><a name="p3851mcpsimp"></a>record_file</p>
@@ -5436,10 +5395,10 @@ quant_retrain_model = restore_quant_retrain_model (config_file, model, record_fi
 </td>
 <td class="cellrowborder" valign="top" width="11.000000000000002%" headers="mcps1.1.5.1.2 "><p id="p3890mcpsimp"><a name="p3890mcpsimp"></a><a name="p3890mcpsimp"></a>返回值</p>
 </td>
-<td class="cellrowborder" valign="top" width="33.39%" headers="mcps1.1.5.1.3 "><p id="p3892mcpsimp"><a name="p3892mcpsimp"></a><a name="p3892mcpsimp"></a>修改后的torch.nn.module量化感知训练模型。</p>
+<td class="cellrowborder" valign="top" width="33.39%" headers="mcps1.1.5.1.3 "><p id="p3892mcpsimp"><a name="p3892mcpsimp"></a><a name="p3892mcpsimp"></a>修改后的torch.nn.Module量化感知训练模型。</p>
 </td>
 <td class="cellrowborder" valign="top" width="37.61000000000001%" headers="mcps1.1.5.1.4 "><p id="p3894mcpsimp"><a name="p3894mcpsimp"></a><a name="p3894mcpsimp"></a>默认值：None</p>
-<p id="p3895mcpsimp"><a name="p3895mcpsimp"></a><a name="p3895mcpsimp"></a>数据类型：torch.nn.module</p>
+<p id="p3895mcpsimp"><a name="p3895mcpsimp"></a><a name="p3895mcpsimp"></a>数据类型：torch.nn.Module</p>
 </td>
 </tr>
 </tbody>
@@ -6003,7 +5962,7 @@ calibration\_config\_pytorch.proto文件参数说明如[表1](#d0e6229)所示。
 <td class="cellrowborder" valign="top" width="51.519999999999996%" headers="mcps1.2.6.1.5 "><p id="p4231mcpsimp"><a name="p4231mcpsimp"></a><a name="p4231mcpsimp"></a>控制BN更新的参数。</p>
 </td>
 </tr>
-<tr id="row4232mcpsimp"><td class="cellrowborder" valign="top" headers="mcps1.2.6.1.1 "><p id="p4234mcpsimp"><a name="p4234mcpsimp"></a><a name="p4234mcpsimp"></a>optinal</p>
+<tr id="row4232mcpsimp"><td class="cellrowborder" valign="top" headers="mcps1.2.6.1.1 "><p id="p4234mcpsimp"><a name="p4234mcpsimp"></a><a name="p4234mcpsimp"></a>optional</p>
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.2.6.1.2 "><p id="p4236mcpsimp"><a name="p4236mcpsimp"></a><a name="p4236mcpsimp"></a>uint32</p>
 </td>
@@ -6012,7 +5971,7 @@ calibration\_config\_pytorch.proto文件参数说明如[表1](#d0e6229)所示。
 <td class="cellrowborder" valign="top" headers="mcps1.2.6.1.4 "><p id="p4240mcpsimp"><a name="p4240mcpsimp"></a><a name="p4240mcpsimp"></a>控制BN更新的迭代次数。</p>
 </td>
 </tr>
-<tr id="row4241mcpsimp"><td class="cellrowborder" valign="top" headers="mcps1.2.6.1.1 "><p id="p4243mcpsimp"><a name="p4243mcpsimp"></a><a name="p4243mcpsimp"></a>optinal</p>
+<tr id="row4241mcpsimp"><td class="cellrowborder" valign="top" headers="mcps1.2.6.1.1 "><p id="p4243mcpsimp"><a name="p4243mcpsimp"></a><a name="p4243mcpsimp"></a>optional</p>
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.2.6.1.2 "><p id="p4245mcpsimp"><a name="p4245mcpsimp"></a><a name="p4245mcpsimp"></a>double</p>
 </td>
@@ -6120,7 +6079,7 @@ calibration\_config\_pytorch.proto文件参数说明如[表1](#d0e6229)所示。
 <td class="cellrowborder" valign="top" headers="mcps1.2.6.1.4 "><p id="p4348mcpsimp"><a name="p4348mcpsimp"></a><a name="p4348mcpsimp"></a>迭代更新聚类中心的最小距离。</p>
 </td>
 </tr>
-<tr id="row4349mcpsimp"><td class="cellrowborder" valign="top" headers="mcps1.2.6.1.1 "><p id="p4351mcpsimp"><a name="p4351mcpsimp"></a><a name="p4351mcpsimp"></a>optinal</p>
+<tr id="row4349mcpsimp"><td class="cellrowborder" valign="top" headers="mcps1.2.6.1.1 "><p id="p4351mcpsimp"><a name="p4351mcpsimp"></a><a name="p4351mcpsimp"></a>optional</p>
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.2.6.1.2 "><p id="p4353mcpsimp"><a name="p4353mcpsimp"></a><a name="p4353mcpsimp"></a>string</p>
 </td>
@@ -6797,7 +6756,7 @@ override_layer_types : {
 
 -   **[libcudart.so.\*: cannot open shared object file: No such file or directory](#ZH-CN_TOPIC_0000002168932770)**  
 
--   **[mamtul第二路值域较宽导致掉点问题](#ZH-CN_TOPIC_0000002412412400)**  
+-   **[MatMul第二路值域较宽导致掉点问题](#ZH-CN_TOPIC_0000002412412400)**  
 
 -   **[共享卷积导致精度掉点](#ZH-CN_TOPIC_0000002484266250)**  
 
@@ -6898,9 +6857,9 @@ torch.fx 符号跟踪的局限性：[https://pytorch.org/docs/stable/fx.html#lim
 
 该类[Tracer](https://pytorch.org/docs/stable/fx.html#torch.fx.Tracer)是实现symbolic\_trace. 跟踪的行为可以通过子类化 Tracer 来定制，
 
-叶模块是在符号跟踪中显示为调用而不是被跟踪的模块。默认的叶模块集是标准torch.nn模块实例集。例如：
+叶子模块是在符号跟踪中显示为调用而不是被跟踪的模块。默认的叶子模块集是标准torch.nn模块实例集。例如：
 
-叶模块集可以通过重写来定制 Tracer.is\_leaf\_module\(\)。
+叶子模块集可以通过重写来定制 Tracer.is\_leaf\_module\(\)。
 
 如下所示：
 
@@ -7050,7 +7009,7 @@ def do_not_trace_me(x):
 以上两种情况在torch.fx.symbolic\_trace 追踪过程中都无法判断浮点模型中变量的真实类型，从而导致静态图模型和浮点模型的计算流不一致。
 
 >![](public_sys-resources/icon-notice.gif) **须知：** 
->浮点模型类的属性变量和静态图模型的在forward保持一致，可以进行类型判断。
+>浮点模型类的属性变量和静态图模型的属性变量在forward保持一致，可以进行类型判断。
 
 ### 静态控制流变量<a name="ZH-CN_TOPIC_0000002204745857"></a>
 
@@ -7071,7 +7030,7 @@ NotImplementedError: argument of type: <class 'torch.fx.graph_module.GraphModule
 生成proxy的场景有：
 
 -   被torch.fx.warp的函数返回值
--   无法进一步trace的算子比如：Conv2d、Linear、DeConv、算数类算子、形变类算子等小算子。
+-   无法进一步trace的算子比如：Conv2d、Linear、DeConv、算术类算子、形变类算子等小算子。
 
 解决方法：从模型设计上避免将proxy对象赋值为模型的类属性。
 
@@ -7211,11 +7170,11 @@ python -m pip --trusted-host=download.pytorch.org install torch==2.1.0+cu121 tor
 </thead>
 <tbody><tr id="row3829mcpsimp"><td class="cellrowborder" valign="top" width="21.87%" headers="mcps1.2.5.1.1 "><p id="p1749212724711"><a name="p1749212724711"></a><a name="p1749212724711"></a>chunk</p>
 </td>
-<td class="cellrowborder" valign="top" width="17.96%" headers="mcps1.2.5.1.2 "><p id="p78321244124420"><a name="p78321244124420"></a><a name="p78321244124420"></a>gather、Shape、Add、Div、Mul和Slice</p>
+<td class="cellrowborder" valign="top" width="17.96%" headers="mcps1.2.5.1.2 "><p id="p78321244124420"><a name="p78321244124420"></a><a name="p78321244124420"></a><span id="ph58611238133811"><a name="ph58611238133811"></a><a name="ph58611238133811"></a>G</span>ather、Shape、Add、Div、Mul和Slice</p>
 </td>
 <td class="cellrowborder" valign="top" width="29.5%" headers="mcps1.2.5.1.3 "><p id="p184892137218"><a name="p184892137218"></a><a name="p184892137218"></a><strong id="b1489161312118"><a name="b1489161312118"></a><a name="b1489161312118"></a>ViT</strong></p>
 </td>
-<td class="cellrowborder" valign="top" width="30.669999999999998%" headers="mcps1.2.5.1.4 "><p id="p19358134418418"><a name="p19358134418418"></a><a name="p19358134418418"></a>opset_version13</p>
+<td class="cellrowborder" valign="top" width="30.669999999999998%" headers="mcps1.2.5.1.4 "><p id="p19358134418418"><a name="p19358134418418"></a><a name="p19358134418418"></a>opset13</p>
 </td>
 </tr>
 </tbody>
@@ -7245,7 +7204,7 @@ cp /usr/local/python3.7.5/lib/python3.7/py_compile.py  /usr/lib/python3.7
 
 ## 不支持输入大于两维且bias为True的linear量化<a name="ZH-CN_TOPIC_0000001784667146"></a>
 
-linear算子在bias为True的情况下，AMCT默认该类型算子的数据量化带偏移值，with\_offset默认为true。在onnx转换过程中，如果该算子的输入张量的形状大于两维且bias=True，则linear会被转换为matmul和add算子，而atc仅支持matmul算子offset为0，所以AMCT也不支持这种算子的量化，但可以调整该类型算子的实现来规避。
+linear算子在bias为True的情况下，AMCT默认该类型算子的数据量化带偏移值，with\_offset默认为True。在onnx转换过程中，如果该算子的输入张量的形状大于两维且bias=True，则linear会被转换为matmul和add算子，而atc仅支持matmul算子offset为0，所以AMCT也不支持这种算子的量化，但可以调整该类型算子的实现来规避。
 
 方法一：
 
@@ -7328,7 +7287,7 @@ assert torch.all(out1 == out2)
 
 方法一：在量化的config.json中，将报错的卷积的quant\_enable改为false，跳过量化。
 
-方法二：在简易量化yml配skip\_layers: \['layer\_name'\]，在create\_quant\_config\_fx传入yml文件。
+方法二：在简易量化yml配置文件中设置skip\_layers: \['layer\_name'\]，在create\_quant\_config\_fx传入yml文件。
 
 ## 避免在pytorch模型脚本中引入无效的操作导致掉点<a name="ZH-CN_TOPIC_0000002021394978"></a>
 
@@ -7386,11 +7345,11 @@ assert torch.all(out1 == out2)
 
 注意：Hi3516CV610的amct和picovision基于torch2.1.0+cu121进行编译的，对应amct的cu122的版本。
 
-## mamtul第二路值域较宽导致掉点问题<a name="ZH-CN_TOPIC_0000002412412400"></a>
+## MatMul第二路值域较宽导致掉点问题<a name="ZH-CN_TOPIC_0000002412412400"></a>
 
 掉点原因：MatMul 算子第二路仅能执行8bit对称量化，当第二路浮点输入的范围值域较大（比如：-30.6857\~12.2666），量化到int8\(-128\~127\)，会导致scale值较大，从而产生较大量化误差较大。
 
-解决方法： 将该mamtul的左右输入调换，使第一路进行做高精度量化，示例如下：
+解决方法： 将该MatMul的左右输入调换，使第一路进行做高精度量化，示例如下：
 
 ```
 import torch 
@@ -8897,7 +8856,7 @@ message ScaleOffsetRecord {
 <td class="cellrowborder" valign="top" headers="mcps1.1.6.1.4 "><p id="p1258531213219"><a name="p1258531213219"></a><a name="p1258531213219"></a>记录第几路输入</p>
 </td>
 </tr>
-<tr id="row7585012173210"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 "><p id="p1758531223213"><a name="p1758531223213"></a><a name="p1758531223213"></a>optinal</p>
+<tr id="row7585012173210"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 "><p id="p1758531223213"><a name="p1758531223213"></a><a name="p1758531223213"></a>optional</p>
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 "><p id="p95869124326"><a name="p95869124326"></a><a name="p95869124326"></a>int32</p>
 </td>

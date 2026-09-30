@@ -408,16 +408,16 @@ static int __init hardware_crypto_init(void)
     ret = crypto_register_skciphers(aes_algs, ARRAY_SIZE(aes_algs));
     cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, aes_lock_destroy, -EFAULT, "crypto_register_alg failed\r\n");
 
-    ret = crypto_register_shashes(shash_alges, ARRAY_SIZE(shash_alges));
-    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, unreg_skcipher, -EFAULT, "crypto_register_shashes failed\r\n");
+    ret = crypto_register_ahashes(ahash_algs, ARRAY_SIZE(ahash_algs));
+    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, unreg_skcipher, -EFAULT, "crypto_register_ahashes failed\r\n");
 
     ret = crypto_register_aeads(aes_aead_algs, ARRAY_SIZE(aes_aead_algs));
-    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, unreg_hash, ret, "crypto_register_shashes failed\r\n");
+    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, unreg_hash, ret, "crypto_register_aeads failed\r\n");
 
     printk(KERN_INFO "hardware algorithm registered\n");
     return TD_SUCCESS;
 unreg_hash:
-    crypto_unregister_shashes(shash_alges, ARRAY_SIZE(shash_alges));
+    crypto_unregister_ahashes(ahash_algs, ARRAY_SIZE(ahash_algs));
 unreg_skcipher:
     crypto_unregister_skciphers(aes_algs, ARRAY_SIZE(aes_algs));
 aes_lock_destroy:
@@ -431,7 +431,7 @@ static void __exit hardware_crypto_exit(void)
 {
     crypto_unregister_aeads(aes_aead_algs, ARRAY_SIZE(aes_aead_algs));
     crypto_unregister_skciphers(aes_algs, ARRAY_SIZE(aes_algs));
-    crypto_unregister_shashes(shash_alges, ARRAY_SIZE(shash_alges));
+    crypto_unregister_ahashes(ahash_algs, ARRAY_SIZE(ahash_algs));
     osal_mutex_destroy(&hash_channel_lock);
     osal_mutex_destroy(&aes_lock);
     printk(KERN_INFO "hardware algorithm unregistered\n");

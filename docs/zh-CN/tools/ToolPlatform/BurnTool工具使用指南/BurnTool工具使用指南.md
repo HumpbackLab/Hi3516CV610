@@ -12,65 +12,32 @@
 -   技术支持工程师
 -   硬件开发工程师
 
-**符号约定<a name="section133020216410"></a>**
-
-在本文中可能出现下列标志，它们所代表的含义如下。
-
-<a name="table2622507016410"></a>
-<table><thead align="left"><tr id="row1530720816410"><th class="cellrowborder" valign="top" width="20.580000000000002%" id="mcps1.1.3.1.1"><p id="p6450074116410"><a name="p6450074116410"></a><a name="p6450074116410"></a><strong id="b2136615816410"><a name="b2136615816410"></a><a name="b2136615816410"></a>符号</strong></p>
-</th>
-<th class="cellrowborder" valign="top" width="79.42%" id="mcps1.1.3.1.2"><p id="p5435366816410"><a name="p5435366816410"></a><a name="p5435366816410"></a><strong id="b5941558116410"><a name="b5941558116410"></a><a name="b5941558116410"></a>说明</strong></p>
-</th>
-</tr>
-</thead>
-<tbody><tr id="row1372280416410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p3734547016410"><a name="p3734547016410"></a><a name="p3734547016410"></a><a name="image2670064316410"></a><a name="image2670064316410"></a><span><img class="" id="image2670064316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001623896065.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p1757432116410"><a name="p1757432116410"></a><a name="p1757432116410"></a>表示如不避免则将会导致死亡或严重伤害的具有高等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row466863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1432579516410"><a name="p1432579516410"></a><a name="p1432579516410"></a><a name="image4895582316410"></a><a name="image4895582316410"></a><span><img class="" id="image4895582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001573377110.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p959197916410"><a name="p959197916410"></a><a name="p959197916410"></a>表示如不避免则可能导致死亡或严重伤害的具有中等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row123863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1232579516410"><a name="p1232579516410"></a><a name="p1232579516410"></a><a name="image1235582316410"></a><a name="image1235582316410"></a><span><img class="" id="image1235582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001573536454.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p123197916410"><a name="p123197916410"></a><a name="p123197916410"></a>表示如不避免则可能导致轻微或中度伤害的具有低等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row5786682116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p2204984716410"><a name="p2204984716410"></a><a name="p2204984716410"></a><a name="image4504446716410"></a><a name="image4504446716410"></a><span><img class="" id="image4504446716410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001623776153.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4388861916410"><a name="p4388861916410"></a><a name="p4388861916410"></a>用于传递设备或环境安全警示信息。如不避免则可能会导致设备损坏、数据丢失、设备性能降低或其它不可预知的结果。</p>
-<p id="p1238861916410"><a name="p1238861916410"></a><a name="p1238861916410"></a>“须知”不涉及人身伤害。</p>
-</td>
-</tr>
-<tr id="row2856923116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p5555360116410"><a name="p5555360116410"></a><a name="p5555360116410"></a><a name="image799324016410"></a><a name="image799324016410"></a><span><img class="" id="image799324016410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001623975705.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4612588116410"><a name="p4612588116410"></a><a name="p4612588116410"></a>对正文中重点信息的补充说明。</p>
-<p id="p1232588116410"><a name="p1232588116410"></a><a name="p1232588116410"></a>“说明”不是安全警示信息，不涉及人身、设备及环境伤害信息。</p>
-</td>
-</tr>
-</tbody>
-</table>
-
 **修订记录<a name="section1530582391712"></a>**
 
 修订记录累积了每次文档更新的说明。最新版本的文档包含以前所有文档版本的更新内容。
 
-<a name="table1557726816410"></a>
-<table><thead align="left"><tr id="row2942532716410"><th class="cellrowborder" valign="top" width="16.03%" id="mcps1.1.4.1.1"><p id="p3778275416410"><a name="p3778275416410"></a><a name="p3778275416410"></a><strong id="b5687322716410"><a name="b5687322716410"></a><a name="b5687322716410"></a>文档版本</strong></p>
+<a name="table0794112417574"></a>
+<table><thead align="left"><tr id="row47948243572"><th class="cellrowborder" valign="top" width="16.03%" id="mcps1.1.4.1.1"><p id="p6794102465711"><a name="p6794102465711"></a><a name="p6794102465711"></a><strong id="b107947249575"><a name="b107947249575"></a><a name="b107947249575"></a>文档版本</strong></p>
 </th>
-<th class="cellrowborder" valign="top" width="24.42%" id="mcps1.1.4.1.2"><p id="p5627845516410"><a name="p5627845516410"></a><a name="p5627845516410"></a><strong id="b5800814916410"><a name="b5800814916410"></a><a name="b5800814916410"></a>发布日期</strong></p>
+<th class="cellrowborder" valign="top" width="24.42%" id="mcps1.1.4.1.2"><p id="p979412415577"><a name="p979412415577"></a><a name="p979412415577"></a><strong id="b20794152411577"><a name="b20794152411577"></a><a name="b20794152411577"></a>发布日期</strong></p>
 </th>
-<th class="cellrowborder" valign="top" width="59.550000000000004%" id="mcps1.1.4.1.3"><p id="p2382284816410"><a name="p2382284816410"></a><a name="p2382284816410"></a><strong id="b3316380216410"><a name="b3316380216410"></a><a name="b3316380216410"></a>修改说明</strong></p>
+<th class="cellrowborder" valign="top" width="59.550000000000004%" id="mcps1.1.4.1.3"><p id="p1379472413576"><a name="p1379472413576"></a><a name="p1379472413576"></a><strong id="b07947242576"><a name="b07947242576"></a><a name="b07947242576"></a>修改说明</strong></p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="row5947359616410"><td class="cellrowborder" valign="top" width="16.03%" headers="mcps1.1.4.1.1 "><p id="p2149706016410"><a name="p2149706016410"></a><a name="p2149706016410"></a>00B01</p>
+<tbody><tr id="row1579412248574"><td class="cellrowborder" valign="top" width="16.03%" headers="mcps1.1.4.1.1 "><p id="p8992173655713"><a name="p8992173655713"></a><a name="p8992173655713"></a>00B02</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.42%" headers="mcps1.1.4.1.2 "><p id="p648803616410"><a name="p648803616410"></a><a name="p648803616410"></a><span id="ph11250113719499"><a name="ph11250113719499"></a><a name="ph11250113719499"></a>2026-06-30</span></p>
+<td class="cellrowborder" valign="top" width="24.42%" headers="mcps1.1.4.1.2 "><p id="p197956247574"><a name="p197956247574"></a><a name="p197956247574"></a>2026-09-30</p>
 </td>
-<td class="cellrowborder" valign="top" width="59.550000000000004%" headers="mcps1.1.4.1.3 "><p id="p1946537916410"><a name="p1946537916410"></a><a name="p1946537916410"></a>第1次临时版本发布。</p>
+<td class="cellrowborder" valign="top" width="59.550000000000004%" headers="mcps1.1.4.1.3 "><p id="p2779102295814"><a name="p2779102295814"></a><a name="p2779102295814"></a>第2次临时版本发布。</p>
+<p id="p19795192412579"><a name="p19795192412579"></a><a name="p19795192412579"></a>5.2小节涉及修改</p>
+</td>
+</tr>
+<tr id="row579510245574"><td class="cellrowborder" valign="top" width="16.03%" headers="mcps1.1.4.1.1 "><p id="p15992193613573"><a name="p15992193613573"></a><a name="p15992193613573"></a>00B01</p>
+</td>
+<td class="cellrowborder" valign="top" width="24.42%" headers="mcps1.1.4.1.2 "><p id="p8795192414572"><a name="p8795192414572"></a><a name="p8795192414572"></a>2026-06-30</p>
+</td>
+<td class="cellrowborder" valign="top" width="59.550000000000004%" headers="mcps1.1.4.1.3 "><p id="p01241752165720"><a name="p01241752165720"></a><a name="p01241752165720"></a>第1次临时版本发布。</p>
 </td>
 </tr>
 </tbody>
@@ -107,9 +74,9 @@ BurnTool工具三大主要功能的应用场景如下：
 
 ## 烧写原理<a name="ZH-CN_TOPIC_0000001493592873"></a>
 
-uboot烧写原理：BurnTool工具在开始烧写后，首先与bootrom进行交互，工具DDR参数传送到bootrom，即为uboot下载阶段5%处，然后初始化DDR，再把uboot传输到DDR中，uboot下载阶段100%处表示传输完毕，再从DDR启动uboot，uboot启动完成后，工具开始与uboot进行交互，发送烧写命令，将DDR中的uboot烧写到Flash对应地址中。
+uboot烧写原理：BurnTool工具在开始烧写后，首先与bootrom进行交互，工具将DDR参数传送到bootrom，即为uboot下载阶段5%处，然后初始化DDR，再把uboot传输到DDR中，uboot下载阶段100%处表示传输完毕，再从DDR启动uboot，uboot启动完成后，工具开始与uboot进行交互，发送烧写命令，将DDR中的uboot烧写到Flash对应地址中。
 
-其他镜像分区烧写原理：其他镜像分区，如kernel，rootfs等分区，工具默认采用网口传输的方式，客户可选择裸烧和非裸烧两种方式进行烧写，裸烧即为在按分区烧写或按Emmc烧写中勾选uboot进行烧写，此时uboot会被烧写到Flash中，非裸烧即为不勾选uboot，仅勾选其他分区进行烧写，此时需要保证当前单板上已经存在uboot，烧写时工具会启动uboot，与其交互，通过向uboot发送TFTP命令与Write命令，完成烧写。
+其他镜像分区烧写原理：其他镜像分区，如kernel，rootfs等分区，工具默认采用网口传输的方式，客户可选择裸烧和非裸烧两种方式进行烧写，裸烧即为在按分区烧写或按eMMC烧写中勾选uboot进行烧写，此时uboot会被烧写到Flash中，非裸烧即为不勾选uboot，仅勾选其他分区进行烧写，此时需要保证当前单板上已经存在uboot，烧写时工具会启动uboot，与其交互，通过向uboot发送TFTP命令与Write命令，完成烧写。
 
 ## 工具与单板器件匹配关系说明<a name="ZH-CN_TOPIC_0000001443952850"></a>
 
@@ -118,78 +85,120 @@ uboot烧写原理：BurnTool工具在开始烧写后，首先与bootrom进行交
 **表 1**  工具与单板器件匹配关系说明
 
 <a name="_Ref382475342"></a>
-<table><thead align="left"><tr id="row630mcpsimp"><th class="cellrowborder" rowspan="2" valign="top" id="mcps1.2.16.1.1"><p id="p632mcpsimp"><a name="p632mcpsimp"></a><a name="p632mcpsimp"></a>产品名称</p>
+<table><thead align="left"><tr id="row630mcpsimp"><th class="cellrowborder" rowspan="2" valign="top" id="mcps1.2.14.1.1"><p id="p632mcpsimp"><a name="p632mcpsimp"></a><a name="p632mcpsimp"></a>产品名称</p>
 </th>
-<th class="cellrowborder" colspan="4" valign="top" id="mcps1.2.16.1.2"><p id="p634mcpsimp"><a name="p634mcpsimp"></a><a name="p634mcpsimp"></a>Flash类型</p>
+<th class="cellrowborder" colspan="4" valign="top" id="mcps1.2.14.1.2"><p id="p634mcpsimp"><a name="p634mcpsimp"></a><a name="p634mcpsimp"></a>Flash类型</p>
 </th>
-<th class="cellrowborder" colspan="5" valign="top" id="mcps1.2.16.1.3"><p id="p636mcpsimp"><a name="p636mcpsimp"></a><a name="p636mcpsimp"></a>文件系统</p>
+<th class="cellrowborder" colspan="5" valign="top" id="mcps1.2.14.1.3"><p id="p636mcpsimp"><a name="p636mcpsimp"></a><a name="p636mcpsimp"></a>文件系统</p>
 </th>
-<th class="cellrowborder" colspan="2" valign="top" id="mcps1.2.16.1.4"><p id="p638mcpsimp"><a name="p638mcpsimp"></a><a name="p638mcpsimp"></a>高级功能</p>
-</th>
-<th class="cellrowborder" colspan="3" valign="top" id="mcps1.2.16.1.5"><p id="p640mcpsimp"><a name="p640mcpsimp"></a><a name="p640mcpsimp"></a>通用接口</p>
+<th class="cellrowborder" colspan="3" valign="top" id="mcps1.2.14.1.4"><p id="p640mcpsimp"><a name="p640mcpsimp"></a><a name="p640mcpsimp"></a>通用接口</p>
 </th>
 </tr>
-<tr id="row641mcpsimp"><th class="cellrowborder" valign="top" id="mcps1.2.16.2.1"><p id="p643mcpsimp"><a name="p643mcpsimp"></a><a name="p643mcpsimp"></a>Spi nor</p>
+<tr id="row641mcpsimp"><th class="cellrowborder" valign="top" id="mcps1.2.14.2.2"><p id="p643mcpsimp"><a name="p643mcpsimp"></a><a name="p643mcpsimp"></a>Spi nor</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.2.16.2.2"><p id="p645mcpsimp"><a name="p645mcpsimp"></a><a name="p645mcpsimp"></a>Spi Nand/Nand</p>
+<th class="cellrowborder" valign="top" id="mcps1.2.14.2.3"><p id="p645mcpsimp"><a name="p645mcpsimp"></a><a name="p645mcpsimp"></a>Spi Nand/Nand</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.2.16.2.3"><p id="p647mcpsimp"><a name="p647mcpsimp"></a><a name="p647mcpsimp"></a>eMMC</p>
+<th class="cellrowborder" valign="top" id="mcps1.2.14.2.4"><p id="p647mcpsimp"><a name="p647mcpsimp"></a><a name="p647mcpsimp"></a>eMMC</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.2.16.2.4"><p id="p649mcpsimp"><a name="p649mcpsimp"></a><a name="p649mcpsimp"></a>Ufs</p>
+<th class="cellrowborder" valign="top" id="mcps1.2.14.2.5"><p id="p649mcpsimp"><a name="p649mcpsimp"></a><a name="p649mcpsimp"></a>Ufs</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.2.16.2.5"><p id="p651mcpsimp"><a name="p651mcpsimp"></a><a name="p651mcpsimp"></a>Yaffs</p>
+<th class="cellrowborder" valign="top" id="mcps1.2.14.2.6"><p id="p651mcpsimp"><a name="p651mcpsimp"></a><a name="p651mcpsimp"></a>Yaffs</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.2.16.2.6"><p id="p653mcpsimp"><a name="p653mcpsimp"></a><a name="p653mcpsimp"></a>Jffs2</p>
+<th class="cellrowborder" valign="top" id="mcps1.2.14.2.7"><p id="p653mcpsimp"><a name="p653mcpsimp"></a><a name="p653mcpsimp"></a>Jffs2</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.2.16.2.7"><p id="p655mcpsimp"><a name="p655mcpsimp"></a><a name="p655mcpsimp"></a>SquashFS</p>
+<th class="cellrowborder" valign="top" id="mcps1.2.14.2.8"><p id="p655mcpsimp"><a name="p655mcpsimp"></a><a name="p655mcpsimp"></a>SquashFS</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.2.16.2.8"><p id="p657mcpsimp"><a name="p657mcpsimp"></a><a name="p657mcpsimp"></a>UBI</p>
+<th class="cellrowborder" valign="top" id="mcps1.2.14.2.9"><p id="p657mcpsimp"><a name="p657mcpsimp"></a><a name="p657mcpsimp"></a>UBI</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.2.16.2.9"><p id="p659mcpsimp"><a name="p659mcpsimp"></a><a name="p659mcpsimp"></a>ext3/4</p>
+<th class="cellrowborder" valign="top" id="mcps1.2.14.2.10"><p id="p659mcpsimp"><a name="p659mcpsimp"></a><a name="p659mcpsimp"></a>ext3/4</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.2.16.2.10"><p id="p661mcpsimp"><a name="p661mcpsimp"></a><a name="p661mcpsimp"></a>CA</p>
+<th class="cellrowborder" valign="top" id="mcps1.2.14.2.11"><p id="p665mcpsimp"><a name="p665mcpsimp"></a><a name="p665mcpsimp"></a>串口</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.2.16.2.11"><p id="p663mcpsimp"><a name="p663mcpsimp"></a><a name="p663mcpsimp"></a>Bad Check</p>
+<th class="cellrowborder" valign="top" id="mcps1.2.14.2.12"><p id="p668mcpsimp"><a name="p668mcpsimp"></a><a name="p668mcpsimp"></a>网口</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.2.16.2.12"><p id="p665mcpsimp"><a name="p665mcpsimp"></a><a name="p665mcpsimp"></a>串口</p>
-</th>
-<th class="cellrowborder" valign="top" id="mcps1.2.16.2.13"><p id="p668mcpsimp"><a name="p668mcpsimp"></a><a name="p668mcpsimp"></a>网口</p>
-</th>
-<th class="cellrowborder" valign="top" id="mcps1.2.16.2.14"><p id="p671mcpsimp"><a name="p671mcpsimp"></a><a name="p671mcpsimp"></a>USB</p>
+<th class="cellrowborder" valign="top" id="mcps1.2.14.2.13"><p id="p671mcpsimp"><a name="p671mcpsimp"></a><a name="p671mcpsimp"></a>USB</p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="row673mcpsimp"><td class="cellrowborder" valign="top" width="11.917614816045177%" headers="mcps1.2.16.1.1 mcps1.2.16.2.1 "><p id="p123081314124917"><a name="p123081314124917"></a><a name="p123081314124917"></a>Hi3519DV500</p>
-<p id="p675mcpsimp"><a name="p675mcpsimp"></a><a name="p675mcpsimp"></a>Hi3516CV610</p>
-<p id="p19669391123"><a name="p19669391123"></a><a name="p19669391123"></a>Hi3511CV110</p>
+<tbody><tr id="row169421454204316"><td class="cellrowborder" valign="top" width="13.404021206361907%" headers="mcps1.2.14.1.1 mcps1.2.14.2.1 mcps1.2.14.2.2 "><p id="p144872117449"><a name="p144872117449"></a><a name="p144872117449"></a>Hi3519DV500</p>
 </td>
-<td class="cellrowborder" valign="top" width="6.286853251391079%" headers="mcps1.2.16.1.2 mcps1.2.16.2.2 "><p id="p677mcpsimp"><a name="p677mcpsimp"></a><a name="p677mcpsimp"></a>●</p>
+<td class="cellrowborder" valign="top" width="7.062118635590677%" headers="mcps1.2.14.1.2 mcps1.2.14.2.3 "><p id="p164871111164411"><a name="p164871111164411"></a><a name="p164871111164411"></a>●</p>
 </td>
-<td class="cellrowborder" valign="top" width="8.603936550120421%" headers="mcps1.2.16.1.2 mcps1.2.16.2.3 "><p id="p679mcpsimp"><a name="p679mcpsimp"></a><a name="p679mcpsimp"></a>●</p>
+<td class="cellrowborder" valign="top" width="13.133940182054616%" headers="mcps1.2.14.1.2 mcps1.2.14.2.4 "><p id="p194871211184414"><a name="p194871211184414"></a><a name="p194871211184414"></a>●</p>
 </td>
-<td class="cellrowborder" valign="top" width="7.590731666805081%" headers="mcps1.2.16.1.2 mcps1.2.16.2.4 "><p id="p681mcpsimp"><a name="p681mcpsimp"></a><a name="p681mcpsimp"></a>●</p>
+<td class="cellrowborder" valign="top" width="6.581974592377712%" headers="mcps1.2.14.1.2 mcps1.2.14.2.5 "><p id="p144879118444"><a name="p144879118444"></a><a name="p144879118444"></a>●</p>
 </td>
-<td class="cellrowborder" valign="top" width="5.946349970932645%" headers="mcps1.2.16.1.2 mcps1.2.16.2.5 "><p id="p683mcpsimp"><a name="p683mcpsimp"></a><a name="p683mcpsimp"></a>○</p>
+<td class="cellrowborder" valign="top" width="5.181554466339901%" headers="mcps1.2.14.1.2 mcps1.2.14.2.6 "><p id="p1648714119442"><a name="p1648714119442"></a><a name="p1648714119442"></a>○</p>
 </td>
-<td class="cellrowborder" valign="top" width="4.933145087617307%" headers="mcps1.2.16.1.3 mcps1.2.16.2.6 "><p id="p685mcpsimp"><a name="p685mcpsimp"></a><a name="p685mcpsimp"></a>○</p>
+<td class="cellrowborder" valign="top" width="5.551665499649895%" headers="mcps1.2.14.1.3 mcps1.2.14.2.7 "><p id="p8487181111446"><a name="p8487181111446"></a><a name="p8487181111446"></a>○</p>
 </td>
-<td class="cellrowborder" valign="top" width="5.813470641973257%" headers="mcps1.2.16.1.3 mcps1.2.16.2.7 "><p id="p687mcpsimp"><a name="p687mcpsimp"></a><a name="p687mcpsimp"></a>●</p>
+<td class="cellrowborder" valign="top" width="6.531959587876361%" headers="mcps1.2.14.1.3 mcps1.2.14.2.8 "><p id="p17487161113444"><a name="p17487161113444"></a><a name="p17487161113444"></a>●</p>
 </td>
-<td class="cellrowborder" valign="top" width="7.39971763142596%" headers="mcps1.2.16.1.3 mcps1.2.16.2.8 "><p id="p689mcpsimp"><a name="p689mcpsimp"></a><a name="p689mcpsimp"></a>●</p>
+<td class="cellrowborder" valign="top" width="8.322496749024706%" headers="mcps1.2.14.1.3 mcps1.2.14.2.9 "><p id="p8487211114413"><a name="p8487211114413"></a><a name="p8487211114413"></a>●</p>
 </td>
-<td class="cellrowborder" valign="top" width="4.3185781911801335%" headers="mcps1.2.16.1.3 mcps1.2.16.2.9 "><p id="p691mcpsimp"><a name="p691mcpsimp"></a><a name="p691mcpsimp"></a>●</p>
+<td class="cellrowborder" valign="top" width="7.412223667100129%" headers="mcps1.2.14.1.3 mcps1.2.14.2.10 "><p id="p148721115443"><a name="p148721115443"></a><a name="p148721115443"></a>●</p>
 </td>
-<td class="cellrowborder" valign="top" width="6.428037538410431%" headers="mcps1.2.16.1.3 mcps1.2.16.2.10 "><p id="p693mcpsimp"><a name="p693mcpsimp"></a><a name="p693mcpsimp"></a>●</p>
+<td class="cellrowborder" valign="top" width="7.222166649994997%" headers="mcps1.2.14.1.3 mcps1.2.14.2.11 "><p id="p16487181124417"><a name="p16487181124417"></a><a name="p16487181124417"></a>●</p>
 </td>
-<td class="cellrowborder" valign="top" width="5.813470641973257%" headers="mcps1.2.16.1.4 mcps1.2.16.2.11 "><p id="p695mcpsimp"><a name="p695mcpsimp"></a><a name="p695mcpsimp"></a>○</p>
+<td class="cellrowborder" valign="top" width="6.531959587876361%" headers="mcps1.2.14.1.4 mcps1.2.14.2.12 "><p id="p1148816118444"><a name="p1148816118444"></a><a name="p1148816118444"></a>●</p>
 </td>
-<td class="cellrowborder" valign="top" width="7.507682086205462%" headers="mcps1.2.16.1.4 mcps1.2.16.2.12 "><p id="p697mcpsimp"><a name="p697mcpsimp"></a><a name="p697mcpsimp"></a>○</p>
+<td class="cellrowborder" valign="top" width="6.531959587876361%" headers="mcps1.2.14.1.4 mcps1.2.14.2.13 "><p id="p16488811204415"><a name="p16488811204415"></a><a name="p16488811204415"></a>●</p>
 </td>
-<td class="cellrowborder" valign="top" width="5.813470641973257%" headers="mcps1.2.16.1.5 mcps1.2.16.2.13 "><p id="p699mcpsimp"><a name="p699mcpsimp"></a><a name="p699mcpsimp"></a>●</p>
+<td class="cellrowborder" valign="top" width="6.531959587876361%" headers="mcps1.2.14.1.4 "><p id="p1848891120441"><a name="p1848891120441"></a><a name="p1848891120441"></a>●</p>
 </td>
-<td class="cellrowborder" valign="top" width="5.813470641973257%" headers="mcps1.2.16.1.5 mcps1.2.16.2.14 "><p id="p701mcpsimp"><a name="p701mcpsimp"></a><a name="p701mcpsimp"></a>●</p>
+</tr>
+<tr id="row153551446446"><td class="cellrowborder" valign="top" width="13.404021206361907%" headers="mcps1.2.14.1.1 mcps1.2.14.2.1 mcps1.2.14.2.2 "><p id="p5588412104419"><a name="p5588412104419"></a><a name="p5588412104419"></a>Hi3516CV610</p>
 </td>
-<td class="cellrowborder" valign="top" width="5.813470641973257%" headers="mcps1.2.16.1.5 "><p id="p703mcpsimp"><a name="p703mcpsimp"></a><a name="p703mcpsimp"></a>●</p>
+<td class="cellrowborder" valign="top" width="7.062118635590677%" headers="mcps1.2.14.1.2 mcps1.2.14.2.3 "><p id="p358841274412"><a name="p358841274412"></a><a name="p358841274412"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="13.133940182054616%" headers="mcps1.2.14.1.2 mcps1.2.14.2.4 "><p id="p195881112134410"><a name="p195881112134410"></a><a name="p195881112134410"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="6.581974592377712%" headers="mcps1.2.14.1.2 mcps1.2.14.2.5 "><p id="p4588131218442"><a name="p4588131218442"></a><a name="p4588131218442"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="5.181554466339901%" headers="mcps1.2.14.1.2 mcps1.2.14.2.6 "><p id="p7588812154417"><a name="p7588812154417"></a><a name="p7588812154417"></a>○</p>
+</td>
+<td class="cellrowborder" valign="top" width="5.551665499649895%" headers="mcps1.2.14.1.3 mcps1.2.14.2.7 "><p id="p13588121274417"><a name="p13588121274417"></a><a name="p13588121274417"></a>○</p>
+</td>
+<td class="cellrowborder" valign="top" width="6.531959587876361%" headers="mcps1.2.14.1.3 mcps1.2.14.2.8 "><p id="p158821234410"><a name="p158821234410"></a><a name="p158821234410"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="8.322496749024706%" headers="mcps1.2.14.1.3 mcps1.2.14.2.9 "><p id="p12588612104418"><a name="p12588612104418"></a><a name="p12588612104418"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="7.412223667100129%" headers="mcps1.2.14.1.3 mcps1.2.14.2.10 "><p id="p1458901217445"><a name="p1458901217445"></a><a name="p1458901217445"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="7.222166649994997%" headers="mcps1.2.14.1.3 mcps1.2.14.2.11 "><p id="p758951234411"><a name="p758951234411"></a><a name="p758951234411"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="6.531959587876361%" headers="mcps1.2.14.1.4 mcps1.2.14.2.12 "><p id="p1058914126448"><a name="p1058914126448"></a><a name="p1058914126448"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="6.531959587876361%" headers="mcps1.2.14.1.4 mcps1.2.14.2.13 "><p id="p195891712144414"><a name="p195891712144414"></a><a name="p195891712144414"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="6.531959587876361%" headers="mcps1.2.14.1.4 "><p id="p155891712134411"><a name="p155891712134411"></a><a name="p155891712134411"></a>●</p>
+</td>
+</tr>
+<tr id="row14978125910434"><td class="cellrowborder" valign="top" width="13.404021206361907%" headers="mcps1.2.14.1.1 mcps1.2.14.2.1 mcps1.2.14.2.2 "><p id="p9588111284411"><a name="p9588111284411"></a><a name="p9588111284411"></a>Hi3511CV110</p>
+</td>
+<td class="cellrowborder" valign="top" width="7.062118635590677%" headers="mcps1.2.14.1.2 mcps1.2.14.2.3 "><p id="p1660319511504"><a name="p1660319511504"></a><a name="p1660319511504"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="13.133940182054616%" headers="mcps1.2.14.1.2 mcps1.2.14.2.4 "><p id="p2060395135013"><a name="p2060395135013"></a><a name="p2060395135013"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="6.581974592377712%" headers="mcps1.2.14.1.2 mcps1.2.14.2.5 "><p id="p18604175175011"><a name="p18604175175011"></a><a name="p18604175175011"></a>○</p>
+</td>
+<td class="cellrowborder" valign="top" width="5.181554466339901%" headers="mcps1.2.14.1.2 mcps1.2.14.2.6 "><p id="p56049545015"><a name="p56049545015"></a><a name="p56049545015"></a>○</p>
+</td>
+<td class="cellrowborder" valign="top" width="5.551665499649895%" headers="mcps1.2.14.1.3 mcps1.2.14.2.7 "><p id="p86041654509"><a name="p86041654509"></a><a name="p86041654509"></a>○</p>
+</td>
+<td class="cellrowborder" valign="top" width="6.531959587876361%" headers="mcps1.2.14.1.3 mcps1.2.14.2.8 "><p id="p196043515508"><a name="p196043515508"></a><a name="p196043515508"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="8.322496749024706%" headers="mcps1.2.14.1.3 mcps1.2.14.2.9 "><p id="p2604105105010"><a name="p2604105105010"></a><a name="p2604105105010"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="7.412223667100129%" headers="mcps1.2.14.1.3 mcps1.2.14.2.10 "><p id="p1760413555012"><a name="p1760413555012"></a><a name="p1760413555012"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="7.222166649994997%" headers="mcps1.2.14.1.3 mcps1.2.14.2.11 "><p id="p36047516501"><a name="p36047516501"></a><a name="p36047516501"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="6.531959587876361%" headers="mcps1.2.14.1.4 mcps1.2.14.2.12 "><p id="p1860418555014"><a name="p1860418555014"></a><a name="p1860418555014"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="6.531959587876361%" headers="mcps1.2.14.1.4 mcps1.2.14.2.13 "><p id="p15604175165019"><a name="p15604175165019"></a><a name="p15604175165019"></a>●</p>
+</td>
+<td class="cellrowborder" valign="top" width="6.531959587876361%" headers="mcps1.2.14.1.4 "><p id="p1160415175013"><a name="p1160415175013"></a><a name="p1160415175013"></a>●</p>
 </td>
 </tr>
 </tbody>
@@ -216,8 +225,8 @@ BurnTool工具烧写的环境准备如下：
 5.  参数配置，选择连接单板所用的串口，选择PC端使用的网络IP地址，配置好单板的MAC地址、IP地址、子网掩码以及网关，波特率、停止位、校验位，配置如[图3](#fig1310419315512)所示。
 
     >![](public_sys-resources/icon-notice.gif) **须知：** 
-    >-   所选择的PC的服务器IP必须和单板的网络配置在同一个网段内，否则无法通过网口烧写除fastboot以外的其他镜像（fastboot镜像是通过串口烧写的）。
-    >-   烧写时，烧写小板的波特率需要与tool所选的波特率匹配。比如，如果选用4M的烧写速率，需要串口烧写小板也支持对应4M波特率\(客户根据使用场景选择设计匹配速率的串口工具小板\)。
+    >-   所选择PC的服务器IP必须和单板的网络配置在同一个网段内，否则无法通过网口烧写除fastboot以外的其他镜像（fastboot镜像是通过串口烧写的）。
+    >-   烧写时，烧写小板的波特率需要与ToolPlatform工具所选的波特率匹配。比如，如果选用4M的烧写速率，需要串口烧写小板也支持对应4M波特率\(客户根据使用场景选择设计匹配速率的串口工具小板\)。
 
     **图 3**  参数设置<a name="fig1310419315512"></a>  
     ![](figures/参数设置.png "参数设置")
@@ -231,7 +240,7 @@ BurnTool工具烧写的环境准备如下：
 
 1.  按住单板上的update键，通过单板开关上下电，PC端设备管理器出现新硬件设备。
 
-    注：对于Hi3519DV500和Hi3516DV500的demo单板，如果没有出现新设备，请修改板子到USB deviece状态，即：焊接R4811，断开R4812，参考《Hi3519DV500 Demo 单板使用指南》，2.5章节中表“USB deviece 和VO RESET 使用切换配置”。
+    注：对于Hi3519DV500和Hi3516DV500的demo单板，如果没有出现新设备，请修改板子到USB device状态，即：焊接R4811，断开R4812，参考《Hi3519DV500 Demo 单板使用指南》，2.5章节中表“USB device 和VO RESET 使用切换配置”。
 
 2.  下载zadig开源软件。
 
@@ -260,7 +269,7 @@ BurnTool工具烧写的环境准备如下：
     >![](public_sys-resources/icon-note.gif) **说明：** 
     >可能会出现弹框安装驱动失败的情况，实际上已经安装成功了，以步骤6中，设备管理器中是否可以识别USB设备为准
 
-6.  libusb-win32 安装完成之后，按住单板上的update键，再单板上下电，此时打开设备管理器，查看是否出现新的设备，[图6 libusb-win32 devices](#fig973272151120)为正确安装后的状态。如果你安装的是libusbK驱动，新的设备如[图6](#fig187873221682)。
+6.  libusb-win32 安装完成之后，按住单板上的update键，再单板上下电，此时打开设备管理器，查看是否出现新的设备，[图5](#fig973272151120)为正确安装后的状态。如果你安装的是libusbK驱动，新的设备如[图6](#fig187873221682)。
 
     **图 5**  libusb-win32 devices<a name="fig973272151120"></a>  
     
@@ -299,10 +308,10 @@ BurnTool工具烧写的环境准备如下：
     >![](public_sys-resources/icon-note.gif) **说明：** 
     >-   软件第一次打开时，软件会自动生成默认参数，当这些参数配置信息更改时，软件会自动记录更改后的最新值，在软件正常退出时，自动保存配置参数，下次启动时，使用最新配置参数，如软件遇到非法退出，软件的配置参数可能不会被正确保存，即最近一次的参数修改失效。
     >-   点击保存按钮，可以将当前板端的网络配置保存起来，点击加载按钮，可以从保存的结果中选择一组配置作为当前配置。
-    >-   切换“默认采用XML所在路径”的勾选状态，若勾选，则优先在XML路径下查找该分区文件。若不勾选，则优先采用绝对路径查找该文件，若找不到，再尝试以在XML所在目录下查找该文件。
+    >-   切换“默认采用XML所在路径”的勾选状态，若勾选，则优先在XML路径下查找该分区文件。若不勾选，则优先采用绝对路径查找该文件，若找不到，再尝试以在XML所在路径下查找该文件。
     >-   **XML是一个配置文件用于保存分区表信息的，可以将编辑的分区表使用工具上的保存按钮保存成一个XML文件，下次打开工具时，将XML导入进来，分区表信息就直接加载进来。**
 
-2.  配置单板分区信息，点击浏览按钮![](figures/zh-cn_image_0000001443952874.png)，可选择已设置好的分区表信息的XML，载入到工具中，分区信息被加载，如[图2](#fig31391842121411)所示。
+2.  配置单板分区信息，点击浏览按钮![](figures/zh-cn_image_0000001443952874.png)，可选择已设置好的分区表信息的XML，加载到工具中，分区信息被加载，如[图2](#fig31391842121411)所示。
 
     **图 2**  配置单板分区信息<a name="fig31391842121411"></a>  
     ![](figures/配置单板分区信息.png "配置单板分区信息")
@@ -332,7 +341,7 @@ BurnTool工具烧写的环境准备如下：
 
     >![](public_sys-resources/icon-note.gif) **说明：** 
     >-   单板分区信息在第一次打开工具时可能没有xml格式的分区信息文件，此时可以在工具界面中直接填写或修改来创建单板分区信息，创建完成后，在关闭ToolPlatform工具时，弹出如[图4](#Figure2.5)对话框，会提醒是否保存分区信息，点击“确定”，在弹出的对话框中选择要保存分区信息的路径，输入要保存的文件名，就会保存为xml格式的分区信息，点击“取消”，则关闭工具且不保存分区信息。
-    >-   创建完成后在切换工具时，弹出如[图5](#Figure2.6)话框，“确定”，在弹出的对话框中选择要保存分区信息的路径，输入要保存的文件名，就会保存为xml 格式的分区信息，点击“取消”，则切换视图且不保存分区信息。注意保存分区信息的文件名后缀必须为.xml格式，否则下次载入分区信息时可能会出错而无法正确载入分区信息。信息另存为如[图6](#Figure2.7)所示。
+    >-   创建完成后在切换视图时，弹出如[图5](#Figure2.6)对话框，“确定”，在弹出的对话框中选择要保存分区信息的路径，输入要保存的文件名，就会保存为xml 格式的分区信息，点击“取消”，则切换视图且不保存分区信息。注意保存分区信息的文件名后缀必须为.xml格式，否则下次载入分区信息时可能会出错而无法正确载入分区信息。信息另存为如[图6](#Figure2.7)所示。
 
     **图 4**  关闭ToolPlatform工具时提醒是否保存分区信息界面<a name="Figure2.5"></a>  
     ![](figures/关闭ToolPlatform工具时提醒是否保存分区信息界面.png "关闭ToolPlatform工具时提醒是否保存分区信息界面")
@@ -388,7 +397,7 @@ BurnTool工具烧写的环境准备如下：
 ![](figures/进入按地址烧写界面.png "进入按地址烧写界面")
 
 >![](public_sys-resources/icon-notice.gif) **须知：** 
->在跳转前，用户必须选中需要跳转到按地址烧写页面的分区行，跳转按钮才会显示。
+>在跳转前，用户必须选中需要跳转到按地址烧写界面的分区行，跳转按钮才会显示。
 
 # 按地址烧写<a name="ZH-CN_TOPIC_0000001443792882"></a>
 
@@ -418,7 +427,7 @@ BurnTool工具烧写的环境准备如下：
     **图 2**  配置单板烧写信息<a name="fig416711217599"></a>  
     ![](figures/配置单板烧写信息.png "配置单板烧写信息")
 
-2.  同2.2章节[3](#li54051056191111)。
+2.  与2.2章节[3](#li54051056191111)相同。
 3.  单击烧写按钮![](figures/zh-cn_image_0000001443632978.png)，如[图3](#fig76431678115)所示。
 
     >![](public_sys-resources/icon-notice.gif) **须知：** 
@@ -444,17 +453,17 @@ BurnTool工具烧写的环境准备如下：
 
 ## 上载步骤<a name="ZH-CN_TOPIC_0000001443632954"></a>
 
-串口不支持上载。烧写和上载是两个逆反操作，烧写功能是将镜像文件烧录到单板上，而上载功能则是按照用户设置的起始地址和长度将这段区域的内容上载至PC。上载的具体步骤完全可以参考烧写步骤。这里列出两个和烧写步骤中不一样的地方，重复的地方不在累述。
+串口不支持上载。烧写和上载是两个逆反操作，烧写功能是将镜像文件烧写到单板上，而上载功能则是按照用户设置的起始地址和长度将这段区域的内容上载至PC。上载的具体步骤完全可以参考烧写步骤。这里列出两个和烧写步骤中不一样的地方，重复的地方不再赘述。
 
-1.  同3.2章节[1](#li109341792610)。
-2.  同3.2章节[2](#li20792205132610)。
+1.  与3.2章节[1](#li109341792610)相同。
+2.  与3.2章节[2](#li20792205132610)相同。
 3.  配置单板上载信息，选择要上载的flash类型，设置存储设备中待上载的起始地址及长度，并且设置上载后的保存文件。如[图1](#fig12876191611389)所示。
 
     **图 1**  上载信息<a name="fig12876191611389"></a>  
     ![](figures/上载信息.png "上载信息")
 
-4.  同3.2章节[3](#li17763211278)。
-5.  单击“upload”，器件类型为spi nand/nand，如果待上载区域的镜像是fastboot，kernel，ubifs等请选择Data whithout OOB，如果镜像是yaffs，请选择Data with OOB。如[图2](#_Ref416783742)所示。
+4.  与3.2章节[3](#li17763211278)相同。
+5.  单击“upload”，器件类型为spi nand/nand，如果待上载区域的镜像是fastboot，kernel，ubifs等请选择Data without OOB，如果镜像是yaffs，请选择Data with OOB。如[图2](#_Ref416783742)所示。
 
     **图 2**  选择数据类型<a name="_Ref416783742"></a>  
     ![](figures/选择数据类型.png "选择数据类型")
@@ -465,16 +474,16 @@ BurnTool工具烧写的环境准备如下：
 
 ## 擦除步骤<a name="ZH-CN_TOPIC_0000001443632958"></a>
 
-擦除功能是从指定地址开始将指定长度的内容从板端擦除。擦除的步骤同烧写步骤类似，这里列出两个和烧写步骤中不一样的地方，重复的地方不再累述。
+擦除功能是从指定地址开始将指定长度的内容从板端擦除。擦除的步骤同烧写步骤类似，这里列出两个和烧写步骤中不一样的地方，重复的地方不再赘述。
 
-1.  同3.2章节[1](#li109341792610)。
-2.  同3.2章节[2](#li20792205132610)。
+1.  与3.2章节[1](#li109341792610)相同。
+2.  与3.2章节[2](#li20792205132610)相同。
 3.  配置单板擦除信息，选择要擦除的flash类型，设置存储设备中待擦除的起始地址及长度。如[图1](#fig10547163316314)所示。
 
     **图 1**  擦除信息<a name="fig10547163316314"></a>  
     ![](figures/擦除信息.png "擦除信息")
 
-4.  同3.2章节[3](#li17763211278)。
+4.  与3.2章节[3](#li17763211278)相同。
 5.  单击“erase”，给单板上电，进入擦除过程，等待擦除完成。如[图2](#_Ref416783804)所示。
 
     **图 2**  擦除过程<a name="_Ref416783804"></a>  
@@ -554,7 +563,7 @@ BurnTool工具烧写的环境准备如下：
     ![](figures/eMMC-烧写界面.png "eMMC-烧写界面")
 
     >![](public_sys-resources/icon-note.gif) **说明：** 
-    >-   切换“默认采用XML所在路径”的勾选状态，若勾选，则优先在XML路径下查找该分区文件。若不勾选，则优先采用绝对路径查找该文件，若找不到，再尝试以在XML所在目录下查找该文件，该状态默认被勾选。
+    >-   切换“默认采用XML所在路径”的勾选状态，若勾选，则优先在XML路径下查找该分区文件。若不勾选，则优先采用绝对路径查找该文件，若找不到，再尝试在XML所在路径下查找该文件，该状态默认被勾选。
     >-   **XML是一个配置文件用于保存分区表信息的，可以将编辑的分区表使用工具上的Save按钮保存成一个XML文件，下次打开工具时，将XML导入进来，分区表信息就直接加载进来。**
 
 1.  配置单板分区信息，点击“浏览”，可选择已设置好的分区表信息，载入工具中，如[图2](#fig19253651205117)所示界面。
@@ -578,30 +587,27 @@ BurnTool工具烧写的环境准备如下：
 
     -   单击按钮![](figures/zh-cn_image_0000001688250301.jpg)，可以增加一行分区。可以在这一行修改分区名、选择是否需要文件系统以及文件系统的类型，还可以修改分区的起始大小和分区大小。
     -   单击按钮![](figures/zh-cn_image_0000001688291093.jpg)，可选择或改变该分区的烧写文件。
-    -   单击按钮![](figures/zh-cn_image_0000001688291097.jpg)，可删除改分区信息。注意：这里fastboot 分区无法被删除，而且fastboot 分区名不能被修改，因为如果fastboot 分区被删除或fastboot 分区名被修改则无法实现一键烧写。
+    -   单击按钮![](figures/zh-cn_image_0000001688291097.jpg)，可删除该分区信息。注意：这里fastboot 分区无法被删除，而且fastboot 分区名不能被修改，因为如果fastboot 分区被删除或fastboot 分区名被修改则无法实现一键烧写。
     -   单击按钮![](figures/zh-cn_image_0000001688291105.jpg)，选择所有要烧写的分区，进行一键烧写所有分区，再次单击按钮![](figures/zh-cn_image_0000001640130398.jpg)  ，则取消所有要烧写的分区，也可以点击复选框![](figures/zh-cn_image_0000001640130402.jpg)，选择相应的分区进行烧写。
     -   单击按钮![](figures/zh-cn_image_0000001688291109.jpg)，可以将编辑好的分区表保存为文件。
 
     >![](public_sys-resources/icon-note.gif) **说明：** 
-    >创建分区表后，切换透视图，会弹出如[图4](#fig0725202195510)对话框，“确定”，在弹出的对话框中选择要保存分区信息的路径，输入要保存的文件名，就会保存为xml 格式的分区信息，点击“取消”，则切换视图且不保存分区信息。注意保存分区信息的文件名后缀必须为.xml格式，否则下次载入分区信息时可能会出错而无法正确载入分区信息。信息另存为如[图6](#fig196451156109)所示。
+    >创建分区表后，切换透视图，会弹出如[图4](#fig13640113718555)对话框，“确定”，在弹出的对话框中选择要保存分区信息的路径，输入要保存的文件名，就会保存为xml 格式的分区信息，点击“取消”，则切换视图且不保存分区信息。注意保存分区信息的文件名后缀必须为.xml格式，否则下次载入分区信息时可能会出错而无法正确载入分区信息。信息另存为如[图5](#fig196451156109)所示。
 
-    **图 4**  关闭BurnTool工具时提醒是否保存分区信息界面<a name="fig0725202195510"></a>  
-    ![](figures/关闭BurnTool工具时提醒是否保存分区信息界面.png "关闭BurnTool工具时提醒是否保存分区信息界面")
-
-    **图 5**  切换视图时提醒是否保存分区信息界面<a name="fig13640113718555"></a>  
+    **图 4**  切换视图时提醒是否保存分区信息界面<a name="fig13640113718555"></a>  
     ![](figures/切换视图时提醒是否保存分区信息界面-4.png "切换视图时提醒是否保存分区信息界面-4")
 
-    **图 6**  分区信息保存界面<a name="fig196451156109"></a>  
+    **图 5**  分区信息保存界面<a name="fig196451156109"></a>  
     ![](figures/分区信息保存界面-5.png "分区信息保存界面-5")
 
-1.  同[烧写步骤](#ZH-CN_TOPIC_0000001443952858)  步骤 3一样。
-2.  烧写单板，点击烧写按钮![](figures/zh-cn_image_0000001688291117.png)，如[图7](#fig79197461111)所示。
+1.  与[烧写步骤](#ZH-CN_TOPIC_0000001443952858)  步骤 3相同。
+2.  烧写单板，点击烧写按钮![](figures/zh-cn_image_0000001688291117.png)，如[图6](#fig79197461111)所示。
 
-    **图 7**  点击烧写<a name="fig79197461111"></a>  
+    **图 6**  点击烧写<a name="fig79197461111"></a>  
     ![](figures/点击烧写-6.png "点击烧写-6")
 
     >![](public_sys-resources/icon-notice.gif) **须知：** 
-    >单板点击烧写按钮后，需长按单板端的 update 按键 + 复位键，至少 50ms，松开复位按键，确定进入update模式，再松开update按键。
+    >点击烧写按钮后，需长按单板端的 update 按键 + 复位键，至少 50ms，松开复位按键，确定进入update模式，再松开update按键。
 
 1.  给单板上电，进入烧写过程，等待烧写完成。
 
@@ -622,10 +628,10 @@ BurnTool工具烧写的环境准备如下：
 
 ## 上载步骤<a name="ZH-CN_TOPIC_0000001639954510"></a>
 
-只有网口支持上载。eMMC烧写是将镜像文件烧录到eMMC器件上，而eMMC上载则是按照设置的起始地址和长度将这段内容上载至PC。上载的具体步骤完全可以参考[烧写步骤](#ZH-CN_TOPIC_0000001688233693)。这里列出两个和原来烧写步骤中差异的地方，重复的不再累述。
+只有网口支持上载。eMMC烧写是将镜像文件烧写到eMMC器件上，而eMMC上载则是按照设置的起始地址和长度将这段内容上载至PC。上载的具体步骤完全可以参考[烧写步骤](#ZH-CN_TOPIC_0000001688233693)。这里列出两个和原来烧写步骤中差异的地方，重复的不再赘述。
 
-1.  同[1](#li1463683952512)。
-2.  同[2](#li7636123932513)。
+1.  与[1](#li1463683952512)相同。
+2.  与[2](#li7636123932513)相同。
 3.  配置上载信息，可以设置上载的起始地址在“开始地址栏”及长度在“长度栏”，点击“文件”栏，可以选择将这个上载的内容保存在PC上某个具体的文件中，如[图1](#fig15125723133613)。
 
     **图 1**  配置上载信息<a name="fig15125723133613"></a>  
@@ -662,9 +668,9 @@ BurnTool工具烧写的环境准备如下：
 
     >![](public_sys-resources/icon-note.gif) **说明：** 
     >-   切换“默认采用XML所在路径”的勾选状态：
-    >    -   若勾选，则优先在XML路径下查找该分区文件。
-    >    -   若不勾选，则优先采用绝对路径查找该文件，若找不到，再尝试以在XML所在目录下查找该文件，该状态默认被勾选。
-    >-   **XML是一个配置文件用于保存分区表信息的，可以将编辑的分区表使用工具上的Save按钮保存成一个XML文件，下次打开工具时，将XML导入进来，分区表信息就直接加载进来。**
+    >    -   若勾选，则优先在XML路径下查找该分区文件，该状态默认被勾选。
+    >    -   若不勾选，则优先采用绝对路径查找该文件，若找不到，再尝试在XML所在路径下查找该文件。
+    >-   **XML是一个配置文件用于保存分区表信息的，可以将编辑的分区表使用工具上的保存按钮保存成一个XML文件，下次打开工具时，将XML导入进来，分区表信息就直接加载进来。**
 
 1.  配置单板分区信息，点击“浏览”，可选择已设置好的分区表信息，载入工具中，如[图2](#fig82311856174015)界面。
 
@@ -685,22 +691,22 @@ BurnTool工具烧写的环境准备如下：
     -   单击按钮![](figures/zh-cn_image_0000002282729444.png)，可以将编辑好的分区表保存为文件。
 
     >![](public_sys-resources/icon-note.gif) **说明：** 
-    >创建分区表后，切换透视图，会弹出[图3](#fig0725202195510)对括框，点击“OK”，在弹出的对话框中选择要保存分区信息的路径，输入要保存的文件名，就会保存为xml 格式的分区信息，点击“取消”，则切换视图且不保存分区信息。注意保存分区信息的文件名后缀必须为.xml格式，否则下次载入分区信息时可能会出错而无法正确载入分区信息。信息另存为如[图5](#fig196451156109)所示。
+    >创建分区表后，切换透视图，会弹出[图4](#fig13640113718555)对话框，点击“OK”，在弹出的对话框中选择要保存分区信息的路径，输入要保存的文件名，就会保存为xml 格式的分区信息，点击“取消”，则切换视图且不保存分区信息。注意保存分区信息的文件名后缀必须为.xml格式，否则下次载入分区信息时可能会出错而无法正确载入分区信息。信息另存为如[图5](#fig196451156109)所示。
 
     **图 3**  关闭BurnTool工具时提醒是否保存分区信息界面<a name="fig0725202195510"></a>  
-    ![](figures/关闭BurnTool工具时提醒是否保存分区信息界面-9.png "关闭BurnTool工具时提醒是否保存分区信息界面-9")
+    ![](figures/关闭BurnTool工具时提醒是否保存分区信息界面.png "关闭BurnTool工具时提醒是否保存分区信息界面")
 
     **图 4**  切换视图时提醒是否保存分区信息界面<a name="fig13640113718555"></a>  
-    ![](figures/切换视图时提醒是否保存分区信息界面-10.png "切换视图时提醒是否保存分区信息界面-10")
+    ![](figures/切换视图时提醒是否保存分区信息界面-9.png "切换视图时提醒是否保存分区信息界面-9")
 
     **图 5**  分区信息保存界面<a name="fig196451156109"></a>  
-    ![](figures/分区信息保存界面-11.png "分区信息保存界面-11")
+    ![](figures/分区信息保存界面-10.png "分区信息保存界面-10")
 
 1.  准备单板环境，连接好单板的USB口，如果单板处于通电状态，给单板下电。
 2.  烧写单板，点击烧写按钮![](figures/zh-cn_image_0000002282729448.png)，如[图6](#fig769919554411)所示。
 
     **图 6**  点击烧写<a name="fig769919554411"></a>  
-    ![](figures/点击烧写-12.png "点击烧写-12")
+    ![](figures/点击烧写-11.png "点击烧写-11")
 
 1.  给单板上电，进入烧写过程，等待烧写完成。
 2.  烧写完成。
@@ -713,9 +719,9 @@ BurnTool工具烧写的环境准备如下：
 
 ## 适用场景<a name="ZH-CN_TOPIC_0000001493592857"></a>
 
-适用场景如下：适用于SPI Flash中因存储空间较小，用户需要将多个小镜像合并为一个镜像，然后烧录到同一个block块中，从而节省flash空间的场景，也适用于将其他Flash类型的镜像合并为一个镜像。
+适用场景如下：适用于SPI Flash中因存储空间较小，用户需要将多个小镜像合并为一个镜像，然后烧写到同一个block块中，从而节省flash空间的场景，也适用于将其他Flash类型的镜像合并为一个镜像。
 
-例如，有fastboot，kernel两个镜像他们分别为500K，而spi的block大小为1M，那么如果将这两个镜像当做两个分区来烧写，板端烧写命令会使用到2个block块来占用，如果合并镜像后，就只需要占用单个block块即可，从而省了1M的Flash空间。
+例如，有fastboot，kernel两个镜像，它们分别为500K，而spi的block大小为1M，那么如果将这两个镜像当做两个分区来烧写，板端烧写命令会使用到2个block块来占用，如果合并镜像后，就只需要占用单个block块即可，从而省了1M的Flash空间。
 
 ## 操作步骤<a name="ZH-CN_TOPIC_0000001443952842"></a>
 
@@ -731,7 +737,7 @@ BurnTool工具烧写的环境准备如下：
     **图 2**  加载分区表<a name="fig1195161117453"></a>  
     ![](figures/加载分区表.png "加载分区表")
 
-3.  点击Merging Image按钮，合并镜像，如[图3](#fig168371127142814)所示。
+3.  点击Merge Image按钮，合并镜像，如[图3](#fig168371127142814)所示。
 
     **图 3**  合并镜像<a name="fig168371127142814"></a>  
     ![](figures/合并镜像.png "合并镜像")
@@ -786,7 +792,7 @@ BurnTool工具的TFTP可通过首选项进行设置，点击菜单栏中“窗�
 
 BurnTool工具的Debug控制台可通过首选项进行设置。
 
-1.  点击菜单栏中“窗口”-\>“首选项”进入首选项对话框，进入“BurnTool”页面，选中“Open Debug Mode”按钮，表示开启Debug控制台，如[图1](#_Ref410048637)所示。
+1.  点击菜单栏中“窗口”-\>“首选项”进入首选项对话框，进入“BurnTool”页面，勾选“Open Debug Mode”复选框，表示开启Debug控制台，如[图1](#_Ref410048637)所示。
 
     **图 1**  选中开启Debug控制台<a name="_Ref410048637"></a>  
     
@@ -799,7 +805,7 @@ BurnTool工具的Debug控制台可通过首选项进行设置。
 
 ### 检查同一网段设置<a name="ZH-CN_TOPIC_0000001493432961"></a>
 
-点击菜单栏中“窗口”-\>“首选项”进入首选项对话框，进入“BurnTool”页面，选中“Check whether the PC and Board IP addresses are in the same network segment”按钮，如[图1](#_Ref410048821)所示，表示开启在烧写前检查PC与板端IP是否在同一网关，取消选中则表示不会在烧写前检查此项。
+点击菜单栏中“窗口”-\>“首选项”进入首选项对话框，进入“BurnTool”页面，选中“Check whether the PC and Board IP addresses are in the same network segment”按钮，如[图1](#_Ref410048821)所示，表示开启在烧写前检查PC与板端IP是否在同一网段，取消选中则表示不会在烧写前检查此项。
 
 **图 1**  检查同一网段设置页面<a name="_Ref410048821"></a>  
 
@@ -842,7 +848,7 @@ BurnTool工具的Debug控制台可通过首选项进行设置。
 
 -   **[串口找不到或tftp启动失败或报tftp端口被占用的原因？](#ZH-CN_TOPIC_0000001443473034)**  
 
--   **[烧写Nand时控制台打印pure data length和len\_incl\_bad分别是什么含义？](#ZH-CN_TOPIC_0000001443792878)**  
+-   **[烧写NAND时控制台打印pure data length和len\_incl\_bad分别是什么含义？](#ZH-CN_TOPIC_0000001443792878)**  
 
 -   **[单板DDR Training失败的情况下工具会有什么打印？](#ZH-CN_TOPIC_0000001443473026)**  
 
@@ -867,13 +873,13 @@ BurnTool工具的Debug控制台可通过首选项进行设置。
 
 解决此问题分以下四个方面：
 
--   检查BurnTool中网络配置是否正确，如[图2](#_Ref386011442)所示，首先检查服务器IP是否正确，若不正确点击重新加载，加载最新的PC端IP地址；然后检查子网掩码与网关是否配置正确，若正确，再检查板端IP地址是否被占用（使用ping命令，查看当前单板IP是否能够ping通，若不能则表示当前网络不通），再查看，将以上参数全部保证正确后再尝试重新烧写。
+-   检查BurnTool中网络配置是否正确，如[图2](#_Ref386011442)所示，首先检查服务器IP是否正确，若不正确，请点击重新加载按钮，加载最新的PC端IP地址；然后检查子网掩码与网关是否配置正确，若正确，再检查板端IP地址是否被占用（使用ping命令，查看当前单板IP是否能够ping通，若不能则表示当前网络不通），再查看，将以上参数全部保证正确后再尝试重新烧写。
 
     **图 2**  检查网络配置是否正确<a name="_Ref386011442"></a>  
     ![](figures/检查网络配置是否正确.png "检查网络配置是否正确")
 
 -   使用外置的tftpd32工具代替工具中内置的TFTP进行下载操作（参见“[如何使用外置的tftpd32进行镜像下载？](#ZH-CN_TOPIC_0000001493712841)”），若tftpd32也显示超时，则检查当前网络环境是否正常；
--   修改工具中TFTP参数设置，匹配当前网络环境，通过点击菜单栏上的“Window”-\>“Preferences”-\>“BurnTool”-\>“TFTP Setting”，如[图3](#_Ref386007685)所示，将“The number of consecutive packet loss”与“TFTP no response timeout”两个参数设置大一些，然后在进行烧写，查看是否正常。
+-   修改工具中TFTP参数设置，匹配当前网络环境，通过点击菜单栏上的“Window”-\>“Preferences”-\>“BurnTool”-\>“TFTP Setting”，如[图3](#_Ref386007685)所示，将“The number of consecutive packet loss”与“TFTP no response timeout”两个参数设置大一些，然后再进行烧写，查看是否正常。
 -   检查是否关闭防火墙，若未关闭，需要关闭防火墙。
 
     **图 3**  修改TFTP设置<a name="_Ref386007685"></a>  
@@ -896,8 +902,8 @@ BurnTool工具的Debug控制台可通过首选项进行设置。
 
 1.  在BurnTool中正常点击烧写按钮，弹出提示框，如[图2](#_Ref386011453)所示，点击确认，开始烧写，当前就会使用外置的tftpd32进行镜像的下载，如[图3](#fig6650185019582)所示。
 
-    **图 2**  提示内置TFTP启动失败，端口被外置tftpd32工具占<a name="_Ref386011453"></a>  
-    ![](figures/提示内置TFTP启动失败-端口被外置tftpd32工具占.png "提示内置TFTP启动失败-端口被外置tftpd32工具占")
+    **图 2**  提示内置TFTP启动失败，端口被外置tftpd32工具占用<a name="_Ref386011453"></a>  
+    ![](figures/提示内置TFTP启动失败-端口被外置tftpd32工具占用.png "提示内置TFTP启动失败-端口被外置tftpd32工具占用")
 
     **图 3**  外置tftpd32工具正在下载镜像<a name="fig6650185019582"></a>  
     ![](figures/外置tftpd32工具正在下载镜像.png "外置tftpd32工具正在下载镜像")
@@ -958,7 +964,7 @@ BurnTool工具的Debug控制台可通过首选项进行设置。
 
 **解决办法<a name="section1426113619713"></a>**
 
-此报错原因可能是当前Fastboot分区的Flash类型选择错误导致的，如[图2](#_Ref386011475)所示，重启单板查看单板当前“Flash”属性，如当前为eMMC，则需要使用按EMMC烧写，且Fastboot分区的Flash类型选择为emmc。
+此报错原因可能是当前Fastboot分区的Flash类型选择错误导致的，如[图2](#_Ref386011475)所示，重启单板查看单板当前“Flash”属性，如当前为eMMC，则需要切换到“烧写eMMC”页签进行烧写，且Fastboot分区的Flash类型选择为emmc。
 
 **图 2**  通过串口查看单板Flash信息<a name="_Ref386011475"></a>  
 ![](figures/通过串口查看单板Flash信息.png "通过串口查看单板Flash信息")
@@ -999,13 +1005,13 @@ BurnTool工具的Debug控制台可通过首选项进行设置。
 
 **问题描述<a name="section15781328107"></a>**
 
-在linux下使用时，串口找不到或tftp启动失败或报tftp端口被占用，可能的原因什么？
+在linux下使用时，串口找不到或tftp启动失败或报tftp端口被占用，可能的原因是什么？
 
 **解决办法<a name="section481113141014"></a>**
 
 没有以root用户登录，无权限打开tftp服务或使用串口。报tftp端口被占用也有可能是其他软件占用了此端口。
 
-## 烧写Nand时控制台打印pure data length和len\_incl\_bad分别是什么含义？<a name="ZH-CN_TOPIC_0000001443792878"></a>
+## 烧写NAND时控制台打印pure data length和len\_incl\_bad分别是什么含义？<a name="ZH-CN_TOPIC_0000001443792878"></a>
 
 **问题描述<a name="section9483135101011"></a>**
 
@@ -1013,7 +1019,7 @@ BurnTool工具的Debug控制台可通过首选项进行设置。
 
 **解决办法<a name="section15954111011116"></a>**
 
-如[图1](#_Ref386007893)所示，其中pure data length表示实际烧写的数据长度，而len incl bad表示包含坏块的实际烧写占用的长度，以上两种长度均不包含oobSize长度。
+如[图1](#_Ref386007893)所示，其中pure data length表示实际烧写的数据长度，而len\_incl\_bad表示包含坏块的实际烧写占用的长度，以上两种长度均不包含oobSize长度。
 
 **图 1**  控制台打印烧写命令反馈的烧写长度<a name="_Ref386007893"></a>  
 ![](figures/控制台打印烧写命令反馈的烧写长度.png "控制台打印烧写命令反馈的烧写长度")
@@ -1039,7 +1045,7 @@ BurnTool工具的Debug控制台可通过首选项进行设置。
 
 **解决办法<a name="section10510122714124"></a>**
 
-使用BurnTool工具出现问题时，将控制台中打印内容通过控制台工具栏中导出按钮导出，反馈问题时一并反馈，将有助于问题的定位及解决。
+使用BurnTool工具出现问题时，通过控制台工具栏中导出按钮将控制台中打印内容导出，反馈问题时一并反馈，将有助于问题的定位及解决。
 
 ## 如何查看是否有进程占用了tftp的69端口？<a name="ZH-CN_TOPIC_0000001443632962"></a>
 
@@ -1083,12 +1089,12 @@ PC安装了64位版本的JRE，打开ToolPlatform时报错，该怎么办？
 
 如果系统为非中文系统，工具传入中文路径系统是无法进行烧写的，可在cmd下输入chcp命令查询语言系统，如[Figure 1](#_Ref4156611)，437表示为美国语言系统，如果是936，则表示中文语言系统。
 
-**图 1**  查询windows语言系统方法<a name="_Ref4156611"></a>  
-![](figures/查询windows语言系统方法.png "查询windows语言系统方法")
+**图 1**  查询Windows语言系统方法<a name="_Ref4156611"></a>  
+![](figures/查询Windows语言系统方法.png "查询Windows语言系统方法")
 
 **解决办法<a name="section185019199156"></a>**
 
-非中文语言系统不支持带中文路径的镜像，将烧写路径修改英文路径。
+非中文语言系统不支持带中文路径的镜像，将烧写路径修改为英文路径。
 
 # 缩略语<a name="ZH-CN_TOPIC_0000001493712857"></a>
 

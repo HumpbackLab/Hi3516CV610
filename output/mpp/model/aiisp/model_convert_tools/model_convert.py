@@ -53,11 +53,11 @@ def check_params(h, w, model_id, cfg_path, bin_path):
     if h % 2 != 0 or w % 2 != 0:
         print("ERROR: input h[%s] w[%s] must be divisible by 2!" % (h, w))
         return False
-    if model_id == 0 and w % 16 != 0:
-        print("ERROR: input w[%s] must be divisible by 16, when pro model!" % (w))
+    if model_id == 0 and w % 32 != 0:
+        print("ERROR: input w[%s] must be divisible by 32, when pro model!" % (w))
         return False
-    if (model_id >= 1 and model_id <= 4) and w % 16 != 0:
-        print("ERROR: input w[%s] must be divisible by 16, when not pro model!" % (w))
+    if (model_id >= 1 and model_id <= 4) and w % 32 != 0:
+        print("ERROR: input w[%s] must be divisible by 32, when not pro model!" % (w))
         return False
     return True
 

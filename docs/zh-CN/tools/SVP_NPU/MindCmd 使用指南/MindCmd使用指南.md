@@ -50,47 +50,6 @@
 -   技术支持工程师
 -   软件开发工程师
 
-**符号约定<a name="section133020216410"></a>**
-
-在本文中可能出现下列标志，它们所代表的含义如下。
-
-<a name="table2622507016410"></a>
-<table><thead align="left"><tr id="row1530720816410"><th class="cellrowborder" valign="top" width="20.580000000000002%" id="mcps1.1.3.1.1"><p id="p6450074116410"><a name="p6450074116410"></a><a name="p6450074116410"></a><strong id="b2136615816410"><a name="b2136615816410"></a><a name="b2136615816410"></a>符号</strong></p>
-</th>
-<th class="cellrowborder" valign="top" width="79.42%" id="mcps1.1.3.1.2"><p id="p5435366816410"><a name="p5435366816410"></a><a name="p5435366816410"></a><strong id="b5941558116410"><a name="b5941558116410"></a><a name="b5941558116410"></a>说明</strong></p>
-</th>
-</tr>
-</thead>
-<tbody><tr id="row1372280416410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p3734547016410"><a name="p3734547016410"></a><a name="p3734547016410"></a><a name="image2670064316410"></a><a name="image2670064316410"></a><span><img class="" id="image2670064316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001427929292.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p1757432116410"><a name="p1757432116410"></a><a name="p1757432116410"></a>表示如不避免则将会导致死亡或严重伤害的具有高等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row466863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1432579516410"><a name="p1432579516410"></a><a name="p1432579516410"></a><a name="image4895582316410"></a><a name="image4895582316410"></a><span><img class="" id="image4895582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001428088560.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p959197916410"><a name="p959197916410"></a><a name="p959197916410"></a>表示如不避免则可能导致死亡或严重伤害的具有中等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row123863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1232579516410"><a name="p1232579516410"></a><a name="p1232579516410"></a><a name="image1235582316410"></a><a name="image1235582316410"></a><span><img class="" id="image1235582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001427611692.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p123197916410"><a name="p123197916410"></a><a name="p123197916410"></a>表示如不避免则可能导致轻微或中度伤害的具有低等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row5786682116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p2204984716410"><a name="p2204984716410"></a><a name="p2204984716410"></a><a name="image4504446716410"></a><a name="image4504446716410"></a><span><img class="" id="image4504446716410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001427771652.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4388861916410"><a name="p4388861916410"></a><a name="p4388861916410"></a>用于传递设备或环境安全警示信息。如不避免则可能会导致设备损坏、数据丢失、设备性能降低或其它不可预知的结果。</p>
-<p id="p1238861916410"><a name="p1238861916410"></a><a name="p1238861916410"></a>“须知”不涉及人身伤害。</p>
-</td>
-</tr>
-<tr id="row2856923116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p5555360116410"><a name="p5555360116410"></a><a name="p5555360116410"></a><a name="image799324016410"></a><a name="image799324016410"></a><span><img class="" id="image799324016410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001478367977.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4612588116410"><a name="p4612588116410"></a><a name="p4612588116410"></a>对正文中重点信息的补充说明。</p>
-<p id="p1232588116410"><a name="p1232588116410"></a><a name="p1232588116410"></a>“说明”不是安全警示信息，不涉及人身、设备及环境伤害信息。</p>
-</td>
-</tr>
-</tbody>
-</table>
-
 **修改记录<a name="section2467512116410"></a>**
 
 <a name="table1557726816410"></a>
@@ -243,43 +202,43 @@ MindCmd工具只支持在XX.XX x86\_64架构服务器安装。安装前，请先
 <th class="cellrowborder" rowspan="2" valign="top" id="mcps1.2.5.1.3"><p id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p7157144842317"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p7157144842317"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p7157144842317"></a>说明</p>
 </th>
 </tr>
-<tr id="row169071333143510"><th class="cellrowborder" valign="top" id="mcps1.2.5.2.1"><p id="p11907333133516"><a name="p11907333133516"></a><a name="p11907333133516"></a>Hi3519DV500</p>
+<tr id="row169071333143510"><th class="cellrowborder" valign="top" id="mcps1.2.5.2.2"><p id="p11907333133516"><a name="p11907333133516"></a><a name="p11907333133516"></a>Hi3519DV500</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.2.5.2.2"><p id="p2907113314356"><a name="p2907113314356"></a><a name="p2907113314356"></a>Hi3516CV610</p>
+<th class="cellrowborder" valign="top" id="mcps1.2.5.2.3"><p id="p2907113314356"><a name="p2907113314356"></a><a name="p2907113314356"></a>Hi3516CV610</p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_row1315754852313"><td class="cellrowborder" valign="top" headers="mcps1.2.5.1.1 mcps1.2.5.2.1 "><p id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p015714483233"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p015714483233"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p015714483233"></a>硬件</p>
+<tbody><tr id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_row1315754852313"><td class="cellrowborder" valign="top" headers="mcps1.2.5.1.1 mcps1.2.5.2.1 mcps1.2.5.2.2 "><p id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p015714483233"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p015714483233"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p015714483233"></a>硬件</p>
 </td>
-<td class="cellrowborder" colspan="2" valign="top" headers="mcps1.2.5.1.2 mcps1.2.5.2.2 "><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_ul1752610515248"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_ul1752610515248"></a><ul id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_ul1752610515248"><li>内存：最小4GB，推荐8GB</li><li>磁盘空间：最小6GB</li></ul>
+<td class="cellrowborder" colspan="2" valign="top" headers="mcps1.2.5.1.2 mcps1.2.5.2.3 "><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_ul1752610515248"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_ul1752610515248"></a><ul id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_ul1752610515248"><li>内存：最小4GB，推荐8GB</li><li>磁盘空间：最小6GB</li></ul>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.2.5.1.3 "><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_ul18330193818"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_ul18330193818"></a><ul id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_ul18330193818"><li>若Linux宿主机内存为4G，在MindCmd中进行模型转换时，建议Model文件大小不超过350M，如果超过此规格，操作系统可能会因为超过安全内存阈值而工作不稳定。</li><li>若Linux宿主机配置升级，比如8G内存，则相应支持的操作对象规格按比例提升。<p id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p484130183810"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p484130183810"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p484130183810"></a>例如，内存由4G升级到8G，则Model文件建议大小不超过700M。</p>
+<td class="cellrowborder" valign="top" headers="mcps1.2.5.1.3 mcps1.2.5.2.4 "><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_ul18330193818"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_ul18330193818"></a><ul id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_ul18330193818"><li>若Linux宿主机内存为4G，在MindCmd中进行模型转换时，建议Model文件大小不超过350M，如果超过此规格，操作系统可能会因为超过安全内存阈值而工作不稳定。</li><li>若Linux宿主机配置升级，比如8G内存，则相应支持的操作对象规格按比例提升。<p id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p484130183810"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p484130183810"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p484130183810"></a>例如，内存由4G升级到8G，则Model文件建议大小不超过700M。</p>
 </li></ul>
 </td>
 </tr>
-<tr id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_row1615815486234"><td class="cellrowborder" valign="top" width="10.5%" headers="mcps1.2.5.1.1 mcps1.2.5.2.1 "><p id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p1315844817233"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p1315844817233"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p1315844817233"></a>操作系统</p>
+<tr id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_row1615815486234"><td class="cellrowborder" valign="top" width="10.5%" headers="mcps1.2.5.1.1 mcps1.2.5.2.1 mcps1.2.5.2.2 "><p id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p1315844817233"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p1315844817233"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p1315844817233"></a>操作系统</p>
 </td>
-<td class="cellrowborder" valign="top" width="14.84%" headers="mcps1.2.5.1.2 mcps1.2.5.2.2 "><p id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p1315824812319"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p1315824812319"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p1315824812319"></a>版本：18.04 64位x86操作系统</p>
+<td class="cellrowborder" valign="top" width="14.84%" headers="mcps1.2.5.1.2 mcps1.2.5.2.3 "><p id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p1315824812319"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p1315824812319"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_zh-cn_topic_0189917872_p1315824812319"></a>版本：18.04 64位x86操作系统</p>
 </td>
 <td class="cellrowborder" valign="top" width="16.75%" headers="mcps1.2.5.1.2 "><p id="p9739122183619"><a name="p9739122183619"></a><a name="p9739122183619"></a>版本：22.04 64位x86操作系统</p>
 </td>
-<td class="cellrowborder" valign="top" width="57.91%" headers="mcps1.2.5.1.3 "><a name="ul15849131271419"></a><a name="ul15849131271419"></a><ul id="ul15849131271419"><li>请从<a href="http://releases.ubuntu.com/releases/" target="_blank" rel="noopener noreferrer">http://releases.ubuntu.com/releases/</a>下载对应版本软件进行安装。</li></ul>
+<td class="cellrowborder" valign="top" width="57.91%" headers="mcps1.2.5.1.3 mcps1.2.5.2.4 "><a name="ul15849131271419"></a><a name="ul15849131271419"></a><ul id="ul15849131271419"><li>请从<a href="http://releases.ubuntu.com/releases/" target="_blank" rel="noopener noreferrer">http://releases.ubuntu.com/releases/</a>下载对应版本软件进行安装。</li></ul>
 </td>
 </tr>
-<tr id="row860491181012"><td class="cellrowborder" valign="top" width="10.5%" headers="mcps1.2.5.1.1 mcps1.2.5.2.1 "><p id="p860514171019"><a name="p860514171019"></a><a name="p860514171019"></a>Python</p>
+<tr id="row860491181012"><td class="cellrowborder" valign="top" width="10.5%" headers="mcps1.2.5.1.1 mcps1.2.5.2.1 mcps1.2.5.2.2 "><p id="p860514171019"><a name="p860514171019"></a><a name="p860514171019"></a>Python</p>
 </td>
-<td class="cellrowborder" valign="top" width="14.84%" headers="mcps1.2.5.1.2 mcps1.2.5.2.2 "><p id="p3605115103"><a name="p3605115103"></a><a name="p3605115103"></a>3.7.5</p>
+<td class="cellrowborder" valign="top" width="14.84%" headers="mcps1.2.5.1.2 mcps1.2.5.2.3 "><p id="p3605115103"><a name="p3605115103"></a><a name="p3605115103"></a>3.7.5</p>
 </td>
 <td class="cellrowborder" valign="top" width="16.75%" headers="mcps1.2.5.1.2 "><p id="p373972183612"><a name="p373972183612"></a><a name="p373972183612"></a>3.9.11/3.10.12</p>
 </td>
-<td class="cellrowborder" valign="top" width="57.91%" headers="mcps1.2.5.1.3 "><a name="ul10992135553719"></a><a name="ul10992135553719"></a><ul id="ul10992135553719"><li>python3.10.12：ubuntu系统默认python解释器（Hi3516CV610 推荐）。</li><li>请参见<a href="#ZH-CN_TOPIC_0000001582009913">Hi3519DV500 安装Python3.7.5（Ubuntu）</a>。</li></ul>
+<td class="cellrowborder" valign="top" width="57.91%" headers="mcps1.2.5.1.3 mcps1.2.5.2.4 "><a name="ul10992135553719"></a><a name="ul10992135553719"></a><ul id="ul10992135553719"><li>python3.10.12：ubuntu系统默认python解释器（Hi3516CV610 推荐）。</li><li>请参见<a href="#ZH-CN_TOPIC_0000001582009913">Hi3519DV500 安装Python3.7.5（Ubuntu）</a>。</li></ul>
 </td>
 </tr>
-<tr id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_row16761853144"><td class="cellrowborder" valign="top" headers="mcps1.2.5.1.1 mcps1.2.5.2.1 "><p id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_p35761951174513"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_p35761951174513"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_p35761951174513"></a>系统语言</p>
+<tr id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_row16761853144"><td class="cellrowborder" valign="top" headers="mcps1.2.5.1.1 mcps1.2.5.2.1 mcps1.2.5.2.2 "><p id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_p35761951174513"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_p35761951174513"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_p35761951174513"></a>系统语言</p>
 </td>
-<td class="cellrowborder" colspan="2" valign="top" headers="mcps1.2.5.1.2 mcps1.2.5.2.2 "><p id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_p15576185114512"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_p15576185114512"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_p15576185114512"></a>en_US.UTF-8</p>
+<td class="cellrowborder" colspan="2" valign="top" headers="mcps1.2.5.1.2 mcps1.2.5.2.3 "><p id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_p15576185114512"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_p15576185114512"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_p15576185114512"></a>en_US.UTF-8</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.2.5.1.3 "><a name="ul1276846183214"></a><a name="ul1276846183214"></a><ul id="ul1276846183214"><li>当前仅支持系统语言为英文。</li><li>请以任意用户使用<strong id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b1386765618144"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b1386765618144"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b1386765618144"></a>locale</strong>命令在任意路径下查询编码格式，若系统返回“LANG=en_US.UTF-8”，则表示正确；否则，请以root用户使用“<strong id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b1271812791517"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b1271812791517"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b1271812791517"></a>vim</strong> <strong id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b84723610154"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b84723610154"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b84723610154"></a>/etc/default/locale</strong>”命令修改“LANG=en_US.UTF-8”，重启（使用<strong id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b950114582410"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b950114582410"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b950114582410"></a>reboot</strong>命令）使之生效。</li></ul>
+<td class="cellrowborder" valign="top" headers="mcps1.2.5.1.3 mcps1.2.5.2.4 "><a name="ul1276846183214"></a><a name="ul1276846183214"></a><ul id="ul1276846183214"><li>当前仅支持系统语言为英文。</li><li>请以任意用户使用<strong id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b1386765618144"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b1386765618144"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b1386765618144"></a>locale</strong>命令在任意路径下查询编码格式，若系统返回“LANG=en_US.UTF-8”，则表示正确；否则，请以root用户使用“<strong id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b1271812791517"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b1271812791517"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b1271812791517"></a>vim</strong><strong id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b84723610154"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b84723610154"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b84723610154"></a>/etc/default/locale</strong>”命令修改“LANG=en_US.UTF-8”，重启（使用<strong id="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b950114582410"><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b950114582410"></a><a name="zh-cn_topic_0249939299_zh-cn_topic_0231558615_b950114582410"></a>reboot</strong>命令）使之生效。</li></ul>
 </td>
 </tr>
 </tbody>
@@ -560,7 +519,7 @@ MindCmd命令行工具为用户提供全局配置文件，配置文件路径为�
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.2.6.1.2 "><p id="p14848934141917"><a name="p14848934141917"></a><a name="p14848934141917"></a>CROSS_COMPILER</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.2.6.1.3 "><p id="p184833461911"><a name="p184833461911"></a><a name="p184833461911"></a>交叉编译链选项，可配置上板所用的交叉编译链。可选值包括：musl(默认)、gnu</p>
+<td class="cellrowborder" valign="top" headers="mcps1.2.6.1.3 "><p id="p184833461911"><a name="p184833461911"></a><a name="p184833461911"></a>交叉编译链选项，可配置上板所用的交叉编译链。可选值包括：musl(默认)、<span id="ph79577579333"><a name="ph79577579333"></a><a name="ph79577579333"></a>musl_codesize</span></p>
 </td>
 </tr>
 <tr id="row128983510315"><td class="cellrowborder" rowspan="13" valign="top" width="16.39%" headers="mcps1.2.6.1.1 "><p id="p529053510315"><a name="p529053510315"></a><a name="p529053510315"></a>oneclick_switch</p>
@@ -916,7 +875,7 @@ Caffe模型一键推理的命令行参数说明如[表1](#table117mcpsimp)所示
     # 是否开启GT推理，支持Caffe、ONNX
     IS_GT_RUN=1
     
-    # 是否开启上板推理，开启需要配置[ssh](#p4659101195313)
+    # 是否开启上板推理，开启需要配置ssh
     IS_NPU_RUN=0
     
     # 是否开启功能仿真
@@ -1229,7 +1188,7 @@ PyTorch模型一键推理的命令行参数说明如[表1](#table1529512183117)�
     # 是否开启GT推理，支持Caffe、ONNX
     IS_GT_RUN=1
     
-    # 是否开启上板推理，开启需要配置[ssh](#p1464812310553)
+    # 是否开启上板推理，开启需要配置ssh
     IS_NPU_RUN=0
     
     # 是否开启功能仿真
@@ -1525,7 +1484,7 @@ ONNX模型一键推理的命令行参数说明如[表1](#table16770184613465)所
     # 是否开启GT推理，支持Caffe、ONNX
     IS_GT_RUN=1
     
-    # 是否开启上板推理，开启需要配置[ssh](#p771510374481)
+    # 是否开启上板推理，开启需要配置ssh
     IS_NPU_RUN=0
     
     # 是否开启功能仿真
@@ -3246,7 +3205,7 @@ mindcmd app npu -s SSH_CONFIG -m OM -i IMAGE_LIST {dump,profile} …
 </td>
 <td class="cellrowborder" valign="top" width="9.89%" headers="mcps1.2.4.1.2 "><p id="p7507195111417"><a name="p7507195111417"></a><a name="p7507195111417"></a>可选</p>
 </td>
-<td class="cellrowborder" valign="top" width="70.28%" headers="mcps1.2.4.1.3 "><p id="p850755131419"><a name="p850755131419"></a><a name="p850755131419"></a>dump子命令help信息，eg. mindcmd app npu<em id="i1785052714279"><a name="i1785052714279"></a><a name="i1785052714279"></a> </em>dump -h。</p>
+<td class="cellrowborder" valign="top" width="70.28%" headers="mcps1.2.4.1.3 "><p id="p850755131419"><a name="p850755131419"></a><a name="p850755131419"></a>dump子命令help信息，eg. mindcmd app npu dump -h。</p>
 </td>
 </tr>
 <tr id="row884mcpsimp"><td class="cellrowborder" colspan="3" valign="top" headers="mcps1.2.4.1.1 mcps1.2.4.1.2 mcps1.2.4.1.3 "><p id="p886mcpsimp"><a name="p886mcpsimp"></a><a name="p886mcpsimp"></a><strong id="b4331359203610"><a name="b4331359203610"></a><a name="b4331359203610"></a>profile 子命令</strong></p>
@@ -3298,7 +3257,7 @@ mindcmd app npu -s SSH_CONFIG -m OM -i IMAGE_LIST {dump,profile} …
 </td>
 <td class="cellrowborder" valign="top" width="9.89%" headers="mcps1.2.4.1.2 "><p id="p204741227283"><a name="p204741227283"></a><a name="p204741227283"></a>可选</p>
 </td>
-<td class="cellrowborder" valign="top" width="70.28%" headers="mcps1.2.4.1.3 "><p id="p15474162182820"><a name="p15474162182820"></a><a name="p15474162182820"></a>profile子命令help信息，eg. mindcmd app npu<em id="i2077516418202"><a name="i2077516418202"></a><a name="i2077516418202"></a> </em>profile -h。</p>
+<td class="cellrowborder" valign="top" width="70.28%" headers="mcps1.2.4.1.3 "><p id="p15474162182820"><a name="p15474162182820"></a><a name="p15474162182820"></a>profile子命令help信息，eg. mindcmd app npu profile -h。</p>
 </td>
 </tr>
 </tbody>
@@ -5156,6 +5115,8 @@ mindcmd uninplace -i INPUT_FILE_PATH
 
 -   **[指令仿真pipe反压测试](#ZH-CN_TOPIC_0000002320974730)**  
 
+-   **[性能仿真参数配置](#ZH-CN_TOPIC_0000002740145568)**  
+
 -   **[FAQ](#ZH-CN_TOPIC_0000001427611624)**  
 
 ## MindCmd子命令<a name="ZH-CN_TOPIC_0000001478007985"></a>
@@ -5695,6 +5656,45 @@ mind_onnx -m MODEL -i IMAGE_LIST
 
 3.  运行仿真，生成模型推理数据。
 4.  重复步骤2，3，从1\~8遍历stall\_pipe并运行，8次推理结果全部一致则说明指令时序是正确的。
+
+## 性能仿真参数配置<a name="ZH-CN_TOPIC_0000002740145568"></a>
+
+性能仿真参数配置示例如下：
+
+```
+"profiler":{
+"output":"../profiling/perf_sim_output",
+"perf_sim_en":"1",
+"ddr_r_latency":"100"
+}
+```
+
+**表 1**  性能仿真参数配置
+
+<a name="table845394712513"></a>
+<table><thead align="left"><tr id="row045316476517"><th class="cellrowborder" valign="top" width="9.25%" id="mcps1.2.3.1.1"><p id="p1453147135110"><a name="p1453147135110"></a><a name="p1453147135110"></a>参数配置</p>
+</th>
+<th class="cellrowborder" valign="top" width="90.75%" id="mcps1.2.3.1.2"><p id="p1745314471516"><a name="p1745314471516"></a><a name="p1745314471516"></a>参数说明</p>
+</th>
+</tr>
+</thead>
+<tbody><tr id="row1645344714511"><td class="cellrowborder" valign="top" width="9.25%" headers="mcps1.2.3.1.1 "><p id="p1298516184510"><a name="p1298516184510"></a><a name="p1298516184510"></a>output</p>
+</td>
+<td class="cellrowborder" valign="top" width="90.75%" headers="mcps1.2.3.1.2 "><p id="p113951442134517"><a name="p113951442134517"></a><a name="p113951442134517"></a>性能仿真报告输出路径。默认为应用工程根目录下的profiling/perf_sim_output，若未配置此参数，则性能仿真报告生成在可执行程序同级目录下，报告名称格式为sim_perf_{ddr_r_latency}.csv</p>
+</td>
+</tr>
+<tr id="row48501353114310"><td class="cellrowborder" valign="top" width="9.25%" headers="mcps1.2.3.1.1 "><p id="p7850115312439"><a name="p7850115312439"></a><a name="p7850115312439"></a>perf_sim_en</p>
+</td>
+<td class="cellrowborder" valign="top" width="90.75%" headers="mcps1.2.3.1.2 "><p id="p1385014534438"><a name="p1385014534438"></a><a name="p1385014534438"></a>性能仿真开关，"1"代表开启，其它值或不配置此参数代表关闭。</p>
+</td>
+</tr>
+<tr id="row1121755204420"><td class="cellrowborder" valign="top" width="9.25%" headers="mcps1.2.3.1.1 "><p id="p9121755174418"><a name="p9121755174418"></a><a name="p9121755174418"></a>ddr_r_latency</p>
+</td>
+<td class="cellrowborder" valign="top" width="90.75%" headers="mcps1.2.3.1.2 "><p id="p8862204154519"><a name="p8862204154519"></a><a name="p8862204154519"></a>模拟读指令的时候，发生Cache Miss的场景下，需要额外等待的Cycle数，该值由 Bandwidth Limitation 转换得来。默认值为100，取值范围为[1, 1000000000]。当用户配置了取值范围外的数值，性能仿真使用默认值作为ddr_r_latency。</p>
+</td>
+</tr>
+</tbody>
+</table>
 
 ## FAQ<a name="ZH-CN_TOPIC_0000001427611624"></a>
 

@@ -49,47 +49,6 @@ linux-2.6.27后，内核加入了一种新型的FLASH文件系统UBI \(Unsorted 
 
 本文档（本指南）主要适用于技术支持工程师。
 
-**符号约定<a name="section133020216410"></a>**
-
-在本文中可能出现下列标志，它们所代表的含义如下。
-
-<a name="table2622507016410"></a>
-<table><thead align="left"><tr id="row1530720816410"><th class="cellrowborder" valign="top" width="20.580000000000002%" id="mcps1.1.3.1.1"><p id="p6450074116410"><a name="p6450074116410"></a><a name="p6450074116410"></a><strong id="b2136615816410"><a name="b2136615816410"></a><a name="b2136615816410"></a>符号</strong></p>
-</th>
-<th class="cellrowborder" valign="top" width="79.42%" id="mcps1.1.3.1.2"><p id="p5435366816410"><a name="p5435366816410"></a><a name="p5435366816410"></a><strong id="b5941558116410"><a name="b5941558116410"></a><a name="b5941558116410"></a>说明</strong></p>
-</th>
-</tr>
-</thead>
-<tbody><tr id="row1372280416410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p3734547016410"><a name="p3734547016410"></a><a name="p3734547016410"></a><a name="image2670064316410"></a><a name="image2670064316410"></a><span><img class="" id="image2670064316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001444767070.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p1757432116410"><a name="p1757432116410"></a><a name="p1757432116410"></a>表示如不避免则将会导致死亡或严重伤害的具有高等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row466863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1432579516410"><a name="p1432579516410"></a><a name="p1432579516410"></a><a name="image4895582316410"></a><a name="image4895582316410"></a><span><img class="" id="image4895582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001494967489.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p959197916410"><a name="p959197916410"></a><a name="p959197916410"></a>表示如不避免则可能导致死亡或严重伤害的具有中等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row123863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1232579516410"><a name="p1232579516410"></a><a name="p1232579516410"></a><a name="image1235582316410"></a><a name="image1235582316410"></a><span><img class="" id="image1235582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001445086954.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p123197916410"><a name="p123197916410"></a><a name="p123197916410"></a>表示如不避免则可能导致轻微或中度伤害的具有低等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row5786682116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p2204984716410"><a name="p2204984716410"></a><a name="p2204984716410"></a><a name="image4504446716410"></a><a name="image4504446716410"></a><span><img class="" id="image4504446716410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001495246881.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4388861916410"><a name="p4388861916410"></a><a name="p4388861916410"></a>用于传递设备或环境安全警示信息。如不避免则可能会导致设备损坏、数据丢失、设备性能降低或其它不可预知的结果。</p>
-<p id="p1238861916410"><a name="p1238861916410"></a><a name="p1238861916410"></a>“须知”不涉及人身伤害。</p>
-</td>
-</tr>
-<tr id="row2856923116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p5555360116410"><a name="p5555360116410"></a><a name="p5555360116410"></a><a name="image799324016410"></a><a name="image799324016410"></a><span><img class="" id="image799324016410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001445246902.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4612588116410"><a name="p4612588116410"></a><a name="p4612588116410"></a>对正文中重点信息的补充说明。</p>
-<p id="p1232588116410"><a name="p1232588116410"></a><a name="p1232588116410"></a>“说明”不是安全警示信息，不涉及人身、设备及环境伤害信息。</p>
-</td>
-</tr>
-</tbody>
-</table>
-
 **修改记录<a name="section2467512116410"></a>**
 
 <a name="table1557726816410"></a>
@@ -334,7 +293,7 @@ mtd4: 04000000 00020000 "ubi"
     ```
     # df -h
     Filesystem               Size      Used    Available   Use% Mounted on
-    ubi0:ubifs               44.5M     20.0K     42.1M   0% /mnt
+    ubi1:ubifs               44.5M     20.0K     42.1M   0% /mnt
     devtmpfs                 58.0M       0       58.0M    0% /dev
     ```
 
@@ -570,7 +529,7 @@ mkfs.ubifs
     UBI镜像转换格式时, 需要创建一个配置文件ubi.cfg作为第（3）步的输入。内容如下所示：
 
     ```
-    [ubifs-volumn]
+    [ubifs-volume]
     mode=ubi
     image=./rootfs_xxxx_2k_128k_32M.ubiimg
     vol_id=0
@@ -682,11 +641,11 @@ mkfs.ubifs
     ubinize: UBI image sequence number: 2067745235
     ubinize: loaded the ini-file "ubi.cfg"
     ubinize: count of sections: 1
-    ubinize: parsing section "ubifs-volumn"
+    ubinize: parsing section "ubifs-volume"
     ubinize: mode=ubi, keep parsing
     ubinize: volume type: dynamic
     ubinize: volume ID: 0
-    ubinize: volume size was not specified in section "ubifs-volumn", assume minimum to fit image "./rootfs_xxxx_2k_128k_32M.ubiimg"6983680 bytes (6.7 MiB)
+    ubinize: volume size was not specified in section "ubifs-volume", assume minimum to fit image "./rootfs_xxxx_2k_128k_32M.ubiimg"6983680 bytes (6.7 MiB)
     ubinize: volume name: ubifs
     ubinize: volume alignment: 1
     ubinize: autoresize flags found
@@ -736,7 +695,7 @@ Res            是否保留UBI镜像和ubicfg配置文件 (1:Yes 0:No(默认))
 ```
 
 >![](public_sys-resources/icon-note.gif) **说明：** 
->举个例子，执行完命令：./mkubiimg.sh xxxx 2k 128k osdrv/pub/rootfs 50M osdrv/pub/bin/pc 1
+>举个例子，执行完命令：./mkubiimg.sh xxxx 2k 128k osdrv/pub/rootfs 50M osdrv/pub/bin/pc/ 1
 >之后会生成三个文件：
 >-   rootfs\_xxxx\_2k\_128k\_50M.ubiimg：该镜像不能直接烧录到MTD分区，但是可以使用ubiupdate命令在内核下对空UBIFS文件系统进行升级操作，详见“[空UBIFS文件系统升级为根文件系统](#ZH-CN_TOPIC_0000001494846873)  ”。
 >-   rootfs\_xxxx\_2k\_128k\_50M.ubicfg：UBI镜像转换格式时, 需要一个配置文件。这个配置文件主要指明根文件系统的卷名，卷类型和扩展属性等内容。

@@ -105,7 +105,7 @@ SELinux（Security-Enhanced Linux）是一种安全增强的Linux操作系统，
 
 -   **[refpolicy](#ZH-CN_TOPIC_0000001581035780)**  
 
--   **[musl\_fts](#ZH-CN_TOPIC_0000001630996405)**  
+-   **[musl-fts](#ZH-CN_TOPIC_0000001630996405)**  
 
 ### pcre2<a name="ZH-CN_TOPIC_0000001580716432"></a>
 
@@ -134,7 +134,7 @@ checkpolicy是SELinux中的一个工具，用于检查SELinux策略文件的语�
 
 ### policycoreutils<a name="ZH-CN_TOPIC_0000001580875848"></a>
 
-policycoreutils是一个用于管理SELinux策略的工具集。它包含了一系列的命令行工具，可以用于创建、修改、删除和查询SELinux策略。此处其作用是作为编译refpolicy的依赖工具。
+policycoreutils是一个用于管理SELinux策略的工具集。它包含了一系列的命令行工具，可以用于创建、修改、删除和查询SELinux策略。其作用是编译refpolicy的依赖工具。
 
 ### refpolicy<a name="ZH-CN_TOPIC_0000001581035780"></a>
 
@@ -145,7 +145,7 @@ refpolicy是一个基于SELinux的安全策略，用于控制进程和用户在�
 -   简化安全管理：refpolicy提供了一种简单的方法来管理系统的安全性，可以减少管理员的工作量。
 -   支持定制化：refpolicy可以根据不同的需求进行定制化，以满足不同系统的安全需求。
 
-### musl\_fts<a name="ZH-CN_TOPIC_0000001630996405"></a>
+### musl-fts<a name="ZH-CN_TOPIC_0000001630996405"></a>
 
 编译musl版本SELinux的依赖库（编译glibc版本的SELinux是不需要该开源软件的）。musl-fts是一个用于文件树遍历的库，它提供了一组函数，可以在文件系统中遍历目录树，并对每个文件或目录执行指定的操作。musl-fts库的主要作用是提供一种方便的方式来遍历文件系统中的目录树，以便于实现文件操作、备份、搜索等功能。它可以递归地遍历目录树，同时提供了一些过滤器，可以根据文件类型、名称、大小等条件来过滤文件。
 
@@ -419,7 +419,7 @@ sample\_vio策略访问控制的核心实现逻辑如[图1](#fig89221231103810)�
 
     type mpp\_others\_t; \# mpp下所有非video相关设备节点都为该类型
 
-2.  mpp相关对象上下文定义：在mpp\_video.fc文件中定义mpp设备节点和sample\_vio的上下文： 即将sample\_vio设为mpp\_video\_exec\_t,将/dev目录下的video相关节点设为：mpp\_vedio\_t,将/dev目录下mpp相关的非video相关节点设为：mpp\_others\_t；
+2.  mpp相关对象上下文定义：在mpp\_video.fc文件中定义mpp设备节点和sample\_vio的上下文： 即将sample\_vio设为mpp\_video\_exec\_t,将/dev目录下的video相关节点设为：mpp\_video\_t,将/dev目录下mpp相关的非video相关节点设为：mpp\_others\_t；
 3.  mpp全局访问控制：在mpp\_video.te文件中定义全局访问控制，不允许非mpp\_video\_process\_t类型的对象对"mpp\_video\_t"的chr\_file文件进行任何操作：
 
     ```

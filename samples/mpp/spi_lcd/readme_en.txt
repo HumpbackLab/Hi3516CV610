@@ -8,6 +8,8 @@
 2.1. Pin multiplexing
   SPI pin multiplexing involves SPI_SCL, SPI_MISO, and SPI_CSN. GPIO pin multiplexing involves DC (data/cmd) and TE (Tear Effect).
   Pin reuse needs to be configured in sysconfig.
+    bspmm 0x11130034 0x1233
+    bspmm 0x11130030 0x1233
 2.2. The GPIO and SPI clocks are enabled by default in Linux. To compile the Linux kernel with small configurations such as fast start, confirm the following:
   2.2.1. First, load the system's basic dependencies, such as ot_osal.ko and ot_mmz.ko.
          Compile the driver of the screen peripheral:spi_xxx.ko. Load spi_xxx.ko in sequence first, and then load ot_spi_dma_transfer.ko.

@@ -32,6 +32,8 @@
 
 #define VEDU_MAX_FRAME_CNT_ABS_DIFF 252
 
+static atomic_t g_irq_open_count = ATOMIC_INIT(0);
+
 typedef struct {
     td_int_state_info           int_info;
     int                         used;
@@ -427,42 +429,55 @@ static void unmap_int_reg(td_irq_reg_map_info *map_info)
 
 static void free_list(void)
 {
-    td_irq_list *tmp = NULL;
-    int i;
-    while (head != NULL) {
-        tmp = head->next;
- 
-        if (head->irq_attr.enable_flag) {
-            osal_printk("unreg irq:%d, %s\n", head->irq_attr.irq_num, head->irq_attr.irq_name);
-            osal_wait_destroy(&(head->irq_wait));
-            unmap_int_reg(&(head->map_info));
-            osal_irq_free(head->irq_attr.irq_num, head->irq_attr.dev);
+    void *dev;
+    td_irq_list *node = NULL;
+    int i, was_enabled, irq_num;
+    unsigned long flags;
+
+    for (;;) {
+        irq_spin_lock(flags);
+        if (head == NULL) {
+            irq_spin_unlock(flags);
+            break;
         }
-        for (i = 0; i < head->array_size; i++) {
-            head->int_info_array_dyn[i].used = 0;
+        node = head;
+        was_enabled = node->irq_attr.enable_flag;
+        node->irq_cnt = -1;
+        irq_spin_unlock(flags);
+
+        if (was_enabled) {
+            irq_num = node->irq_attr.irq_num;
+            dev = node->irq_attr.dev;
+            osal_printk("[%s,line:%d]unreg irq:%d, %s\n", OT_IRQ_PFX, __LINE__, irq_num, node->irq_attr.irq_name);
+
+            osal_irq_free(irq_num, dev);
         }
-        head->ring_write_idx = 0;
-        head->ring_read_idx = 0;
-        head->ring_count = 0;
 
-        osal_vfree(head);
-        head = tmp;
+        irq_spin_lock(flags);
+        head = node->next;
+        node->next = NULL;
+        node->irq_attr.enable_flag = 0;
+        osal_wait_wakeup(&(node->irq_wait));
+        irq_spin_unlock(flags);
+
+        osal_wait_destroy(&(node->irq_wait));
+        unmap_int_reg(&(node->map_info));
+
+        for (i = 0; i < node->array_size; i++) {
+            node->int_info_array_dyn[i].used = 0;
+        }
+
+        if (node->int_info_array_dyn != &(node->int_info_array[0])) { /* osal_vmalloc */
+            osal_vfree(node->int_info_array_dyn);
+            node->int_info_array_dyn = NULL;
+        }
+
+        node->ring_write_idx = 0;
+        node->ring_read_idx  = 0;
+        node->ring_count     = 0;
+
+        osal_vfree(node);
     }
-}
-
-static void del_list(void)
-{
-    td_irq_list *tmp = head;
-    td_irq_list *tmp2 = NULL;
-
-    while (tmp != NULL) {
-        tmp2 = tmp->next;
-        osal_wait_destroy(&(tmp->irq_wait));
-        unmap_int_reg(&(tmp->map_info));
-        osal_vfree(tmp);
-        tmp = tmp2;
-    }
-    head = NULL;
 }
 
 static void read_int_status_for_aio(td_irq_aio_reg_map *map, td_aio_int_state *state)
@@ -563,20 +578,21 @@ static void read_int_status_for_viproc(td_irq_viproc_reg_map *map, td_viproc_int
 static void read_int_status_for_vedu(td_irq_vedu_reg_map *map, td_vedu_int_state *state)
 {
     int diff_abs, diff;
-    unsigned int reg_id, frame_cnt0, frame_cnt1, raw_int0, raw_int1;
+    unsigned int reg_id, raw_int0, raw_int1;
+    unsigned char frame_cnt0, frame_cnt1;
 
-    frame_cnt0 = *(map->frame_cnt_reg[0]); /* µ±Ò»´ÎÖÐ¶Ï£¬Á½´ÎÖÐ¶Ï×´Ì¬¼Ä´æÆ÷¶¼ÓÐÖµÊ±ºò£¬ÐèÒª²ð·ÖÎªÁ½¸öÖÐ¶Ï */
+    frame_cnt0 = *(map->frame_cnt_reg[0]); /* å½“ä¸€æ¬¡ä¸­æ–­ï¼Œä¸¤æ¬¡ä¸­æ–­çŠ¶æ€å¯„å­˜å™¨éƒ½æœ‰å€¼æ—¶å€™ï¼Œéœ€è¦æ‹†åˆ†ä¸ºä¸¤ä¸ªä¸­æ–­ */
     frame_cnt1 = *(map->frame_cnt_reg[1]);
     raw_int0 = *(map->raw_int_reg[0]);
     raw_int1 = *(map->raw_int_reg[1]);
 
     if (raw_int0 != 0 && raw_int1 != 0) {
-        diff = (unsigned char)frame_cnt0 - (unsigned char)frame_cnt1;
-        diff = abs((unsigned char)frame_cnt0 - (unsigned char)frame_cnt1);
+        diff = frame_cnt0 - frame_cnt1;
+        diff_abs = abs(diff);
         if (diff_abs > VEDU_MAX_FRAME_CNT_ABS_DIFF) {
-            reg_id = diff > 0 ? 0 : 1; /* »ØÈÆÊ±cnt´óµÄÏÈÍê³É */
+            reg_id = diff > 0 ? 0 : 1; /* å›žç»•æ—¶cntå¤§çš„å…ˆå®Œæˆ */
         } else {
-            reg_id = diff > 0 ? 1 : 0; /* ²»»ØÈÆÊ±cntÐ¡µÄÏÈÍê³É */
+            reg_id = diff > 0 ? 1 : 0; /* ä¸å›žç»•æ—¶cntå°çš„å…ˆå®Œæˆ */
         }
     } else if (raw_int0 != 0) {
         reg_id = 0;
@@ -879,38 +895,38 @@ static int irq_interrupt(int irq, void *dev_id)
     td_int_state_info int_info = { 0 };
     unsigned long flags;
 
+    irq_spin_lock(flags);
     irq_node = get_list_node(irq, dev_id);
     if (irq_node == NULL || irq_node->irq_attr.enable_flag != 1) {
-        osal_printk("[%s,line:%d]invalid irq %d state:%d\n", OT_IRQ_PFX, __LINE__, irq, irq_node == NULL);
-        return 0;
-    } else {
-        irq_spin_lock(flags);
-        irq_node->irq_cnt++;
-        read_int_status(irq_node, &int_info);
-        clear_int(irq_node, &int_info);
-
-        if (irq_node->ring_count >= irq_node->array_size) {
-            irq_node->int_info_array_dyn[irq_node->ring_read_idx].used = 0;
-            irq_node->ring_read_idx = (irq_node->ring_read_idx + 1) % irq_node->array_size;
-            irq_node->irq_cnt--;
-            irq_node->ring_count--;
-            if (!irq_node->drop_warned) {
-                irq_node->drop_warned = 1;
-                osal_printk("[%s,line:%d] irq(%d) %s dropping old int!\n",
-                    OT_IRQ_PFX, __LINE__, irq, irq_node->irq_attr.irq_name);
-            }
-        }
-        info_node = &irq_node->int_info_array_dyn[irq_node->ring_write_idx];
-        (void)memset_s(info_node, sizeof(td_int_info_node), 0, sizeof(td_int_info_node));
-        save_int_status(&info_node->int_info, &int_info);
-        info_node->used = 1;
-        irq_node->ring_write_idx = (irq_node->ring_write_idx + 1) % irq_node->array_size;
-        irq_node->ring_count++;
-
         irq_spin_unlock(flags);
-
-        osal_wait_wakeup(&(irq_node->irq_wait));
+        return 0; /* IRQ_NONE */
     }
+
+    irq_node->irq_cnt++;
+    read_int_status(irq_node, &int_info);
+    clear_int(irq_node, &int_info);
+
+    if (irq_node->ring_count >= irq_node->array_size) {
+        irq_node->int_info_array_dyn[irq_node->ring_read_idx].used = 0;
+        irq_node->ring_read_idx = (irq_node->ring_read_idx + 1) % irq_node->array_size;
+        irq_node->irq_cnt--;
+        irq_node->ring_count--;
+        if (!irq_node->drop_warned) {
+            irq_node->drop_warned = 1;
+            osal_printk("[%s,line:%d] irq(%d) %s dropping old int!\n",
+                OT_IRQ_PFX, __LINE__, irq, irq_node->irq_attr.irq_name);
+        }
+    }
+    info_node = &irq_node->int_info_array_dyn[irq_node->ring_write_idx];
+    (void)memset_s(info_node, sizeof(td_int_info_node), 0, sizeof(td_int_info_node));
+    save_int_status(&info_node->int_info, &int_info);
+    info_node->used = 1;
+    irq_node->ring_write_idx = (irq_node->ring_write_idx + 1) % irq_node->array_size;
+    irq_node->ring_count++;
+
+    irq_spin_unlock(flags);
+
+    osal_wait_wakeup(&(irq_node->irq_wait));
     return 1;
 }
 
@@ -941,46 +957,55 @@ int ot_irq_request_or_free_irq(uintptr_t arg, void *private_data)
 {
     td_irq_attr *p = (td_irq_attr *)arg;
     td_irq_list *irq_node = NULL;
-    td_irq_list irq_tmp = { 0 };
     int ret;
+    unsigned long flags;
 
     if (p == NULL) {
         osal_printk("[%s,line:%d]irq_set_irq_param arg is null\n", OT_IRQ_PFX, __LINE__);
         return -1;
     }
 
+    irq_spin_lock(flags);
+
     irq_node = get_list_node(p->irq_num, p->dev);
     if (irq_node == NULL) {
         osal_printk("[%s,line:%d] %d not find irq_node.\n", OT_IRQ_PFX, __LINE__, p->irq_num);
+        irq_spin_unlock(flags);
         return -1;
     }
 
     if (p->enable_flag == irq_node->irq_attr.enable_flag) {
+        irq_spin_unlock(flags);
         return -1;
     }
 
     if (p->enable_flag) { // add irq
-        irq_set_irq_attr(&irq_tmp, irq_node->irq_attr.enable_flag, irq_node->irq_attr.irq_mod,
-            irq_node->irq_attr.wait_mode, irq_node->irq_attr.dev, irq_node->irq_cnt);
         (void)memcpy_s(irq_node->irq_attr.irq_name, MAX_IRQ_NAME_LEN, p->irq_name, MAX_IRQ_NAME_LEN);
         irq_set_irq_attr(irq_node, p->enable_flag, p->irq_mod, p->wait_mode, p->dev, 0);
-        ret = osal_irq_request(p->irq_num, irq_interrupt, NULL, irq_node->irq_attr.irq_name, p->dev);
+        irq_spin_unlock(flags);
+
+        ret = osal_irq_request(p->irq_num, irq_interrupt, NULL, p->irq_name, p->dev);
         if (ret != 0) {
             osal_printk("[%s,line:%d]irq: failed to register (%s),irq_num:%d\n", OT_IRQ_PFX, __LINE__, p->irq_name,
                 p->irq_num);
-            irq_set_irq_attr(irq_node, irq_tmp.irq_attr.enable_flag, irq_tmp.irq_attr.irq_mod,
-                irq_tmp.irq_attr.wait_mode, irq_tmp.irq_attr.dev, irq_tmp.irq_cnt);
-            ret = -1;
-            return ret;
+            irq_spin_lock(flags);
+            irq_node->irq_attr.enable_flag = 0;
+            irq_spin_unlock(flags);
+            return -1;
         }
-    }
-    if (!p->enable_flag) { // free irq
-        osal_printk("irq:disable irq_num:%d\n", p->irq_num);
-        irq_node->irq_cnt = -1;
-        osal_wait_wakeup(&(irq_node->irq_wait));
+    } else { // free irq
+        irq_node->irq_cnt = -1; /* signal wait thread to return -1; ISR still alive, could bump irq_cnt back to 0 */
+        irq_spin_unlock(flags);
+
+        osal_printk("[%s,line:%d]irq:disable irq_num:%d\n", OT_IRQ_PFX, __LINE__, p->irq_num);
         osal_irq_free(p->irq_num, p->dev);
+
+        irq_spin_lock(flags);
         irq_set_irq_attr(irq_node, p->enable_flag, p->irq_mod, p->wait_mode, p->dev, -1);
+        osal_wait_wakeup(&(irq_node->irq_wait));
+        irq_spin_unlock(flags);
     }
+
     return OSAL_SUCCESS;
 }
 
@@ -1443,12 +1468,15 @@ static int irq_ioctl(unsigned int cmd, void *para, void *private_data)
 
 static int irq_open(void *private_data)
 {
+    atomic_inc(&g_irq_open_count);
     return OSAL_SUCCESS;
 }
 
 static int irq_release(void *private_data)
 {
-    free_list();
+    if (atomic_dec_and_test(&g_irq_open_count)) {
+        free_list();
+    }
     return OSAL_SUCCESS;
 }
 
@@ -1481,7 +1509,11 @@ static osal_fileops g_irq_fops = {
 
 int ot_irq_init(struct platform_device *pdev)
 {
-    osal_spin_lock_init(&g_irq_spin_lock);
+    if (osal_spin_lock_init(&g_irq_spin_lock) != OSAL_SUCCESS) {
+        osal_printk("[%s,line:%d]Error: spin create failed\n", OT_IRQ_PFX, __LINE__);
+        return -1;
+    }
+
     g_irq_dev = osal_dev_create(OT_IRQ_DEVICE_NAME);
     if (g_irq_dev == NULL) {
         osal_printk("[%s,line:%d]Error: can't create dev\n", OT_IRQ_PFX, __LINE__);
@@ -1504,7 +1536,11 @@ int ot_irq_init(struct platform_device *pdev)
 
 void ot_irq_exit(void)
 {
-    del_list();
+    if (atomic_read(&g_irq_open_count) != 0) {
+        osal_printk("[%s,line:%d]Warning: exit with open_count=%d, force cleanup\n",
+            OT_IRQ_PFX, __LINE__, atomic_read(&g_irq_open_count));
+    }
+    free_list();
     osal_dev_unregister(g_irq_dev);
     osal_dev_destroy(g_irq_dev);
     g_irq_pdev = NULL;

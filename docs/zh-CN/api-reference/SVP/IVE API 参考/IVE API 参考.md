@@ -48,47 +48,6 @@
 -   技术支持工程师
 -   软件开发工程师
 
-**符号约定<a name="section133020216410"></a>**
-
-在本文中可能出现下列标志，它们所代表的含义如下。
-
-<a name="table2622507016410"></a>
-<table><thead align="left"><tr id="row1530720816410"><th class="cellrowborder" valign="top" width="20.580000000000002%" id="mcps1.1.3.1.1"><p id="p6450074116410"><a name="p6450074116410"></a><a name="p6450074116410"></a><strong id="b2136615816410"><a name="b2136615816410"></a><a name="b2136615816410"></a>符号</strong></p>
-</th>
-<th class="cellrowborder" valign="top" width="79.42%" id="mcps1.1.3.1.2"><p id="p5435366816410"><a name="p5435366816410"></a><a name="p5435366816410"></a><strong id="b5941558116410"><a name="b5941558116410"></a><a name="b5941558116410"></a>说明</strong></p>
-</th>
-</tr>
-</thead>
-<tbody><tr id="row1372280416410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p3734547016410"><a name="p3734547016410"></a><a name="p3734547016410"></a><a name="image2670064316410"></a><a name="image2670064316410"></a><span><img class="" id="image2670064316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001339080082.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p1757432116410"><a name="p1757432116410"></a><a name="p1757432116410"></a>表示如不避免则将会导致死亡或严重伤害的具有高等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row466863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1432579516410"><a name="p1432579516410"></a><a name="p1432579516410"></a><a name="image4895582316410"></a><a name="image4895582316410"></a><span><img class="" id="image4895582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001339080086.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p959197916410"><a name="p959197916410"></a><a name="p959197916410"></a>表示如不避免则可能导致死亡或严重伤害的具有中等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row123863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1232579516410"><a name="p1232579516410"></a><a name="p1232579516410"></a><a name="image1235582316410"></a><a name="image1235582316410"></a><span><img class="" id="image1235582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001389480089.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p123197916410"><a name="p123197916410"></a><a name="p123197916410"></a>表示如不避免则可能导致轻微或中度伤害的具有低等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row5786682116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p2204984716410"><a name="p2204984716410"></a><a name="p2204984716410"></a><a name="image4504446716410"></a><a name="image4504446716410"></a><span><img class="" id="image4504446716410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001338760230.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4388861916410"><a name="p4388861916410"></a><a name="p4388861916410"></a>用于传递设备或环境安全警示信息。如不避免则可能会导致设备损坏、数据丢失、设备性能降低或其它不可预知的结果。</p>
-<p id="p1238861916410"><a name="p1238861916410"></a><a name="p1238861916410"></a>“须知”不涉及人身伤害。</p>
-</td>
-</tr>
-<tr id="row2856923116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p5555360116410"><a name="p5555360116410"></a><a name="p5555360116410"></a><a name="image799324016410"></a><a name="image799324016410"></a><span><img class="" id="image799324016410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001389600033.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4612588116410"><a name="p4612588116410"></a><a name="p4612588116410"></a>对正文中重点信息的补充说明。</p>
-<p id="p1232588116410"><a name="p1232588116410"></a><a name="p1232588116410"></a>“说明”不是安全警示信息，不涉及人身、设备及环境伤害信息。</p>
-</td>
-</tr>
-</tbody>
-</table>
-
 **修改记录<a name="section2467512116410"></a>**
 
 <a name="table1557726816410"></a>
@@ -832,7 +791,7 @@ td_s32 ss_mpi_ive_dma(ot_ive_handle *handle, const ot_svp_data *src, const ot_sv
 
     可实现从大块内存中扣取小块内存，如[图1](#fig4891747121518)所示，计算公式如下：
 
-    _I_<sub>out </sub>\(_x, y_\)<sub> </sub>=_I_\(_x, y_\)       \(0≤x≤width, 0≤y≤height\)
+    _I_<sub>out</sub>  \(_x, y_\) =_I_\(_x, y_\)       \(0≤x≤width, 0≤y≤height\)
 
     其中_I_\(_x, y_\) 对应src，_I_<sub>out</sub>\(_x, y_\)对应dst。
 
@@ -1032,7 +991,7 @@ td_s32 ss_mpi_ive_filter(ot_ive_handle *handle, const ot_svp_src_img *src, const
 **图 1**  filter计算公式示意图<a name="fig721294952415"></a>  
 ![](figures/filter计算公式示意图.png "filter计算公式示意图")
 
-其中，_I _\(_x, y_\)对应src，_I__<sub>out</sub> _\(_x, y_\)对应dst，_coef_  \(mask\)对应ctrl中的mask\[121\]，norm对应ctrl中的norm，以5x5滤波为示例。
+其中，_I_  \(_x, y_\)对应src，_I__out_  \(_x, y_\)对应dst，_coef_  \(mask\)对应ctrl中的mask\[121\]，norm对应ctrl中的norm，以5x5滤波为示例。
 
 -   经典高斯模板如下。
 
@@ -2800,7 +2759,7 @@ td_s32 ss_mpi_ive_integ(ot_ive_handle *handle, const ot_svp_src_img *src, const 
 
     ![](figures/zh-cn_formulaimage_0000001339079866.png)
 
-其中，![](figures/zh-cn_formulaimage_0000001338919906.png)_ _对应src，![](figures/zh-cn_formulaimage_0000001338600326.png)_ _对应dst。
+其中，![](figures/zh-cn_formulaimage_0000001338919906.png)  对应src，![](figures/zh-cn_formulaimage_0000001338600326.png)  对应dst。
 
 【举例】
 
@@ -10705,9 +10664,8 @@ td_s32 ss_mpi_ive_acc(ot_ive_handle *handle, const ot_svp_src_img *src1, const o
 
 -   可以配置3种输出格式，具体参见ot\_ive\_acc\_mode。
 -   OT\_IVE\_ACC\_MODE\_INCREASE
-    
--   计算公式：![](figures/zh-cn_formulaimage_0000001908066289.png)
-    
+    -   计算公式：![](figures/zh-cn_formulaimage_0000001908066289.png)
+
 -   OT\_IVE\_ACC\_MODE\_DECREASE
 
     -   计算公式：![](figures/zh-cn_formulaimage_0000001862067088.png)
@@ -13809,7 +13767,7 @@ typedef enum {
 ```
 typedef struct {
     ot_ive_mag_and_ang_out_ctrl out_ctrl;
-    td_u16 threshld;
+    td_u16 threshold;
     td_s8 mask[OT_IVE_MASK_NUM]; /* Template parameter. */
 } ot_ive_mag_and_ang_ctrl;
 ```
@@ -19545,7 +19503,7 @@ typedef struct {
 
 ## IVE错误码<a name="ZH-CN_TOPIC_0000001389479797"></a>
 
-识别加速引擎API错误码如[表 1](#_Ref248310770)所示。
+识别加速引擎API错误码如[表1](#_Ref248310770)所示。
 
 **表 1**  识别加速引擎API错误码
 

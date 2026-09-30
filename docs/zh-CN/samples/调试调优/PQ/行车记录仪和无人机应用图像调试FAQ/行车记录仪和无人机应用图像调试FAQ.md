@@ -45,47 +45,6 @@
 -   技术支持工程师
 -   软件开发工程师
 
-**符号约定<a name="section133020216410"></a>**
-
-在本文中可能出现下列标志，它们所代表的含义如下。
-
-<a name="table2622507016410"></a>
-<table><thead align="left"><tr id="row1530720816410"><th class="cellrowborder" valign="top" width="20.560000000000002%" id="mcps1.1.3.1.1"><p id="p6450074116410"><a name="p6450074116410"></a><a name="p6450074116410"></a><strong id="b2136615816410"><a name="b2136615816410"></a><a name="b2136615816410"></a>符号</strong></p>
-</th>
-<th class="cellrowborder" valign="top" width="79.44%" id="mcps1.1.3.1.2"><p id="p5435366816410"><a name="p5435366816410"></a><a name="p5435366816410"></a><strong id="b5941558116410"><a name="b5941558116410"></a><a name="b5941558116410"></a>说明</strong></p>
-</th>
-</tr>
-</thead>
-<tbody><tr id="row1372280416410"><td class="cellrowborder" valign="top" width="20.560000000000002%" headers="mcps1.1.3.1.1 "><p id="p3734547016410"><a name="p3734547016410"></a><a name="p3734547016410"></a><a name="image2670064316410"></a><a name="image2670064316410"></a><span><img class="" id="image2670064316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000002114415181.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.44%" headers="mcps1.1.3.1.2 "><p id="p1757432116410"><a name="p1757432116410"></a><a name="p1757432116410"></a>表示如不避免则将会导致死亡或严重伤害的具有高等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row466863216410"><td class="cellrowborder" valign="top" width="20.560000000000002%" headers="mcps1.1.3.1.1 "><p id="p1432579516410"><a name="p1432579516410"></a><a name="p1432579516410"></a><a name="image4895582316410"></a><a name="image4895582316410"></a><span><img class="" id="image4895582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000002078810824.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.44%" headers="mcps1.1.3.1.2 "><p id="p959197916410"><a name="p959197916410"></a><a name="p959197916410"></a>表示如不避免则可能导致死亡或严重伤害的具有中等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row123863216410"><td class="cellrowborder" valign="top" width="20.560000000000002%" headers="mcps1.1.3.1.1 "><p id="p1232579516410"><a name="p1232579516410"></a><a name="p1232579516410"></a><a name="image1235582316410"></a><a name="image1235582316410"></a><span><img class="" id="image1235582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000002114330169.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.44%" headers="mcps1.1.3.1.2 "><p id="p123197916410"><a name="p123197916410"></a><a name="p123197916410"></a>表示如不避免则可能导致轻微或中度伤害的具有低等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row5786682116410"><td class="cellrowborder" valign="top" width="20.560000000000002%" headers="mcps1.1.3.1.1 "><p id="p2204984716410"><a name="p2204984716410"></a><a name="p2204984716410"></a><a name="image4504446716410"></a><a name="image4504446716410"></a><span><img class="" id="image4504446716410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000002078816110.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.44%" headers="mcps1.1.3.1.2 "><p id="p4388861916410"><a name="p4388861916410"></a><a name="p4388861916410"></a>用于传递设备或环境安全警示信息。如不避免则可能会导致设备损坏、数据丢失、设备性能降低或其它不可预知的结果。</p>
-<p id="p1238861916410"><a name="p1238861916410"></a><a name="p1238861916410"></a>“须知”不涉及人身伤害。</p>
-</td>
-</tr>
-<tr id="row2856923116410"><td class="cellrowborder" valign="top" width="20.560000000000002%" headers="mcps1.1.3.1.1 "><p id="p5555360116410"><a name="p5555360116410"></a><a name="p5555360116410"></a><a name="image799324016410"></a><a name="image799324016410"></a><span><img class="" id="image799324016410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000002114415185.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.44%" headers="mcps1.1.3.1.2 "><p id="p4612588116410"><a name="p4612588116410"></a><a name="p4612588116410"></a>对正文中重点信息的补充说明。</p>
-<p id="p1232588116410"><a name="p1232588116410"></a><a name="p1232588116410"></a>“说明”不是安全警示信息，不涉及人身、设备及环境伤害信息。</p>
-</td>
-</tr>
-</tbody>
-</table>
-
 **修改记录<a name="section2467512116410"></a>**
 
 <a name="table1557726816410"></a>
@@ -167,7 +126,7 @@ Sensor对接完成确定好镜头之后，需要进行标定工作。消费类�
 
 WDR下颜色调试方法详细可以参考《ISP 图像调优指南》"WDR模式图像质量调优”章节。
 
-最后根据标定文档标定BayerNR的噪声模型参数。详细参考《图像质量调试工具使用指南》“NR 标定结果验证”章节，如[图4](#fig8460103212394)所示。在线抓raw验证后，观察红色的采样点和蓝色的理论噪声标定曲线的吻合程度，如果红色点离偏离蓝线较远，说明标定参数可能存在问题。也可以参考工具计算出的最大相对误差比例，重新审视标定参数的正确性。详细参考《图像质量调试工具使用指南》“NR 标定结果验证”章节。
+最后根据标定文档标定BayerNR的噪声模型参数。详细参考《图像质量调试工具使用指南》“NR 标定结果验证”章节，如[图4](#fig8460103212394)所示。在线抓raw验证后，观察红色的采样点和蓝色的理论噪声标定曲线的吻合程度，如果红色点偏离蓝线较远，说明标定参数可能存在问题。也可以参考工具计算出的最大相对误差比例，重新审视标定参数的正确性。详细参考《图像质量调试工具使用指南》“NR 标定结果验证”章节。
 
 **图 4**  NR 标定结果验证<a name="fig8460103212394"></a>  
 ![](figures/NR-标定结果验证.png "NR-标定结果验证")
@@ -176,7 +135,7 @@ WDR下颜色调试方法详细可以参考《ISP 图像调优指南》"WDR模式
 
 行车焦距一般在4mm左右，在对焦时一定要注意距离。行车固定镜头时，打胶也是一个技术活，因为硬件原因，所使用的镜头与底座经常不是很匹配，一般表现是镜头拧上去比较松，这样在打胶时稍不注意就容易把镜头碰糊。所以在遇到这种情况，可以先用胶枪固定住镜头，等胶完全凝固后，拧动镜头（注意不要把打上去的胶搞掉），这样镜头在原来打胶的作用下就不会那么松动。在这些操作完成后，再重新对焦打胶，可以相对保证图像清晰度。
 
-对打胶时，还需要注意：镜头漏光，因为镜头跟底座不匹配或者镜头质量不好等原因，很容易产生漏光，这对图像质量有很大的影响，比如不同光照环境下漏光的强弱也有不同，强的时候会把图像搞的很糊，弱的时候没有明显的影响，这样就会出现相同时间段不同光照环境图像表现差异很大。现在已经有了黑色热熔胶，在打胶固定镜头后，一定要在检查一遍sensor和镜头，把所有有可能产生漏光的地方全部打上黑色热熔胶，确保完全不会漏光。
+打胶时，还需要注意：镜头漏光，因为镜头跟底座不匹配或者镜头质量不好等原因，很容易产生漏光，这对图像质量有很大的影响，比如不同光照环境下漏光的强弱也有不同，强的时候会把图像搞的很糊，弱的时候没有明显的影响，这样就会出现相同时间段不同光照环境图像表现差异很大。现在已经有了黑色热熔胶，在打胶固定镜头后，一定要再检查一遍sensor和镜头，把所有有可能产生漏光的地方全部打上黑色热熔胶，确保完全不会漏光。
 
 **总结<a name="section915381319438"></a>**
 
@@ -433,7 +392,7 @@ WDR下颜色调试方法详细可以参考《ISP 图像调优指南》"WDR模式
 
     在进行CCM标定时，只导入Gamma模块，但是其他模块DRC、dehaze、ldci等没法导入，这些模块对颜色的影响没有考虑进去。如果相关模块调试强度比较大，最终图像的饱和度或者色差和标定的结果相比会偏大。调试对比度的时候，建议使用Gamma将整体对比度调到接近程度，再使用DRC、dehaze、ldci等模块进行微调。
 
-6.  CSC配置对颜色影响：针对颜色问题需要注意的是视频编码时候设置的颜色空间和full range/limit range 和播放器解码时候的配置需要匹配，如果不匹配也会造成颜色有差异。调试过程中遇到的一个比较典型的问题是不同播放器看同一段码流颜色和对比度存在差异。如果ISP处理设置YUV为full range，而播放器认为码流为Limited range，则会对图像进行亮度扩展和颜色空间转换操作，这些会造成肤色饱和度和对比度提高，肤色偏绿或者偏红。关于full range/limited range 设置问题，请参考《ISP开发参考》“ot\_isp\_csc\_attr”介绍。比如Sharpen，LDCI，CA等模块，会对YUV数据进行处理。当开启这些模块时，VI输出端的YUV数据不会准确的在Full range或Limited range规定的值的范围内。建议limited\_range\_en配置为Full range。当需要系统最终输出的YUV数据在Limited range规定的数值范围内时，可以将CSC的limited\_range\_en配置为Full range。设置3DNR参数ot\_nr\_v1中的limited\_range\_en参数，在VPSS输出端得到Limited range的YUV数据。
+6.  CSC配置对颜色影响：针对颜色问题需要注意的是视频编码时候设置的颜色空间和full range/limited range 和播放器解码时候的配置需要匹配，如果不匹配也会造成颜色有差异。调试过程中遇到的一个比较典型的问题是不同播放器看同一段码流颜色和对比度存在差异。如果ISP处理设置YUV为full range，而播放器认为码流为Limited range，则会对图像进行亮度扩展和颜色空间转换操作，这些会造成肤色饱和度和对比度提高，肤色偏绿或者偏红。关于full range/limited range 设置问题，请参考《ISP开发参考》“ot\_isp\_csc\_attr”介绍。比如Sharpen，LDCI，CA等模块，会对YUV数据进行处理。当开启这些模块时，VI输出端的YUV数据不会准确的在Full range或Limited range规定的值的范围内。建议limited\_range\_en配置为Full range。当需要系统最终输出的YUV数据在Limited range规定的数值范围内时，可以将CSC的limited\_range\_en配置为Full range。设置3DNR参数ot\_nr\_v1中的limited\_range\_en参数，在VPSS输出端得到Limited range的YUV数据。
 
 **对比度维度<a name="section12960154075113"></a>**
 
@@ -469,7 +428,7 @@ WDR下颜色调试方法详细可以参考《ISP 图像调优指南》"WDR模式
     **图 12**  运动MAP的显示<a name="fig617513170589"></a>  
     ![](figures/运动MAP的显示.png "运动MAP的显示")
 
-3.  在确认完噪声模型和运动MAP信息以后，接下来就是开展清晰度噪声的调试，无人机产品形态清晰度噪声模块涉及Demosaic、BayerNR、YUV Sharpen、3DNR等模块，无人机产品形态当前偏消费类喜好，
+3.  在确认完噪声模型和运动MAP信息以后，接下来就是开展清晰度噪声的调试，无人机产品形态清晰度噪声模块涉及Demosaic、BayerNR、YUV Sharpen、3DNR等模块，无人机产品形态当前偏向消费类风格。
 
     当前对于清晰度噪声的要求主要是：锐化不能够有明显的黑白边的表现，不追求边缘过锐化，主要保证整体的风格偏柔和；3DNR模块的时域不能够调试太强，主要是为了防止无人机在转动过程中出现天空大面积蒙砂的问题；当前Hi3519DV500芯片当前有AIBNR模块可以提升无人机的夜视效果，往往在夜视场景，建议开启AIBNR模块进行调试，如[图13](#fig121601444135919)所示。
 

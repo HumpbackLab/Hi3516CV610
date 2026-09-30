@@ -49,47 +49,6 @@
 -   技术支持工程师
 -   软件开发工程师
 
-**符号约定<a name="section133020216410"></a>**
-
-在本文中可能出现下列标志，它们所代表的含义如下。
-
-<a name="table2622507016410"></a>
-<table><thead align="left"><tr id="row1530720816410"><th class="cellrowborder" valign="top" width="20.580000000000002%" id="mcps1.1.3.1.1"><p id="p6450074116410"><a name="p6450074116410"></a><a name="p6450074116410"></a><strong id="b2136615816410"><a name="b2136615816410"></a><a name="b2136615816410"></a>符号</strong></p>
-</th>
-<th class="cellrowborder" valign="top" width="79.42%" id="mcps1.1.3.1.2"><p id="p5435366816410"><a name="p5435366816410"></a><a name="p5435366816410"></a><strong id="b5941558116410"><a name="b5941558116410"></a><a name="b5941558116410"></a>说明</strong></p>
-</th>
-</tr>
-</thead>
-<tbody><tr id="row1372280416410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p3734547016410"><a name="p3734547016410"></a><a name="p3734547016410"></a><a name="image2670064316410"></a><a name="image2670064316410"></a><span><img class="" id="image2670064316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001375901376.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p1757432116410"><a name="p1757432116410"></a><a name="p1757432116410"></a>表示如不避免则将会导致死亡或严重伤害的具有高等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row466863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1432579516410"><a name="p1432579516410"></a><a name="p1432579516410"></a><a name="image4895582316410"></a><a name="image4895582316410"></a><span><img class="" id="image4895582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001426500869.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p959197916410"><a name="p959197916410"></a><a name="p959197916410"></a>表示如不避免则可能导致死亡或严重伤害的具有中等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row123863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1232579516410"><a name="p1232579516410"></a><a name="p1232579516410"></a><a name="image1235582316410"></a><a name="image1235582316410"></a><span><img class="" id="image1235582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001426620785.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p123197916410"><a name="p123197916410"></a><a name="p123197916410"></a>表示如不避免则可能导致轻微或中度伤害的具有低等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row5786682116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p2204984716410"><a name="p2204984716410"></a><a name="p2204984716410"></a><a name="image4504446716410"></a><a name="image4504446716410"></a><span><img class="" id="image4504446716410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001376060964.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4388861916410"><a name="p4388861916410"></a><a name="p4388861916410"></a>用于传递设备或环境安全警示信息。如不避免则可能会导致设备损坏、数据丢失、设备性能降低或其它不可预知的结果。</p>
-<p id="p1238861916410"><a name="p1238861916410"></a><a name="p1238861916410"></a>“须知”不涉及人身伤害。</p>
-</td>
-</tr>
-<tr id="row2856923116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p5555360116410"><a name="p5555360116410"></a><a name="p5555360116410"></a><a name="image799324016410"></a><a name="image799324016410"></a><span><img class="" id="image799324016410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001375741804.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4612588116410"><a name="p4612588116410"></a><a name="p4612588116410"></a>对正文中重点信息的补充说明。</p>
-<p id="p1232588116410"><a name="p1232588116410"></a><a name="p1232588116410"></a>“说明”不是安全警示信息，不涉及人身、设备及环境伤害信息。</p>
-</td>
-</tr>
-</tbody>
-</table>
-
 **修改记录<a name="section2467512116410"></a>**
 
 修订记录累积了每次文档更新的说明。最新版本的文档包含以前所有文档版本的更新内容。
@@ -388,7 +347,7 @@ ISP 各模块功能简介如[表1](#_Ref500230610)所示。
 
 -   Sensor对接：主要包括在Hi3519DV500/Hi3516CV610对接所需要调优的Sensor，如对接某sensor。
 
-    主要包括1080p@30fps Linear、1080p@30fps 2合1 WDR等模式，根据Sensor厂商提供的DataSheet挖掘出各个模式的初始化寄存器序列，将初始化寄存器序列适配Hi3519DV500/Hi3516CV610的MIPI配置，这样可以在Hi3519DV500/Hi3516CV610下调通该Sensor。Sensor对接的完成标准主要如下：对接模式的基本通路正常且各个模式之间能够正常切换，AE基本功能正常包括降低帧率无闪烁、自动长曝光正常以及Sensor驱动各个模块的默认参数合理，详细请参考《Sensor 调试指南》。
+    主要包括1080p@30fps 线性、1080p@30fps 2合1 WDR等模式，根据Sensor厂商提供的DataSheet挖掘出各个模式的初始化寄存器序列，将初始化寄存器序列适配Hi3519DV500/Hi3516CV610的MIPI配置，这样可以在Hi3519DV500/Hi3516CV610下调通该Sensor。Sensor对接的完成标准主要如下：对接模式的基本通路正常且各个模式之间能够正常切换，AE基本功能正常包括降低帧率无闪烁、自动长曝光正常以及Sensor驱动各个模块的默认参数合理，详细请参考《Sensor 调试指南》。
 
 -   Sensor和镜头的标定工作
 
@@ -401,7 +360,7 @@ ISP 各模块功能简介如[表1](#_Ref500230610)所示。
     -   NR的NoiseProfile标定：在黑电平标定正确的基础上，接下来就需要标定NR模块的NoiseProfile。NR模块降噪需要参考噪声标定NoiseProfile，不同ISO下得到一个拟合系数，具体标定NoiseProfile需要参考《图像质量调试工具使用指南》。
     -   Sensor的静态坏点标定：Sensor的静态坏点主要受Sensor的工艺有关，其中包括亮点和暗点，静态坏点的标定受Sensor的分辨率影响，例如消费级Sensor 包括多个分辨率，如4K@30fps、1080p@120fps、720p@240fps，不同的分辨率的静态坏点表需要重新标定；标定的过程需要分别针对亮点和暗点进行标定，得到亮点表和暗点表，再将亮点表和暗点表进行合并，可以得到整个坏点表，具体标定的流程方法请参考“[DPC](#ZH-CN_TOPIC_0000001426500777)”章节。
     -   镜头的Shading标定：镜头的Shading标定这里主要是指Mesh-Shading的标定，Shading主要是由于镜头光学折射不均匀导致的画面暗角，因此Shading校正的目的就是为了消除由镜头光学折射不均匀导致的画面暗角。Mesh-Shading的标定的具体流程可以参考《图像质量调试工具使用指南》。需要注意的是在低照度下，由于Shading会引起画面暗角的噪声不均匀，因此Shading的校正的强度与根据ISO进行联动，从低ISO到高ISO下，逐步将Shading校正的强度衰减到画面暗角不出现噪声为合适。
-    -   AWB静态白平衡系数标定：AWB的静态白平衡系数与Sensor和镜头的滤光片强相关，Sensor固定下，如果更换镜头和滤光片，AWB的镜头白平衡系数也需要重新标定。标定的基本原理为：提取sensor在多个标准光源下的白点特征\(R/G，B/G\)，计算普朗克拟合曲线和色温拟合曲线。具体的标定流程请参考《ISP 颜色调优说明》。
+    -   AWB静态白平衡系数标定：AWB的静态白平衡系数与Sensor和镜头的滤光片强相关，Sensor固定下，如果更换镜头和滤光片，AWB的静态白平衡系数也需要重新标定。标定的基本原理为：提取sensor在多个标准光源下的白点特征\(R/G，B/G\)，计算普朗克拟合曲线和色温拟合曲线。具体的标定流程请参考《ISP 颜色调优说明》。
     -   CCM标定：CCM标定的基本原理是使用sensor抓拍到的24色卡场景下前18个色块的实际颜色信息和其期望值，计算3x3的CCM矩阵。输入颜色经CCM矩阵处理得到的颜色与其期望值差距越小，则CCM矩阵就越理想。标定CCM一般需要采集三种光源的raw\(D50、TL84、A\)，具体标定的方法和流程需要参考《ISP 颜色调优说明》。
 
 在完成Sensor对接和Sensor镜头标定的工作之后，就可以进入ISP各个模块联合调优阶段，线性图像质量调优包括多组ISO照度下图像质量优化。以下以Sony 某sensor为示例，由于某sensor属于星光级的Sensor，因此需要调试的ISO包括ISO 100、200、400、800、1600、3200、6400、12800、25600、51200、102400、204800等，当然不同的Sensor，由于感光性的差异，所需要调节的最高ISO也会有差异,详细请参考《图像质量调试工具使用指南》。跟ISO联动的BayerNR、Demosaic和Sharpen等算法模块除了开放出来的MPI接口参数会跟ISO联动以外，内部都还有默认的参数也会跟ISO联动变化。
@@ -572,7 +531,7 @@ WDR模式图像质量调优主要包括两种典型应用需求的调优即：�
 
 ****亮度维度**<a name="section1365262415359"></a>**
 
-WDR的亮度维度，这里主要是指AE曝光的合理性，主要还是通过调试AE模块。AE模块调试的入口条件和AE调试的相关的参数，WDR模式和线性模式总体相同，但差异部分在于调整AE的曝光比来决定长帧和短帧的曝光时间。这里重点介绍AE曝光比的调试，AE其他参数包括AE的权重表、AE Route、AE目标值以及AE的收敛速度和平滑性具体可以参考"[线性模式图像质量调优](#ZH-CN_TOPIC_0000001376060884)”的亮度维度小节。针对WDR模式的AE Route设置，这里需要补充一点的就是为了避免长帧过曝下WDR模块选择短帧，导致画面出现工频闪，曝光量在增益的分配方式上，可以优先使用ISPDgain，然后是Sensor的Again和Dgain，因为ISPDgain在WDR模块之后，ISPDgain的使用不会影响进入WDR模块的长帧过曝，且对最后的画面的整体亮度不会发生变化。
+WDR的亮度维度，这里主要是指AE曝光的合理性，主要还是通过调试AE模块。AE模块调试的入口条件和AE调试的相关的参数，WDR模式和线性模式总体相同，但差异部分在于调整AE的曝光比来决定长帧和短帧的曝光时间。这里重点介绍AE曝光比的调试，AE其他参数包括AE的权重表、AE Route、AE目标值以及AE的收敛速度和平滑性具体可以参考"[线性模式图像质量调优](#ZH-CN_TOPIC_0000001376060884)”的亮度维度小节。针对WDR模式的AE Route设置，这里需要补充一点的就是为了避免长帧过曝下WDR模块选择短帧，导致画面出现工频闪烁，曝光量在增益的分配方式上，可以优先使用ISPDgain，然后是Sensor的Again和Dgain，因为ISPDgain在WDR模块之后，ISPDgain的使用不会影响进入WDR模块的长帧过曝，且对最后的画面的整体亮度不会发生变化。
 
 AE的曝光比决定WDR模式图像的动态范围，因此不同的场景动态范围使用WDR模式，AE的曝光比需要自适应调节。通常WDR模式，AE的曝光比的模式使用AE的自动曝光比模式，所谓的自动曝光比，就是AE会根据场景的直方图自动计算场景的动态范围而得到一个合理的曝光比，曝光比的合理性体现在亮区细节不过曝且长帧亮度合理。
 
@@ -628,7 +587,7 @@ WDR模式下关于对比度的调试方法整体上和线性模式是一致的�
 
 ****清晰度和噪声维度**<a name="section19653935143911"></a>**
 
-WDR 模式关于清晰度和噪声的调试方法整体上和线性模式是一致的，即主要调试NR、3DNR、DPC动态坏点去除、Demosaic、BayerSharpen、YUV Sharpen；其中NR、3DNR、DPC动态坏点去除、Demosaic、BayerSharpen、YUV Sharpen等模块的调试方法和调试步骤与线性模式基本一致，具体可以参考线性模式关于此的阐述。NR模式的当前可以区分长帧和短帧分别降噪，可以调试NR模式的短帧降噪来去除合成区域采用短帧的噪声。
+WDR 模式关于清晰度和噪声的调试方法整体上和线性模式是一致的，即主要调试NR、3DNR、DPC动态坏点去除、Demosaic、BayerSharpen、YUV Sharpen；其中NR、3DNR、DPC动态坏点去除、Demosaic、BayerSharpen、YUV Sharpen等模块的调试方法和调试步骤与线性模式基本一致，具体可以参考线性模式关于此的阐述。NR模式当前可以区分长帧和短帧分别降噪，可以调试NR模式的短帧降噪来去除合成区域采用短帧的噪声。
 
 #### WDR交通强光抑制应用场景调试指南<a name="ZH-CN_TOPIC_0000001426341205"></a>
 
@@ -749,7 +708,7 @@ DRC模块的其他参数，如细节层的正向和负向增强以及窗口的�
 
 Sharpen模块用于增强图像的清晰度，可以实现对图像的带方向的边缘和无方向的细节纹理的单独锐化增强，且可以通过调节各频段的锐化增益，实现多种清晰度风格的调优。此外，还能控制锐化后的图像的overshoot（白边白点）和undershoot（黑边黑点）。增强图像的清晰度的同时，不可避免的会增强噪声，通过调节sharpen模块的相关参数，也可以抑制噪声的增强。
 
-如[图1](#fig2012421184114)和[图2](#fig27148713377)所示，为Sharpen模块的系统框图，其中黑色字体的部分是sharpen模块的数据流图，红色字体为sharpen开放给用户的调节参数接口。在实际效果调试中需要注意，对于不同分辨率图像，车头和天空占比会一些差异，比如16:9和4:3对应的车头和天空部分占比就有所不同，因此需要根据实际场景进行一些调整。
+如[图1](#fig2012421184114)和[图2](#fig27148713377)所示，为Sharpen模块的系统框图，其中黑色字体的部分是sharpen模块的数据流图，红色字体为sharpen模块开放给用户的调节参数接口。在实际效果调试中需要注意，对于不同分辨率图像，车头和天空占比会有一些差异，比如16:9和4:3对应的车头和天空部分占比就有所不同，因此需要根据实际场景进行一些调整。
 
 **图 1**  Sharpen模块的系统框图\(Hi3519DV500\)<a name="fig2012421184114"></a>  
 ![](figures/Sharpen模块的系统框图(Hi3519DV500).png "Sharpen模块的系统框图(Hi3519DV500)")
@@ -1288,10 +1247,10 @@ ISP系统中有两个Sharpen：YUV Sharpen，BayerSharpen。
 
 YUV Sharpen和Bayer Sharpen两者的设计目的和定位不一样：
 
--   Bayer sharpen作用在Bayer域，主要用于增强图像的弱纹理，不建议用于增强大边缘，否则图像的边缘会变粗糙。
+-   Bayer Sharpen作用在Bayer域，主要用于增强图像的弱纹理，不建议用于增强大边缘，否则图像的边缘会变粗糙。
 -   YUV Sharpen是系统中图像清晰度增强的主要模块，纹理细节和边缘都可以增强，而且调试的灵活性更大。大多数情况下，只需要调节YUV Sharpen就够了。
 
-Hi3516CV610不支持BayerSharpen模块。
+Hi3516CV610不支持Bayer Sharpen模块。
 
 ### 关键参数<a name="ZH-CN_TOPIC_0000001375901268"></a>
 
@@ -1395,7 +1354,7 @@ BayerSharpen的调试步骤如下：
 
 ### 注意事项<a name="ZH-CN_TOPIC_0000001387857222"></a>
 
--   Bayer Sharpen参数调试较强容易导致细节纹理变粗，甚至会出现过锐化现象（如锯齿加重、描边加重、噪声加重、分层现象等），因此一般不建议将Bayer Sharpen的参数调试过强，图像的清晰度主要由YUV Sharpen来增强。
+-   Bayer Sharpen参数调试过强容易导致细节纹理变粗，甚至会出现过锐化现象（如锯齿加重、描边加重、噪声加重、分层现象等），因此一般不建议将Bayer Sharpen的参数调试过强，图像的清晰度主要由YUV Sharpen来增强。
 -   在噪声较大的场景中不建议将Bayer Sharpen开得过强，因为Bayer Sharpen在增加锐利度的同时，也会加重噪声。
 
 ## NR<a name="ZH-CN_TOPIC_0000001375741708"></a>
@@ -1537,7 +1496,7 @@ BayerSharpen的调试步骤如下：
 <td class="cellrowborder" valign="top" width="75%" headers="mcps1.2.3.1.2 "><p id="p359505013589"><a name="p359505013589"></a><a name="p359505013589"></a>噪声回叠亮度控制表，控制各个亮度区间下的噪声回叠强度，值越大，回叠越强。取值范围：[0, 1023]</p>
 </td>
 </tr>
-<tr id="row15951150195813"><td class="cellrowborder" valign="top" width="25%" headers="mcps1.2.3.1.1 "><p id="p14595450205810"><a name="p14595450205810"></a><a name="p14595450205810"></a>mix_gain[OT_ISP_BAYERNR_LUT_LENGTH1]</p>
+<tr id="row15951150195813"><td class="cellrowborder" valign="top" width="25%" headers="mcps1.2.3.1.1 "><p id="p14595450205810"><a name="p14595450205810"></a><a name="p14595450205810"></a>mix_gain[OT_ISP_BAYERNR_LUT_LENGTH]</p>
 </td>
 <td class="cellrowborder" valign="top" width="75%" headers="mcps1.2.3.1.2 "><p id="p759510507585"><a name="p759510507585"></a><a name="p759510507585"></a>时空域滤波结果融合权重控制表。通过调节各个亮度区间的值控制时空域融合比例，值越小，混入空域滤波结果越多；值越大，混入时域滤波结果越多。取值范围：[0, 128]</p>
 </td>
@@ -1559,7 +1518,7 @@ BayerSharpen的调试步骤如下：
 </tr>
 <tr id="row12595850205813"><td class="cellrowborder" valign="top" width="25%" headers="mcps1.2.3.1.1 "><p id="p1059525014587"><a name="p1059525014587"></a><a name="p1059525014587"></a>sfm1_adp_strength</p>
 </td>
-<td class="cellrowborder" valign="top" width="75%" headers="mcps1.2.3.1.2 "><p id="p659513509587"><a name="p659513509587"></a><a name="p659513509587"></a>sfm1 滤波强度自适应调节，主要用于去除冲击噪声。取值为16时，滤波强度由算法内部自适应生成；，取值为0时，由sfm1_strength参数控制，值越小，sfm1_strength的强度比例越高。取值范围：[0, 16]</p>
+<td class="cellrowborder" valign="top" width="75%" headers="mcps1.2.3.1.2 "><p id="p659513509587"><a name="p659513509587"></a><a name="p659513509587"></a>sfm1 滤波强度自适应调节，主要用于去除冲击噪声。取值为16时，滤波强度由算法内部自适应生成; 取值为0时，由sfm1_strength参数控制，值越小，sfm1_strength的强度比例越高。取值范围：[0, 16]</p>
 </td>
 </tr>
 <tr id="row12595115013586"><td class="cellrowborder" valign="top" width="25%" headers="mcps1.2.3.1.1 "><p id="p14595145012582"><a name="p14595145012582"></a><a name="p14595145012582"></a>sfm6_strength</p>
@@ -1754,7 +1713,7 @@ BayerSharpen的调试步骤如下：
 
 #### Hi3516CV610<a name="ZH-CN_TOPIC_0000001881884741"></a>
 
-Hi3516CV610支持ISP\_3DNR\_MODE、ISP\_3DNR\_MODE和ISP\_3DNR\_MODE三种模式，接口参数见[表1](#table1661443665912)。
+Hi3516CV610支持ISP\_MD\_MODE、ISP\_PURE\_TNR\_MODE、ISP\_3DNR\_MODE三种模式，接口参数见[表1](#table1661443665912)。
 
 **表 1**  NR关键参数
 
@@ -1783,7 +1742,7 @@ Hi3516CV610支持ISP\_3DNR\_MODE、ISP\_3DNR\_MODE和ISP\_3DNR\_MODE三种模式
 <td class="cellrowborder" valign="top" width="25.47%" headers="mcps1.2.4.1.3 "><p id="p134585126396"><a name="p134585126396"></a><a name="p134585126396"></a>-</p>
 </td>
 </tr>
-<tr id="row14615123625918"><td class="cellrowborder" valign="top" width="23.119999999999997%" headers="mcps1.2.4.1.1 "><p id="p6615336195919"><a name="p6615336195919"></a><a name="p6615336195919"></a>tnr_en\md_en</p>
+<tr id="row14615123625918"><td class="cellrowborder" valign="top" width="23.119999999999997%" headers="mcps1.2.4.1.1 "><p id="p6615336195919"><a name="p6615336195919"></a><a name="p6615336195919"></a>tnr_en, md_en</p>
 </td>
 <td class="cellrowborder" valign="top" width="51.41%" headers="mcps1.2.4.1.2 "><a name="ul12357821124114"></a><a name="ul12357821124114"></a><ul id="ul12357821124114"><li>ISP_MD_MODE 模式下：<p id="p045475910467"><a name="p045475910467"></a><a name="p045475910467"></a>NR运动检测使能，取值范围：[0, 1]</p>
 <p id="p427818811476"><a name="p427818811476"></a><a name="p427818811476"></a>0：运动检测关闭；</p>
@@ -1876,7 +1835,7 @@ Hi3516CV610支持ISP\_3DNR\_MODE、ISP\_3DNR\_MODE和ISP\_3DNR\_MODE三种模式
 <td class="cellrowborder" valign="top" width="25.47%" headers="mcps1.2.4.1.3 "><p id="p19165173911178"><a name="p19165173911178"></a><a name="p19165173911178"></a>ISP_MD_MODE、ISP_PURE_TNR_MODE模式下不支持。</p>
 </td>
 </tr>
-<tr id="row7242145919588"><td class="cellrowborder" valign="top" width="23.119999999999997%" headers="mcps1.2.4.1.1 "><p id="p1242115985816"><a name="p1242115985816"></a><a name="p1242115985816"></a>noisesd_lut[OT_ISP_BAYERNR_LUT_LENGTH1]</p>
+<tr id="row7242145919588"><td class="cellrowborder" valign="top" width="23.119999999999997%" headers="mcps1.2.4.1.1 "><p id="p1242115985816"><a name="p1242115985816"></a><a name="p1242115985816"></a>noisesd_lut[OT_ISP_BAYERNR_LUT_LENGTH]</p>
 </td>
 <td class="cellrowborder" valign="top" width="51.41%" headers="mcps1.2.4.1.2 "><p id="p14242159125810"><a name="p14242159125810"></a><a name="p14242159125810"></a>根据亮度调节去噪强度，值越大，相应的亮度区域去噪强度越大。仅user_define_md取值2时有效。取值范围：[0, 255]</p>
 </td>
@@ -2049,7 +2008,7 @@ NR算法的调试分为线性模式和WDR模式。
     >-   sfm0、sfm1为基础滤波器。sfm6、sfm7为混合滤波器，即sfm0和sfm1基础滤波结果的混合。空域滤波可通过sfm6\\sfm7选择不同的混合滤波效果，但最终滤波结果的选择需参考实际场景的噪声水平。大部分情况下建议混合较多sfm0的滤波结果，即sfm6\\sfm7取值靠近64。
     >-   空域滤波调试说明：参考实际场景的噪声水平以及场景的调试需求，通过sfm6\\sfm7选择对应的基础滤波器，例如：sfm6取值64，选择sfm0滤波结果；sfm7取值0，选择sfm1滤波结果，同时调节sfm1\_adp\_strength、sfm1\_strength强度，最后，根据sth阈值得到最终空域滤波结果。
     >-   调节时需注意噪声和细节之间的平衡，即调整去噪强度时，需要同时关注噪声和细节的表现（如[图2](#fig14871177314)和[图3](#fig174871714316)所示）。为避免由于去噪强度过大导致的副作用（如边缘虚化、噪声成pattern状，通道不平衡造成的错误颜色，偏色等），不可将sfm0\_coarse\_strength调得过大。
-    >-   在黑白双光模式下，使用user\_define\_md模式调试运动检测时，注意user\_define\_slope一般调试为-1，user\_define\_color\_thresh调试一般小于32，如果user\_define\_slope参数过小，同时user\_define\_color\_thresh过大，有可能导致时域效果突变。常规模式下，复用user\_define\_md、user\_define\_slope、user\_define\_dark\_thresh三个接口用于调节噪声模型的适应性，当user\_define\_slope、user\_define\_dark\_thresh调节32时，与原噪声模型保持一致，值越大，时域效果越强。user\_define\_slope主要用于微调亮区的时域效果，user\_define\_dark\_thresh主要用于微调暗区的时域效果。取值范围：\[0, 256\]。
+    >-   在黑白双光模式下，使用user\_define\_md模式调试运动检测时，注意user\_define\_slope一般调试为-1，user\_define\_color\_thresh调试一般小于32，如果user\_define\_slope参数过小，同时user\_define\_color\_thresh过大，有可能导致时域效果突变。常规模式下，复用user\_define\_md、user\_define\_slope、user\_define\_dark\_thresh三个接口用于调节噪声模型的适应性，当user\_define\_slope、user\_define\_dark\_thresh调节为32时，与原噪声模型保持一致，值越大，时域效果越强。user\_define\_slope主要用于微调亮区的时域效果，user\_define\_dark\_thresh主要用于微调暗区的时域效果。取值范围：\[0, 256\]。
     >-   适当调整dering模块相关参数，可优化格子及细小pattern问题，但不可将参数调节过强，否则易出现边缘虚化、扩边等副作用。此外，若Dering与Crosstalk同时开启时，效果会有叠加。
     >-   空域混合滤波器调试时，sfm0\_detail\_prot影响sfm0\\sfm1基础滤波效果，需先确定该接口值，再调试sfm1\_adp\_strength接口。
     >-   受灯光或环境光影响时，运动检测可能出现误判，可以适当的微调运动检测参数，确保运动检测的准确性。WDR模式一样。
@@ -2184,7 +2143,7 @@ NR算法的调试分为线性模式和WDR模式。
 
     >![](public_sys-resources/icon-caution.gif) **注意：** 
     >-   调节时需注意噪声和细节之间的平衡。（如[图2](#fig1699551112377)和[图3](#fig12606131014414)所示）。为避免去噪强度过大导致的副作用（如边缘虚化、噪声成pattern状，通道不平衡造成的错误颜色，偏色等），不可将sfm0\_coarse\_strength调得过大。
-    >-   常规模式下，user\_define\_xxx三个接口用于调节噪声模型的适应性，当user\_define\_slope、user\_define\_dark\_thresh调节32时，与原噪声模型保持一致，值越大，滤波效果越强，取值范围：\[0, 256\]
+    >-   常规模式下，user\_define\_xxx三个接口用于调节噪声模型的适应性，当user\_define\_slope、user\_define\_dark\_thresh调节为32时，与原噪声模型保持一致，值越大，滤波效果越强，取值范围：\[0, 256\]
     >-   user\_define\_md取值2时，可根据noisesd\_lut曲线调节图像不同亮暗区域的去噪强度，线性模式下生效。
     >-   auto模式下，对应ISO档位的user\_define\_md配置需保持前后邻近ISO档位一致。如当前ISO为20000，则需配置ISO12800与ISO25600一致。
     >-   受灯光或环境光影响时，运动检测可能出现误判，可以适当调节运动检测参数，避免误判。WDR模式一样。
@@ -2234,7 +2193,7 @@ NR算法的调试分为线性模式和WDR模式。
 
 ****<sub>WDR模式</sub>**<a name="section47061610203710"></a>**
 
-WDR模式的调试方法和Linear模式基本相同，调整去噪强度时，需要同时关注噪声和细节的表现。WDR模式增加了各融合帧去噪强度的单独调节snr\_sfm0\_wdr\_strength\[4\]\(fusion模式下为snr\_sfm0\_fusion\_strength\[4\]\)。通过单独控制各融合帧的噪声水平，使画面各个融合帧区域的噪声均匀一致。
+WDR模式的调试方法和线性模式基本相同，调整去噪强度时，需要同时关注噪声和细节的表现。WDR模式增加了各融合帧去噪强度的单独调节snr\_sfm0\_wdr\_strength\[4\]\(fusion模式下为snr\_sfm0\_fusion\_strength\[4\]\)。通过单独控制各融合帧的噪声水平，使画面各个融合帧区域的噪声均匀一致。
 
 >![](public_sys-resources/icon-caution.gif) **注意：** 
 >-   snr\_sfm0\_wdr\_strength分别对应各融合帧的sfm0滤波强度，二合一下，对应关系为： snr\_sfm0\_wdr\_strength\[0\]对应短帧sfm0的去噪强度，snr\_sfm0\_wdr\_strength\[1\]对应长帧sfm0的去噪强度，snr\_sfm0\_wdr\_strength\[3\]对应融合区sfm0的去噪强度。可根据长短帧特性调整去噪强度，使融合后的图像噪声分布均匀。fusion模式参数同理。
@@ -2610,7 +2569,7 @@ DPC处理强度的选择是和ISO值有很大的关系，ISO越高，对应的DP
 
 #### 标定原理<a name="ZH-CN_TOPIC_0000001426261001"></a>
 
-在标定过程中，将当前像素点和与其颜色相同的邻域像素的均值进行比较，二者的差距到达某一程度则将其判断为坏点，将其坐标信息记录到内部存储器中。标定时，如果标定出的坏点数目不满足要求\(\[count\_min,count\_max\]\)，则系统会自动调整start\_thresh的值，重新进入标定过程，直到坏点数目满足要求或者标定超时（即标定时间大于time\_limit）。这样可以保证即使坏点数目很多，超过所允许的坏点个数的限制，能够标定出对图像影响更大的坏点（更亮的亮坏点/更暗的暗坏点）。在标定完成后可以从内存中读取坏点信息存储到外部非易失的存储器中；在系统上电之后，也可以将坏点表写入系统内存，用户可以通过调用MPI接口来读写内存中的坏点，具体如何操作请参考《ISP开发参考》中DPC MPI部分的举例。
+在标定过程中，将当前像素点和与其颜色相同的邻域像素的均值进行比较，二者的差距达到某一程度则将其判断为坏点，将其坐标信息记录到内部存储器中。标定时，如果标定出的坏点数目不满足要求\(\[count\_min,count\_max\]\)，则系统会自动调整start\_thresh的值，重新进入标定过程，直到坏点数目满足要求或者标定超时（即标定时间大于time\_limit）。这样可以保证即使坏点数目很多，超过所允许的坏点个数的限制，能够标定出对图像影响更大的坏点（更亮的亮坏点/更暗的暗坏点）。在标定完成后可以从内存中读取坏点信息存储到外部非易失的存储器中；在系统上电之后，也可以将坏点表写入系统内存，用户可以通过调用MPI接口来读写内存中的坏点，具体如何操作请参考《ISP开发参考》中DPC MPI部分的举例。
 
 下面将从亮点、暗点这两种静态坏点的标定角度来说明静态坏点标定流程。
 
@@ -2620,7 +2579,7 @@ DPC处理强度的选择是和ISO值有很大的关系，ISO越高，对应的DP
 
 1.  关闭光圈，使 sensor 处于完全黑暗环境；
 2.  将标定的坏点类型设置为亮点，即static\_dp\_type为OT\_ISP\_STATIC\_DP\_BRIGHT；
-3.  根据sensor特性设置start\_thresh（start\_thresh的理论可取值范围为（0, 255），注意static\_dp\_thresh不要取到0）；
+3.  根据sensor特性设置start\_thresh（start\_thresh的理论可取值范围为（0, 255），注意start\_thresh不要取到0）；
 4.  设定标定时间限制time\_limit；
 5.  设定需要标定的亮坏点的最大值count\_max与最小值count\_min；
 6.  启动亮坏点标定，即使能enable\_detect；
@@ -2912,12 +2871,12 @@ Tone mapping 曲线的本质是一个亮度映射函数，即横坐标（X轴）
     **图 4**  参数stretch的变化对曲线的影响趋势<a name="fig3645mcpsimp"></a>  
     ![](figures/参数stretch的变化对曲线的影响趋势.png "参数stretch的变化对曲线的影响趋势")
 
-    **CASE 3: **Curve1 \(2, 180,  **40**, 180\); Curve2 \(2, 180,  **60**, 180\)
+    **CASE 3:**  Curve1 \(2, 180,  **40**, 180\); Curve2 \(2, 180,  **60**, 180\)
 
     **图 5**  参数compress的变化对曲线的影响趋势<a name="fig3651mcpsimp"></a>  
     ![](figures/参数compress的变化对曲线的影响趋势.png "参数compress的变化对曲线的影响趋势")
 
-    **CASE4: **Curve1 \(2, 180, 50,  **180**\); Curve2 \(2, 180, 50,  **100**\)
+    **CASE4:**  Curve1 \(2, 180, 50,  **180**\); Curve2 \(2, 180, 50,  **100**\)
 
     >![](public_sys-resources/icon-note.gif) **说明：** 
     >Asymmetry曲线必须是单调非递减的。当配置的参数使得到的曲线上某点的值小于其前一点的值时，该点的值将被自动设置为其前一点的值，以使最终曲线符合单调非递减的条件。
@@ -3101,7 +3060,7 @@ WDR模块中包括WDR模式和Fusion模式，WDR模式中包括运动检测和WD
 <td class="cellrowborder" valign="top" width="73%" headers="mcps1.2.3.1.2 "><p id="p3180mcpsimp"><a name="p3180mcpsimp"></a><a name="p3180mcpsimp"></a>合成方式。</p>
 <p id="p3181mcpsimp"><a name="p3181mcpsimp"></a><a name="p3181mcpsimp"></a>0：传统的WDR合成；</p>
 <p id="p3182mcpsimp"><a name="p3182mcpsimp"></a><a name="p3182mcpsimp"></a>1：Fusion合成。</p>
-<p id="p3183mcpsimp"><a name="p3183mcpsimp"></a><a name="p3183mcpsimp"></a>在室内正常照度下存在工频闪时或者夜晚场景，建议采用Fusion合成。</p>
+<p id="p3183mcpsimp"><a name="p3183mcpsimp"></a><a name="p3183mcpsimp"></a>在室内正常照度下存在工频闪烁时或者夜晚场景，建议采用Fusion合成。</p>
 </td>
 </tr>
 <tr id="row3184mcpsimp"><td class="cellrowborder" valign="top" width="27%" headers="mcps1.2.3.1.1 "><p id="p3186mcpsimp"><a name="p3186mcpsimp"></a><a name="p3186mcpsimp"></a>motion_comp</p>
@@ -3285,7 +3244,7 @@ md\_thr\_low\_gain应小于等于md\_thr\_hig\_gain，force\_long\_low\_threshol
 WDR算法调试步骤如下：
 
 1.  **长短帧融合阈值调试：**调试long\_threshold和short\_threshold，保证画面亮区不过曝，暗区噪声不会太大。详细的调试步骤参考“[长短帧融合阈值调试](#ZH-CN_TOPIC_0000001426261005)”。
-2.  **运动检测调试：**调试运动检测阈值md\_thr\_low\_gain和md\_thr\_hig\_gain，尽量保持背光亮区手臂完整。当场景中出现工频闪时，打开md\_ref\_flicker，避免将工频闪检测为运动。当暗区噪声较大时，打开short\_expo\_chk，防止将暗区噪声误检为运动，同时调节short\_check\_threshold来调试短帧检查的范围。
+2.  **运动检测调试：**调试运动检测阈值md\_thr\_low\_gain和md\_thr\_hig\_gain，尽量保持背光亮区手臂完整。当场景中出现工频闪烁时，打开md\_ref\_flicker，避免将工频闪烁检测为运动。当暗区噪声较大时，打开short\_expo\_chk，防止将暗区噪声误检为运动，同时调节short\_check\_threshold来调试短帧检查的范围。
 
 -   **[长短帧融合阈值调试](#ZH-CN_TOPIC_0000001426261005)**  
 
@@ -3330,7 +3289,7 @@ short\_threshold=4095，long\_threshold=4095，motion\_comp=1，绝大部分区�
 #### 运动检测参数调试<a name="ZH-CN_TOPIC_0000001376220784"></a>
 
 -   运动判断是否参考Flicker检测结果
-    -   当md\_ref\_flicker为1时，表示运动判断参考Flicker检测结果；当Flicker检测到工频闪时，WDR内部会调整运动检测的检测阈值，让运动检测条件更严格，防止将工频闪检测为运动。注意在长帧未过曝且无工频闪，短帧有工频闪的场景，调试该参数才能看到效果。
+    -   当md\_ref\_flicker为1时，表示运动判断参考Flicker检测结果；当Flicker检测到工频闪烁时，WDR内部会调整运动检测的检测阈值，让运动检测条件更严格，防止将工频闪烁检测为运动。注意在长帧未过曝且无工频闪烁，短帧有工频闪烁的场景，调试该参数才能看到效果。
     -   当md\_ref\_flicker为0时，表示运动判断不参考Flicker检测结果。
 
 -   运动判断是否检查短帧数据大小
@@ -3443,8 +3402,8 @@ mdt\_long\_blend表示运动区域叠加长帧的权重，该值越大，运动�
 #### 室内场景出现工频闪烁<a name="ZH-CN_TOPIC_0000001375901264"></a>
 
 1.  适当降低AE目标值，确保合成时尽可能多的采用长帧数据。如果此时图像偏暗可适当增加DRC强度。
-2.  设置合理的AE route，确保合成前长帧亮度较小，用合成后的ISP Dgain提升全局亮度。AE route的设置需权衡图像暗区噪声与工频闪表现。
-3.  弱宽动态场景关闭FSWDR模块的运动补偿功能，避免FSWDR将工频闪误认为是运动，采用短帧数据。
+2.  设置合理的AE route，确保合成前长帧亮度较小，用合成后的ISP Dgain提升全局亮度。AE route的设置需权衡图像暗区噪声与工频闪烁表现。
+3.  弱宽动态场景关闭FSWDR模块的运动补偿功能，避免FSWDR将工频闪烁误认为是运动，采用短帧数据。
 
 #### 亮背景下小脸偏暗偏朦<a name="ZH-CN_TOPIC_0000001426260997"></a>
 
@@ -3753,7 +3712,7 @@ Shading是镜头导致的一种缺陷，对于每个镜头都需按照《图像�
 MeshShading的曲线调试步骤需参考《图像质量调试工具使用指南》"2.1.5.13 MeshShading曲线可视化调试"。
 
 >![](public_sys-resources/icon-notice.gif) **须知：** 
->-   增益表的默认配置与ot\_isp\_cmos\_alg\_key中的bit1\_lsc 标志位有关，如果bit1\_lsc=1\)，则采用cmos\_ex.h中的配置值作为默认值；否则默认配置为1倍增益。具体请参考《ISP开发参考》。
+>-   增益表的默认配置与ot\_isp\_cmos\_alg\_key中的bit1\_lsc 标志位有关，如果bit1\_lsc=1，则采用cmos\_ex.h中的配置值作为默认值；否则默认配置为1倍增益。具体请参考《ISP开发参考》。
 >-   在标定时，如果看到“Please set Mesh scale to \*”说明所标定图像的增益超过了所设定的mesh\_scale的增益范围，应当把mesh\_scale设定为推荐的数值，重新进行Mesh Shading的标定。
 >-   由于x\_grid\_width或y\_grid\_width的最小值为4，Hi3519DV500的Mesh Shading所支持的最小分辨率为256x256，Hi3516CV610的Mesh Shading所支持的最小分辨率为256x144。
 
@@ -3997,7 +3956,7 @@ AWB的增益是全局的，因此，在混合光源下，不能达到所有灰�
 
 -   检测色温是否在\[low\_color\_temp、high\_color\_temp\]范围内，如果不在，调整色温上下限。
 -   室内外检测是否正确，如果检测错误，需要调整out\_thresh参数到合理范围。
--   打开PQ Tools的AWB分析界面，观察白色点是否在当前参数划定的白色区域内，如果不在，调整shift\_limit参数，扩大白色区域，将其概括进来。对特殊的光源，可通过添加独立光源点的方式支持。
+-   打开PQ Tools的AWB分析界面，观察白色点是否在当前参数划定的白色区域内，如果不在，调整shift\_limit参数，扩大白色区域，将其包含进来。对特殊的光源，可通过添加独立光源点的方式支持。
 -   场景内是否有敏感色\(肤色、暗绿色、浅黄色、浅蓝色等\)干扰了AWB表现。
 -   低照度下出现了偏色，需要调整cb\_cr\_track的cr\_max, cr\_min, cb\_max, cb\_min等四组查找表。
 
@@ -4264,7 +4223,7 @@ CAC模块的作用是对图像中的色差进行自动检测与校正，包含AC
 
 紫边表现与镜头特性有直接关系，有些镜头的紫边会扩散至十多个像素，受限于算法能力，很难在不引入副作用的情况下对其进行完全的校正，可以遵循如下的步骤进行调试，以减弱紫边的表现：
 
-1.  首先确定紫色检测范围，紫色判断机制是在色度平面上根据Cr和Cb的比值将蓝紫色的区域划分出，如紫色检测范围示意图所示。依据场景中紫边的颜色，设置紫色区域的范围界限purple\_upper\_limit和purple\_lower\_limit，一般建议，偏紫红的紫边，把purple\_upper\_limit调大一点，识别区域包含更多紫红色，偏蓝色的情况，把purple\_lower\_limit调小一点，识别区域包含更多蓝色。
+1.  首先确定紫色检测范围，紫色判断机制是在色度平面上根据Cr和Cb的比值将蓝紫色的区域划分出来，如紫色检测范围示意图所示。依据场景中紫边的颜色，设置紫色区域的范围界限purple\_upper\_limit和purple\_lower\_limit，一般建议，偏紫红的紫边，把purple\_upper\_limit调大一点，识别区域包含更多紫红色，偏蓝色的情况，把purple\_lower\_limit调小一点，识别区域包含更多蓝色。
 
     **图 1**  紫色检测范围示意图<a name="fig3343mcpsimp"></a>  
     ![](figures/紫色检测范围示意图.png "紫色检测范围示意图")
@@ -4520,7 +4479,7 @@ Hi3519DV500是在YUV域对图像进行radial crop操作，将设定半径之外�
 
 ### 调试过程<a name="ZH-CN_TOPIC_0000001376060868"></a>
 
-中心点的坐标以及半径的配置值可以直接采用fisheye算法的标定结果，分辨率切换之后，对应的中心点坐标与半径也要随之更新，以避免图像的不正常。
+中心点的坐标以及半径的配置值可以直接采用fisheye算法的标定结果，分辨率切换之后，对应的中心点坐标与半径也要随之更新，以避免图像不正常。
 
 ## LDCI<a name="ZH-CN_TOPIC_0000001375901272"></a>
 
@@ -4635,7 +4594,7 @@ Hi3519DV500是在YUV域对图像进行radial crop操作，将设定半径之外�
 
 ### 调试过程<a name="ZH-CN_TOPIC_0000001426261025"></a>
 
-LDCI可以通过接口参数gauss\_lpf\_sigma调整LPF的滤波系数形状，从而来控制局部对比度增强的局域程度；同时其还可以通过接口参数he\_wgt对对比度增强后亮度提升和亮度降低的区域进行区别控制；LDCI还可以在对比度增强的基础上通过接口参数blc\_ctrl适当的对暗区增强程度进行抑制，防止暗区噪声被过度增强。
+LDCI可以通过接口参数gauss\_lpf\_sigma调整LPF的滤波系数形状，从而控制局部对比度增强的局域程度；同时其还可以通过接口参数he\_wgt对对比度增强后亮度提升和亮度降低的区域进行区别控制；LDCI还可以在对比度增强的基础上通过接口参数blc\_ctrl适当的对暗区增强程度进行抑制，防止暗区噪声被过度增强。
 
 -   **[对比度增强的局域程度调试](#ZH-CN_TOPIC_0000001376220808)**  
 
@@ -4665,7 +4624,7 @@ LDCI可以通过调节统计信息的滤波系数来控制局部对比度增强�
 
 #### 局域直方图均衡权重调试<a name="ZH-CN_TOPIC_0000001426500737"></a>
 
-LDCI可以对对比度增强后亮度提升和亮度降低的区域进行区别控制，同时其控制的强度可以依据输入图像像素的亮度进行调整。LDCI采用高斯曲线来控制其提升程度，曲线的横坐标代表输入像素的亮度，精度为5bit，纵坐标代表对比度增强后与原图融合的权重，精度为7bit。其形状由高斯曲线的峰值wgt、均方差sigma以及中心值mean三者确定，其变化趋势如[图1](#_Ref479255102)至[图3](#_Ref481739937)所示。
+LDCI可以对对比度增强后亮度提升和亮度降低的区域进行分别控制，同时其控制的强度可以依据输入图像像素的亮度进行调整。LDCI采用高斯曲线来控制其提升程度，曲线的横坐标代表输入像素的亮度，精度为5bit，纵坐标代表对比度增强后与原图融合的权重，精度为7bit。其形状由高斯曲线的峰值wgt、均方差sigma以及中心值mean三者确定，其变化趋势如[图1](#_Ref479255102)至[图3](#_Ref481739937)所示。
 
 **图 1**  权重曲线随wgt变化趋势<a name="_Ref479255102"></a>  
 ![](figures/权重曲线随wgt变化趋势.png "权重曲线随wgt变化趋势")
@@ -4707,13 +4666,13 @@ LDCI还可以在对比度增强的基础上适当的对暗区增强程度进行�
 
 ### 注意事项及相关问题<a name="ZH-CN_TOPIC_0000001426500785"></a>
 
-由于LDCI为时域相关局部对比度增强算法，因此其效果高度依赖前一帧统计信息，当在开启LDCI前面其他对亮度影响较大算法时可能导致LDCI统计信息出现较大差异，导致LDCI出现一帧闪烁。
+由于LDCI为时域相关局部对比度增强算法，因此其效果高度依赖前一帧统计信息，在开启LDCI之前，若其他对亮度影响较大的算法已启用，可能导致LDCI统计信息出现较大差异，导致LDCI出现一帧闪烁。
 
 在曝光变化的情况下，LDCI会根据AE曝光量对统计信息做相应调整，以提升画面亮度稳定性；为了实现和AE曝光的同步，LDCI要求AE算法返回曝光信息和曝光实际生效之间至少间隔2帧，请用户使用自有AE算法时特别注意此限制。
 
 LDCI在强度过大时可能导致低频噪声被增强，推荐在噪声过大时适当降低LDCI强度；
 
-LDCI仅增强局部对比度，不会增强锐度。当过暗区域增强较大时，可能出现暗区清晰度相对亮度清晰度偏低的现象，需要适当通过sharpen配合调试增加锐度。
+LDCI仅增强局部对比度，不会增强锐度。当过暗区域增强较大时，可能出现暗区清晰度相对于亮度区域清晰度偏低的现象，需要适当通过sharpen配合调试增加锐度。
 
 ## Dehaze<a name="ZH-CN_TOPIC_0000001426620677"></a>
 
@@ -4837,7 +4796,7 @@ Dehaze算法同样支持使用PQ工具里的Dehaze COEFFI进行调节，曲线�
 
 为了避免亮度发生突变时，Dehaze调节出现闪烁问题，Dehaze内部增加了对统计信息的时域滤波处理，保持统计信息平滑变化，接口tmprflt\_incr\_coef用来调节画面由暗到亮变化时域滤波系数，接口tmprflt\_decr\_coef用来调节画面由亮到暗变化时域滤波系数，值越大，参考当前帧比重越大，当tmprflt\_incr\_coef=128或tmprflt\_decr\_coef=128时完全使用当前帧统计值，不再参考历史帧统计信息。当tmprflt\_incr\_coef=0或tmprflt\_decr\_coef=0时完全使用历史帧统计值，不再参考当前帧统计，建议时域滤波系数不要调试过大，防止出现闪烁问题。
 
-### **注意事项**<a name="ZH-CN_TOPIC_0000002277913532"></a>
+### 注意事项<a name="ZH-CN_TOPIC_0000002277913532"></a>
 
 -   Hi3519DV500/Hi3516CV610的DEHAZE算法在ISP运行4次后生效，即使能后第4帧生效。
 -   在分辨率切换或者模式切换时，DEHAZE生效时间晚于其他算法。
@@ -5104,7 +5063,7 @@ Hi3516CV610 不支持AIBNR和传统BNR的融合处理，当前AIBNR和BNR为串�
 
 ##### AIBNR自适应参数<a name="ZH-CN_TOPIC_0000001521462857"></a>
 
-scene\_auto中和AIBNR相关的重要参数。scene\_auto是图像调试的示例参考，AIBNR自适应参数请参考scene\_auto中AIBNR部分修改使用。
+scene\_auto中与AIBNR相关的重要参数。scene\_auto是图像调试的示例参考，AIBNR自适应参数请参考scene\_auto中AIBNR部分修改使用。
 
 **表 1**  自适应中动态AIBNR参数
 
@@ -5248,33 +5207,33 @@ scene\_auto中和AIBNR相关的重要参数。scene\_auto是图像调试的示�
 <p id="p2068751583716"><a name="p2068751583716"></a><a name="p2068751583716"></a>等于0：不会重新加载参考帧，收敛速度快，但有可能导致画面残影；</p>
 <p id="p1292958388"><a name="p1292958388"></a><a name="p1292958388"></a>等于1：重新加载参考帧，收敛速度慢，不会导致画面残影。</p>
 <p id="p1423mcpsimp"><a name="p1423mcpsimp"></a><a name="p1423mcpsimp"></a>取值范围: [0, 1]，默认值为1</p>
-<p id="p2104124335714"><a name="p2104124335714"></a><a name="p2104124335714"></a>使用4M@5fps pro模型涉及</p>
+<p id="p2104124335714"><a name="p2104124335714"></a><a name="p2104124335714"></a>使用4M@5fps pro模型涉及该参数</p>
 </td>
 </tr>
 <tr id="row13179171305617"><td class="cellrowborder" valign="top" width="22.939999999999998%" headers="mcps1.2.3.1.1 "><p id="p187492701913"><a name="p187492701913"></a><a name="p187492701913"></a>motion_gain</p>
 </td>
 <td class="cellrowborder" valign="top" width="77.06%" headers="mcps1.2.3.1.2 "><p id="p155148304125"><a name="p155148304125"></a><a name="p155148304125"></a>运动检测增益，数值越大运动检测越敏感。该参数调整过小，会造成动静判决不准确，混叠更多背景，如夜晚车灯照射场景，车灯和路面混合过多造成的偏色。</p>
-<p id="p2736153941913"><a name="p2736153941913"></a><a name="p2736153941913"></a>取值范围: [0, 31]，默认值为12。使用4M@5fps pro模型涉及</p>
+<p id="p2736153941913"><a name="p2736153941913"></a><a name="p2736153941913"></a>取值范围: [0, 31]，默认值为12。使用4M@5fps pro模型涉及该参数</p>
 </td>
 </tr>
 <tr id="row929917262562"><td class="cellrowborder" valign="top" width="22.939999999999998%" headers="mcps1.2.3.1.1 "><p id="p142951332191912"><a name="p142951332191912"></a><a name="p142951332191912"></a>motion_thr</p>
 </td>
-<td class="cellrowborder" valign="top" width="77.06%" headers="mcps1.2.3.1.2 "><p id="p1973533931913"><a name="p1973533931913"></a><a name="p1973533931913"></a>运动阈值，数值越大判断为运动的区域越小。取值范围: [0, 255]，默认值为128。使用4M@5fps pro模型涉及</p>
+<td class="cellrowborder" valign="top" width="77.06%" headers="mcps1.2.3.1.2 "><p id="p1973533931913"><a name="p1973533931913"></a><a name="p1973533931913"></a>运动阈值，数值越大判断为运动的区域越小。取值范围: [0, 255]，默认值为128。使用4M@5fps pro模型涉及该参数</p>
 </td>
 </tr>
 <tr id="row1817920319569"><td class="cellrowborder" valign="top" width="22.939999999999998%" headers="mcps1.2.3.1.1 "><p id="p35561736191910"><a name="p35561736191910"></a><a name="p35561736191910"></a>motion_noise_control</p>
 </td>
-<td class="cellrowborder" valign="top" width="77.06%" headers="mcps1.2.3.1.2 "><p id="p16734123901916"><a name="p16734123901916"></a><a name="p16734123901916"></a>控制运动和静止融合区域的噪声，数值越大对噪声的抑制越强。取值范围: [0, 255]，默认值为128。使用4M@5fps pro模型涉及</p>
+<td class="cellrowborder" valign="top" width="77.06%" headers="mcps1.2.3.1.2 "><p id="p16734123901916"><a name="p16734123901916"></a><a name="p16734123901916"></a>控制运动和静止融合区域的噪声，数值越大对噪声的抑制越强。取值范围: [0, 255]，默认值为128。使用4M@5fps pro模型涉及该参数</p>
 </td>
 </tr>
 <tr id="row3771450105615"><td class="cellrowborder" valign="top" width="22.939999999999998%" headers="mcps1.2.3.1.1 "><p id="p68792043131910"><a name="p68792043131910"></a><a name="p68792043131910"></a>tf_speed_fine</p>
 </td>
-<td class="cellrowborder" valign="top" width="77.06%" headers="mcps1.2.3.1.2 "><p id="p687994371917"><a name="p687994371917"></a><a name="p687994371917"></a>精细收敛系数，数值越大收敛越快。数值过大，影响运动后有残影，数值过小，影响噪声大。取值范围: [0, 255]，默认值为85。使用4M@5fps pro模型涉及</p>
+<td class="cellrowborder" valign="top" width="77.06%" headers="mcps1.2.3.1.2 "><p id="p687994371917"><a name="p687994371917"></a><a name="p687994371917"></a>精细收敛系数，数值越大收敛越快。数值过大，影响运动后有残影，数值过小，影响噪声大。取值范围: [0, 255]，默认值为85。使用4M@5fps pro模型涉及该参数</p>
 </td>
 </tr>
 <tr id="row41951455165610"><td class="cellrowborder" valign="top" width="22.939999999999998%" headers="mcps1.2.3.1.1 "><p id="p1960794751916"><a name="p1960794751916"></a><a name="p1960794751916"></a>tf_speed_coarse</p>
 </td>
-<td class="cellrowborder" valign="top" width="77.06%" headers="mcps1.2.3.1.2 "><p id="p5607447121911"><a name="p5607447121911"></a><a name="p5607447121911"></a>粗调收敛系数，数值越大收敛越快。数值过大，影响运动后有残影，数值过小，影响噪声大。取值范围: [0, 255]，默认值为77。使用4M@5fps pro模型涉及</p>
+<td class="cellrowborder" valign="top" width="77.06%" headers="mcps1.2.3.1.2 "><p id="p5607447121911"><a name="p5607447121911"></a><a name="p5607447121911"></a>粗调收敛系数，数值越大收敛越快。数值过大，影响运动后有残影，数值过小，影响噪声大。取值范围: [0, 255]，默认值为77。使用4M@5fps pro模型涉及该参数</p>
 </td>
 </tr>
 </tbody>
@@ -5282,7 +5241,7 @@ scene\_auto中和AIBNR相关的重要参数。scene\_auto是图像调试的示�
 
 ##### AIBNR自适应参数<a name="ZH-CN_TOPIC_0000002150014598"></a>
 
-scene\_auto中和AIBNR相关的重要参数。scene\_auto是图像调试的示例参考，AIBNR自适应参数请参考scene\_auto中AIBNR部分修改使用。
+scene\_auto中与AIBNR相关的重要参数。scene\_auto是图像调试的示例参考，AIBNR自适应参数请参考scene\_auto中AIBNR部分修改使用。
 
 **表 1**  自适应中动态AIBNR参数
 
@@ -5341,7 +5300,7 @@ scene\_auto中和AIBNR相关的重要参数。scene\_auto是图像调试的示�
 <td class="cellrowborder" valign="top" width="77%" headers="mcps1.2.3.1.2 "><p id="p1491918114118"><a name="p1491918114118"></a><a name="p1491918114118"></a>不同ISO的tfs参数值。</p>
 <p id="p691914114115"><a name="p691914114115"></a><a name="p691914114115"></a>最小系统增益~最大系统增益，和sensor有关。</p>
 <p id="p09191010119"><a name="p09191010119"></a><a name="p09191010119"></a>取值范围：[0, 31]</p>
-<p id="p1486062633"><a name="p1486062633"></a><a name="p1486062633"></a>使用4M@5fps pro模型涉及。</p>
+<p id="p1486062633"><a name="p1486062633"></a><a name="p1486062633"></a>使用4M@5fps pro模型涉及该参数。</p>
 </td>
 </tr>
 <tr id="row113234518133"><td class="cellrowborder" valign="top" width="23%" headers="mcps1.2.3.1.1 "><p id="p1032385119133"><a name="p1032385119133"></a><a name="p1032385119133"></a>bright_denoise_str</p>
@@ -5363,37 +5322,37 @@ scene\_auto中和AIBNR相关的重要参数。scene\_auto是图像调试的示�
 <p id="p1292958388"><a name="p1292958388"></a><a name="p1292958388"></a>等于1：重新加载参考帧，收敛速度慢，不会导致画面残影。</p>
 <p id="p410310571738"><a name="p410310571738"></a><a name="p410310571738"></a>当前与ISO进行联动。</p>
 <p id="p1423mcpsimp"><a name="p1423mcpsimp"></a><a name="p1423mcpsimp"></a>取值范围: [0, 1]，默认值为1；</p>
-<p id="p2104124335714"><a name="p2104124335714"></a><a name="p2104124335714"></a>使用4M@5fps pro模型涉及。</p>
+<p id="p2104124335714"><a name="p2104124335714"></a><a name="p2104124335714"></a>使用4M@5fps pro模型涉及该参数。</p>
 </td>
 </tr>
 <tr id="row0491846211"><td class="cellrowborder" valign="top" width="23%" headers="mcps1.2.3.1.1 "><p id="p187492701913"><a name="p187492701913"></a><a name="p187492701913"></a>motion_gain</p>
 </td>
 <td class="cellrowborder" valign="top" width="77%" headers="mcps1.2.3.1.2 "><p id="p763318016412"><a name="p763318016412"></a><a name="p763318016412"></a>运动检测增益，数值越大运动检测越敏感。取值范围: [0, 31]，默认值为12。当前与ISO进行联动。</p>
-<p id="p2736153941913"><a name="p2736153941913"></a><a name="p2736153941913"></a>使用4M@5fps pro模型涉及。</p>
+<p id="p2736153941913"><a name="p2736153941913"></a><a name="p2736153941913"></a>使用4M@5fps pro模型涉及该参数。</p>
 </td>
 </tr>
 <tr id="row3979198623"><td class="cellrowborder" valign="top" width="23%" headers="mcps1.2.3.1.1 "><p id="p142951332191912"><a name="p142951332191912"></a><a name="p142951332191912"></a>motion_thr</p>
 </td>
 <td class="cellrowborder" valign="top" width="77%" headers="mcps1.2.3.1.2 "><p id="p522212811411"><a name="p522212811411"></a><a name="p522212811411"></a>运动阈值，数值越大判断为运动的区域越小。取值范围: [0, 255]，默认值为128。当前与ISO进行联动。</p>
-<p id="p1973533931913"><a name="p1973533931913"></a><a name="p1973533931913"></a>使用4M@5fps pro模型涉及。</p>
+<p id="p1973533931913"><a name="p1973533931913"></a><a name="p1973533931913"></a>使用4M@5fps pro模型涉及该参数。</p>
 </td>
 </tr>
 <tr id="row78663127216"><td class="cellrowborder" valign="top" width="23%" headers="mcps1.2.3.1.1 "><p id="p35561736191910"><a name="p35561736191910"></a><a name="p35561736191910"></a>motion_noise_control</p>
 </td>
 <td class="cellrowborder" valign="top" width="77%" headers="mcps1.2.3.1.2 "><p id="p356812117410"><a name="p356812117410"></a><a name="p356812117410"></a>控制运动和静止融合区域的噪声，数值越大对噪声的抑制越强。取值范围: [0, 255]，默认值为128。当前与ISO进行联动。</p>
-<p id="p16734123901916"><a name="p16734123901916"></a><a name="p16734123901916"></a>使用4M@5fps pro模型涉及。</p>
+<p id="p16734123901916"><a name="p16734123901916"></a><a name="p16734123901916"></a>使用4M@5fps pro模型涉及该参数。</p>
 </td>
 </tr>
 <tr id="row08822169210"><td class="cellrowborder" valign="top" width="23%" headers="mcps1.2.3.1.1 "><p id="p68792043131910"><a name="p68792043131910"></a><a name="p68792043131910"></a>tf_speed_fine</p>
 </td>
 <td class="cellrowborder" valign="top" width="77%" headers="mcps1.2.3.1.2 "><p id="p19749917744"><a name="p19749917744"></a><a name="p19749917744"></a>精细收敛系数，数值越大收敛越快。数值过大，影响运动后有残影，数值过小，影响噪声大。取值范围: [0, 255]，默认值为85。当前与ISO进行联动。</p>
-<p id="p687994371917"><a name="p687994371917"></a><a name="p687994371917"></a>使用4M@5fps pro模型涉及。</p>
+<p id="p687994371917"><a name="p687994371917"></a><a name="p687994371917"></a>使用4M@5fps pro模型涉及该参数。</p>
 </td>
 </tr>
 <tr id="row105471633724"><td class="cellrowborder" valign="top" width="23%" headers="mcps1.2.3.1.1 "><p id="p1960794751916"><a name="p1960794751916"></a><a name="p1960794751916"></a>tf_speed_coarse</p>
 </td>
 <td class="cellrowborder" valign="top" width="77%" headers="mcps1.2.3.1.2 "><p id="p10635102215415"><a name="p10635102215415"></a><a name="p10635102215415"></a>粗调收敛系数，数值越大收敛越快。数值过大，影响运动后有残影，数值过小，影响噪声大。取值范围: [0, 255]，默认值为77。当前与ISO进行联动。</p>
-<p id="p5607447121911"><a name="p5607447121911"></a><a name="p5607447121911"></a>使用4M@5fps pro模型涉及。</p>
+<p id="p5607447121911"><a name="p5607447121911"></a><a name="p5607447121911"></a>使用4M@5fps pro模型涉及该参数。</p>
 </td>
 </tr>
 </tbody>
@@ -5542,7 +5501,7 @@ normal\_blend关闭模式请参考如下步骤。
 ##### NP标定<a name="ZH-CN_TOPIC_0000002150064556"></a>
 
 -   NoiseProfile对于去噪模块至关重要，标定结果的精度直接影响去噪效果，标定具体操作细节请参考《图像质量调试工具使用指南》。
--   由于当前部分sensor在高增益下由于暗电流变大从而导致sensor热噪的问题，当前建议在整机的环境下，模拟实际存在热噪的温度，进行采集噪声模型的标定数据进行标定。
+-   当前部分sensor在高增益下由于暗电流变大从而导致sensor热噪的问题，当前建议在整机环境下，模拟实际存在热噪的温度，采集噪声模型的标定数据并进行标定。
 -   AIBNR模式下，要求使用Ispdgain代替sensor dgain，因此标定NoiseProfile的时候，只需要抓取不同again档的raw数据，标定时输入产品所需支持的最大ISO值。
 -   标定过程中需要注意亮帧raw数据上最亮的白色块亮度值达到像素最大值的百分之七十左右，其他色块均不过曝。暗帧raw数据黑色块亮度尽量接近黑电平。抓取黑帧时ISO和对应的亮、暗帧相同，堵住镜头保证不漏光。
 -   注意抓取亮帧、暗帧、黑帧的过程中不能重启业务，因为重启业务有可能导致黑电平不一致。
@@ -5559,7 +5518,7 @@ AIBNR功能使能后的图像效果调试方法，基本流程请参考[图像�
 -   开启AIBNR之后，要确保黑电平接口中，user\_black\_level\_en需要使能，且user\_black\_level设置为1200。
 -   由于Hi3516CV610 AIBNR和BNR中间没有进行融合处理，开启AIBNR以后，由于AIBNR的去噪，当前对于BNR的动静判决会产生一定的影响。因此，BNR的动静判决相关参数需要重新进行调试，涉及参数主要如下：md\_anti\_flicker\_strength、md\_static\_ratio、md\_motion\_ratio、md\_static\_fine\_strength以及user\_define\_md、user\_define\_slope、user\_define\_dark\_thresh等。如果发现开启AIBNR发现运动渗透或者拖尾严重，BNR的动静判决相关参数需要调弱。
 
-    当前AIBNR开启以后，当前建议YUV Sharpen的调节方向尽量让高频方向进行调试，从而抵消AIBNR引起的细节粗等问题，一般可以将YUV Sharpen的texture\_freq、edge\_freq调大一些，texture\_strength和edge\_strength根据画面的纹理粗细程度进行调试；
+    当前AIBNR开启以后，当前建议YUV Sharpen的调节方向尽量让高频方向进行调试，从而抵消AIBNR引起的细节粗糙的问题，一般可以将YUV Sharpen的texture\_freq、edge\_freq调大一些，texture\_strength和edge\_strength根据画面的纹理粗细程度进行调试；
 
 -   AIBNR开启后3DNR参数调试，在使用BNR方案参数的基础上，注意时域tfs、tfr和math较BNR时都应该调弱，只需保持噪声安静，否则容易导致拖尾。空域强度也要调弱，建议可以从最弱逐步调强。另外由于AIBNR当前有一定的去色噪处理，3DNR的色噪模块也需要配合AIBNR进行调试，建议将3DNR去色噪相关强度匹配调弱，防止色彩的损失；
 -   AIBNR开启后，高ISO下\(一般ISO12800以上，具体和sensor的信噪比也有关系\)，由于AWB的统计信息在降噪处理以后，因此开启AIBNR会影响AWB的统计信息白点的范围，常见的调试方法为：当前可以手动调试AWB的增益，观察Rgain和Bgain的调试趋势，得到调试趋势以后，可以调试AWB的白点统计范围，主要涉及cr\_max、cr\_min、cb\_max、cb\_min等参数，具体调试方法可以参考《ISP颜色调优说明》。
@@ -5693,7 +5652,7 @@ wdr模式下AIBNR去噪效果不明显（AIBNR宽动态相比线性模式效果�
 
 【分析】
 
-1.  <a name="li2247192561817"></a>确认AIBNRr软件通路是否正常，无报错信息，如查看cat /dev/logmpp；
+1.  <a name="li2247192561817"></a>确认AIBNR软件通路是否正常，无报错信息，如查看cat /dev/logmpp；
 2.  查看AIBNR模型文件加载是否正确，模块对应的使能是否打开；
 3.  <a name="li524818253183"></a>通过cat /proc/umap/aiisp查看相关处理信息，重点关注proc信息是否有更新，具体参考《AIISP开发参考》文档；
 4.  通过抓取AIBNR前后的raw数据进行分析，确认AIBNR去噪效果，如果没有效果请检查[1](#li2247192561817)-[3](#li524818253183)是否正确确认；
@@ -5726,7 +5685,7 @@ wdr模式下AIBNR去噪效果不明显（AIBNR宽动态相比线性模式效果�
 
 #### 概述<a name="ZH-CN_TOPIC_0000001521544289"></a>
 
-AIDRC是一种新型的动态范围压缩算法，它能在宽动态场景下，更好地保留亮暗区（尤其是逆光区域）的细节，同时提升整体对比度，从而提高成像设备在宽动态场景的细节捕获能力。本文主要介绍AIDRC的调试方法和注意事项。
+AIDRC是一种新型的动态范围压缩算法，它能在宽动态场景下，更好地保留亮暗区（尤其是逆光区域）的细节，同时提升整体对比度，从而提高成像设备在宽动态场景下的细节捕获能力。本文主要介绍AIDRC的调试方法和注意事项。
 
 #### 应用场景<a name="ZH-CN_TOPIC_0000001470743322"></a>
 
@@ -5747,7 +5706,7 @@ AIDRC设计支持两种模式，即OT\_AIDRC\_MODE\_NORMAL和OT\_AIDRC\_MODE\_AD
 -   在NORMAL模式下，仅FilterX模块生效；
 -   在ADVANCED模式下，FilterX和CurveX均生效。FilterX模块的输出为Detail Layer X，CurveX模块的输出为Base Layer X，两者可分别和传统DRC对应中间结果进行融合；其数据流和相应参数如[图1](#fig1624263413361)所示。
 
-当前版本暂不支持OT\_AIDRC\_MODE\_ADVANCED模式，与CurveX子模块相关的接口（tone\_mapping\_wgt\_x）也不生效。
+当前版本暂不支持OT\_AIDRC\_MODE\_ADVANCED模式，与CurveX模块相关的接口（tone\_mapping\_wgt\_x）也不生效。
 
 ### 关键参数<a name="ZH-CN_TOPIC_0000001521702785"></a>
 
@@ -6252,7 +6211,7 @@ AIUVNR主要在MCF场景中使用，用于去除低照度下彩色路的低频�
 
 ### 调试步骤<a name="ZH-CN_TOPIC_0000001580903677"></a>
 
-建议在MCF模式下，低照度下开启AIUVNR，用于去除低频色噪。uv\_denoise\_bg 参数可以配置为15。通过配置 denoise\_y\_fg\_str\_lut 和 denoise\_y\_bg\_str\_lut两个表格来调节色度的去噪强度。表格中的值调试为0是基本强度，值越大强度越大。背景区域建议调试在为0值附近，前景区域强度可以根据照度适当调高。
+建议在MCF模式下，低照度下开启AIUVNR，用于去除低频色噪。uv\_denoise\_bg 参数可以配置为15。通过配置 denoise\_y\_fg\_str\_lut 和 denoise\_y\_bg\_str\_lut两个表格来调节色度的去噪强度。表格中的值调试为0是基本强度，值越大强度越大。背景区域建议调试在0值附近，前景区域强度可以根据照度适当调高。
 
 在极低照度下，如果低频色噪太大，可以同时调高前景和背景的表格。但前景表格denoise\_y\_fg\_str\_lut 中的值应该要大于背景表格denoise\_y\_bg\_str\_lut中的值。denoise\_y\_alpha参数建议适当调大（接近255），让更多运动周边区域被选择为前景，提升前景的去色噪强度。
 

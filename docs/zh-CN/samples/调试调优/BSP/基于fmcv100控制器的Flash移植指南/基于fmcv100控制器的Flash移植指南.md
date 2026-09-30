@@ -52,47 +52,6 @@
 -   技术支持工程师
 -   软件开发工程师
 
-**符号约定<a name="section04189781013"></a>**
-
-在本文中可能出现下列标志，它们所代表的含义如下。
-
-<a name="table34295712104"></a>
-<table><thead align="left"><tr id="row3523778100"><th class="cellrowborder" valign="top" width="23.21%" id="mcps1.1.3.1.1"><p id="p55234719104"><a name="p55234719104"></a><a name="p55234719104"></a>符号</p>
-</th>
-<th class="cellrowborder" valign="top" width="76.79%" id="mcps1.1.3.1.2"><p id="p1952310771012"><a name="p1952310771012"></a><a name="p1952310771012"></a>说明</p>
-</th>
-</tr>
-</thead>
-<tbody><tr id="row1952318710106"><td class="cellrowborder" valign="top" width="23.21%" headers="mcps1.1.3.1.1 "><p class="msonormal" id="p186mcpsimp"><a name="p186mcpsimp"></a><a name="p186mcpsimp"></a><a name="image103"></a><a name="image103"></a><span><img id="image103" src="figures/zh-cn_image_0000001498968121.png" height="27.93" width="75.81"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="76.79%" headers="mcps1.1.3.1.2 "><p id="p1652367101017"><a name="p1652367101017"></a><a name="p1652367101017"></a>表示如不避免则将会导致死亡或严重伤害的具有高等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row13524578105"><td class="cellrowborder" valign="top" width="23.21%" headers="mcps1.1.3.1.1 "><p class="msonormal" id="p191mcpsimp"><a name="p191mcpsimp"></a><a name="p191mcpsimp"></a><a name="image104"></a><a name="image104"></a><span><img id="image104" src="figures/zh-cn_image_0000001499088045.png" height="27.93" width="75.81"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="76.79%" headers="mcps1.1.3.1.2 "><p id="p752427131012"><a name="p752427131012"></a><a name="p752427131012"></a>表示如不避免则可能导致死亡或严重伤害的具有中等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row15241715103"><td class="cellrowborder" valign="top" width="23.21%" headers="mcps1.1.3.1.1 "><p class="msonormal" id="p196mcpsimp"><a name="p196mcpsimp"></a><a name="p196mcpsimp"></a><a name="image105"></a><a name="image105"></a><span><img id="image105" src="figures/zh-cn_image_0000001449048148.png" height="27.93" width="75.81"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="76.79%" headers="mcps1.1.3.1.2 "><p id="p55247716102"><a name="p55247716102"></a><a name="p55247716102"></a>表示如不避免则可能导致轻微或中度伤害的具有低等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row15247714108"><td class="cellrowborder" valign="top" width="23.21%" headers="mcps1.1.3.1.1 "><p class="msonormal" id="p201mcpsimp"><a name="p201mcpsimp"></a><a name="p201mcpsimp"></a><a name="image106"></a><a name="image106"></a><span><img id="image106" src="figures/zh-cn_image_0000001499088041.png" height="27.93" width="75.81"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="76.79%" headers="mcps1.1.3.1.2 "><p id="p35246712108"><a name="p35246712108"></a><a name="p35246712108"></a>用于传递设备或环境安全警示信息。如不避免则可能会导致设备损坏、数据丢失、设备性能降低或其它不可预知的结果。</p>
-<p id="p14524157111019"><a name="p14524157111019"></a><a name="p14524157111019"></a>“须知”不涉及人身伤害。</p>
-</td>
-</tr>
-<tr id="row155242741016"><td class="cellrowborder" valign="top" width="23.21%" headers="mcps1.1.3.1.1 "><p class="msonormal" id="p207mcpsimp"><a name="p207mcpsimp"></a><a name="p207mcpsimp"></a><a name="image107"></a><a name="image107"></a><span><img id="image107" src="figures/zh-cn_image_0000001498848377.png" height="27.93" width="75.81"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="76.79%" headers="mcps1.1.3.1.2 "><p id="p1524177141013"><a name="p1524177141013"></a><a name="p1524177141013"></a>对正文中重点信息的补充说明。</p>
-<p id="p195241679109"><a name="p195241679109"></a><a name="p195241679109"></a>“说明”不是安全警示信息，不涉及人身、设备及环境伤害信息。</p>
-</td>
-</tr>
-</tbody>
-</table>
-
 **修改记录<a name="section2467512116410"></a>**
 
 <a name="table1557726816410"></a>
@@ -118,28 +77,28 @@
 
 -   **[导读](#ZH-CN_TOPIC_0000001449048136)**  
 
--   **[SPI NOR Flash器件的移植](#ZH-CN_TOPIC_0000001448248524)**  
+-   **[SPI NOR Flash器件的移植](#ZH-CN_TOPIC_0000001448248524)**  
 
 -   **[SPI NAND Flash器件的移植](#ZH-CN_TOPIC_0000001498968097)**  
 
 ## 导读<a name="ZH-CN_TOPIC_0000001449048136"></a>
 
-本文档基于Fmcv100（Flash Memory Controller以下简称FMC）控制器，提供FLASH器件的移植方法。FMC集成SPI NOR Flash、SPI NAND Flash、并口Nand Flash三个控制器，部分平台上裁剪成二合一的控制器，即包含SPI NOR Flash和SPI NAND Flash两个控制器。
+本文档基于Fmcv100（Flash Memory Controller以下简称FMC）控制器，提供FLASH器件的移植方法。FMC集成SPI NOR Flash、SPI NAND Flash、并口NAND Flash三个控制器，部分平台上裁剪成二合一的控制器，即包含SPI NOR Flash和SPI NAND Flash两个控制器。
 
--   当选用的SPI NOR Flash器件的型号与SPI NOR Flash器件兼容性列表中型号不同时，需要在SPI NOR Flash驱动的ID列表中新增器件ID节点以及器件相关的功能函数，主要包括读写擦类型、时钟、ID值、实现并指定器件相关的功能函数（4Byte寻址，四线读写使能、复位函数等）。
--   当选用的SPI NAND Flash器件的型号与SPI NAND Flash器件兼容性列表中型号不同时，需要在SPI NAND Flash驱动的ID列表中新增ID节点以及器件相关的功能函数，主要包括读写类型、时钟频率，ID值、实现并指定四线使能处理函数。
+-   当选用的SPI NOR Flash器件的型号与SPI NOR Flash器件兼容性列表中型号不同时，需要在SPI NOR Flash驱动的ID列表中新增器件ID节点以及器件相关的功能函数，主要包括读写擦类型、时钟频率、ID值、实现并指定器件相关的功能函数（4Byte寻址，四线读写使能、复位函数等）。
+-   当选用的SPI NAND Flash器件的型号与SPI NAND Flash器件兼容性列表中型号不同时，需要在SPI NAND Flash驱动的ID列表中新增ID节点以及器件相关的功能函数，主要包括读写擦类型、时钟频率，ID值、实现并指定四线使能处理函数。
 
-## SPI NOR Flash器件的移植<a name="ZH-CN_TOPIC_0000001448248524"></a>
+## SPI NOR Flash器件的移植<a name="ZH-CN_TOPIC_0000001448248524"></a>
 
-由于Flash驱动都在标准化，内核下的SPI NOR Flash驱动已经匹配最新的标准化驱动框架，而U-Boot下的SPI NOR Flash驱动使用的是非标准化的版本。
+由于Flash驱动已经标准化，内核下的SPI NOR Flash驱动已经匹配最新的标准化驱动框架，而U-Boot下的SPI NOR Flash驱动使用的是非标准化的版本。
 
-当前u-boot-2022.07支持使用**4 Byte命令**访问大于16MB的SPI NOR Flash，详见[u-boot-2022.07下大于16MB SPI NOR Flash的移植](#ZH-CN_TOPIC_0000001449048128)。
+当前U-Boot 2022.07支持使用**4 Byte命令**访问大于16MB的SPI NOR Flash，详见[U-Boot 2022.07下大于16MB SPI NOR Flash的移植](#ZH-CN_TOPIC_0000001449048128)。
 
--   **[SPI-Nor U-Boot下的移植](#ZH-CN_TOPIC_0000001498968093)**  
+-   **[SPI-NOR U-Boot下的移植](#ZH-CN_TOPIC_0000001498968093)**  
 
 -   **[SPI-Nor内核下的移植](#ZH-CN_TOPIC_0000001498968089)**  
 
-### SPI-Nor U-Boot下的移植<a name="ZH-CN_TOPIC_0000001498968093"></a>
+### SPI-NOR U-Boot下的移植<a name="ZH-CN_TOPIC_0000001498968093"></a>
 
 -   **[相关驱动路径](#ZH-CN_TOPIC_0000001498968101)**  
 
@@ -147,9 +106,9 @@
 
 -   **[3Byte/4Byte切换和QE使能专题](#ZH-CN_TOPIC_0000001499088029)**  
 
--   **[u-boot-2022.07下大于16MB SPI NOR Flash的移植](#ZH-CN_TOPIC_0000001449048128)**  
+-   **[U-Boot 2022.07下大于16MB SPI NOR Flash的移植](#ZH-CN_TOPIC_0000001449048128)**  
 
--   **[DTR模式SPI NOR Flash的移植](#ZH-CN_TOPIC_0000001499088017)**  
+-   **[DTR模式SPI NOR Flash的移植](#ZH-CN_TOPIC_0000001499088017)**  
 
 #### 相关驱动路径<a name="ZH-CN_TOPIC_0000001498968101"></a>
 
@@ -187,8 +146,8 @@ U-Boot下的路径：drivers/mtd/spi/fmc100/
 
 接下来详细讲述如何在ID表里面新增一颗SPI NOR Flash。
 
-**图 1**  SPI Nor 注册信息详解<a name="fig5282195516493"></a>  
-![](figures/SPI-Nor-注册信息详解.png "SPI-Nor-注册信息详解")
+**图 1**  SPI NOR 注册信息详解<a name="fig5282195516493"></a>  
+![](figures/SPI-NOR-注册信息详解.png "SPI-NOR-注册信息详解")
 
 1.  填写器件基础信息。
 
@@ -504,16 +463,16 @@ U-Boot下的路径：drivers/mtd/spi/fmc100/
 -   tag2：写入QE bit所在器件寄存器的命令；
 -   tag3：判断QE bit是否设置成功。
 
-#### u-boot-2022.07下大于16MB SPI NOR Flash的移植<a name="ZH-CN_TOPIC_0000001449048128"></a>
+#### U-Boot 2022.07下大于16MB SPI NOR Flash的移植<a name="ZH-CN_TOPIC_0000001449048128"></a>
 
-u-boot-2022.07版本的芯片平台优化了Fmcv100控制器，解除需要硬件接reset管脚的限制。但对于容量大于16MB的器件必须要求支持4 Byte命令。
+U-Boot 2022.07版本的芯片平台优化了Fmcv100控制器，解除需要硬件接reset管脚的限制。但对于容量大于16MB的器件必须要求支持4 Byte命令。
 
 >![](public_sys-resources/icon-notice.gif) **须知：** 
->如果移植大于16MB的SPI NOR Flash器件不支持4Byte命令，请参考“[如何新增一颗SPI NOR Flash](#ZH-CN_TOPIC_0000001498729085)”进行移植，但是必须把接口限制成2线且硬件连reset引脚。
+>如果移植大于16MB的SPI NOR Flash器件不支持4Byte命令，请参考“[如何新增一颗SPI NOR Flash](#ZH-CN_TOPIC_0000001498729085)”进行移植，但是必须把接口限制成2线且硬件连reset引脚。
 
-以下描述如何在ID表里面新增一颗支持4Byte命令的SPI NOR Flash。
+以下描述如何在ID表里面新增一颗支持4Byte命令的SPI NOR Flash。
 
-在ID表里面新增一颗支持4Byte命令的SPI NOR Flash，跟“[如何新增一颗SPI NOR Flash](#ZH-CN_TOPIC_0000001498729085)”章节的步骤1,3,4,5一样。唯一的差异就是步骤2中。读写模式的命令字不同，所以填写驱动中的宏定义也有所不同，如下所示：
+在ID表里面新增一颗支持4Byte命令的SPI NOR Flash，跟“[如何新增一颗SPI NOR Flash](#ZH-CN_TOPIC_0000001498729085)”章节的步骤1,3,4,5一样。唯一的差异就是步骤2中。读写模式的命令字不同，所以填写驱动中的宏定义也有所不同，如下所示：
 
 ```
 {
@@ -657,14 +616,14 @@ u-boot-2022.07版本的芯片平台优化了Fmcv100控制器，解除需要硬�
 </tbody>
 </table>
 
-#### DTR模式SPI NOR Flash的移植<a name="ZH-CN_TOPIC_0000001499088017"></a>
+#### DTR模式SPI NOR Flash的移植<a name="ZH-CN_TOPIC_0000001499088017"></a>
 
 >![](public_sys-resources/icon-notice.gif) **须知：** 
 >Flash器件本身支持DTR功能，才能进行DTR模式的适配。DTR模式只支持读操作。
 
 驱动中通过宏开关CONFIG\_DTR\_MODE\_SUPPORT来打开和关闭DTR接口，很多平台上是默认没有打开DTR接口的，使用DTR模式必须确保四线接口开放。
 
-u-boot-2022.07版本支持DTR模式的宏开关在menuconfig中通过选项Device Drivers-\> MTD Support-\>SPI Flash Support-\>  Spi Nor Device DTR mode Support打开。
+U-Boot 2022.07版本支持DTR模式的宏开关在menuconfig中通过选项Device Drivers-\> MTD Support-\>SPI Flash Support-\>  Spi Nor Device DTR mode Support打开。
 
 同STR单沿模式适配的不同点，如[图1](#_Ref534271300)所示的红色标记部分。
 
@@ -718,17 +677,17 @@ DTR模式移植步骤跟[如何新增一颗SPI NOR Flash](#ZH-CN_TOPIC_000000149
 
 -   **[相关驱动路径](#ZH-CN_TOPIC_0000001449048132)**  
 
--   **[如何新增一颗SPI NOR Flash](#ZH-CN_TOPIC_0000001498729077)**  
+-   **[如何新增一颗SPI NOR Flash](#ZH-CN_TOPIC_0000001498729077)**  
 
 #### 相关驱动路径<a name="ZH-CN_TOPIC_0000001449048132"></a>
 
-目前内核下的SPI Nor驱动使用的是标准化的版本。
+目前内核下的SPI NOR驱动使用的是标准化的版本。
 
 驱动路径：drivers/mtd/spi-nor/
 
-标准化SPI Nor驱动新器件移植有关系的目录如[表1](#_Ref484782744)所示。
+标准化SPI NOR驱动新器件移植有关系的目录如[表1](#_Ref484782744)所示。
 
-**表 1**  标准化SPI Nor器件相关的主要目录结构
+**表 1**  标准化SPI NOR器件相关的主要目录结构
 
 <a name="_Ref484782744"></a>
 <table><thead align="left"><tr id="row598mcpsimp"><th class="cellrowborder" valign="top" width="30%" id="mcps1.2.3.1.1"><p id="p600mcpsimp"><a name="p600mcpsimp"></a><a name="p600mcpsimp"></a>文件名</p>
@@ -739,25 +698,25 @@ DTR模式移植步骤跟[如何新增一颗SPI NOR Flash](#ZH-CN_TOPIC_000000149
 </thead>
 <tbody><tr id="row604mcpsimp"><td class="cellrowborder" valign="top" width="30%" headers="mcps1.2.3.1.1 "><p id="p2837111942410"><a name="p2837111942410"></a><a name="p2837111942410"></a>bsp-generic.c</p>
 </td>
-<td class="cellrowborder" valign="top" width="70%" headers="mcps1.2.3.1.2 "><p id="p3402113816396"><a name="p3402113816396"></a><a name="p3402113816396"></a>内核下的注册信息文件如果bsp-generic.c无法支持就添加到spi-nor.c文件下面。</p>
-<p id="p608mcpsimp"><a name="p608mcpsimp"></a><a name="p608mcpsimp"></a>标准驱动框架，定义SPI Nor驱动中主要的数据结构；定义SPI Nor器件id表，移植新SPI Nor器件主要修改的文件；区分不同器件3/4byte切换及其四线使能等操作。</p>
+<td class="cellrowborder" valign="top" width="70%" headers="mcps1.2.3.1.2 "><p id="p3402113816396"><a name="p3402113816396"></a><a name="p3402113816396"></a>内核下的注册信息文件如果bsp-generic.c无法支持就添加到spi-nor.c文件中。</p>
+<p id="p608mcpsimp"><a name="p608mcpsimp"></a><a name="p608mcpsimp"></a>标准驱动框架，定义SPI NOR驱动中主要的数据结构；定义SPI NOR器件id表，移植新SPI NOR器件主要修改的文件；区分不同器件3/4byte切换及其四线使能等操作。</p>
 </td>
 </tr>
 </tbody>
 </table>
 
-#### 如何新增一颗SPI NOR Flash<a name="ZH-CN_TOPIC_0000001498729077"></a>
+#### 如何新增一颗SPI NOR Flash<a name="ZH-CN_TOPIC_0000001498729077"></a>
 
-新移植一个SPI NOR Flash器件，简单来说就是往对应厂商的.c文件或者bsp-generic.c的ID注册信息结构体中增加一个ID节点，如[图1](#_Toc486002435)所示。
+新移植一个SPI NOR Flash器件，简单来说就是往对应厂商的.c文件或者bsp-generic.c的ID注册信息结构体中增加一个ID节点，如[图1](#_Toc486002435)所示。
 
-接下来详细讲述如何在ID表里面新增一颗SPI NOR Flash。
+接下来详细讲述如何在ID表里面新增一颗SPI NOR Flash。
 
-**图 1**  标准驱动中SPI Nor ID注册信息示例<a name="_Toc486002435"></a>  
+**图 1**  标准驱动中SPI NOR ID注册信息示例<a name="_Toc486002435"></a>  
 
 ![](figures/spi_内核.png)
 
 >![](public_sys-resources/icon-notice.gif) **须知：** 
->不像SPI Nor的非标准化驱动，可以对同一个厂家的不同器件适配不同的接口函数，标准驱动中，只对厂家做出区分，如果同一个厂家不同的器件在接口类型的匹配上存在差异，可能需要限制接口来兼容。
+>不像SPI NOR的非标准化驱动，可以对同一个厂家的不同器件适配不同的接口函数，标准驱动中，只对厂家做出区分，如果同一个厂家不同的器件在接口类型的匹配上存在差异，可能需要限制接口来兼容。
 
 1.  填写器件基础信息。
 
@@ -807,14 +766,14 @@ DTR模式移植步骤跟[如何新增一颗SPI NOR Flash](#ZH-CN_TOPIC_000000149
 
 ### 相关驱动路径<a name="ZH-CN_TOPIC_0000001499088021"></a>
 
-目前SPI Nand驱动使用的都是没有标准化的版本。
+目前SPI NAND驱动使用的都是没有标准化的版本。
 
 -   Uboot的驱动路径：drivers/mtd/nand/raw/fmc100/
 -   内核的驱动路径：drivers/mtd/nand/fmc100/
 
-非标准化SPI Nand驱动新器件移植有关系的目录如[表1](#_Ref484780097)所示。
+非标准化SPI NAND驱动新器件移植有关系的目录如[表1](#_Ref484780097)所示。
 
-**表 1**  SPI Nand器件相关的主要路径
+**表 1**  SPI NAND器件相关的主要路径
 
 <a name="_Ref484780097"></a>
 <table><thead align="left"><tr id="row621mcpsimp"><th class="cellrowborder" valign="top" width="33%" id="mcps1.2.3.1.1"><p id="p623mcpsimp"><a name="p623mcpsimp"></a><a name="p623mcpsimp"></a>fmc100目录/文件名</p>
@@ -827,12 +786,12 @@ DTR模式移植步骤跟[如何新增一颗SPI NOR Flash](#ZH-CN_TOPIC_000000149
 <p id="p175398579191"><a name="p175398579191"></a><a name="p175398579191"></a><span>fmc_ids_hi3519dv500.c</span></p>
 <p id="p115399573199"><a name="p115399573199"></a><a name="p115399573199"></a><span>fmc_ids_hi3511cv100.</span>c</p>
 </td>
-<td class="cellrowborder" valign="top" width="67%" headers="mcps1.2.3.1.2 "><p id="p631mcpsimp"><a name="p631mcpsimp"></a><a name="p631mcpsimp"></a>SPI Nand器件ID表，移植新SPI Nand器件主要修改的文件。主要包含SPI Nand器件的读写擦除参数；下面描述以<em id="i1103mcpsimp"><a name="i1103mcpsimp"></a><a name="i1103mcpsimp"></a>fmc_ids_hi35xxvxxx.c</em>为例。</p>
+<td class="cellrowborder" valign="top" width="67%" headers="mcps1.2.3.1.2 "><p id="p631mcpsimp"><a name="p631mcpsimp"></a><a name="p631mcpsimp"></a>SPI NAND器件ID表，移植新SPI NAND器件主要修改的文件。主要包含SPI NAND器件的读写擦除参数；下面描述以<em id="i1103mcpsimp"><a name="i1103mcpsimp"></a><a name="i1103mcpsimp"></a>fmc_ids_hi35xxvxxx.c</em>为例。</p>
 </td>
 </tr>
 <tr id="row632mcpsimp"><td class="cellrowborder" valign="top" width="33%" headers="mcps1.2.3.1.1 "><p id="p634mcpsimp"><a name="p634mcpsimp"></a><a name="p634mcpsimp"></a>fmc100_spi_general.c</p>
 </td>
-<td class="cellrowborder" valign="top" width="67%" headers="mcps1.2.3.1.2 "><p id="p636mcpsimp"><a name="p636mcpsimp"></a><a name="p636mcpsimp"></a>SPI Nand驱动大部分器件通用的功能驱动代码，包含写使能操作、QE bit使能函数。</p>
+<td class="cellrowborder" valign="top" width="67%" headers="mcps1.2.3.1.2 "><p id="p636mcpsimp"><a name="p636mcpsimp"></a><a name="p636mcpsimp"></a>SPI NAND驱动大部分器件通用的功能驱动代码，包含写使能操作、QE bit使能函数。</p>
 </td>
 </tr>
 </tbody>
@@ -850,7 +809,7 @@ DTR模式移植步骤跟[如何新增一颗SPI NOR Flash](#ZH-CN_TOPIC_000000149
 
 以下描述如何在ID表里新增一颗SPI NAND Flash。
 
-**图 2**  非标驱动中SPI Nand ID注册信息示例<a name="_Toc486002432"></a>  
+**图 2**  非标驱动中SPI NAND ID注册信息示例<a name="_Toc486002432"></a>  
 
 ![](figures/spi_nand_基础.png)
 
@@ -1149,7 +1108,7 @@ DTR模式移植步骤跟[如何新增一颗SPI NOR Flash](#ZH-CN_TOPIC_000000149
 
 ## SPI NOR Flash 3byte/4byte启动和SPI NAND Flash 1/4线启动<a name="ZH-CN_TOPIC_0000001499088025"></a>
 
-3Byte/4Byte地址位宽这个概念是针对于SPI Nor的。芯片在上电启动的时候，会去读取SPI NOR Flash的前1MB空间，单板上的3Byte/4Byte决定了控制器读取时下发的地址宽度。
+3Byte/4Byte地址位宽这个概念是针对于SPI NOR的。芯片在上电启动的时候，会去读取SPI NOR Flash的前1MB空间，单板上的3Byte/4Byte拨码设置决定了控制器读取时下发的地址宽度。
 
 -   3Byte地址位宽最大的寻址空间是16MB，所以对于容量不大于16MB的SPI NOR Flash的3Byte/4Byte模式拨码必须是3Byte；
 -   对于大部分32MB及其更大容量的SPI NOR Flash，出厂时器件默认是3Byte模式，意味着只能访问前16MB空间，所以此时3Byte/4Byte模式拨码必须是3Byte；
@@ -1158,7 +1117,7 @@ DTR模式移植步骤跟[如何新增一颗SPI NOR Flash](#ZH-CN_TOPIC_000000149
 1/4线启动是针对SPI NAND Flash的，这里必须强调SPI NOR Flash是默认1线启动，几乎所有的SPI NAND Flash都支持1线和4线，4线接口向下兼容1线。1/4线拨码取决于硬件设计：
 
 -   当[图1](#_Ref495483219)SIO3接到芯片上有效IO上时，表示支持4线，1/4线拨码应拨成4线启动，可以得到更快的启动速度；
--   当[图1](#_Ref495483219)  SIO3没有接有效IO时，这种场景是有的，因为产品SPI Nor和SPI Nand是共焊盘的，而SPI NOR Flash IO3一般复用成reset信号，此时1/4线拨码应拨成1线启动。
+-   当[图1](#_Ref495483219)  SIO3没有接有效IO时，这种场景是有的，因为产品SPI NOR和SPI NAND是共焊盘的，而SPI NOR Flash IO3一般复用成reset信号，此时1/4线拨码应拨成1线启动。
 
 **图 1**  8-WSON 封装<a name="_Ref495483219"></a>  
 ![](figures/8-WSON-封装.png "8-WSON-封装")
@@ -1167,25 +1126,25 @@ DTR模式移植步骤跟[如何新增一颗SPI NOR Flash](#ZH-CN_TOPIC_000000149
 
 实际使用过程中，我们可能会遇到这样的一个场景，出现BurnTool提示写成功，但是串口却持续输出空格。一般情况下有两个情况可能导致这种问题：
 
--   SPI Nor 3Byte/4Byte问题
+-   SPI NOR 3Byte/4Byte问题
 
     确认3Byte/4Byte问题的方法是，Fastboot先选择烧写DDR，启动之后读写数据，如果读出来的数据跟原始数据对比发现数据错位，基本上可以确认是3Byte/4Byte接口问题。还有一种厂家是掉电能启动，发送复位命令发现Flash启动不了，一般也是这个问题。
 
-    **图 1**  SPI Nor 3Byte/4Byte问题数据对比图<a name="fig251mcpsimp"></a>  
-    ![](figures/SPI-Nor-3Byte-4Byte问题数据对比图.png "SPI-Nor-3Byte-4Byte问题数据对比图")
+    **图 1**  SPI NOR 3Byte/4Byte问题数据对比图<a name="fig251mcpsimp"></a>  
+    ![](figures/SPI-NOR-3Byte-4Byte问题数据对比图.png "SPI-NOR-3Byte-4Byte问题数据对比图")
 
-    **SPI Nor 3Byte/4Byte问题处理方法：**检查一下单板拨码，或者要检查一下软件复位流程是否成功。
+    **SPI NOR 3Byte/4Byte问题处理方法：**检查一下单板拨码，或者检查一下软件复位流程是否成功。
 
--   SPI Nor/SPI Nand 4线问题
+-   SPI NOR/SPI NAND 4线问题
 
     确认4线接口问题的方法是，Fastboot先选择烧写DDR，启动之后读写数据，如果发现读出来的数据跟原始数据对比出现很多1bit翻转的情况，基本上可以确认是4线接口问题。
 
-    **图 2**  SPI Nor/SPI Nand 4线问题数据对比图<a name="fig258mcpsimp"></a>  
-    ![](figures/SPI-Nor-SPI-Nand-4线问题数据对比图.png "SPI-Nor-SPI-Nand-4线问题数据对比图")
+    **图 2**  SPI NOR/SPI NAND 4线问题数据对比图<a name="fig258mcpsimp"></a>  
+    ![](figures/SPI-NOR-SPI-NAND-4线问题数据对比图.png "SPI-NOR-SPI-NAND-4线问题数据对比图")
 
-    **SPI Nor/SPI Nand 4线问题处理方法：**检查一下硬件的接口连线。
+    **SPI NOR/SPI NAND 4线问题处理方法：**检查一下硬件的接口连线。
 
-    -   IO3必须接有效的IO信息线；
+    -   IO3必须接有效的IO数据线；
     -   IO3必须加上拉。
 
 ## 4bit ECC、8bit ECC和8bit/1k ECC、16bit/1k ECC<a name="ZH-CN_TOPIC_0000001448248528"></a>
@@ -1209,18 +1168,18 @@ DTR模式移植步骤跟[如何新增一颗SPI NOR Flash](#ZH-CN_TOPIC_000000149
 
 ## 如何正确使用mtd-utils的nandwrite裸写工具<a name="ZH-CN_TOPIC_0000001448248516"></a>
 
-使用mtd-utils的nandwrite裸写工具时，如果写的是u-boot.bin镜像，且镜像大小大于Nand Flash的一个块的大小，一定要保证u-boot.bin镜像的数据按块对齐填充。否则，写进去的u-boot.bin镜像无法正常启动。
+使用mtd-utils的nandwrite裸写工具时，如果写的是u-boot.bin镜像，且镜像大小大于NAND Flash的一个块的大小，一定要保证u-boot.bin镜像的数据按块对齐填充。否则，写进去的u-boot.bin镜像无法正常启动。
 
 具体原因如下：
 
-由于个别Nand Flash出厂时坏块标记位（BB，Bad Block）被标记为非全0的数，例如0xFE，在判断坏块的时候，容易被FMC控制器利用ECC纠错为0xFF\(因为全0xFF在控制器的ECC算法上是合法可纠错的\)，故在每一个page的OOB信息的最后两个byte设置空块标记（EB，Empty Block）位。如[图1](#_Toc486002436)所示，在U-Boot启动时，逻辑上把block视为好块的前提条件是：block的第一个page 1和最后一个page N的BB=0xFF，EB=0x00。
+由于个别NAND Flash出厂时坏块标记位（BB，Bad Block）被标记为非全0的数，例如0xFE，在判断坏块的时候，容易被FMC控制器利用ECC纠错为0xFF\(因为全0xFF在控制器的ECC算法上是合法可纠错的\)，故在每一个page的OOB信息的最后两个byte设置空块标记（EB，Empty Block）位。如[图1](#_Toc486002436)所示，在U-Boot启动时，逻辑上把block视为好块的前提条件是：block的第一个page 1和最后一个page N的BB=0xFF，EB=0x00。
 
-**图 1**  Nand Flash 块结构图<a name="_Toc486002436"></a>  
-![](figures/Nand-Flash-块结构图.jpg "Nand-Flash-块结构图")
+**图 1**  NAND Flash 块结构图<a name="_Toc486002436"></a>  
+![](figures/NAND-Flash-块结构图.jpg "NAND-Flash-块结构图")
 
 nandwrite是根据镜像文件大小逐页写数据的，并且写page时，会自动将当页的EB位配置为0x00。当写的最后一个page不是所在block的最后一个page时，由于所在block最后一个page的EB=0xFF，逻辑就是视这个block为空块不会去读数据，导致U-Boot启动失败。
 
-值得注意的是，由于Nand Flash器件出厂时保证第一个块为好块，故逻辑不会去判断第一个块的情况，所以当u-boot.bin镜像大小小于一个块大小时，U-Boot是可以正常启动的。
+值得注意的是，由于NAND Flash器件出厂时保证第一个块为好块，故逻辑不会去判断第一个块的情况，所以当u-boot.bin镜像大小小于一个块大小时，U-Boot是可以正常启动的。
 
 此外，一旦U-Boot正常启动，软件上我们不会再去判断EB位，这也是为什么使用nandwrite写内核镜像和文件系统镜像时可以不考虑镜像大小是否块对齐。
 

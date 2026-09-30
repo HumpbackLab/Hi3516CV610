@@ -29,7 +29,7 @@ unsigned long osal_msecs_to_jiffies(const unsigned int m)
 }
 
 typedef struct {
-    bool signaled;
+    volatile int event_count;
     pthread_mutex_t mutex;
     pthread_cond_t condition;
 } osal_userspace_wait;
@@ -49,7 +49,7 @@ int osal_wait_init(osal_wait *wait)
         return OSAL_FAILURE;
     }
 
-    uw->signaled = FALSE;
+    uw->event_count = 0;
 
     if (pthread_mutex_init(&uw->mutex, NULL) != 0) {
         osal_log("init pEvent->mutex failed!\n");
@@ -70,26 +70,25 @@ int osal_wait_init(osal_wait *wait)
 #define WAIT_FOREVER ULONG_MAX
 
 static int osal_wait_timeout_handle(osal_userspace_wait *uw, const struct timespec *timeout, unsigned long ms,
-    bool *flag)
+    bool *flag, int saved_count)
 {
     if (uw == NULL || timeout == NULL || flag == NULL) {
         return OSAL_FAILURE;
     }
 
     if (ms == 0) {
-        if (uw->signaled == FALSE) {
+        if (uw->event_count == saved_count) {
             *flag = TRUE;
         }
     } else if (ms == WAIT_FOREVER) {
-        while (uw->signaled == FALSE) {
+        while (uw->event_count == saved_count) {
             pthread_cond_wait(&uw->condition, &uw->mutex);
         }
-        uw->signaled = FALSE;
         return OSAL_SUCCESS;
     } else {
-        while (uw->signaled == FALSE) {
+        while (uw->event_count == saved_count) {
             int ret = pthread_cond_timedwait(&uw->condition, &uw->mutex, timeout);
-            if (ret == ETIMEDOUT && uw->signaled == FALSE) {
+            if (ret == ETIMEDOUT) {
                 *flag = TRUE;
                 break;
             }
@@ -107,6 +106,7 @@ static int osal_wait_timeout_interruptible_impl(osal_wait *wait, osal_wait_condi
     struct timespec timeout;
     struct timeval last, curr;
     long remain_ms;
+    int saved_count;
     int condition = 0;
     bool timeoutflag = FALSE;
 
@@ -121,6 +121,7 @@ static int osal_wait_timeout_interruptible_impl(osal_wait *wait, osal_wait_condi
     }
 
     gettimeofday(&last, NULL);
+    saved_count = uw->event_count;
     timeout_us = (unsigned long)last.tv_usec + ms * 1000; // 1000
     timeout.tv_sec = last.tv_sec + timeout_us / 1000000; // 1000000
     timeout.tv_nsec = (timeout_us % 1000000) * 1000; // 1000
@@ -132,13 +133,12 @@ static int osal_wait_timeout_interruptible_impl(osal_wait *wait, osal_wait_condi
         if (pthread_mutex_lock(&uw->mutex) != 0) {
             return OSAL_FAILURE;
         }
-        int ret = osal_wait_timeout_handle(uw, &timeout, ms, &timeoutflag);
+        int ret = osal_wait_timeout_handle(uw, &timeout, ms, &timeoutflag, saved_count);
         pthread_mutex_unlock(&uw->mutex);
         if (ret == OSAL_SUCCESS) {
             return ret;
         }
     }
-    uw->signaled = FALSE;
     if (timeoutflag) {
         return OSAL_SUCCESS;
     }
@@ -252,8 +252,8 @@ void osal_wait_wakeup(osal_wait *wait)
         return;
     }
 
-    pthread_cond_signal(&uw->condition);
-    uw->signaled = TRUE;
+    uw->event_count++;
+    pthread_cond_broadcast(&uw->condition);
     pthread_mutex_unlock(&uw->mutex);
 
     return;

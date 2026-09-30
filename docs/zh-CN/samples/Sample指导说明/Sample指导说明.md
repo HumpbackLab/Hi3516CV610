@@ -13,6 +13,7 @@
 |         region         | 在VI（chn）、VPSS（grp、chn）、VENC（chn）上叠加不同类型的区域，达到显示位图、色块、线框、线条的效果。 |
 |       scene_auto       | SceneAuto（场景自动切换）模块示例。SceneAuto 依据环境光照与工作模式（linear / IR / HDR 等）自动调整 ISP、AE、AWB、VPSS、VENC 参数，使画面在日夜切换、光源变化时仍保持合适曝光与画质。 |
 |    security_subsys     | security_subsys 是 安全子系统的密码学示例合集， 覆盖对称密码（AES / SM4，含 ECB/CBC/CFB/OFB/CTR/GCM/CCM）、消息认证码（CBC-MAC / CMAC / HMAC）、散列（SHA256 / SM3）、密钥派生（PBKDF2）、真随机数（TRNG）、非对称密码（RSA-3072/4096、ECC brainpoolP256r1/P384r1/P512r1、SM2）以及密钥管理（KM/KLAD/RootKey/KDF/OTP）。 |
+|        smart_ae        |           演示 Smart AE（智能自动曝光）端到端能力            |
 |        spi_lcd         | SPI 接口把视频流送到外接 SPI LCD 屏上显示的完整流程，覆盖两条典型数据通路：sensor输入和灌码流输入 |
 |          svp           | 两个案例合集：IVE（Intelligent Video Engine）固定功能 CV 加速器的各种算子；SVP_ACL 接口调用 NPU |
 |        uvc_app         | 模拟 USB Video Class（UVC）设备，让 USB host 端把它识别为标准摄像头，host 端 Cheese/OBS/v4l2-ctl 即可看到实时画面，支持最多 2 个 UVC 设备同时枚举。 |

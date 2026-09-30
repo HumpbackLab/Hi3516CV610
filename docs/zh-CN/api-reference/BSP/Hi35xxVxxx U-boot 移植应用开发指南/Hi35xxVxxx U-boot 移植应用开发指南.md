@@ -217,7 +217,7 @@ U-boot镜像生成步骤如下：
     （执行该步骤前需要先确认image_tool/oem/quick_build_config.json中默认适配项与input目录中文件名是否一致，不一致请适配一致后再执行该步骤，否则会因找不到文件报错）
     ```
 
-    tools/pc/image\_tool/image/oem/下生成的boot\_image.bin即为“非安全启动”能在单板上运行的uboot 镜像。
+    tools/pc/image\_tool/image/oem/下生成的boot\_image.bin即为“非安全启动”能在单板上运行的U-Boot镜像。
 
 # 烧写U-boot<a name="ZH-CN_TOPIC_0000001822398125"></a>
 
@@ -241,11 +241,11 @@ U-boot镜像生成步骤如下：
 
 ## Flash的U-boot烧写方法<a name="ZH-CN_TOPIC_0000001775638546"></a>
 
--   **[SPI -Nor Flash烧写方法](#ZH-CN_TOPIC_0000001822398089)**  
+-   **[SPI-Nor Flash烧写方法](#ZH-CN_TOPIC_0000001822398089)**  
 
 -   **[SPI-Nand Flash烧写方法](#ZH-CN_TOPIC_0000001822398133)**  
 
-### SPI -Nor Flash烧写方法<a name="ZH-CN_TOPIC_0000001822398089"></a>
+### SPI-Nor Flash烧写方法<a name="ZH-CN_TOPIC_0000001822398089"></a>
 
 SPI-Nor Flash烧写方法如下：
 
@@ -263,9 +263,6 @@ SPI-Nor Flash烧写方法如下：
     >Hi3516CV610平台的<ddr\_addr\>可用地址0x41000000。
 
 2.  上述步骤操作完成后，重启系统可以看到U-boot烧写成功。
-
->![](public_sys-resources/icon-notice.gif) **须知：** 
->在当前版本，使用sf lock 可以对SPI Nor Flash进行块保护（Blocks Protect）。如果对SPI Nor Flash的某个块进行了块保护，这个块就变成只读，运行擦除和写命令都不会生效，而且掉电并不能失效块保护。在这种情况下，只有在执行sf lock 0命令，解除块保护之后，SPI Nor Flash擦除和写操作才会起作用。详见[zh-cn\_topic\_0000001775638490.md](zh-cn_topic_0000001775638490.md)章节。
 
 ### SPI-Nand Flash烧写方法<a name="ZH-CN_TOPIC_0000001822398133"></a>
 
@@ -393,7 +390,7 @@ U-boot 支持在配置文件中配置bootargs与bootcmd，配置后编译到U-bo
 
 ### mount一个空文件系统方法<a name="ZH-CN_TOPIC_0000001822358109"></a>
 
-1.  emmc介质bootargs新增一个大小为200M的ext4文件系统分区/dev/mmcblk0p5，分区名为ext4\_partion\_test
+1.  emmc介质bootargs新增一个大小为200M的ext4文件系统分区/dev/mmcblk0p5，分区名为ext4\_partition\_test
     1.  查看当前系统分区信息，确认新添加分区dev节点：/dev/mmcblk0p5
 
         ```
@@ -402,10 +399,10 @@ U-boot 支持在配置文件中配置bootargs与bootcmd，配置后编译到U-bo
         /dev/mmcblk0p2  /dev/mmcblk0p4
         ```
 
-    2.  U-boot bootargs添加分区/dev/mmcblk0p5，分区名ext4\_partion\_test
+    2.  U-boot bootargs添加分区/dev/mmcblk0p5，分区名ext4\_partition\_test
 
         ```
-        setenv bootargs 'mem=96M console=ttyAMA0,115200 clk_ignore_unused root=/dev/mmcblk0p4 rootfstype=ext4 rw rootwait blkdevparts=mmcblk0:512K(boot),512K(env),4M(kernel),96M(rootfs),200M(ext4_partion_test)';save
+        setenv bootargs 'mem=96M console=ttyAMA0,115200 clk_ignore_unused root=/dev/mmcblk0p4 rootfstype=ext4 rw rootwait blkdevparts=mmcblk0:512K(boot),512K(env),4M(kernel),96M(rootfs),200M(ext4_partition_test)';save
         ```
 
     1.  启动至内核，格式化新增分区/dev/mmcblk0p5为ext4文件系统
@@ -420,19 +417,19 @@ U-boot 支持在配置文件中配置bootargs与bootcmd，配置后编译到U-bo
         mount -t ext4 /dev/mmcblk0p5 /mnt/
         ```
 
-1.  nand介质bootargs新增一个大小为32M的ubifs文件系统分区/dev/mtd4，分区名为ubifs\_partion\_test
+1.  nand介质bootargs新增一个大小为32M的ubifs文件系统分区/dev/mtd4，分区名为ubifs\_partition\_test
 
     ```
-    setenv bootargs 'mem=96M console=ttyAMA0,115200 clk_ignore_unused root=ubi0:ubifs rootfstype=ubifs rw ubi.mtd=3 mtdparts=nand:512K(boot),512K(env),4M(kernel),32M(rootfs),32M(ubifs_partion_test)';save
+    setenv bootargs 'mem=96M console=ttyAMA0,115200 clk_ignore_unused root=ubi0:ubifs rootfstype=ubifs rw ubi.mtd=3 mtdparts=nand:512K(boot),512K(env),4M(kernel),32M(rootfs),32M(ubifs_partition_test)';save
     ```
 
-    按《UBI 文件系统使用指南》中“mount 一个空 UBIFS 文件系统”操作流程，挂载一个ubifs\_partion\_test分区至内核后，即可按实际需求使用该格式化后分区
+    按《UBI 文件系统使用指南》中“mount 一个空 UBIFS 文件系统”操作流程，挂载一个ubifs\_partition\_test分区至内核后，即可按实际需求使用该格式化后分区
 
-1.  nor介质bootargs新增一个10M jffs2文件系统分区 /dev/mtdblock4, 分区名为jffs2\_partion\_test
-    1.  U-boot bootargs添加分区/dev/mtdblock4，分区名jffs2\_partion\_test
+1.  nor介质bootargs新增一个10M jffs2文件系统分区 /dev/mtdblock4, 分区名为jffs2\_partition\_test
+    1.  U-boot bootargs添加分区/dev/mtdblock4，分区名jffs2\_partition\_test
 
         ```
-        setenv bootargs 'mem=132928K console=ttyAMA0,115200 clk_ignore_unused root=/dev/mtdblock3 rootfstype=jffs2 rw mtdparts=sfc:512K(boot),512K(env),4M(kernel),10M(rootfs),10M(jffs2_partion_test)';save
+        setenv bootargs 'mem=132928K console=ttyAMA0,115200 clk_ignore_unused root=/dev/mtdblock3 rootfstype=jffs2 rw mtdparts=sfc:512K(boot),512K(env),4M(kernel),10M(rootfs),10M(jffs2_partition_test)';save
         ```
 
     2.  启动至内核，格式化新增分区/dev/mtdblock4为jffs2文件系统

@@ -5381,8 +5381,8 @@ n/a              n/a         n/a
 -------------------syntax info2-------------------------------------------
 id     dblk_en    dblk_param    c_offset   beta_offset across_patch    
  0          1             1           0             0            0      
-sao_luma  sao_chroma  alf_en
- 1           1             0
+sao_luma  sao_chroma 
+ 1           1            
 ----------------------------------------syntax info3-----------------------------------------------------
      id    alf_luma  alf_chroma sharp_strength fg_mode filter_en filter_mode filter_range filter_strength
       0           1           1              0 balance         y      mode_0      range_0      strenght_4
@@ -5390,7 +5390,7 @@ sao_luma  sao_chroma  alf_en
 id  search_window            hor            ver
  0           auto              0              0
 -------------------------trans info---------------------------------------
- id         enable   cb_qp_offset   cr_qp_offset
+ id         chroma_qp_disable   cb_qp_offset   cr_qp_offset
  0              1             -3             -3
 --------------------------------skip_coef / scene info / param_set_id / bitrate_strategy------------------------
      id          fg_skip_coef           bg_skip_coef     scene_mode   param_set_id   bitrate_strategy
@@ -16781,6 +16781,118 @@ mic_left_mute    :n    |mic_right_mute   :n          |dac_left_mute    :n       
 <td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p15216mcpsimp"><a name="p15216mcpsimp"></a><a name="p15216mcpsimp"></a>输出右声道音轨设置。</p>
 <p id="p15217mcpsimp"><a name="p15217mcpsimp"></a><a name="p15217mcpsimp"></a>left：左声道；</p>
 <p id="p15218mcpsimp"><a name="p15218mcpsimp"></a><a name="p15218mcpsimp"></a>right：右声道。</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+## AIO<a name="ZH-CN_TOPIC_0000002710193415"></a>
+
+【调试信息】
+
+```
+~
+~ # cat /proc/umap/aio
+[AIO] Version: [V1.0.0.0 B010 Release], Build Time[Jul 27 2026, 09:42:01]
+----------------------------------------aio pll attr--------------------------------------------------------------------
+pll_sel          :base       |pll_freq(KHz)    :786432     |                 :           |                 :           |
+ 
+----------------------------------------crg 0  attr---------------------------------------------------------------------
+crg_en           :y          |rst_req          :n          |work_mode        :master     |mclk(Hz)         :8134406    |
+bclk_en          :n          |bclk(Hz)         :0          |fsclk_en         :n          |fsclk(Hz)        :0          |
+ 
+----------------------------------------crg 1  attr---------------------------------------------------------------------
+crg_en           :y          |rst_req          :y          |work_mode        :master     |mclk(Hz)         :12288000   |
+bclk_en          :n          |bclk(Hz)         :0          |fsclk_en         :n          |fsclk(Hz)        :0          |
+ 
+----------------------------------------crg 8  attr---------------------------------------------------------------------
+crg_en           :y          |rst_req          :n          |work_mode        :master     |mclk(Hz)         :8134406    |
+bclk_en          :n          |bclk(Hz)         :0          |fsclk_en         :n          |fsclk(Hz)        :0          |
+ 
+----------------------------------------crg 9  attr---------------------------------------------------------------------
+crg_en           :y          |rst_req          :y          |work_mode        :master     |mclk(Hz)         :12288000   |
+bclk_en          :n          |bclk(Hz)         :0          |fsclk_en         :n          |fsclk(Hz)        :0          |
+```
+
+【调试信息分析】
+
+记录当前aio时钟状态信息。
+
+【参数说明】
+
+<a name="table14981mcpsimp"></a>
+<table><thead align="left"><tr id="row14987mcpsimp"><th class="cellrowborder" colspan="2" valign="top" id="mcps1.1.4.1.1"><p id="p14989mcpsimp"><a name="p14989mcpsimp"></a><a name="p14989mcpsimp"></a>参数</p>
+</th>
+<th class="cellrowborder" valign="top" id="mcps1.1.4.1.2"><p id="p14991mcpsimp"><a name="p14991mcpsimp"></a><a name="p14991mcpsimp"></a>描述</p>
+</th>
+</tr>
+</thead>
+<tbody><tr id="row14993mcpsimp"><td class="cellrowborder" rowspan="2" valign="top" width="21%" headers="mcps1.1.4.1.1 "><p id="p14995mcpsimp"><a name="p14995mcpsimp"></a><a name="p14995mcpsimp"></a><span id="ph5604144112111"><a name="ph5604144112111"></a><a name="ph5604144112111"></a>aio pll attr</span></p>
+<p id="p14996mcpsimp"><a name="p14996mcpsimp"></a><a name="p14996mcpsimp"></a><span id="ph35248913219"><a name="ph35248913219"></a><a name="ph35248913219"></a>PLL属性</span></p>
+</td>
+<td class="cellrowborder" valign="top" width="16%" headers="mcps1.1.4.1.1 "><p id="p14998mcpsimp"><a name="p14998mcpsimp"></a><a name="p14998mcpsimp"></a><span id="ph1819386210"><a name="ph1819386210"></a><a name="ph1819386210"></a>pll_sel</span></p>
+</td>
+<td class="cellrowborder" valign="top" width="63%" headers="mcps1.1.4.1.2 "><p id="p176771057182119"><a name="p176771057182119"></a><a name="p176771057182119"></a>PLL选择：</p>
+<p id="p867775712110"><a name="p867775712110"></a><a name="p867775712110"></a>base：基础时钟源</p>
+<p id="p6677125720214"><a name="p6677125720214"></a><a name="p6677125720214"></a>spare：备用时钟源</p>
+</td>
+</tr>
+<tr id="row15001mcpsimp"><td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p15003mcpsimp"><a name="p15003mcpsimp"></a><a name="p15003mcpsimp"></a><span id="ph11299248172111"><a name="ph11299248172111"></a><a name="ph11299248172111"></a>pll_freq(KHz)</span></p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p15005mcpsimp"><a name="p15005mcpsimp"></a><a name="p15005mcpsimp"></a><span id="ph20265192042311"><a name="ph20265192042311"></a><a name="ph20265192042311"></a>时钟源频率</span>。</p>
+</td>
+</tr>
+<tr id="row15065mcpsimp"><td class="cellrowborder" rowspan="8" valign="top" width="21%" headers="mcps1.1.4.1.1 "><p id="p15067mcpsimp"><a name="p15067mcpsimp"></a><a name="p15067mcpsimp"></a><span id="ph1535575410243"><a name="ph1535575410243"></a><a name="ph1535575410243"></a>crg 0~9 attr</span></p>
+<p id="p15068mcpsimp"><a name="p15068mcpsimp"></a><a name="p15068mcpsimp"></a><span id="ph1391610409247"><a name="ph1391610409247"></a><a name="ph1391610409247"></a>CRG属性</span></p>
+</td>
+<td class="cellrowborder" valign="top" width="16%" headers="mcps1.1.4.1.1 "><p id="p553357172610"><a name="p553357172610"></a><a name="p553357172610"></a>crg_en</p>
+</td>
+<td class="cellrowborder" valign="top" width="63%" headers="mcps1.1.4.1.2 "><p id="p165485722619"><a name="p165485722619"></a><a name="p165485722619"></a>使能状态：</p>
+<p id="p754125720262"><a name="p754125720262"></a><a name="p754125720262"></a>y：使能；</p>
+<p id="p1654125742617"><a name="p1654125742617"></a><a name="p1654125742617"></a>n：未使能。</p>
+</td>
+</tr>
+<tr id="row15073mcpsimp"><td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p1654125710262"><a name="p1654125710262"></a><a name="p1654125710262"></a>rst_req</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p125412574262"><a name="p125412574262"></a><a name="p125412574262"></a>复位状态：</p>
+<p id="p205413573260"><a name="p205413573260"></a><a name="p205413573260"></a>y：复位态；</p>
+<p id="p25495792617"><a name="p25495792617"></a><a name="p25495792617"></a>n：撤销复位态。。</p>
+</td>
+</tr>
+<tr id="row15078mcpsimp"><td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p1954135792610"><a name="p1954135792610"></a><a name="p1954135792610"></a>work_mode</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p185413578260"><a name="p185413578260"></a><a name="p185413578260"></a>主从模式状态。</p>
+<p id="p165495714267"><a name="p165495714267"></a><a name="p165495714267"></a>master：主模式；</p>
+<p id="p1254657172619"><a name="p1254657172619"></a><a name="p1254657172619"></a>slave：从模式。</p>
+</td>
+</tr>
+<tr id="row15085mcpsimp"><td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p65415722615"><a name="p65415722615"></a><a name="p65415722615"></a>mclk(Hz)</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p2541557172617"><a name="p2541557172617"></a><a name="p2541557172617"></a>MCLK时钟频率。</p>
+</td>
+</tr>
+<tr id="row15092mcpsimp"><td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p1654957102615"><a name="p1654957102615"></a><a name="p1654957102615"></a>bclk_en</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p195405715265"><a name="p195405715265"></a><a name="p195405715265"></a>BCLK时钟使能状态：</p>
+<p id="p45425719268"><a name="p45425719268"></a><a name="p45425719268"></a>y：使能；</p>
+<p id="p1954195711268"><a name="p1954195711268"></a><a name="p1954195711268"></a>n：未使能。</p>
+</td>
+</tr>
+<tr id="row15097mcpsimp"><td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p9542579266"><a name="p9542579266"></a><a name="p9542579266"></a>bclk(Hz)</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p165413571266"><a name="p165413571266"></a><a name="p165413571266"></a>BCLK时钟频率。</p>
+</td>
+</tr>
+<tr id="row15102mcpsimp"><td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p95418570266"><a name="p95418570266"></a><a name="p95418570266"></a>fsclk_en</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p1554155772612"><a name="p1554155772612"></a><a name="p1554155772612"></a>FSCLK时钟使能状态：</p>
+<p id="p254857102615"><a name="p254857102615"></a><a name="p254857102615"></a>y：使能；</p>
+<p id="p154357142614"><a name="p154357142614"></a><a name="p154357142614"></a>n：未使能。</p>
+</td>
+</tr>
+<tr id="row15110mcpsimp"><td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p854457202611"><a name="p854457202611"></a><a name="p854457202611"></a>fsclk(Hz)</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.4.1.1 "><p id="p354757112616"><a name="p354757112616"></a><a name="p354757112616"></a>FSCLK时钟频率。</p>
 </td>
 </tr>
 </tbody>

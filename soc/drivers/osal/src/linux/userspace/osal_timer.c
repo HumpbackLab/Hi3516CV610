@@ -120,12 +120,13 @@ int osal_timer_start(osal_timer *timer)
     u_timer = (osal_userspace_timer*)timer->timer;
     osal_mutex_lock(&u_timer->mutex_timer);
     if (u_timer->th_create_flag == 0) {
+        u_timer->th_create_flag = 1;
         if (pthread_create(&u_timer->th, NULL, timed_action_watcher, timer)) {
             osal_log("pthread_create error \n");
+            u_timer->th_create_flag = 0;
             osal_mutex_unlock(&u_timer->mutex_timer);
             return OSAL_FAILURE;
         }
-        u_timer->th_create_flag = 1;
     }
 
     interval_sec = timer->interval / 1000; // 1000 for count sec
@@ -155,12 +156,13 @@ int osal_timer_mod(osal_timer *timer, unsigned int interval)
     u_timer = (osal_userspace_timer*)timer->timer;
     osal_mutex_lock(&u_timer->mutex_timer);
     if (u_timer->th_create_flag == 0) {
+        u_timer->th_create_flag = 1;
         if (pthread_create(&u_timer->th, NULL, timed_action_watcher, timer)) {
             osal_log("pthread_create error \n");
+            u_timer->th_create_flag = 0;
             osal_mutex_unlock(&u_timer->mutex_timer);
             return OSAL_FAILURE;
         }
-        u_timer->th_create_flag = 1;
     }
 
     interval_sec = interval / 1000; // 1000 for count sec

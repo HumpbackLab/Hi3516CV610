@@ -34,6 +34,7 @@ TARGET_DIR := $(foreach item, $(TARGET_MODE_DIR), $(call get-path,$(item)))
 all: $(ROOTFS_OUT) $(TARGET_DIR)
 
 $(ROOTFS_OUT): FORCE
+	rm -rf $@
 	cp -rf $(ROOTFS_BASE) $@
 
 $(TARGET_DIR): $(ROOTFS_OUT) FORCE

@@ -38,71 +38,81 @@ static unsigned int g_msg_seq = 0;
 static pthread_t g_heartbeat_thread = 0;
 static int g_heartbeat_running = 0;
 
+/* ======================= UDS connection pool =======================
+ * Purpose: cap the number of UDS connections (and hence server-side
+ * server_process threads) at UDS_POOL_MAX instead of growing one per
+ * calling thread (previously TLS-per-thread).
+ *
+ * Design:
+ *  - A global pool holds up to UDS_POOL_MAX live connections.
+ *  - Each pool entry is owned by ONE client thread at a time ("in_use"),
+ *    and each entry carries its own conn_lock so that request->response
+ *    is atomic (UDS is SOCK_STREAM; a conn must be exclusively held for a
+ *    full RPC to avoid interleaved responses).
+ *  - No more TLS thread-local context (osal_uds_thread_ctx_t removed):
+ *    each RPC function directly acquires a pool slot, operates on its
+ *    socket, then releases the slot.
+ *  - If the pool is full and a thread needs a connection, it blocks on
+ *    a condvar (no busy-wait) until an entry is released (or timeout).
+ * ==================================================================== */
+#define UDS_POOL_MAX 8
+
 typedef struct {
-    int socket;
-    int connected;
-    osal_mutex mutex;
-} osal_uds_thread_ctx_t;
+    int  socket;               /* UDS fd; -1 if unused slot */
+    int  connected;            /* 1 = underlying socket is live */
+    int  in_use;               /* 1 = currently lent to a client thread */
+    pid_t owner_pid;           /* owner thread pid (for debug) */
+    pthread_mutex_t conn_lock; /* serializes full RPC on this connection */
+} uds_pool_entry_t;
 
-static pthread_key_t g_uds_thread_key;
-static pthread_once_t g_uds_thread_key_once = PTHREAD_ONCE_INIT;
+typedef struct {
+    uds_pool_entry_t entries[UDS_POOL_MAX];
+    int  established;          /* how many slots have a live socket */
+    int  active;               /* how many entries currently in_use */
+    pthread_mutex_t pool_mutex;    /* protects pool bookkeeping */
+    pthread_cond_t  pool_cond;     /* signaled when a slot is released */
+} uds_pool_t;
 
-static void osal_uds_thread_key_destructor(void *ctx)
+/*
+ *   all path must : pool_mutex → conn_lock。
+ *   acquire:      lock pool_mutex, then lock conn_lock
+ *   release:      lock pool_mutex, then unlock conn_lock
+ *   closed_slot:  only pool_mutex
+ *   DONOT HOLD conn_lock THEN TRY GET lock pool_mutex! */
+static uds_pool_t g_uds_pool;
+
+static void uds_pool_init(void)
 {
-    if (ctx == NULL) {
-        return;
+    int i;
+    pthread_mutex_init(&g_uds_pool.pool_mutex, NULL);
+    pthread_cond_init(&g_uds_pool.pool_cond, NULL);
+    for (i = 0; i < UDS_POOL_MAX; i++) {
+        g_uds_pool.entries[i].socket = -1;
+        g_uds_pool.entries[i].connected = 0;
+        g_uds_pool.entries[i].in_use = 0;
+        g_uds_pool.entries[i].owner_pid = 0;
+        pthread_mutex_init(&g_uds_pool.entries[i].conn_lock, NULL);
     }
-    osal_uds_thread_ctx_t *thread_ctx = (osal_uds_thread_ctx_t *)ctx;
-    if (thread_ctx->socket >= 0) {
-        close(thread_ctx->socket);
-        thread_ctx->socket = -1;
-    }
-    osal_mutex_destroy(&thread_ctx->mutex);
-    free(thread_ctx);
+    g_uds_pool.established = 0;
+    g_uds_pool.active = 0;
 }
 
-static void osal_uds_thread_key_init(void)
+static pthread_once_t g_uds_pool_once = PTHREAD_ONCE_INIT;
+static void uds_pool_once_init(void)
 {
-    (void)pthread_key_create(&g_uds_thread_key, osal_uds_thread_key_destructor);
+    uds_pool_init();
 }
 
-static osal_uds_thread_ctx_t* osal_uds_get_thread_ctx(void)
-{
-    osal_uds_thread_ctx_t *ctx = NULL;
-
-    (void)pthread_once(&g_uds_thread_key_once, osal_uds_thread_key_init);
-
-    ctx = pthread_getspecific(g_uds_thread_key);
-    if (ctx != NULL) {
-        return ctx;
-    }
-
-    ctx = (osal_uds_thread_ctx_t *)malloc(sizeof(osal_uds_thread_ctx_t));
-    if (ctx == NULL) {
-        osal_log("malloc thread ctx fail\n");
-        return NULL;
-    }
-
-    ctx->socket = -1;
-    ctx->connected = 0;
-    ctx->mutex.mutex = NULL;
-    (void)osal_mutex_init(&ctx->mutex);
-
-    (void)pthread_setspecific(g_uds_thread_key, ctx);
-    osal_log("create thread ctx by thread %u\n", (unsigned int)pthread_self());
-    return ctx;
-}
-
-static int uds_connect_with_ctx(osal_uds_thread_ctx_t *ctx)
+/* Establish a fresh connection into pool slot at index i.
+ * Must be called with pool_mutex held. */
+static int uds_pool_connect_slot(int i)
 {
     struct sockaddr_un addr;
-    if (ctx == NULL) {
-        return OSAL_FAILURE;
-    }
+    int fd;
 
-    ctx->socket = socket(AF_UNIX, SOCK_STREAM, 0);
-    if (ctx->socket < 0) {
-        osal_log("create socket error\n");
+    fd = socket(AF_UNIX, SOCK_STREAM, 0);
+    if (fd < 0) {
+        osal_log("pool[%d] socket create fail: %s\n", i, strerror(errno));
         return OSAL_FAILURE;
     }
 
@@ -110,81 +120,173 @@ static int uds_connect_with_ctx(osal_uds_thread_ctx_t *ctx)
     addr.sun_family = AF_UNIX;
     (void)memcpy_s(addr.sun_path, sizeof(addr.sun_path) - 1, OSAL_UDS_SOCKET_PATH, strlen(OSAL_UDS_SOCKET_PATH));
 
-    if (connect(ctx->socket, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
-        osal_log("fd %d connect to server %s fail\n", ctx->socket, OSAL_UDS_SOCKET_PATH);
-        close(ctx->socket);
-        ctx->socket = -1;
+    if (connect(fd, (struct sockaddr *)&addr, sizeof(addr)) != 0) {
+        osal_log("pool[%d] connect %s fail: %s\n", i, OSAL_UDS_SOCKET_PATH, strerror(errno));
+        close(fd);
         return OSAL_FAILURE;
     }
-    ctx->connected = 1;
 
-    osal_log("thread(%u) fd %d connect to server %s success\n", (unsigned int)pthread_self(),
-        ctx->socket, OSAL_UDS_SOCKET_PATH);
-
+    g_uds_pool.entries[i].socket = fd;
+    g_uds_pool.entries[i].connected = 1;
+    g_uds_pool.established++;
     return OSAL_SUCCESS;
 }
 
-static void process_server_closed(void)
+/* Acquire a pool connection for the calling thread.
+ * 1) reuse an established & free slot;
+ * 2) else if pool not full, establish a new one;
+ * 3) else block on pool_cond (bounded, no busy-wait) until a slot is freed.
+ * Returns acquired slot index, or -1 on failure/timeout. */
+static int uds_pool_acquire_slot(void)
 {
-    osal_uds_thread_ctx_t *ctx = osal_uds_get_thread_ctx();
-    if (ctx == NULL) {
+    int i, idx = -1;
+    struct timespec ts;
+
+    pthread_mutex_lock(&g_uds_pool.pool_mutex);
+    for (;;) {
+        /* 1) reuse free live slot */
+        for (i = 0; i < UDS_POOL_MAX; i++) {
+            if (!g_uds_pool.entries[i].in_use &&
+                g_uds_pool.entries[i].socket >= 0 &&
+                g_uds_pool.entries[i].connected) {
+                idx = i;
+                break;
+            }
+        }
+        if (idx >= 0) {
+            g_uds_pool.entries[idx].in_use = 1;
+            g_uds_pool.entries[idx].owner_pid = getpid();
+            g_uds_pool.active++;
+            /* lock the connection so the borrower exclusively owns it for its RPC */
+            pthread_mutex_lock(&g_uds_pool.entries[idx].conn_lock);
+            pthread_mutex_unlock(&g_uds_pool.pool_mutex);
+            return idx;
+        }
+
+        /* 2) grow pool if not full */
+        if (g_uds_pool.established < UDS_POOL_MAX) {
+            for (i = 0; i < UDS_POOL_MAX; i++) {
+                if (g_uds_pool.entries[i].socket < 0) {
+                    idx = i;
+                    break;
+                }
+            }
+            if (idx >= 0 && uds_pool_connect_slot(idx) == OSAL_SUCCESS) {
+                g_uds_pool.entries[idx].in_use = 1;
+                g_uds_pool.entries[idx].owner_pid = getpid();
+                g_uds_pool.active++;
+                pthread_mutex_lock(&g_uds_pool.entries[idx].conn_lock);
+                pthread_mutex_unlock(&g_uds_pool.pool_mutex);
+                return idx;
+            }
+            /* connect failed: leave as empty too */
+            pthread_mutex_unlock(&g_uds_pool.pool_mutex);
+            return -1;
+        }
+
+        /* 3) full: wait for a release */
+        clock_gettime(CLOCK_REALTIME, &ts);
+        ts.tv_sec += 3;   /* bounded 3s guard, no busy-wait */
+        if (pthread_cond_timedwait(&g_uds_pool.pool_cond, &g_uds_pool.pool_mutex, &ts) != 0) {
+            osal_log("uds pool full; acquire timeout\n");
+            pthread_mutex_unlock(&g_uds_pool.pool_mutex);
+            return -1;
+        }
+        /* loop re-scans for a free slot */
+    }
+}
+
+/* Release a previously acquired slot back to the pool. */
+static void uds_pool_release_slot(int idx)
+{
+    if (idx < 0 || idx >= UDS_POOL_MAX) {
         return;
     }
-    ctx->connected = 0;
-    if (ctx->socket >= 0) {
-        close(ctx->socket);
-        ctx->socket = -1;
+    pthread_mutex_lock(&g_uds_pool.pool_mutex);
+    if (g_uds_pool.entries[idx].in_use) {
+        g_uds_pool.entries[idx].in_use = 0;
+        g_uds_pool.entries[idx].owner_pid = 0;
+        g_uds_pool.active--;
+        /* unlock the connection: borrower's RPC is done */
+        pthread_mutex_unlock(&g_uds_pool.entries[idx].conn_lock);
+        pthread_cond_broadcast(&g_uds_pool.pool_cond);
     }
+    pthread_mutex_unlock(&g_uds_pool.pool_mutex);
+}
+
+/* Server closed the connection on a pool slot. Mark disconnected;
+ * the slot is returned to the pool and the next acquirer will see
+ * connected==0 and re-establish. */
+static void process_server_closed_slot(int slot_idx)
+{
+    if (slot_idx < 0 || slot_idx >= UDS_POOL_MAX) {
+        return;
+    }
+    pthread_mutex_lock(&g_uds_pool.pool_mutex);
+    g_uds_pool.entries[slot_idx].connected = 0;
+    if (g_uds_pool.entries[slot_idx].socket >= 0) {
+        close(g_uds_pool.entries[slot_idx].socket);
+        g_uds_pool.entries[slot_idx].socket = -1;
+    }
+    g_uds_pool.established--;
+    pthread_mutex_unlock(&g_uds_pool.pool_mutex);
 }
 
 static int osal_uds_send_recv(osal_uds_msg *req, osal_uds_msg *resp)
 {
     int total_len, ret;
-    osal_uds_thread_ctx_t *ctx = osal_uds_get_thread_ctx();
-    if (ctx == NULL) {
+    int slot;
+
+    slot = uds_pool_acquire_slot();
+    if (slot < 0) {
         return OSAL_FAILURE;
     }
 
-    osal_mutex_lock(&ctx->mutex);
-
-    if (ctx->socket < 0 || !ctx->connected) {
-        osal_mutex_unlock(&ctx->mutex);
+    int sock = g_uds_pool.entries[slot].socket;
+    /* conn_lock is already held by acquire/release */
+    if (sock < 0 || !g_uds_pool.entries[slot].connected) {
+        osal_log("send_recv: slot %d not connected\n", slot);
+        uds_pool_release_slot(slot);
         return OSAL_FAILURE;
     }
 
     total_len = sizeof(osal_uds_msg_header) + req->header.len;
-    ret = osal_uds_send_all(ctx->socket, req, total_len);
+    ret = osal_uds_send_all(sock, req, total_len);
     if (ret < 0) {
-        osal_mutex_unlock(&ctx->mutex);
-        osal_log("fd %d send fail, err: %s\n", ctx->socket, strerror(errno));
+        osal_log("fd %d send fail, err: %s\n", sock, strerror(errno));
+        process_server_closed_slot(slot);
+        uds_pool_release_slot(slot);
         return OSAL_FAILURE;
     }
 
-    ret = osal_uds_recv_all(ctx->socket, &resp->header, sizeof(osal_uds_msg_header));
+    ret = osal_uds_recv_all(sock, &resp->header, sizeof(osal_uds_msg_header));
     if (ret <= 0) {
-        osal_mutex_unlock(&ctx->mutex);
-        osal_log("fd %d recv head fail, err: %s\n", ctx->socket, strerror(errno));
+        osal_log("fd %d recv head fail, err: %s\n", sock, strerror(errno));
+        process_server_closed_slot(slot);
+        uds_pool_release_slot(slot);
         return OSAL_FAILURE;
     }
 
     if (resp->header.type == OSAL_UDS_SERVER_CLOSE) {
-        process_server_closed();
-        osal_mutex_unlock(&ctx->mutex);
-        osal_log("recv server close msg\n");
+        process_server_closed_slot(slot);
+        osal_log("recv server close msg on slot %d\n", slot);
+        uds_pool_release_slot(slot);
         return OSAL_FAILURE;
     }
 
     if (resp->header.len > 0) {
-        ret = osal_uds_recv_all(ctx->socket, (void *)(uintptr_t)resp->data, resp->header.len);
+        ret = osal_uds_recv_all(sock, (void *)(uintptr_t)resp->data, resp->header.len);
         if (ret <= 0) {
-            osal_mutex_unlock(&ctx->mutex);
-            osal_log("fd %d recv body fail, err: %s\n", ctx->socket, strerror(errno));
+            osal_log("fd %d recv body fail, err: %s\n", sock, strerror(errno));
+            process_server_closed_slot(slot);
+            uds_pool_release_slot(slot);
             return OSAL_FAILURE;
         }
     }
 
-    osal_mutex_unlock(&ctx->mutex);
-    return resp->header.ret;
+    ret = resp->header.ret;
+    uds_pool_release_slot(slot);
+    return ret;
 }
 
 #define IOV_SEND_NUM_MAX 3
@@ -205,22 +307,23 @@ static int osal_uds_send_recv_multi(osal_uds_msg_header *s_header, void *s_body,
     void *s_ext_data, unsigned int s_ext_data_len, osal_uds_msg_header *r_header,
     void *r_body, unsigned int r_body_len, void *r_ext_data, unsigned int r_ext_data_len)
 {
-    int ret, iov_num = 0;
+    int ret, slot, sock, iov_num = 0;
     struct iovec iov[IOV_SEND_NUM_MAX];
     struct msghdr msg = {0};
-    osal_uds_thread_ctx_t *ctx = osal_uds_get_thread_ctx();
-    if (ctx == NULL) {
-        return OSAL_FAILURE;
-    }
 
     if (s_header == NULL || r_header == NULL) {
         return OSAL_FAILURE;
     }
 
-    osal_mutex_lock(&ctx->mutex);
+    slot = uds_pool_acquire_slot();
+    if (slot < 0) {
+        return OSAL_FAILURE;
+    }
 
-    if (ctx->socket < 0 || !ctx->connected) {
-        osal_mutex_unlock(&ctx->mutex);
+    sock = g_uds_pool.entries[slot].socket;
+    if (sock < 0 || !g_uds_pool.entries[slot].connected) {
+        osal_log("send_recv_multi: slot %d not connected\n", slot);
+        uds_pool_release_slot(slot);
         return OSAL_FAILURE;
     }
 
@@ -229,11 +332,10 @@ static int osal_uds_send_recv_multi(osal_uds_msg_header *s_header, void *s_body,
     add_iovec(iov, &iov_num, s_ext_data, s_ext_data_len);
     msg.msg_iov = iov;
     msg.msg_iovlen = iov_num;
-    ret = osal_uds_sendmsg_all(ctx->socket, &msg);
+    ret = osal_uds_sendmsg_all(sock, &msg);
     if (ret != OSAL_SUCCESS) {
-        osal_mutex_unlock(&ctx->mutex);
-        osal_log("send to %d err:%#x in thread(%u)!\n", ctx->socket, ret, (unsigned int)pthread_self());
-        return OSAL_FAILURE;
+        osal_log("send to %d err:%#x in thread(%u)!\n", sock, ret, (unsigned int)pthread_self());
+        goto fail;
     }
 
     iov_num = 0;
@@ -242,23 +344,24 @@ static int osal_uds_send_recv_multi(osal_uds_msg_header *s_header, void *s_body,
     add_iovec(iov, &iov_num, r_ext_data, r_ext_data_len);
     msg.msg_iov = iov;
     msg.msg_iovlen = iov_num;
-    ret = osal_uds_recvmsg_all(ctx->socket, &msg);
+    ret = osal_uds_recvmsg_all(sock, &msg);
     if (ret != OSAL_SUCCESS) {
-        osal_mutex_unlock(&ctx->mutex);
-        osal_log("recv from %d err:%#x in thread(%u)!\n", ctx->socket, ret, (unsigned int)pthread_self());
-        return OSAL_FAILURE;
+        osal_log("recv from %d err:%#x in thread(%u)!\n", sock, ret, (unsigned int)pthread_self());
+        goto fail;
     }
 
     if (r_header->type == OSAL_UDS_SERVER_CLOSE) {
-        ctx->connected = 0;
-        osal_mutex_unlock(&ctx->mutex);
-        osal_log("server return OSAL_UDS_SERVER_CLOSE for %d in thread(%u)!\n",
-            ctx->socket, (unsigned int)pthread_self());
-        return OSAL_FAILURE;
+        osal_log("recv OSAL_UDS_SERVER_CLOSE for %d in thread(%u)!\n", sock, (unsigned int)pthread_self());
+        goto fail;
     }
 
-    osal_mutex_unlock(&ctx->mutex);
+    uds_pool_release_slot(slot);
     return OSAL_SUCCESS;
+
+fail:
+    process_server_closed_slot(slot);
+    uds_pool_release_slot(slot);
+    return OSAL_FAILURE;
 }
 
 static void uds_init_msghdr(struct msghdr *msg, struct iovec *iov, int iov_num,
@@ -288,22 +391,29 @@ static void uds_init_msghdr(struct msghdr *msg, struct iovec *iov, int iov_num,
     }
 }
 
-/* Send request with SCM_RIGHTS fd and receive response */
+/* Send request with SCM_RIGHTS fd and receive response.
+ * Acquires a pool slot for the RPC duration. */
 static int osal_uds_send_recv_with_shm_fd(osal_uds_msg_header *s_header, void *s_body, unsigned int s_body_len,
     int shm_fd, osal_uds_msg_header *r_header, void *r_body, unsigned int r_body_len)
 {
-    int ret, iov_num = 0;
+    int ret, slot, sock, iov_num = 0;
     struct iovec iov[IOV_SEND_NUM_MAX];
     struct msghdr msg = {0};
     char ctrl_buf[CMSG_SPACE(sizeof(int))];
-    osal_uds_thread_ctx_t *ctx = osal_uds_get_thread_ctx();
-    if (ctx == NULL || s_header == NULL || r_header == NULL) {
+
+    if (s_header == NULL || r_header == NULL) {
         return OSAL_FAILURE;
     }
 
-    osal_mutex_lock(&ctx->mutex);
-    if (ctx->socket < 0 || !ctx->connected) {
-        osal_mutex_unlock(&ctx->mutex);
+    slot = uds_pool_acquire_slot();
+    if (slot < 0) {
+        return OSAL_FAILURE;
+    }
+
+    sock = g_uds_pool.entries[slot].socket;
+    if (sock < 0 || !g_uds_pool.entries[slot].connected) {
+        osal_log("send_recv_shm: slot %d not connected\n", slot);
+        uds_pool_release_slot(slot);
         return OSAL_FAILURE;
     }
 
@@ -313,11 +423,10 @@ static int osal_uds_send_recv_with_shm_fd(osal_uds_msg_header *s_header, void *s
     (void)memset_s(ctrl_buf, sizeof(ctrl_buf), 0, sizeof(ctrl_buf));
     uds_init_msghdr(&msg, iov, iov_num, ctrl_buf, sizeof(ctrl_buf), shm_fd);
 
-    ret = osal_uds_sendmsg_all(ctx->socket, &msg);
+    ret = osal_uds_sendmsg_all(sock, &msg);
     if (ret != OSAL_SUCCESS) {
-        osal_mutex_unlock(&ctx->mutex);
         osal_log("send with fd err:%#x in thread(%u)!\n", ret, (unsigned int)pthread_self());
-        return OSAL_FAILURE;
+        goto fail;
     }
 
     iov_num = 0;
@@ -325,22 +434,24 @@ static int osal_uds_send_recv_with_shm_fd(osal_uds_msg_header *s_header, void *s
     add_iovec(iov, &iov_num, r_body, r_body_len);
     msg.msg_iov = iov;
     msg.msg_iovlen = iov_num;
-    ret = osal_uds_recvmsg_all(ctx->socket, &msg);
+    ret = osal_uds_recvmsg_all(sock, &msg);
     if (ret != OSAL_SUCCESS) {
-        osal_mutex_unlock(&ctx->mutex);
         osal_log("recv with fd err:%#x in thread(%u)!\n", ret, (unsigned int)pthread_self());
-        return OSAL_FAILURE;
+        goto fail;
     }
 
     if (r_header->type == OSAL_UDS_SERVER_CLOSE) {
-        ctx->connected = 0;
-        osal_mutex_unlock(&ctx->mutex);
-        osal_log("recv server CLOSE for %d in thread(%u)!\n", ctx->socket, (unsigned int)pthread_self());
-        return OSAL_FAILURE;
+        osal_log("recv server CLOSE for %d in thread(%u)!\n", sock, (unsigned int)pthread_self());
+        goto fail;
     }
 
-    osal_mutex_unlock(&ctx->mutex);
+    uds_pool_release_slot(slot);
     return OSAL_SUCCESS;
+
+fail:
+    process_server_closed_slot(slot);
+    uds_pool_release_slot(slot);
+    return OSAL_FAILURE;
 }
 
 static int copy_to_shm(const void *data, size_t data_size, void *shm, size_t shm_size)
@@ -425,22 +536,15 @@ static void *osal_uds_client_heartbeat_thread(void *arg)
     osal_uds_msg *req = (osal_uds_msg *)req_buf;
     osal_uds_msg resp;
 
-    osal_uds_thread_ctx_t *ctx = osal_uds_get_thread_ctx();
-    if (ctx == NULL) {
-        osal_log("get ctx failed\n");
-        return NULL;
-    }
-
-    ret = uds_connect_with_ctx(ctx);
-    if (ret != OSAL_SUCCESS) {
-        osal_log("connect failed\n");
-        return NULL;
-    }
-
     prctl(PR_SET_NAME, "client_hb", 0, 0, 0);
+
+    pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, NULL);
 
     while (g_heartbeat_running) {
         sleep(OSAL_UDS_HEARTBEAT_INTERVAL);
+        if (!g_heartbeat_running) {
+            break;
+        }
 
         osal_uds_heartbeat_req *hb = (osal_uds_heartbeat_req *)req->data;
         req->header.magic = OSAL_UDS_MAGIC;
@@ -451,8 +555,11 @@ static void *osal_uds_client_heartbeat_thread(void *arg)
         req->header.len = sizeof(osal_uds_heartbeat_req);
 
         ret = osal_uds_send_recv(req, &resp);
-        if (ret < 0 || resp.header.type == OSAL_UDS_SERVER_CLOSE) {
-            ctx->connected = 0;
+        if (ret < 0) {
+            continue;
+        }
+
+        if (resp.header.type == OSAL_UDS_SERVER_CLOSE) {
             break;
         }
     }
@@ -462,125 +569,89 @@ static void *osal_uds_client_heartbeat_thread(void *arg)
 
 int osal_uds_reconnect(void)
 {
-    osal_uds_thread_ctx_t *ctx = osal_uds_get_thread_ctx();
-    if (ctx == NULL) {
-        return OSAL_FAILURE;
-    }
-
-    osal_mutex_lock(&ctx->mutex);
-
-    if (ctx->socket >= 0) {
-        close(ctx->socket);
-        ctx->socket = -1;
-    }
-    ctx->connected = 0;
-
-    for (int i = 0; i < OSAL_UDS_RETRY_MAX; i++) {
-        ctx->socket = socket(AF_UNIX, SOCK_STREAM, 0);
-        if (ctx->socket < 0) {
-            usleep(OSAL_UDS_RETRY_INTERVAL_US);
-            continue;
+    int i, live = 0;
+    pthread_mutex_lock(&g_uds_pool.pool_mutex);
+    for (i = 0; i < UDS_POOL_MAX; i++) {
+        if (!g_uds_pool.entries[i].in_use &&
+            g_uds_pool.entries[i].socket >= 0) {
+            close(g_uds_pool.entries[i].socket);
+            g_uds_pool.entries[i].socket = -1;
+            g_uds_pool.entries[i].connected = 0;
         }
 
-        struct sockaddr_un addr;
-        (void)memset_s(&addr, sizeof(addr), 0, sizeof(addr));
-        addr.sun_family = AF_UNIX;
-        (void)strncpy_s(addr.sun_path, sizeof(addr.sun_path), OSAL_UDS_SOCKET_PATH, sizeof(addr.sun_path) - 1);
-
-        if (connect(ctx->socket, (struct sockaddr *)&addr, sizeof(addr)) == 0) {
-            ctx->connected = 1;
-            osal_mutex_unlock(&ctx->mutex);
-            return OSAL_SUCCESS;
+        if (g_uds_pool.entries[i].socket >= 0) {
+            live++;
         }
-
-        close(ctx->socket);
-        ctx->socket = -1;
-        usleep(OSAL_UDS_RETRY_INTERVAL_US);
     }
-
-    osal_mutex_unlock(&ctx->mutex);
-    return OSAL_FAILURE;
+    g_uds_pool.established = live;
+    pthread_mutex_unlock(&g_uds_pool.pool_mutex);
+    return OSAL_SUCCESS;
 }
 
-static void uds_create_heartbeat_thread()
+static void uds_create_heartbeat_thread(void)
 {
     if (g_heartbeat_running == 0) {
+        g_heartbeat_running = 1;
         (void)pthread_create(&g_heartbeat_thread, NULL, osal_uds_client_heartbeat_thread, NULL);
         osal_log("thread(%u) create threadbeat thread(%u)\n", (unsigned int)pthread_self(),
             (unsigned int)g_heartbeat_thread);
-        g_heartbeat_running = 1;
     }
 }
 
 int osal_uds_client_connect(void)
 {
-    osal_uds_thread_ctx_t *ctx = osal_uds_get_thread_ctx();
-    if (ctx == NULL) {
-        return OSAL_FAILURE;
-    }
-
-    if (ctx->socket >= 0 && ctx->connected) {
-        osal_log("client thread %u already connectd, socket=%d\n", (unsigned int)pthread_self(), ctx->socket);
-        return OSAL_SUCCESS;
-    }
-
-    if (uds_connect_with_ctx(ctx) != OSAL_SUCCESS) {
-        return OSAL_FAILURE;
-    }
-
+    (void)pthread_once(&g_uds_pool_once, uds_pool_once_init);
     uds_create_heartbeat_thread();
     return OSAL_SUCCESS;
 }
 
 void osal_uds_client_disconnect(void)
 {
-    osal_uds_thread_ctx_t *ctx = osal_uds_get_thread_ctx();
-    if (ctx == NULL) {
-        return;
+    int i;
+    g_heartbeat_running = 0;
+    if (g_heartbeat_thread != 0) {
+        pthread_join(g_heartbeat_thread, NULL);
+        g_heartbeat_thread = 0;
     }
 
-    osal_mutex_lock(&ctx->mutex);
-
-    if (ctx->socket >= 0) {
-        close(ctx->socket);
-        ctx->socket = -1;
+    pthread_mutex_lock(&g_uds_pool.pool_mutex);
+    for (i = 0; i < UDS_POOL_MAX; i++) {
+        if (!g_uds_pool.entries[i].in_use &&
+            g_uds_pool.entries[i].socket >= 0) { /* in_use release by caller */
+            close(g_uds_pool.entries[i].socket);
+            g_uds_pool.entries[i].socket = -1;
+            g_uds_pool.entries[i].connected = 0;
+        }
     }
-    ctx->connected = 0;
-
-    osal_mutex_unlock(&ctx->mutex);
+    g_uds_pool.established = 0;
+    g_uds_pool.active = 0;
+    pthread_mutex_unlock(&g_uds_pool.pool_mutex);
 }
 
 int osal_uds_client_init(void)
 {
+    (void)pthread_once(&g_uds_pool_once, uds_pool_once_init);
     return OSAL_SUCCESS;
 }
 
 void osal_uds_client_exit(void)
 {
-    g_heartbeat_running = 0;
-    if (g_heartbeat_thread != 0) {
-        pthread_cancel(g_heartbeat_thread);
-        pthread_join(g_heartbeat_thread, NULL);
-        g_heartbeat_thread = 0;
-    }
-
     osal_uds_client_disconnect();
-
-    osal_uds_thread_ctx_t *ctx = pthread_getspecific(g_uds_thread_key);
-    if (ctx != NULL) {
-        osal_mutex_destroy(&ctx->mutex);
-        free(ctx);
-        (void)pthread_key_delete(g_uds_thread_key);
-    }
 }
 
 int osal_uds_client_is_connected(void)
 {
-    osal_uds_thread_ctx_t *ctx = osal_uds_get_thread_ctx();
-    if (ctx == NULL) {
-        return 0;
+    int i;
+    int connected = 0;
+    pthread_mutex_lock(&g_uds_pool.pool_mutex);
+    for (i = 0; i < UDS_POOL_MAX; i++) {
+        if (g_uds_pool.entries[i].socket >= 0 && g_uds_pool.entries[i].connected) {
+            connected = 1;
+            break;
+        }
     }
-    return ctx->connected;
+    pthread_mutex_unlock(&g_uds_pool.pool_mutex);
+    return connected;
 }
 
 static void uds_msg_header_init(osal_uds_msg_header *header, unsigned int magic, osal_uds_msg_type type,
@@ -621,7 +692,9 @@ int osal_uds_client_open(const char *path, int flag, ...)
     open_resp = (osal_uds_open_resp *)resp->data;
 
     uds_msg_header_init(&req->header, OSAL_UDS_MAGIC, OSAL_UDS_OPEN, g_msg_seq++, sizeof(osal_uds_open_req));
-    (void)memcpy_s(open_req->device_path, OSAL_UDS_MAX_DEV_NAME_LEN - 1, path, strlen(path));
+    if (memcpy_s(open_req->device_path, OSAL_UDS_MAX_DEV_NAME_LEN - 1, path, strlen(path)) != EOK) {
+        return OSAL_FAILURE;
+    }
     open_req->flags = flag;
     open_req->pid = getpid();
 
@@ -798,7 +871,7 @@ int osal_uds_test(void *data, size_t data_size, int copy_to_user)
     if (data_new == NULL) {
         return OSAL_FAILURE;
     }
-    memcpy_s(data_new, data_size, data, data_size);
+    (void)memcpy_s(data_new, data_size, data, data_size);
 
     test_req.data_size = (unsigned int)data_size;
 
@@ -816,7 +889,7 @@ int osal_uds_test(void *data, size_t data_size, int copy_to_user)
     }
 
     if (copy_to_user) {
-        memcpy_s(data, data_size, data_new, data_size);
+        (void)memcpy_s(data, data_size, data_new, data_size);
     }
 
 exit:
@@ -901,10 +974,11 @@ int osal_uds_client_close(int fd)
 
 static inline int osal_fd_copy(long fds_bytes, fd_set *fd_in, unsigned long *fd_out)
 {
+    long copy_bytes = fds_bytes * (long)sizeof(unsigned long);
     if (fd_in) {
-        return memcpy_s(fd_out, fds_bytes, fd_in, fds_bytes);
+        return memcpy_s(fd_out, copy_bytes, fd_in, copy_bytes);
     }
-    memset_s(fd_out, fds_bytes, 0, fds_bytes);
+    memset_s(fd_out, copy_bytes, 0, copy_bytes);
     return 0;
 }
 
@@ -933,30 +1007,31 @@ static int copy_and_initialize_fd_sets(long fds_bytes, osal_dev_fd_set *readfds,
     osal_dev_fd_set *exceptfds, unsigned long *read_fd, unsigned long *write_fd, unsigned long *exp_fd,
     unsigned long *res_read, unsigned long *res_write, unsigned long *res_exp)
 {
+    long copy_bytes = fds_bytes * (long)sizeof(unsigned long);
     if (osal_fd_copy(fds_bytes, &(readfds->fds), read_fd) || osal_fd_copy(fds_bytes, &(writefds->fds), write_fd) ||
         osal_fd_copy(fds_bytes, &(exceptfds->fds), exp_fd)) {
         return OSAL_FAILURE;
     }
-    (void)memset_s(res_read, fds_bytes, 0, fds_bytes);
-    (void)memset_s(res_write, fds_bytes, 0, fds_bytes);
-    (void)memset_s(res_exp, fds_bytes, 0, fds_bytes);
+    (void)memset_s(res_read, copy_bytes, 0, copy_bytes);
+    (void)memset_s(res_write, copy_bytes, 0, copy_bytes);
+    (void)memset_s(res_exp, copy_bytes, 0, copy_bytes);
     return 0;
 }
 
 static int send_select_request(osal_uds_msg_header *header, osal_uds_select_req *select_req,
-    unsigned long *fds, unsigned long fds_len)
+    unsigned long *fds, unsigned long fds_len, unsigned long *res_fds, unsigned long res_fds_len)
 {
     osal_uds_msg_header resp;
     int ret = osal_uds_send_recv_multi(header, select_req, sizeof(osal_uds_select_req),
-        (void *)fds, fds_len, &resp, NULL, 0, NULL, 0);
+        (void *)fds, fds_len, &resp, NULL, 0, (void *)res_fds, res_fds_len);
     if (ret != OSAL_SUCCESS) {
         return OSAL_FAILURE;
     }
     return resp.ret;
 }
 
-static int perform_select_loop(int nfds, long fds_bytes, unsigned long *fds, unsigned long fds_len, int dev,
-    long long time, struct timeval *timeout)
+static int perform_select_loop(int nfds, long fds_bytes, unsigned long *fds, unsigned long fds_len,
+    unsigned long *res_fds, unsigned long res_fds_len, int dev, long long time, struct timeval *timeout)
 {
     int ret;
     struct timespec start_tp, end_tp;
@@ -973,10 +1048,10 @@ static int perform_select_loop(int nfds, long fds_bytes, unsigned long *fds, uns
     select_req.dev = dev;
     select_req.fds_bytes = fds_bytes;
     select_req.fds_len = fds_len;
-    
+
     (void)clock_gettime(CLOCK_MONOTONIC, &start_tp);
     do {
-        ret = send_select_request(&header, &select_req, fds, fds_len);
+        ret = send_select_request(&header, &select_req, fds, fds_len, res_fds, res_fds_len);
         if (ret < 0) {
             osal_log("dev(%#x) select fail\n", select_req.dev);
             ret = OSAL_FAILURE;
@@ -1001,16 +1076,67 @@ static int perform_select_loop(int nfds, long fds_bytes, unsigned long *fds, uns
     return ret;
 }
 
+static int osal_uds_select_do(int real_nfds, long fds_bytes, int dev, long long time,
+    osal_dev_fd_set *readfds, osal_dev_fd_set *writefds, osal_dev_fd_set *exceptfds,
+    struct timeval *timeout)
+{
+    int ret;
+    unsigned long stack_fds[8192];
+    unsigned long *bits = stack_fds;
+    unsigned long *read_fd = bits;
+    unsigned long *write_fd = bits + fds_bytes;
+    unsigned long *exp_fd = bits + 2 * fds_bytes; /* 2:exp_fd addr index */
+    unsigned long *res_read = bits + 3 * fds_bytes; /* 3:res_read addr index */
+    unsigned long *res_write = bits + 4 * fds_bytes; /* 4:res_write addr index */
+    unsigned long *res_exp = bits + 5 * fds_bytes; /* 5:res_exp addr index */
+
+    if (fds_bytes > (long)(sizeof(stack_fds) / FD_PARTS_NUM)) {
+        bits = (unsigned long *)malloc(fds_bytes * FD_PARTS_NUM * sizeof(unsigned long));
+        if (!bits) {
+            osal_log("malloc %ld fail\n", fds_bytes * FD_PARTS_NUM);
+            return OSAL_FAILURE;
+        }
+        read_fd = bits;
+        write_fd = bits + fds_bytes;
+        exp_fd = bits + 2 * fds_bytes; /* 2:exp_fd addr index */
+        res_read = bits + 3 * fds_bytes; /* 3:res_read addr index */
+        res_write = bits + 4 * fds_bytes; /* 4:res_write addr index */
+        res_exp = bits + 5 * fds_bytes; /* 5:res_exp addr index */
+    }
+
+    ret = copy_and_initialize_fd_sets(fds_bytes, readfds, writefds, exceptfds,
+        read_fd, write_fd, exp_fd, res_read, res_write, res_exp);
+    if (ret != 0) {
+        osal_log("init fds fail\n");
+        goto out;
+    }
+
+    ret = perform_select_loop(real_nfds, fds_bytes, bits,
+        fds_bytes * FD_PARTS_NUM * sizeof(unsigned long),
+        res_read, fds_bytes * 3 * sizeof(unsigned long), dev, time, timeout); /* 3:result fd sets */
+    if (ret >= 0) {
+        (void)memcpy_s(&(readfds->fds), fds_bytes * sizeof(unsigned long),
+            res_read, fds_bytes * sizeof(unsigned long));
+        (void)memcpy_s(&(writefds->fds), fds_bytes * sizeof(unsigned long),
+            res_write, fds_bytes * sizeof(unsigned long));
+        (void)memcpy_s(&(exceptfds->fds), fds_bytes * sizeof(unsigned long),
+            res_exp, fds_bytes * sizeof(unsigned long));
+    }
+
+out:
+    if (bits != stack_fds) {
+        free(bits);
+    }
+    return ret;
+}
+
 int osal_uds_client_select(int nfds, osal_dev_fd_set *readfds,
     osal_dev_fd_set *writefds, osal_dev_fd_set *exceptfds,
     struct timeval *timeout)
 {
-    int ret, dev, real_nfds;
+    int dev, real_nfds;
     long fds_bytes;
-    unsigned long *bits;
-    unsigned long stack_fds[8192];
-    unsigned long *read_fd, *write_fd, *exp_fd, *res_read, *res_write, *res_exp;
-    long long time;
+    long long time_val;
 
     if (!osal_uds_client_is_connected()) {
         if (osal_uds_client_connect() != OSAL_SUCCESS) {
@@ -1018,50 +1144,21 @@ int osal_uds_client_select(int nfds, osal_dev_fd_set *readfds,
         }
     }
 
-    ret = validate_parameters(nfds, timeout);
-    if (ret != 0) {
-        return ret;
+    if (validate_parameters(nfds, timeout) != 0) {
+        return OSAL_FAILURE;
     }
 
-    time = calculate_time(timeout);
-    if (time == 0) {
+    time_val = calculate_time(timeout);
+    if (time_val == 0) {
         return OSAL_FAILURE;
     }
 
     dev = readfds->dev;
     real_nfds = (((unsigned int)nfds >> DEV_COUNT_SHIFT) & DEV_COUNT_MASK) + 1;
-    fds_bytes = (long)(real_nfds + ((BITS_PER_LONG - 1)) / BITS_PER_LONG);
+    fds_bytes = (long)((real_nfds + BITS_PER_LONG - 1) / BITS_PER_LONG);
 
-    bits = stack_fds;
-    if (fds_bytes > (long)(sizeof(stack_fds) / FD_PARTS_NUM)) {
-        bits = (unsigned long *)malloc(fds_bytes * FD_PARTS_NUM);
-        if (!bits) {
-            osal_log("malloc %ld fail\n", fds_bytes * FD_PARTS_NUM);
-            return OSAL_FAILURE;
-        }
-    }
-
-    read_fd = bits;
-    write_fd = bits + fds_bytes;
-    exp_fd = bits + 2 * fds_bytes; /* 2:exp_fd addr index */
-    res_read = bits + 3 * fds_bytes; /* 3:res_read addr index */
-    res_write = bits + 4 * fds_bytes; /* 4:res_write addr index */
-    res_exp = bits + 5 * fds_bytes; /* 5:res_exp addr index */
-
-    ret = copy_and_initialize_fd_sets(fds_bytes, readfds, writefds, exceptfds, read_fd, write_fd, exp_fd,
-        res_read, res_write, res_exp);
-    if (ret != 0) {
-        osal_log("init fds fail\n");
-        goto out;
-    }
-
-    ret = perform_select_loop(real_nfds, fds_bytes, bits, fds_bytes * FD_PARTS_NUM, dev, time, timeout);
-
-out:
-    if (bits != stack_fds) {
-        free(bits);
-    }
-    return ret;
+    return osal_uds_select_do(real_nfds, fds_bytes, dev, time_val,
+        readfds, writefds, exceptfds, timeout);
 }
 
 int osal_uds_create_shm(size_t size)
@@ -1074,6 +1171,7 @@ int osal_uds_create_shm(size_t size)
 
     if (ftruncate(shmfd, size) < 0) {
         osal_log("ftruncate err:%s\n", strerror(errno));
+        osal_uds_close_shm(shmfd);
         return OSAL_FAILURE;
     }
 
@@ -1287,7 +1385,7 @@ ssize_t osal_uds_recv_all(int sock, void *buf, size_t len)
             return OSAL_FAILURE;
         } else if (n == 0) {
             osal_log("%d recv peer closed connection in thread(%u)!\n", sock, (unsigned int)pthread_self());
-            return len - remaining;
+            return 0;
         }
 
         ptr += n;

@@ -767,14 +767,17 @@ td_ulong ot_mmz_get_phys(const td_char *zone_name)
     }
 
     if (zone_name != TD_NULL) {
-        (td_void)memcpy_s(mmi.mmz_name, OT_MMZ_NAME_LEN, zone_name, strlen(zone_name));
+        if (memcpy_s(mmi.mmz_name, OT_MMZ_NAME_LEN, zone_name, strlen(zone_name)) != EOK) {
+            mem_err_trace("memcpy failed!\n");
+            return 0;
+        }
     }
     mem_mutex_lock();
     ret = ioctl(g_mem_fd, IOC_MMZ_GET_PHYS_ADDR, &mmi);
     mem_mutex_unlock();
     ret = mpi_sys_mem_convert_mmz_errno(ret);
     if (ret != TD_SUCCESS) {
-        mem_err_trace("get mem process isolation failed!\n");
+        mem_err_trace("get mmz phys failed!\n");
         return 0;
     }
     return mmi.phys_addr;
