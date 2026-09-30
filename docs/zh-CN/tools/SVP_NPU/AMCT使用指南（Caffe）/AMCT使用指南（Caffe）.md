@@ -53,47 +53,6 @@
 -   熟悉Linux基本命令。
 -   对_图像分析方法_有一定的了解。
 
-**符号约定<a name="section133020216410"></a>**
-
-在本文中可能出现下列标志，它们所代表的含义如下。
-
-<a name="table2622507016410"></a>
-<table><thead align="left"><tr id="row1530720816410"><th class="cellrowborder" valign="top" width="20.580000000000002%" id="mcps1.1.3.1.1"><p id="p6450074116410"><a name="p6450074116410"></a><a name="p6450074116410"></a><strong id="b2136615816410"><a name="b2136615816410"></a><a name="b2136615816410"></a>符号</strong></p>
-</th>
-<th class="cellrowborder" valign="top" width="79.42%" id="mcps1.1.3.1.2"><p id="p5435366816410"><a name="p5435366816410"></a><a name="p5435366816410"></a><strong id="b5941558116410"><a name="b5941558116410"></a><a name="b5941558116410"></a>说明</strong></p>
-</th>
-</tr>
-</thead>
-<tbody><tr id="row1372280416410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p3734547016410"><a name="p3734547016410"></a><a name="p3734547016410"></a><a name="image2670064316410"></a><a name="image2670064316410"></a><span><img class="" id="image2670064316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001581849413.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p1757432116410"><a name="p1757432116410"></a><a name="p1757432116410"></a>表示如不避免则将会导致死亡或严重伤害的具有高等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row466863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1432579516410"><a name="p1432579516410"></a><a name="p1432579516410"></a><a name="image4895582316410"></a><a name="image4895582316410"></a><span><img class="" id="image4895582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001531569478.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p959197916410"><a name="p959197916410"></a><a name="p959197916410"></a>表示如不避免则可能导致死亡或严重伤害的具有中等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row123863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1232579516410"><a name="p1232579516410"></a><a name="p1232579516410"></a><a name="image1235582316410"></a><a name="image1235582316410"></a><span><img class="" id="image1235582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001531729438.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p123197916410"><a name="p123197916410"></a><a name="p123197916410"></a>表示如不避免则可能导致轻微或中度伤害的具有低等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row5786682116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p2204984716410"><a name="p2204984716410"></a><a name="p2204984716410"></a><a name="image4504446716410"></a><a name="image4504446716410"></a><span><img class="" id="image4504446716410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001581689701.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4388861916410"><a name="p4388861916410"></a><a name="p4388861916410"></a>用于传递设备或环境安全警示信息。如不避免则可能会导致设备损坏、数据丢失、设备性能降低或其它不可预知的结果。</p>
-<p id="p1238861916410"><a name="p1238861916410"></a><a name="p1238861916410"></a>“须知”不涉及人身伤害。</p>
-</td>
-</tr>
-<tr id="row2856923116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p5555360116410"><a name="p5555360116410"></a><a name="p5555360116410"></a><a name="image799324016410"></a><a name="image799324016410"></a><span><img class="" id="image799324016410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001531250294.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4612588116410"><a name="p4612588116410"></a><a name="p4612588116410"></a>对正文中重点信息的补充说明。</p>
-<p id="p1232588116410"><a name="p1232588116410"></a><a name="p1232588116410"></a>“说明”不是安全警示信息，不涉及人身、设备及环境伤害信息。</p>
-</td>
-</tr>
-</tbody>
-</table>
-
 **修订记录<a name="section4116mcpsimp"></a>**
 
 修订记录累积了每次文档更新的说明。最新版本的文档包含以前所有文档版本的更新内容。
@@ -132,14 +91,14 @@
 
 本文介绍如何通过高级模型压缩工具（Advanced Model Compression Toolkit，简称AMCT）对Caffe框架的原始网络模型进行量化，量化是指对模型的权重（weight）和数据（activation）进行低比特处理，让最终生成的网络模型更加轻量化，从而达到节省网络模型存储空间、降低传输时延、提高计算效率，达到性能提升与优化的目标。
 
-AMCT是基于Caffe框架的Python工具包，实现了模型中融合（主要为BN融合）、数据与权重8比特量化的功能，该工具将量化和模型转换分开，实现对模型中可量化算子的独立量化，并将量化后的模型保存为.prototxt文件和.caffemodel文件。其中量化后的fakequant模型可以在CPU或者GPU上运行，完成量化精度评估；量化后的部署模型可以部署在SoC上运行，达到提升推理性能的目的。该工具优点如下：
+AMCT是基于Caffe框架的Python工具包，实现了模型中融合（主要为BN融合）、数据与权重8比特量化的功能，该工具将量化和模型转换分开，实现对模型中可量化算子的独立量化，并将量化后的模型保存为.prototxt文件和.caffemodel文件。其中量化后的fake\_quant模型可以在CPU或者GPU上运行，完成量化精度评估；量化后的部署模型可以部署在SoC上运行，达到提升推理性能的目的。该工具优点如下：
 
 -   使用方便，安装工具包、重新编译Caffe即可。
 -   接口简单，在用户基于Caffe框架的推理脚本基础上，调用API即可完成量化。
 -   与硬件配套，生成的部署模型（deploy模型）经过ATC工具转换后可实现8比特推理。
 -   量化可配置，用户可自行修改量化配置文件，调整量化策略，获取较优的量化结果。
 
-AMCT使用场景如[图1](#fig15946191505911)所示，AMCT当前仅支持在Ubuntu XX.XX架构操作系统进行部署，配套信息请参见"[环境准备](#ZH-CN_TOPIC_0000001383280168)"。使用该工具量化完的模型，需要借助ATC工具转换成SoC的离线模型，然后完成推理操作。
+AMCT使用场景如[图1](#fig15946191505911)所示，AMCT当前仅支持在Ubuntu XX.XX操作系统进行部署，配套信息请参见"[环境准备](#ZH-CN_TOPIC_0000001383280168)"。使用该工具量化完的模型，需要借助ATC工具转换成SoC的离线模型，然后完成推理操作。
 
 **图 1**  部署架构<a name="fig15946191505911"></a>  
 ![](figures/部署架构.png "部署架构")
@@ -188,7 +147,7 @@ AMCT使用场景如[图1](#fig15946191505911)所示，AMCT当前仅支持在Ubun
 
     -   如果均匀量化后的模型精度无法满足要求，则需要进行[量化感知训练](#section115212449915)。
     -   当前支持的带权重均匀量化层为：全连接层（InnerProduct）、卷积层（Convolution和DepthwiseConv）、反卷积层（Deconvolution）、RNN、LSTM、GRU。
-    -   当前支持的不带权重均匀量化层为：PassThrough, Pooling, PSROIPooling, ROIPooling, SPP, Upsample, Eltwise, Slice, Concat, Softmax, ROIAlign, AbsVal, BNLL, CReLU, ELU, Exp, Interp, Log, LRN, Mvm, Nms, Normalize, Power, PReLU, Reduction, ReLU, Sigmoid, Sort, Threshold, Scale, BatchNorm, Bias, Reshape, ShuffleChannel, Crop，Split，Axpy, Flatten, Permute, Tile, Split, ArgMax, Clip, Hswish, MVN, Reorg, TanH, MatMul, RReLU, ReLU6,Reverse
+    -   当前支持的不带权重均匀量化层为：PassThrough, Pooling, PSROIPooling, ROIPooling, SPP, Upsample, Eltwise, Slice, Concat, Softmax, ROIAlign, AbsVal, BNLL, CReLU, ELU, Exp, Interp, Log, LRN, Mvm, Nms, Normalize, Power, PReLU, Reduction, ReLU, Sigmoid, Sort, Threshold, Scale, BatchNorm, Bias, Reshape, ShuffleChannel, Crop，Split，Axpy, Flatten, Permute, Tile, ArgMax, Clip, Hswish, MVN, Reorg, TanH, MatMul, RReLU, ReLU6,Reverse
 
 -   **非均匀量化**
 
@@ -1616,7 +1575,7 @@ AMCT的安装用户需将校准集文件上传到Linux服务器任意目录下�
     命令如下：
 
     ```
-    pythonX src/ResNet50_sample.py --model_file pre_model/ResNet-50-deploy.prototxt --weights_file pre_model/ResNet-50-model.caffemodel --gpu 0  --caffe_dir caffe-master --benchmark  --dataset caffe-master/examples/imagenet/ilscrc12_val_lmdb --pre_test
+    pythonX src/ResNet50_sample.py --model_file pre_model/ResNet-50-deploy.prototxt --weights_file pre_model/ResNet-50-model.caffemodel --gpu 0  --caffe_dir caffe-master --benchmark  --dataset caffe-master/examples/imagenet/ilsvrc12_val_lmdb --pre_test
     ```
 
     参数解释请参见"[表1](#table1494163204718)"，若出现如下信息则说明执行成功：
@@ -1630,7 +1589,7 @@ AMCT的安装用户需将校准集文件上传到Linux服务器任意目录下�
 -   量化后精度测试。
 
     ```
-    pythonX src/ResNet50_sample.py --model_file pre_model/ResNet-50-deploy.prototxt --weights_file pre_model/ResNet-50-model.caffemodel --gpu 0 --caffe_dir caffe-master --benchmark  --dataset caffe-master/examples/imagenet/ilscrc12_val_lmdb
+    pythonX src/ResNet50_sample.py --model_file pre_model/ResNet-50-deploy.prototxt --weights_file pre_model/ResNet-50-model.caffemodel --gpu 0 --caffe_dir caffe-master --benchmark  --dataset caffe-master/examples/imagenet/ilsvrc12_val_lmdb
     ```
 
     若出现如下信息则说明量化成功（如下top1，top5的推理精度只是样例，请以实际环境量化结果为准）：
@@ -1648,7 +1607,7 @@ AMCT的安装用户需将校准集文件上传到Linux服务器任意目录下�
     在均匀量化中，如果量化后的精度不符合预期，可以将量化后模型的逐层中间结果打印下来，使用MindCmd功能进行比对，确定误差比较大的层，来针对性调整量化策略，使用样例如下：
 
     ```
-    pythonX src/dump_layer_ouputs.py --gpu 0 --caffe_dir caffe-master
+    pythonX src/dump_layer_outputs.py --gpu 0 --caffe_dir caffe-master
     ```
 
 ### 检测网络模型量化<a name="ZH-CN_TOPIC_0000001382801268"></a>
@@ -1828,7 +1787,7 @@ bash init_env.sh CPU **/caffe-master pythonX.X.X /usr/include/pythonX.X with_ben
     pythonX src/convert_model.py --model_file MODEL_FILE --weights_file WEIGHTS_FILE --record_file RECORD_FILE [--gpu GPU_ID] [--cpu][--iterations ITERATIONS] --caffe_dir CAFFE_DIR [--pre_test]
     ```
 
-    其中，**_ _--record\_file RECORD\_FILE**参数表示量化因子记录文件\(.txt\)路径，该场景下必填，其余参数解释请参见[表1](#table1494163204718)。
+    其中，  **--record\_file RECORD\_FILE**参数表示量化因子记录文件\(.txt\)路径，该场景下必填，其余参数解释请参见[表1](#table1494163204718)。
 
     使用样例如下：
 
@@ -1888,7 +1847,7 @@ bash init_env.sh CPU **/caffe-master pythonX.X.X /usr/include/pythonX.X with_ben
 
 **数据集准备<a name="section111371710155018"></a>**
 
-请参考对sample下的README.txt从指定地址下载数据集。
+请参考sample下的README.txt从指定地址下载数据集。
 
 **校准集准备<a name="section7139710145013"></a>**
 
@@ -1942,7 +1901,7 @@ bash init_env.sh CPU **/caffe-master pythonX.X.X /usr/include/pythonX.X with_ben
 
 对权重数据量化过程中做了聚类，使得散布的权重数据量化到给定大小与范围的整数集合内。当前非均匀量化仅支持INT4量化，即用\[0,15\]的数值空间表示该层的所有权重数据，降低权重数据搬移指令占比，从而提升推理运行的性能。在非均匀量化中也会包含均匀量化的过程，对权重中的Bias仍然使用INT8的量化系数进行量化。
 
-由于聚类后权重排布变化较大，相比均匀量化的场景，非均匀量化在做完权重量化以后需要对Bn层的参数进行更新，并且需要将首尾层配置成均匀量化，具体流程如下：
+由于聚类后权重排布变化较大，相比均匀量化的场景，非均匀量化在做完权重量化以后需要对BN层的参数进行更新，并且需要将首尾层配置成均匀量化，具体流程如下：
 
 **图 1**  非均匀量化流程<a name="fig438795118316"></a>  
 ![](figures/非均匀量化流程.png "非均匀量化流程")
@@ -2057,7 +2016,7 @@ bash init_env.sh CPU **/caffe-master pythonX.X.X /usr/include/pythonX.X with_ben
     -   amct\_log：记录了工具的日志信息，包括量化过程的日志信息amct\_caffe.log。
     -   tmp：量化过程中产生的文件，包括:
         -   config.json：描述了如何对模型中的每一层进行量化。如果量化脚本所在目录下已经存在量化配置文件，则再次调用[create\_quant\_config](#ZH-CN_TOPIC_0000001433680033)  接口时，如果新生成的量化配置文件与已有的文件同名，则会覆盖已有的量化配置文件，否则生成新的量化配置文件。实际量化过程中，如果量化后的模型推理精度不满足要求，用户可以修改config.json文件，量化配置文件内容、修改原则以及参数解释请参见"[量化配置](#ZH-CN_TOPIC_0000001433360401)"。
-        -   中间模型文件：modified\_model.prototxt、modified\_model.caffemodel、activation\_modified\_model.prototxt、activation\_modified\_model. caffemodel
+        -   中间模型文件：modified\_model.prototxt、modified\_model.caffemodel、activation\_modified\_model.prototxt、activation\_modified\_model.caffemodel
         -   记录量化因子的文件：scale\_offset\_record.txt（不带BN融合）、scale\_offset\_record\_update.txt（带BN融合）。关于该文件的原型定义请参见"[量化因子记录文件说明](#ZH-CN_TOPIC_0000001433680053)"。
 
     -   results/calibration\_results：量化结果文件，包括非均匀量化后的模型文件、权重文件以及模型非均匀量化参数，如下所示：
@@ -3256,7 +3215,7 @@ bash init_env.sh CPU **/caffe-master pythonX.X.X /usr/include/pythonX.X with_ben
     使用样例如下：
 
     ```
-    pythonX src/ResNet50_retrain.py --model_file pre_model/ResNet-50_retrain.prototxt --weights_file pre_model/ResNet-50-model.caffemodel --gpu 0 --caffe_dir caffe-master  --train_data caffe-master/examples/imagenet/ilscrc12_train_lmdb --test_data caffe-master/examples/imagenet/ilscrc12_val_lmdb
+    pythonX src/ResNet50_retrain.py --model_file pre_model/ResNet-50_retrain.prototxt --weights_file pre_model/ResNet-50-model.caffemodel --gpu 0 --caffe_dir caffe-master  --train_data caffe-master/examples/imagenet/ilscrc12_train_lmdb --test_data caffe-master/examples/imagenet/ilsvrc12_val_lmdb
     ```
 
     若出现如下信息则说明执行量化感知训练成功：
@@ -4373,7 +4332,7 @@ from hotwheels.amct_caffe import weights_quantize_model
 
 函数原型：
 
-**weights\_quantize\_model\(graph, modified\_model\_file, modified\_weights\_file\)**
+**activation\_quantize\_model\(graph, modified\_model\_file, modified\_weights\_file\)**
 
 参数说明：
 
@@ -4727,11 +4686,10 @@ from hotwheels.amct_caffe import convert_model
 
 ```
 from hotwheels.amct_caffe import amct 
-retrain_simple = 'retrain/retrain.cfg' 
 model_file = 'resnet50_train.prototxt' 
 weights_file = 'ResNet-50-model.caffemodel' 
 config_json_file = './config.json' 
-amct.create_quant_retrain_config(config_json_file, model_file, weights_file, retrain_simple)
+amct.create_quant_retrain_config(config_json_file, model_file, weights_file)
 ```
 
 ### create\_quant\_retrain\_model<a name="ZH-CN_TOPIC_0000001433680077"></a>
@@ -6774,7 +6732,7 @@ override_layer_configs : {
         sudo make altinstall
         ```
 
-        其中"--prefix": 参数用于指定python安装路径，用户根据实际情况进行修改，"enable-optimizations": 启用优化选项，提高 Python 执行效率，"--enable-share": 启用共享库编译选项，生成共享库文件。
+        其中"--prefix": 参数用于指定python安装路径，用户根据实际情况进行修改，"enable-optimizations": 启用优化选项，提高 Python 执行效率，"--enable-shared": 启用共享库编译选项，生成共享库文件。
 
     4.  执行如下命令设置软链接：
 

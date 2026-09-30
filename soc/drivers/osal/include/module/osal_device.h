@@ -496,7 +496,8 @@ void osal_exit(void);
  * @par Support System:
  * linux(userspace).
  */
-int osal_select(int nfds, unsigned long *read, unsigned long *write, unsigned long *exp, int dev);
+int osal_select(int nfds, unsigned long *read, unsigned long *write, unsigned long *exp,
+    unsigned long *res_read, unsigned long *res_write, unsigned long *res_exp, int dev);
 
 /**
  * @ingroup osal_device

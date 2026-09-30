@@ -65,15 +65,18 @@ int bspmm(int argc, char *argv[])
 			printf("%s: 0x%08lX\n", argv[1], ul_old);
 			printf("NewValue:");
 			(void)fflush(stdout);
-			if (scanf_s("%s", str_new, sizeof(str_new)) < 0) {
+			if (scanf_s("%s", str_new, sizeof(str_new)) <= 0) {
 				printf("scanf_s failed!\n");
 				return -1;
 			}
 
-			if (str2number(str_new, &ul_new) == TD_SUCCESS)
+			if (str2number(str_new, &ul_new) == TD_SUCCESS) {
 				*(unsigned int *)p_mem = ul_new;
-			else
+				printf("%s: 0x%08lX --> 0x%08lX \n", argv[1], ul_old, ul_new);
+			} else {
 				printf("Input Error\n");
+				return -1;
+			}
 		} else {
 			printf("Please input address like 0x12345\n");
 		}

@@ -19,32 +19,54 @@
 #include <crypto/sha.h>
 #include <linux/module.h>
 #include <linux/crypto.h>
+#include "linux/scatterlist.h"
 #include "ot_reg.h"
- 
+
 osal_mutex hash_channel_lock;
+
+#define HASH_CHUNK_SIZE (256 * 1024)
+
+static int hash_set_digest_len(crypto_hash_type hash_type, unsigned int *digest_lenth)
+{
+    switch (hash_type) {
+        case CRYPTO_HASH_TYPE_SHA224:
+            *digest_lenth = SHA224_DIGEST_SIZE;
+            break;
+        case CRYPTO_HASH_TYPE_SHA256:
+            *digest_lenth = SHA256_DIGEST_SIZE;
+            break;
+        case CRYPTO_HASH_TYPE_SHA384:
+            *digest_lenth = SHA384_DIGEST_SIZE;
+            break;
+        case CRYPTO_HASH_TYPE_SHA512:
+            *digest_lenth = SHA512_DIGEST_SIZE;
+            break;
+        default:
+            return -EINVAL;
+    }
+    return TD_SUCCESS;
+}
 
 static int get_hash_type(struct hash_ctx *ctx, const char *alg_name)
 {
-    ctx->hash_attr.is_long_term = TD_FALSE;
+    crypto_hash_type hash_type;
 
     if (!strcmp(alg_name, "sha224")) {
-        ctx->hash_attr.hash_type = CRYPTO_HASH_TYPE_SHA224;
-        ctx->digest_lenth = SHA224_DIGEST_SIZE;
+        hash_type = CRYPTO_HASH_TYPE_SHA224;
     } else if (!strcmp(alg_name, "sha256")) {
-        ctx->hash_attr.hash_type = CRYPTO_HASH_TYPE_SHA256;
-        ctx->digest_lenth = SHA256_DIGEST_SIZE;
+        hash_type = CRYPTO_HASH_TYPE_SHA256;
     } else if (!strcmp(alg_name, "sha384")) {
-        ctx->hash_attr.hash_type = CRYPTO_HASH_TYPE_SHA384;
-        ctx->digest_lenth = SHA384_DIGEST_SIZE;
+        hash_type = CRYPTO_HASH_TYPE_SHA384;
     } else if (!strcmp(alg_name, "sha512")) {
-        ctx->hash_attr.hash_type = CRYPTO_HASH_TYPE_SHA512;
-        ctx->digest_lenth = SHA512_DIGEST_SIZE;
+        hash_type = CRYPTO_HASH_TYPE_SHA512;
     } else {
         cprint("input hash type is %s, not support yet\r\n", alg_name);
         return -EINVAL;
     }
 
-    return TD_SUCCESS;
+    ctx->hash_attr.hash_type = hash_type;
+    ctx->hash_attr.is_long_term = TD_FALSE;
+    return hash_set_digest_len(hash_type, &ctx->digest_lenth);
 }
 
 static int crypto_hash_ctx_get(td_handle handle, hardware_hash_clone_ctx *hard_ctx)
@@ -87,40 +109,7 @@ static int crypto_hash_ctx_set(td_handle handle, hardware_hash_clone_ctx *hard_c
     return TD_SUCCESS;
 }
 
-static int hash_init(struct shash_desc *desc)
-{
-    int ret = TD_FAILURE;
-    struct hash_ctx *ctx = NULL;
-    const char *alg_name = NULL;
-
-    ctx = shash_desc_ctx(desc);
-    cryptodev_chk_return(ctx == TD_NULL, ERROR_PARAM_IS_NULL, "ctx is NULL\n");
-    ctx->is_init = TD_FALSE;
-    alg_name = crypto_tfm_alg_name(&desc->tfm->base);
-
-    ret = get_hash_type(ctx, alg_name);
-    cryptodev_chk_return(ret != TD_SUCCESS, -EINVAL, "get_hash_type failed\r\n");
-
-    ret = kapi_cipher_hash_init();
-    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, channel_free, -EINVAL, "kapi_cipher_hash_init failed\r\n");
-
-    ret = kapi_cipher_hash_start(&ctx->hash_handle, &ctx->hash_attr);
-    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, hash_deinit, -EINVAL, "kapi_cipher_hash_start failed\r\n");
-
-    ret = crypto_hash_ctx_get(ctx->hash_handle, &ctx->clone_ctx);
-    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, hash_destory, -EINVAL, "kapi_cipher_hash_set failed\r\n");
-
-    ctx->is_init = TD_TRUE;
-hash_destory:
-    (void)kapi_cipher_hash_destroy(ctx->hash_handle);
-hash_deinit:
-    (void)kapi_cipher_hash_deinit();
-channel_free:
-    return ret;
-}
-
-
-static int hash_update(struct shash_desc *desc, const u8 *data,
+static int hash_channel_tx(struct ahash_request *req, enum hash_tx_op op, const u8 *data,
     unsigned int len)
 {
     int ret = TD_FAILURE;
@@ -128,214 +117,317 @@ static int hash_update(struct shash_desc *desc, const u8 *data,
     const crypto_buf_attr src_buf = {
         .virt_addr = (u8 *)data
     };
+    bool restore;
+    bool finish;
 
-    ctx = shash_desc_ctx(desc);
+    ctx = crypto_ahash_ctx(crypto_ahash_reqtfm(req));
     cryptodev_chk_return(ctx == TD_NULL, ERROR_PARAM_IS_NULL, "ctx is NULL\n");
-    cryptodev_chk_goto_with_ret(ctx->is_init != TD_TRUE, not_init_exit, -EINVAL, "hash channel not init\r\n");
+
+    if (op != HASH_OP_INIT && op != HASH_OP_DIGEST) {
+        cryptodev_chk_return(ctx->is_init != TD_TRUE, -EINVAL, "hash channel not init\r\n");
+    }
+
+    restore = (op == HASH_OP_UPDATE || op == HASH_OP_FINAL || op == HASH_OP_FINUP);
+    finish = (op == HASH_OP_FINAL || op == HASH_OP_FINUP || op == HASH_OP_DIGEST);
 
     ret = kapi_cipher_hash_init();
-    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, not_init_exit, -EINVAL, "kapi_cipher_hash_init failed\r\n");
+    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, tx_exit, -EINVAL, "kapi_cipher_hash_init failed\r\n");
 
     ret = kapi_cipher_hash_start(&ctx->hash_handle, &ctx->hash_attr);
-    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, hash_deinit, -EINVAL, "kapi_cipher_hash_start failed\r\n");
+    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, tx_deinit, -EINVAL, "kapi_cipher_hash_start failed\r\n");
 
-    ret = crypto_hash_ctx_set(ctx->hash_handle, &ctx->clone_ctx);
-    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, hash_destroy, -EINVAL, "kapi_cipher_hash_set failed\r\n");
+    if (restore) {
+        ret = crypto_hash_ctx_set(ctx->hash_handle, &ctx->clone_ctx);
+        cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, tx_destroy, -EINVAL, "kapi_cipher_hash_set failed\r\n");
+    }
 
-    ret = kapi_cipher_hash_update(ctx->hash_handle, &src_buf, len);
-    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, hash_destroy, -EINVAL, "kapi_cipher_hash_update failed\r\n");
+    if (op == HASH_OP_INIT) {
+        ret = crypto_hash_ctx_get(ctx->hash_handle, &ctx->clone_ctx);
+        cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, tx_destroy, -EINVAL, "kapi_cipher_hash_get failed\r\n");
+        ctx->is_init = TD_TRUE;
+        goto tx_destroy;
+    }
 
-    ret = crypto_hash_ctx_get(ctx->hash_handle, &ctx->clone_ctx);
-hash_destroy:
+    if (op != HASH_OP_FINAL && len != 0) {
+        ret = kapi_cipher_hash_update(ctx->hash_handle, &src_buf, len);
+        cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, tx_destroy, -EINVAL, "kapi_cipher_hash_update failed\r\n");
+    }
+
+    if (op == HASH_OP_UPDATE) {
+        ret = crypto_hash_ctx_get(ctx->hash_handle, &ctx->clone_ctx);
+        cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, tx_destroy, -EINVAL, "kapi_cipher_hash_get failed\r\n");
+    }
+
+    if (finish) {
+        ret = kapi_cipher_hash_finish(ctx->hash_handle, req->result, &ctx->digest_lenth);
+        if (ret == TD_SUCCESS) {
+            goto tx_deinit;
+        }
+    }
+tx_destroy:
     (void)kapi_cipher_hash_destroy(ctx->hash_handle);
-hash_deinit:
+tx_deinit:
     (void)kapi_cipher_hash_deinit();
-not_init_exit:
-    if (ret != TD_SUCCESS) {
+tx_exit:
+    if (ret != TD_SUCCESS || (op != HASH_OP_INIT && op != HASH_OP_UPDATE)) {
         ctx->is_init = TD_FALSE;
     }
     return ret;
 }
 
-static int hash_final(struct shash_desc *desc, u8 *out)
+static int hash_update_sg(struct ahash_request *req)
 {
-    int ret = TD_FAILURE;
-    struct hash_ctx *ctx = NULL;
+    int ret = TD_SUCCESS;
+    u8 *buf = NULL;
+    unsigned int done = 0;
+    unsigned int chunk = 0;
+    unsigned int buf_size = 0;
+    unsigned int total = req->nbytes;
+    struct hash_ctx *ctx = crypto_ahash_ctx(crypto_ahash_reqtfm(req));
 
-    ctx = shash_desc_ctx(desc);
-    cryptodev_chk_return(ctx == TD_NULL, ERROR_PARAM_IS_NULL, "ctx is NULL\n");
-    cryptodev_chk_goto_with_ret(ctx->is_init != TD_TRUE, not_init_exit, -EINVAL, "hash channel not init\r\n");
-
-    ret = kapi_cipher_hash_init();
-    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, not_init_exit, -EINVAL, "kapi_cipher_hash_init failed\r\n");
-
-    ret = kapi_cipher_hash_start(&ctx->hash_handle, &ctx->hash_attr);
-    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, hash_deinit, -EINVAL, "kapi_cipher_hash_start failed\r\n");
-
-    ret = crypto_hash_ctx_set(ctx->hash_handle, &ctx->clone_ctx);
-    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, hash_destroy, -EINVAL, "kapi_cipher_hash_set failed\r\n");
-
-    ret = kapi_cipher_hash_finish(ctx->hash_handle, out, &ctx->digest_lenth);
-    if (ret == TD_SUCCESS) {
-        goto hash_deinit;
+    buf_size = min(total, (unsigned int)HASH_CHUNK_SIZE);
+    buf = osal_kmalloc(buf_size, GFP_KERNEL);
+    if (buf == NULL) {
+        return -ENOMEM;
     }
-hash_destroy:
-    (void)kapi_cipher_hash_destroy(ctx->hash_handle);
-hash_deinit:
-    (void)kapi_cipher_hash_deinit();
-not_init_exit:
-    ctx->is_init = TD_FALSE;
-    return ret;
-}
 
-static int hash_finup(struct shash_desc *desc, const u8 *data,
-    unsigned int len, u8 *out)
-{
-    int ret;
-    struct hash_ctx *ctx = NULL;
-    const crypto_buf_attr src_buf = {
-        .virt_addr = (u8 *)data
-    };
+    while (done < total) {
+        chunk = min(total - done, (unsigned int)HASH_CHUNK_SIZE);
+        if (sg_copy_buffer(req->src, sg_nents(req->src), buf, chunk, done, true) != chunk) {
+            ret = -EINVAL;
+            break;
+        }
 
-    ctx = shash_desc_ctx(desc);
-    cryptodev_chk_return(ctx == TD_NULL, ERROR_PARAM_IS_NULL, "ctx is NULL\n");
-    cryptodev_chk_goto_with_ret(ctx->is_init != TD_TRUE, not_init_exit, -EINVAL, "hash channel not init\r\n");
-
-    ret = kapi_cipher_hash_init();
-    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, not_init_exit, -EINVAL, "kapi_cipher_hash_init failed\r\n");
-
-    ret = kapi_cipher_hash_start(&ctx->hash_handle, &ctx->hash_attr);
-    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, hash_deinit, -EINVAL, "kapi_cipher_hash_start failed\r\n");
-
-    ret = crypto_hash_ctx_set(ctx->hash_handle, &ctx->clone_ctx);
-    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, hash_destroy, -EINVAL, "kapi_cipher_hash_set failed\r\n");
-
-    ret = kapi_cipher_hash_update(ctx->hash_handle, &src_buf, len);
-    cryptodev_chk_goto_with_ret(ret != TD_SUCCESS, hash_destroy, -EINVAL, "kapi_cipher_hash_update failed\r\n");
-
-    ret = kapi_cipher_hash_finish(ctx->hash_handle, out, &ctx->digest_lenth);
-    if (ret == TD_SUCCESS) {
-        goto hash_deinit;
+        ret = hash_channel_tx(req, HASH_OP_UPDATE, buf, chunk);
+        if (ret != TD_SUCCESS) {
+            break;
+        }
+        done += chunk;
     }
-hash_destroy:
-    (void)kapi_cipher_hash_destroy(ctx->hash_handle);
-hash_deinit:
-    (void)kapi_cipher_hash_deinit();
-not_init_exit:
+
+    memzero_explicit(buf, buf_size);
+    osal_kfree(buf);
+
+    if (ret != TD_SUCCESS) {
+        ctx->is_init = TD_FALSE;
+    }
+
+    return ret;
+}
+
+static int lock_hash_init(struct ahash_request *req)
+{
+    int ret;
+
+    enter_func();
+    osal_mutex_lock(&hash_channel_lock);
+    ret = hash_channel_tx(req, HASH_OP_INIT, NULL, 0);
+    osal_mutex_unlock(&hash_channel_lock);
+    exit_func();
+    return ret;
+}
+
+static int lock_hash_update(struct ahash_request *req)
+{
+    int ret;
+
+    enter_func();
+    osal_mutex_lock(&hash_channel_lock);
+    ret = hash_update_sg(req);
+    osal_mutex_unlock(&hash_channel_lock);
+    exit_func();
+    return ret;
+}
+
+static int lock_hash_final(struct ahash_request *req)
+{
+    int ret;
+
+    enter_func();
+    osal_mutex_lock(&hash_channel_lock);
+    ret = hash_channel_tx(req, HASH_OP_FINAL, NULL, 0);
+    osal_mutex_unlock(&hash_channel_lock);
+    exit_func();
+    return ret;
+}
+
+static int lock_hash_finup(struct ahash_request *req)
+{
+    int ret;
+
+    enter_func();
+    osal_mutex_lock(&hash_channel_lock);
+
+    ret = hash_update_sg(req);
+    if (ret == TD_SUCCESS) {
+        ret = hash_channel_tx(req, HASH_OP_FINAL, NULL, 0);
+    }
+    
+    osal_mutex_unlock(&hash_channel_lock);
+    exit_func();
+    return ret;
+}
+
+static int lock_hash_digest(struct ahash_request *req)
+{
+    int ret;
+
+    enter_func();
+    osal_mutex_lock(&hash_channel_lock);
+
+    ret = hash_channel_tx(req, HASH_OP_INIT, NULL, 0);
+    if (ret == TD_SUCCESS) {
+        ret = hash_update_sg(req);
+    }
+    if (ret == TD_SUCCESS) {
+        ret = hash_channel_tx(req, HASH_OP_FINAL, NULL, 0);
+    }
+
+    osal_mutex_unlock(&hash_channel_lock);
+    exit_func();
+    return ret;
+}
+
+static int hash_export(struct ahash_request *req, void *out)
+{
+    struct hash_ctx *ctx = crypto_ahash_ctx(crypto_ahash_reqtfm(req));
+
+    return memcpy_s(out, crypto_ahash_statesize(crypto_ahash_reqtfm(req)),
+        &ctx->clone_ctx, sizeof(ctx->clone_ctx));
+}
+
+static int hash_import(struct ahash_request *req, const void *in)
+{
+    struct hash_ctx *ctx = crypto_ahash_ctx(crypto_ahash_reqtfm(req));
+    int ret;
+
+    ret = memcpy_s(&ctx->clone_ctx, sizeof(ctx->clone_ctx), in, sizeof(ctx->clone_ctx));
+    cryptodev_chk_return(ret != EOK, -EINVAL, "memcpy_s failed\r\n");
+
+    ret = hash_set_digest_len(ctx->clone_ctx.hash_type, &ctx->digest_lenth);
+    cryptodev_chk_return(ret != EOK, -EINVAL, "import hash type is invalid\r\n");
+
+    ctx->hash_attr.hash_type = ctx->clone_ctx.hash_type;
+    ctx->hash_attr.is_long_term = TD_FALSE;
+    ctx->is_init = TD_TRUE;
+    return TD_SUCCESS;
+}
+
+static int hash_init_tfm(struct crypto_ahash *tfm)
+{
+    struct hash_ctx *ctx = crypto_ahash_ctx(tfm);
+    int ret;
+
+    ret = memset_s(ctx, sizeof(struct hash_ctx), 0, sizeof(struct hash_ctx));
+    cryptodev_chk_return(ret != EOK, -EINVAL, "memset_s failed\r\n");
+
+    ret = get_hash_type(ctx, crypto_tfm_alg_name(crypto_ahash_tfm(tfm)));
+    cryptodev_chk_return(ret != EOK, -EINVAL, "get_hash_type failed\r\n");
+
+    ctx->hash_handle = INVALID_HANDLE;
     ctx->is_init = TD_FALSE;
-    return ret;
+    return TD_SUCCESS;
 }
 
-static int lock_hash_init(struct shash_desc *desc)
+static void hash_exit_tfm(struct crypto_ahash *tfm)
 {
-    int ret;
-    enter_func();
-    osal_mutex_lock(&hash_channel_lock);
-    ret = hash_init(desc);
-    osal_mutex_unlock(&hash_channel_lock);
-    exit_func();
-    cryptodev_chk_return(ret != TD_SUCCESS, -EINVAL, "lock_hash_init failed\r\n");
-    return ret;
+    struct hash_ctx *ctx = crypto_ahash_ctx(tfm);
+
+    ctx->is_init = TD_FALSE;
+    ctx->hash_handle = INVALID_HANDLE;
 }
 
-static int lock_hash_update(struct shash_desc *desc, const u8 *data,
-    unsigned int len)
-{
-    int ret;
-    enter_func();
-    osal_mutex_lock(&hash_channel_lock);
-    ret = hash_update(desc, data, len);
-    osal_mutex_unlock(&hash_channel_lock);
-    exit_func();
-    cryptodev_chk_return(ret != TD_SUCCESS, -EINVAL, "lock_hash_update failed\r\n");
-    return ret;
-}
-
-static int lock_hash_final(struct shash_desc *desc, u8 *out)
-{
-    int ret;
-    enter_func();
-    osal_mutex_lock(&hash_channel_lock);
-    ret = hash_final(desc, out);
-    osal_mutex_unlock(&hash_channel_lock);
-    exit_func();
-    cryptodev_chk_return(ret != TD_SUCCESS, -EINVAL, "lock_hash_final failed\r\n");
-    return ret;
-}
-
-static int lock_hash_finup(struct shash_desc *desc, const u8 *data,
-    unsigned int len, u8 *out)
-{
-    int ret;
-    enter_func();
-    osal_mutex_lock(&hash_channel_lock);
-    ret = hash_finup(desc, data, len, out);
-    osal_mutex_unlock(&hash_channel_lock);
-    exit_func();
-    cryptodev_chk_return(ret != TD_SUCCESS, -EINVAL, "lock_hash_finup failed\r\n");
-    return ret;
-}
-
-struct shash_alg shash_alges[4] = {
+struct ahash_alg ahash_algs[4] = {
     {
-        .digestsize	=	SHA224_DIGEST_SIZE,
-        .init		=	lock_hash_init,
-        .update		=	lock_hash_update,
-        .final		=	lock_hash_final,
-        .finup		=	lock_hash_finup,
-        .descsize	=	sizeof(struct hash_ctx),
-        .base		=	{
-            .cra_name = "sha224",
-            .cra_driver_name = "ot_drv_sha224",
-            .cra_priority =	2000,
-            .cra_blocksize = SHA256_BLOCK_SIZE,
-            .cra_module	= THIS_MODULE,
-        }
-    },
-
-    {
-        .digestsize	=	SHA256_DIGEST_SIZE,
-        .init		=	lock_hash_init,
-        .update		=	lock_hash_update,
-        .final		=	lock_hash_final,
-        .finup		=	lock_hash_finup,
-        .descsize	=	sizeof(struct hash_ctx),
-        .base		=	{
-            .cra_name = "sha256",
-            .cra_driver_name = "ot_drv_sha256",
-            .cra_priority =	2000,
-            .cra_blocksize = SHA256_BLOCK_SIZE,
-            .cra_module	= THIS_MODULE,
+        .init = lock_hash_init,
+        .update = lock_hash_update,
+        .final = lock_hash_final,
+        .finup = lock_hash_finup,
+        .digest = lock_hash_digest,
+        .export = hash_export,
+        .import = hash_import,
+        .init_tfm = hash_init_tfm,
+        .exit_tfm = hash_exit_tfm,
+        .halg = {
+            .digestsize = SHA224_DIGEST_SIZE,
+            .statesize = sizeof(hardware_hash_clone_ctx),
+            .base = {
+                .cra_name = "sha224",
+                .cra_driver_name = "ot_drv_sha224",
+                .cra_priority = 2000,
+                .cra_blocksize = SHA256_BLOCK_SIZE,
+                .cra_ctxsize = sizeof(struct hash_ctx),
+                .cra_module = THIS_MODULE,
+            }
         }
     },
     {
-        .digestsize	=	SHA384_DIGEST_SIZE,
-        .init		=	lock_hash_init,
-        .update		=	lock_hash_update,
-        .final		=	lock_hash_final,
-        .finup		=	lock_hash_finup,
-        .descsize	=	sizeof(struct hash_ctx),
-        .base		=	{
-            .cra_name =	"sha384",
-            .cra_driver_name =	"ot_drv_sha384",
-            .cra_priority =	2000,
-            .cra_blocksize = SHA384_BLOCK_SIZE,
-            .cra_module	= THIS_MODULE,
+        .init = lock_hash_init,
+        .update = lock_hash_update,
+        .final = lock_hash_final,
+        .finup = lock_hash_finup,
+        .digest = lock_hash_digest,
+        .export = hash_export,
+        .import = hash_import,
+        .init_tfm = hash_init_tfm,
+        .exit_tfm = hash_exit_tfm,
+        .halg = {
+            .digestsize = SHA256_DIGEST_SIZE,
+            .statesize = sizeof(hardware_hash_clone_ctx),
+            .base = {
+                .cra_name = "sha256",
+                .cra_driver_name = "ot_drv_sha256",
+                .cra_priority = 2000,
+                .cra_blocksize = SHA256_BLOCK_SIZE,
+                .cra_ctxsize = sizeof(struct hash_ctx),
+                .cra_module = THIS_MODULE,
+            }
         }
     },
     {
-        .digestsize	=	SHA512_DIGEST_SIZE,
-        .init		=	lock_hash_init,
-        .update		=	lock_hash_update,
-        .final		=	lock_hash_final,
-        .finup		=	lock_hash_finup,
-        .descsize	=	sizeof(struct hash_ctx),
-        .base		=	{
-            .cra_name =	"sha512",
-            .cra_driver_name =	"ot_drv_sha512",
-            .cra_priority =	2000,
-            .cra_blocksize = SHA512_BLOCK_SIZE,
-            .cra_module	= THIS_MODULE,
+        .init = lock_hash_init,
+        .update = lock_hash_update,
+        .final = lock_hash_final,
+        .finup = lock_hash_finup,
+        .digest = lock_hash_digest,
+        .export = hash_export,
+        .import = hash_import,
+        .init_tfm = hash_init_tfm,
+        .exit_tfm = hash_exit_tfm,
+        .halg = {
+            .digestsize = SHA384_DIGEST_SIZE,
+            .statesize = sizeof(hardware_hash_clone_ctx),
+            .base = {
+                .cra_name = "sha384",
+                .cra_driver_name = "ot_drv_sha384",
+                .cra_priority = 2000,
+                .cra_blocksize = SHA512_BLOCK_SIZE,
+                .cra_ctxsize = sizeof(struct hash_ctx),
+                .cra_module = THIS_MODULE,
+            }
+        }
+    },
+    {
+        .init = lock_hash_init,
+        .update = lock_hash_update,
+        .final = lock_hash_final,
+        .finup = lock_hash_finup,
+        .digest = lock_hash_digest,
+        .export = hash_export,
+        .import = hash_import,
+        .init_tfm = hash_init_tfm,
+        .exit_tfm = hash_exit_tfm,
+        .halg = {
+            .digestsize = SHA512_DIGEST_SIZE,
+            .statesize = sizeof(hardware_hash_clone_ctx),
+            .base = {
+                .cra_name = "sha512",
+                .cra_driver_name = "ot_drv_sha512",
+                .cra_priority = 2000,
+                .cra_blocksize = SHA512_BLOCK_SIZE,
+                .cra_ctxsize = sizeof(struct hash_ctx),
+                .cra_module = THIS_MODULE,
+            }
         }
     }
 };

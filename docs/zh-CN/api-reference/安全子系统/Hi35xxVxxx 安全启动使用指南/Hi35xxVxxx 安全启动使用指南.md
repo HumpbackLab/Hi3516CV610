@@ -649,7 +649,7 @@ enter y to generate a key pair, otherwise, exit.
 
 生成的公钥区哈希值位于 tools/pc/image\_tool/oem/tmp/ 目录下的 oem\_ree\_root\_public\_key\_area\_checksum.txt 文件。
 
-如果已经存在默认的公私钥对则不会另外生成。生成的公私钥对位于tools/pc/image\_tool/pub\_private\_key 目录下，其中私钥用于镜像验签，需要在安全服务器中妥善保存。
+如果已经存在默认的公私钥对则不会另外生成。生成的公私钥对位于tools/pc/image\_tool/pub\_private\_key 目录下，其中公钥用于镜像验签，需要在安全服务器中妥善保存。
 
 如果公私钥对已经存在，可编译完整的系统镜像：
 
@@ -675,7 +675,7 @@ enter y to generate a key pair, otherwise, exit.
 
 生成带tee的安全启动镜像boot\_image.bin和tee\_image.bin。
 
-如果已经存在默认的公私钥对则不会另外生成。生成的公私钥对位于tools/pc/image\_tool/pub\_private\_key 目录下，其中私钥用于镜像验签，需要在安全服务器中妥善保存。
+如果已经存在默认的公私钥对则不会另外生成。生成的公私钥对位于tools/pc/image\_tool/pub\_private\_key 目录下，其中公钥用于镜像验签，需要在安全服务器中妥善保存。
 
 如果公私钥对已经存在，可编译完整的系统镜像：
 
@@ -1823,7 +1823,7 @@ SCS\_simulate 字段的子配置项。
 
 1.  编译 U-Boot 时添加 Verify Boot 支持
 
-    在编译 U-Boot 时执行 make ARCH=arm menuconfig 命令进入配置选择页面，依次进入 Product ---\> verify boot enable，按 Y 选中保退出并保存。
+    在编译 U-Boot 时执行 make ARCH=arm menuconfig 命令进入配置选择页面，依次进入 Product ---\> verify boot enable，按 Y 选中保存并退出。
 
     ```
     cd third_party/u-boot/u-boot-2022.07

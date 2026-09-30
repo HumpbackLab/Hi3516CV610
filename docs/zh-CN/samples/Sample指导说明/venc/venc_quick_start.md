@@ -8,11 +8,11 @@
 
 RC 模式决定编码器如何在码率约束与画质之间权衡：CBR（恒定码率）输出码率稳定但复杂场景画质下降明显；VBR（可变码率）画质稳定但码率波动大；ABR（平均码率）在 CBR 与 VBR 之间折中；AVBR 在 VBR 基础上加入自适应窗口约束；CVBR 在 CBR 基础上允许小幅波动；QVBR 以质量为目标反向约束码率；FIXQP 固定 QP 完全不受码率约束，适合画质对照测试。GOP 模式决定 I/P/B 帧的排列方式：NormalP 是传统 I/P 交替；DualP 增加双参考帧提升压缩比；SmartP 智能插入 I 帧应对场景切换；SmartCRR 是 SVAC3 专属的智能码率分配模式。开发者应结合实际业务场景选择合适的 RC 与 GOP 组合，例如实时监控推荐 AVBR+SmartP，存储回放推荐 CBR+NormalP，画质测试推荐 FIXQP+NormalP。
 
-> <font color='red'>本文默认`sensor`为`HY006-3814-0011`，如需适配新`sensor`，请参考[《Sensor 调试指南》和《Sensor适配说明》](https://gitcode.com/HiSpark/Hi3516CV610/tree/main/docs/03%E5%8F%82%E8%80%83%E6%A1%88%E4%BE%8B/%E8%B0%83%E8%AF%95%E8%B0%83%E4%BC%98/PQ)</font>
+> <font color='red'>本文默认`sensor`为`HY006-3814-0011`，如需适配新`sensor`，请参考[《Sensor 调试指南》和《Sensor适配说明》](https://gitcode.com/HiSpark/Hi3516CV610/tree/main/docs/zh-CN/samples/%E8%B0%83%E8%AF%95%E8%B0%83%E4%BC%98/PQ)</font>
 
 ## 2. 执行准备
 
-在编译本样例之前，请参照[Hi3516CV610环境搭建指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/02%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/Hi3516CV610%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/Hi3516CV610%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97.md)和[快速上手指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/02%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/%E5%BF%AB%E9%80%9F%E5%90%AF%E5%8A%A8/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97.md)完成编译环境的搭建。
+在编译本样例之前，请参照[Hi3516CV610环境搭建指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/get-started/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97.md)和[快速上手指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/get-started/%E5%BF%AB%E9%80%9F%E5%90%AF%E5%8A%A8/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97.md)完成编译环境的搭建。
 
 ### 2.1 编译
 
@@ -55,7 +55,7 @@ Available sensors:hy006_3814_0011 bt1120/bt656/bt601
 for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy006_3814_0011 -mmz_start 0x42000000 -mmz_size 96M -ir_auto 1
 ```
 
-如果需要调整os和mmz的大小，需要参考[《内存布局调整指南》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/03%E5%8F%82%E8%80%83%E6%A1%88%E4%BE%8B/%E8%B0%83%E8%AF%95%E8%B0%83%E4%BC%98/BSP/%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80%E8%B0%83%E6%95%B4%E6%8C%87%E5%8D%97/%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80%E8%B0%83%E6%95%B4%E6%8C%87%E5%8D%97.md)对内存大小进行调整。
+如果需要调整os和mmz的大小，需要参考[《内存布局调整指南》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/samples/%E8%B0%83%E8%AF%95%E8%B0%83%E4%BC%98/BSP/%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80%E8%B0%83%E6%95%B4%E6%8C%87%E5%8D%97/%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80%E8%B0%83%E6%95%B4%E6%8C%87%E5%8D%97.md)对内存大小进行调整。
 
 > 如果是使用社区默认提供的[镜像](https://gitcode.com/HiSpark/Hi3516CV610/releases/tag_V1.0.1)，这些ko已经打包到文件系统中，烧录到单板上后位于`/ko`目录下，在系统启动后会自动加载这些ko。
 
@@ -215,7 +215,7 @@ please input choose rc mode!
 
 + 场景介绍：
   演示P帧内刷新的使用方法。P帧帧内刷新，可以为客户提供码率非常平滑的编码方式，每个I帧和P帧的大小可以非常接近。在网络带宽有限（如无线网络）的情况下，降低I帧过大带来的网络冲击，降低网传延时。
-  P帧帧内刷新的介绍和接口使用请参考[《MPP 媒体处理软件 V6.0 开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/04API%E5%8F%82%E8%80%83/MPP/MPP%20%E5%AA%92%E4%BD%93%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6%20V6.0%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/5%20%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81.md)视频编码第6章“P帧帧内刷新”小节。
+  P帧帧内刷新的介绍和接口使用请参考[《MPP 媒体处理软件 V6.0 开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/api-reference/MPP/MPP%20%E5%AA%92%E4%BD%93%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6%20V6.0%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/5%20%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81.md)视频编码第6章“P帧帧内刷新”小节。
 
   #### 输出文件
 
@@ -253,7 +253,7 @@ please input choose rc mode!
 
 + 场景介绍：
   演示背景帧低帧率的配置方法。背景帧低帧率适用于背景区域相对固定的场景，该功能与ROI接口配合，通过降低背景区域的刷新率，降低编码码率。
-  背景帧低帧率的配置方法和注意事项请参考[《MPP 媒体处理软件 V6.0 开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/04API%E5%8F%82%E8%80%83/MPP/MPP%20%E5%AA%92%E4%BD%93%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6%20V6.0%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/5%20%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81.md)视频编码第6章“非ROI区域的低帧率编码”小节。
+  背景帧低帧率的配置方法和注意事项请参考[《MPP 媒体处理软件 V6.0 开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/api-reference/MPP/MPP%20%E5%AA%92%E4%BD%93%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6%20V6.0%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/5%20%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81.md)视频编码第6章“非ROI区域的低帧率编码”小节。
 
   #### 输出文件
 
@@ -348,7 +348,7 @@ please input choose rc mode!
 
 + 场景介绍：
   演示VENC内部缩放功能的配置和使用。内部缩放功能在编码大码流时缩放输出小yuv给小码流进行编码，由于大小码流之间只有一个VB交互，因此相比小码流前级送帧，可以节省VB个数。
-  功能介绍和使用注意事项请参考[《MPP 媒体处理软件 V6.0 开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/04API%E5%8F%82%E8%80%83/MPP/MPP%20%E5%AA%92%E4%BD%93%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6%20V6.0%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/5%20%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81.md)视频编码第6章“内部缩放”小节。
+  功能介绍和使用注意事项请参考[《MPP 媒体处理软件 V6.0 开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/api-reference/MPP/MPP%20%E5%AA%92%E4%BD%93%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6%20V6.0%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/5%20%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81.md)视频编码第6章“内部缩放”小节。
 
   #### 输出文件
 
@@ -388,7 +388,7 @@ please input choose rc mode!
 
 + 场景介绍：
   演示QPMAP功能的使用。用户调用vpss接口获取视频帧，送帧到VENC，在此模式下允许用户自由决定码控的策略。
-  QPMAP的功能介绍以及使用注意事项请参考[《MPP 媒体处理软件 V6.0 开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/04API%E5%8F%82%E8%80%83/MPP/MPP%20%E5%AA%92%E4%BD%93%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6%20V6.0%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/5%20%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81.md)视频编码第6章“码率控制”小节。
+  QPMAP的功能介绍以及使用注意事项请参考[《MPP 媒体处理软件 V6.0 开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/api-reference/MPP/MPP%20%E5%AA%92%E4%BD%93%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6%20V6.0%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/5%20%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81.md)视频编码第6章“码率控制”小节。
 
   #### 输出文件
 
@@ -429,7 +429,7 @@ please input choose rc mode!
 
 + 场景介绍：
   演示去呼吸功能的配置。去呼吸功能可以减少编码后码流的呼吸效应，
-  去呼吸功能的配置以及使用注意事项请参考[《MPP 媒体处理软件 V6.0 开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/04API%E5%8F%82%E8%80%83/MPP/MPP%20%E5%AA%92%E4%BD%93%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6%20V6.0%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/5%20%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81.md)视频编码第6章 ss_mpi_venc_set_debreath_effect接口。
+  去呼吸功能的配置以及使用注意事项请参考[《MPP 媒体处理软件 V6.0 开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/api-reference/MPP/MPP%20%E5%AA%92%E4%BD%93%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6%20V6.0%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/5%20%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81.md)视频编码第6章 ss_mpi_venc_set_debreath_effect接口。
 
   #### 输出文件
 
@@ -468,7 +468,7 @@ please input choose rc mode!
 
 + 场景介绍：
   演示JPEG ROI map的配置方式。
-  ROI表的配置说明请参考[《MPP 媒体处理软件 V6.0 开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/04API%E5%8F%82%E8%80%83/MPP/MPP%20%E5%AA%92%E4%BD%93%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6%20V6.0%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/5%20%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81.md)视频编码第6章 ot_venc_user_roimap。
+  ROI表的配置说明请参考[《MPP 媒体处理软件 V6.0 开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/api-reference/MPP/MPP%20%E5%AA%92%E4%BD%93%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6%20V6.0%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/5%20%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81.md)视频编码第6章 ot_venc_user_roimap。
 
   #### 输出文件
 
@@ -548,7 +548,7 @@ please input choose rc mode!
 
 + 场景介绍：
   演示复合编码的配置方法。
-  复合编码功能介绍和具体使用方法参考[《MPP 媒体处理软件 V6.0 开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/04API%E5%8F%82%E8%80%83/MPP/MPP%20%E5%AA%92%E4%BD%93%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6%20V6.0%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/5%20%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81.md)视频编码第6章“复合编码”小节。
+  复合编码功能介绍和具体使用方法参考[《MPP 媒体处理软件 V6.0 开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/api-reference/MPP/MPP%20%E5%AA%92%E4%BD%93%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6%20V6.0%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/5%20%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81.md)视频编码第6章“复合编码”小节。
 
   #### 输出文件
 
@@ -575,7 +575,7 @@ please input choose rc mode!
 + 流程：
     1. 初始化VENC前级模块（VI-VPSS）并进行绑定
     2. 获取用户配置（GOP结构，RC模式）
-    3. 设置通道config（composite_enc_en，mosaic_en，quality_level），创建编码器。通道配置请参考[《MPP 媒体处理软件 V6.0 开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/04API%E5%8F%82%E8%80%83/MPP/MPP%20%E5%AA%92%E4%BD%93%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6%20V6.0%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/5%20%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81.md)视频编码第6章 ss_mpi_venc_set_chn_config接口。
+    3. 设置通道config（composite_enc_en，mosaic_en，quality_level），创建编码器。通道配置请参考[《MPP 媒体处理软件 V6.0 开发参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/api-reference/MPP/MPP%20%E5%AA%92%E4%BD%93%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6%20V6.0%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/5%20%E8%A7%86%E9%A2%91%E7%BC%96%E7%A0%81.md)视频编码第6章 ss_mpi_venc_set_chn_config接口。
     4. 从vpss通道获取视频帧，填充mosaic信息后调用ss_mpi_venc_send_multi_frame接口送编码通道编码。复合编码送帧需要使用接口ss_mpi_venc_send_multi_frame
     5. 启动收流。
 

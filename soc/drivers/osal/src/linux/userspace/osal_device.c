@@ -745,59 +745,100 @@ static inline int osal_fd_copy(long fds_bytes, fd_set *fd_in, unsigned long *fd_
     return 0;
 }
  
-int osal_select(int nfds, unsigned long *read, unsigned long *write, unsigned long *exp, int dev)
+static int osal_select_poll_one(int i, int dev, unsigned int *mask)
 {
-    long all_bits;
-    int i, j;
-    unsigned long *inp, *outp, *expp;
-    long bit = 1;
-    struct file *file = NULL;
     struct osal_private_data *pdata;
-    osal_fileops *fops;
-    unsigned int mask = 0;
- 
-    inp = read;
-    outp = write;
-    expp = exp;
- 
+    struct file *file;
+
+    file = get_file(((i << DEV_COUNT_SHIFT) | dev));
+    if (file == NULL) {
+        return OSAL_FAILURE;
+    }
+    pdata = file->private_data;
+    if (pdata == NULL || pdata->dev->fops == NULL || pdata->dev->fops->poll == NULL) {
+        return OSAL_FAILURE;
+    }
+    *mask = pdata->dev->fops->poll(NULL, (void *)&(pdata->data));
+    return OSAL_SUCCESS;
+}
+
+static int osal_select_writeback(int i, unsigned int mask, unsigned long *inp,
+    unsigned long *outp, unsigned long *expp, long bit, unsigned long *res_read,
+    unsigned long *res_write, unsigned long *res_exp)
+{
+    int cnt = 0;
+
+    if ((mask & (OSAL_POLLIN | OSAL_POLLPRI | OSAL_POLLRDNORM | OSAL_POLLRDBAND)) && (*inp & bit)) {
+        res_read[i / BITS_PER_LONG] |= (1UL << (i % BITS_PER_LONG));
+        cnt++;
+    }
+    if ((mask & (OSAL_POLLOUT | OSAL_POLLWRNORM)) && (*outp & bit)) {
+        res_write[i / BITS_PER_LONG] |= (1UL << (i % BITS_PER_LONG));
+        cnt++;
+    }
+    if ((mask & (OSAL_POLLERR | OSAL_POLLHUP | OSAL_POLLNVAL)) && (*expp & bit)) {
+        res_exp[i / BITS_PER_LONG] |= (1UL << (i % BITS_PER_LONG));
+        cnt++;
+    }
+    return cnt;
+}
+
+static int osal_select_scan_word(int nfds, long all_bits, unsigned long *inp,
+    unsigned long *outp, unsigned long *expp, int dev, unsigned long *res_read,
+    unsigned long *res_write, unsigned long *res_exp, int *pi)
+{
+    int i = *pi, ready = 0;
+    int j;
+    long bit;
+
+    for (j = 0, bit = 1; j < (int)BITS_PER_LONG; j++, i++, bit <<= 1) {
+        unsigned int mask;
+
+        if (i >= nfds) {
+            break;
+        }
+        if (!(all_bits & bit)) {
+            continue;
+        }
+        if (osal_select_poll_one(i, dev, &mask) != OSAL_SUCCESS) {
+            return OSAL_FAILURE;
+        }
+        if (mask == 0) {
+            continue;
+        }
+        ready += osal_select_writeback(i, mask, inp, outp, expp, bit,
+            res_read, res_write, res_exp);
+    }
+    *pi = i;
+    return ready;
+}
+
+int osal_select(int nfds, unsigned long *read, unsigned long *write, unsigned long *exp,
+    unsigned long *res_read, unsigned long *res_write, unsigned long *res_exp, int dev)
+{
+    int i, ready_cnt = 0;
+    unsigned long *inp = read;
+    unsigned long *outp = write;
+    unsigned long *expp = exp;
+
+    if (res_read == NULL || res_write == NULL || res_exp == NULL) {
+        return OSAL_FAILURE;
+    }
+
     for (i = 0; i < nfds; inp++, outp++, expp++) {
-        all_bits = *inp | *outp | *expp;
+        long all_bits = *inp | *outp | *expp;
         if (all_bits == 0) {
             i += (int)BITS_PER_LONG;
             continue;
         }
-        for (j = 0; j < (int)BITS_PER_LONG; j++, i++, bit <<= 1) {
-            if (i >= nfds) {
-                break;
-            }
-            if (!(all_bits & bit)) {
-                continue;
-            }
-
-            file = get_file(((i << DEV_COUNT_SHIFT) | dev));
-            if (file == NULL) {
-                osal_printk("get fd : %d file failed. %d\n", i, nfds);
-                return OSAL_FAILURE;
-            }
-            pdata = file->private_data;
- 
-            fops = pdata->dev->fops;
-            if (fops == NULL) {
-                osal_printk("get fd : %d file ops is null.\n", i);
-                return OSAL_FAILURE;
-            }
- 
-            if (fops->poll == NULL) {
-                osal_printk("get fd : %d poll ops is null.\n", i);
-                return OSAL_FAILURE;
-            }
-            mask = fops->poll(NULL, (void *)&(pdata->data));
-            if (mask > 0) {
-                return mask;
-            }
+        int ret = osal_select_scan_word(nfds, all_bits, inp, outp, expp, dev,
+            res_read, res_write, res_exp, &i);
+        if (ret < 0) {
+            return OSAL_FAILURE;
         }
+        ready_cnt += ret;
     }
-    return 0;
+    return ready_cnt;
 }
 
 void osal_fd_zero(osal_dev_fd_set *set)

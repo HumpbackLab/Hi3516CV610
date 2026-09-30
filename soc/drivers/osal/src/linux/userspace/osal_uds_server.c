@@ -78,23 +78,26 @@ static osal_uds_server_global g_server = {
     .pid_heartbeat_mutex = { .mutex = NULL },
 };
 
+/* Per-handler-thread key pointing at the client_state currently being served, so
+ * that a device ioctl handler can mark its shm mapping as retained. */
+static pthread_key_t g_uds_server_client_key;
+static pthread_once_t g_uds_server_client_key_once = PTHREAD_ONCE_INIT;
+
+static void osal_uds_server_client_key_init(void)
+{
+    (void)pthread_key_create(&g_uds_server_client_key, NULL);
+}
+
 /* Client state structure */
 typedef struct osal_uds_client_state_ {
     int client_fd;
     pid_t client_pid;
     time_t last_heartbeat;
-    struct osal_list_head fd_list;  /* Virtual fd list opened by this client */
     struct osal_list_head node;
     pthread_t handler_thread;
     int pending_shm_fd;             /* SCM_RIGHTS fd */
+    int shm_retained;               /* handler asked to keep the shm mapping */
 } osal_uds_client_state;
-
-/* Client fd mapping */
-typedef struct osal_uds_client_fd_ {
-    int virtual_fd;
-    int client_fd;
-    struct osal_list_head node;
-} osal_uds_client_fd;
 
 /* Forward declarations */
 static int osal_uds_server_create_socket(void);
@@ -105,6 +108,40 @@ static void osal_uds_cleanup_client(osal_uds_client_state *client_state);
 static void osal_uds_broadcast_server_close(void);
 static osal_uds_pid_heartbeat *osal_uds_find_pid_heartbeat(pid_t client_pid);
 static void osal_uds_close_pid_virtual_fds(pid_t client_pid);
+
+static int osal_uds_mkdir_socket_parent(const char *socket_path)
+{
+    struct stat dir_stat = {0};
+    char socket_dir[sizeof(((struct sockaddr_un *)0)->sun_path)];
+    const char *last_slash = strrchr(socket_path, '/');
+
+    if (last_slash == NULL) {
+        return OSAL_SUCCESS;  /* no parent directory, nothing to create */
+    }
+
+    size_t dir_len = (size_t)(last_slash - socket_path);
+    if (dir_len >= sizeof(socket_dir)) {
+        dir_len = sizeof(socket_dir) - 1;
+    }
+
+    if (memcpy_s(socket_dir, sizeof(socket_dir), socket_path, dir_len) != EOK) {
+        osal_log("memcpy %zu bytes failed\n", dir_len);
+        return OSAL_FAILURE;
+    }
+    socket_dir[dir_len] = '\0';
+
+    if (stat(socket_dir, &dir_stat) == 0) {
+        return OSAL_SUCCESS;  /* directory already exists */
+    }
+
+    if (mkdir(socket_dir, 0755) != 0) { /* 0755 rwxr-xr-x */
+        osal_log("mkdir %s failed, %s\n", socket_dir, strerror(errno));
+        return OSAL_FAILURE;
+    }
+
+    osal_log("created socket directory: %s\n", socket_dir);
+    return OSAL_SUCCESS;
+}
 
 static int osal_uds_clean_socket(void)
 {
@@ -139,6 +176,13 @@ static int osal_uds_server_create_socket(void)
     int opt = 1;
     setsockopt(g_server.listen_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
 
+    /* Ensure parent directory of socket path exists */
+    if (osal_uds_mkdir_socket_parent(OSAL_UDS_SOCKET_PATH) != OSAL_SUCCESS) {
+        close(g_server.listen_fd);
+        g_server.listen_fd = -1;
+        return OSAL_FAILURE;
+    }
+
     /* Clean old socket file */
     if (osal_uds_clean_socket() != OSAL_SUCCESS) {
         return OSAL_FAILURE;
@@ -165,7 +209,6 @@ static int osal_uds_server_create_socket(void)
         close(g_server.listen_fd);
         g_server.listen_fd = -1;
         (void)osal_uds_clean_socket();
-        osal_log("listen on %d failed\n", g_server.listen_fd);
         return OSAL_FAILURE;
     }
 
@@ -181,15 +224,10 @@ static void osal_uds_cleanup_client(osal_uds_client_state *client_state)
         return;
     }
 
-    /* Remove virtual fds from client's fd_list (just list cleanup, don't close fd) */
-    /* Virtual fds will be closed by heartbeat timeout mechanism */
-    osal_uds_client_fd *cfd, *tmp;
-    osal_list_for_each_entry_safe(cfd, tmp, &client_state->fd_list, node) {
-        if (cfd != NULL) {
-            osal_list_del(&cfd->node);
-            free(cfd);
-        }
-    }
+    /* [POOL-DECOUP] Per-connection fd_list removed. virtual fds are owned and
+     * cleaned up by the PID heartbeat mechanism (osal_uds_close_pid_virtual_fds),
+     * independent of any single UDS connection. A pooled connection may be
+     * closed while its client thread's vfds live on until PID heartbeat timeout. */
 
     if (client_state->client_fd >= 0) {
         int fd = client_state->client_fd;
@@ -421,37 +459,10 @@ static int osal_uds_cmd_reply(osal_uds_client_state *client_state, osal_uds_msg_
     return OSAL_SUCCESS;
 }
 
-static int check_client_fd_valid(int client_fd)
-{
-    int sock_err = 0;
-    socklen_t sock_err_len = sizeof(sock_err);
-    if (getsockopt(client_fd, SOL_SOCKET, SO_ERROR, &sock_err, &sock_err_len) < 0 || sock_err != 0) {
-        return OSAL_FAILURE;
-    }
-    return OSAL_SUCCESS;
-}
+/* [POOL-DECOUP] Per-connection virtual-fd tracking (add/remove_client_virtual_fd,
+ * osal_uds_client_fd, client_state->fd_list) removed. Virtual fds are owned by
+ * PID via pid_heartbeat and resolved globally via osal_device's minor-map. */
 
-static void add_client_virtual_fd(int virtual_fd, osal_uds_client_state *client_state)
-{
-    osal_uds_client_fd *client_fd_info = malloc(sizeof(osal_uds_client_fd));
-    if (client_fd_info) {
-        client_fd_info->virtual_fd = virtual_fd;
-        client_fd_info->client_fd = client_state->client_fd;
-        osal_list_add(&client_fd_info->node, &client_state->fd_list);
-    }
-}
-
-static void remove_client_virtual_fd(int virtual_fd, osal_uds_client_state *client_state)
-{
-    osal_uds_client_fd *cfd, *tmp;
-    osal_list_for_each_entry_safe(cfd, tmp, &client_state->fd_list, node) {
-        if (cfd->virtual_fd == virtual_fd) {
-            osal_list_del(&cfd->node);
-            free(cfd);
-            break;
-        }
-    }
-}
 
 static int osal_uds_cmd_open(osal_uds_msg_header *header, osal_uds_client_state *client_state)
 {
@@ -459,12 +470,6 @@ static int osal_uds_cmd_open(osal_uds_msg_header *header, osal_uds_client_state 
     osal_uds_open_req open_req_data;
     osal_uds_open_resp open_resp_data;
     osal_uds_msg_header resp_header;
-
-    ret = check_client_fd_valid(client_state->client_fd);
-    if (ret != OSAL_SUCCESS) {
-        osal_log("check client %d error:%d(%s)\n", client_state->client_fd, ret, strerror(errno));
-        return OSAL_FAILURE;
-    }
 
     ret = osal_uds_recv_all(client_state->client_fd, &open_req_data, sizeof(osal_uds_open_req));
     if (ret <= 0) {
@@ -485,8 +490,11 @@ static int osal_uds_cmd_open(osal_uds_msg_header *header, osal_uds_client_state 
         resp_header.ret = OSAL_SUCCESS;
         open_resp_data.virtual_fd = virtual_fd;
 
-        add_client_virtual_fd(virtual_fd, client_state);
-        /* Track virtual fd with PID for heartbeat-based cleanup */
+        /* [POOL-DECOUP] Virtual fd ownership is now tracked purely by PID
+         * (pid_heartbeat) for heartbeat-based cleanup. The per-connection
+         * fd_list tracking is removed: device ops (osd_*dev) resolve the fd
+         * via the global g_osal_minor_map and do not depend on the connection.
+         * This allows multiple client threads to share a pooled connection. */
         osal_uds_add_virtual_fd_to_pid(client_state->client_pid, virtual_fd);
         ret = osal_uds_cmd_reply(client_state, &resp_header, &open_resp_data);
     }
@@ -499,12 +507,6 @@ static int osal_uds_cmd_close(osal_uds_msg_header *header, osal_uds_client_state
     int ret;
     osal_uds_close_req close_req_data;
 
-    ret = check_client_fd_valid(client_state->client_fd);
-    if (ret != OSAL_SUCCESS) {
-        osal_log("check client %d error:%d(%s)\n", client_state->client_fd, ret, strerror(errno));
-        return OSAL_FAILURE;
-    }
-
     ret = osal_uds_recv_all(client_state->client_fd, &close_req_data, sizeof(osal_uds_close_req));
     if (ret <= 0) {
         osal_log("recv from %d error:%d(%s)\n", client_state->client_fd, ret, strerror(errno));
@@ -513,8 +515,9 @@ static int osal_uds_cmd_close(osal_uds_msg_header *header, osal_uds_client_state
 
     ret = osal_closedev(close_req_data.virtual_fd);
     if (ret == OSAL_SUCCESS) {
-        remove_client_virtual_fd(close_req_data.virtual_fd, client_state);
-        /* Also remove from PID tracking list */
+        /* [POOL-DECOUP] Per-connection fd_list tracking removed.
+         * osal_closedev() already frees the global minor-map entry; we only
+         * sync the PID-owned vfd record so heartbeat cleanup stays consistent. */
         if (client_state->client_pid > 0) {
             osal_uds_remove_virtual_fd_from_pid(client_state->client_pid, close_req_data.virtual_fd);
         }
@@ -563,12 +566,6 @@ static int osal_uds_cmd_read(osal_uds_msg_header *header, osal_uds_client_state 
 {
     int ret;
     osal_uds_read_req read_req_data;
-
-    ret = check_client_fd_valid(client_state->client_fd);
-    if (ret != OSAL_SUCCESS) {
-        osal_log("check client %d error:%d(%s)\n", client_state->client_fd, ret, strerror(errno));
-        return OSAL_FAILURE;
-    }
 
     ret = osal_uds_recv_all(client_state->client_fd, &read_req_data, sizeof(osal_uds_read_req));
     if (ret <= 0) {
@@ -642,12 +639,6 @@ static int osal_uds_cmd_ioctldev(osal_uds_msg_header *header, osal_uds_client_st
     osal_uds_ioctl_req *ioctl_req;
     osal_uds_msg_header resp_header;
 
-    ret = check_client_fd_valid(client_state->client_fd);
-    if (ret != OSAL_SUCCESS) {
-        osal_log("check client %d error:%d(%s)\n", client_state->client_fd, ret, strerror(errno));
-        return OSAL_FAILURE;
-    }
-
     ret = osal_uds_recv_all(client_state->client_fd, buf, header->len);
     if (ret <= 0) {
         osal_log("recv from %d error:%d(%s)\n", client_state->client_fd, ret, strerror(errno));
@@ -707,12 +698,6 @@ static int osal_uds_cmd_ioctl_with_shm(osal_uds_msg_header *header, osal_uds_cli
     osal_uds_ioctl_shm_req ioctl_req;
     osal_uds_msg_header resp_header;
 
-    ret = check_client_fd_valid(client_state->client_fd);
-    if (ret != OSAL_SUCCESS) {
-        osal_log("check client %d error:%d(%s)\n", client_state->client_fd, ret, strerror(errno));
-        return OSAL_FAILURE;
-    }
-
     shm_fd = client_state->pending_shm_fd;
     if (shm_fd < 0) {
         osal_log("no valid shm fd in client_state\n");
@@ -720,7 +705,7 @@ static int osal_uds_cmd_ioctl_with_shm(osal_uds_msg_header *header, osal_uds_cli
     }
 
     ret = osal_uds_recv_all(client_state->client_fd, &ioctl_req, sizeof(ioctl_req));
-    if (ret < 0) {
+    if (ret <= 0) {
         osal_log("recv ioctl_req failed, ret=%d\n", ret);
         close(shm_fd);
         return OSAL_FAILURE;
@@ -735,6 +720,7 @@ static int osal_uds_cmd_ioctl_with_shm(osal_uds_msg_header *header, osal_uds_cli
         return OSAL_FAILURE;
     }
 
+    client_state->shm_retained = 0;
     ret = osal_ioctldev(ioctl_req.virtual_fd, ioctl_req.cmd, (unsigned long)(uintptr_t)shm_addr);
 
     resp_header.magic = OSAL_UDS_MAGIC;
@@ -747,8 +733,26 @@ static int osal_uds_cmd_ioctl_with_shm(osal_uds_msg_header *header, osal_uds_cli
         osal_log("reply failed\n");
     }
 
-    munmap(shm_addr, ioctl_req.data_size);
+    if (!client_state->shm_retained) {
+        munmap(shm_addr, ioctl_req.data_size);
+    }
+    client_state->shm_retained = 0;
     return ret;
+}
+
+void osal_uds_retain_shm(void)
+{
+    osal_uds_client_state *client_state = pthread_getspecific(g_uds_server_client_key);
+    if (client_state != NULL) {
+        client_state->shm_retained = 1;
+    }
+}
+
+void osal_uds_release_shm(void *shm_addr, size_t shm_size)
+{
+    if (shm_addr != NULL && shm_size > 0) {
+        munmap(shm_addr, shm_size);
+    }
 }
 
 static int osal_uds_cmd_ioctl(osal_uds_msg_header *header, osal_uds_client_state *client_state)
@@ -776,12 +780,6 @@ static int osal_uds_cmd_test(osal_uds_msg_header *header, osal_uds_client_state 
     unsigned int data_size = 0;
     osal_uds_test_req *test_req;
     osal_uds_msg_header resp_header;
-
-    ret = check_client_fd_valid(client_state->client_fd);
-    if (ret != OSAL_SUCCESS) {
-        osal_log("check client %d error:%d(%s)\n", client_state->client_fd, ret, strerror(errno));
-        return OSAL_FAILURE;
-    }
 
     buf = (char *)malloc(header->len);
     if (buf == NULL) {
@@ -820,12 +818,6 @@ static int osal_uds_cmd_test_with_shm(osal_uds_msg_header *header, osal_uds_clie
     void *shm_addr = NULL;
     osal_uds_test_req test_req;
 
-    ret = check_client_fd_valid(client_state->client_fd);
-    if (ret != OSAL_SUCCESS) {
-        osal_log("check client %d error:%d(%s)\n", client_state->client_fd, ret, strerror(errno));
-        return OSAL_FAILURE;
-    }
-
     shm_fd = client_state->pending_shm_fd;
     if (shm_fd < 0) {
         osal_log("no valid shm fd in client_state\n");
@@ -833,7 +825,7 @@ static int osal_uds_cmd_test_with_shm(osal_uds_msg_header *header, osal_uds_clie
     }
 
     ret = osal_uds_recv_all(client_state->client_fd, &test_req, sizeof(test_req));
-    if (ret < 0) {
+    if (ret <= 0) {
         osal_log("recv test req failed, ret=%d\n", ret);
         close(shm_fd);
         return OSAL_FAILURE;
@@ -866,13 +858,8 @@ static int osal_uds_cmd_selectdev(osal_uds_msg_header *header, osal_uds_client_s
 {
     int ret;
     osal_uds_select_req *select_req;
-    unsigned long *read_fd, *write_fd, *exp_fd;
-
-    ret = check_client_fd_valid(client_state->client_fd);
-    if (ret != OSAL_SUCCESS) {
-        osal_log("check client %d error:%d(%s)\n", client_state->client_fd, ret, strerror(errno));
-        return OSAL_FAILURE;
-    }
+    unsigned long *read_fd, *write_fd, *exp_fd, *res_read, *res_write, *res_exp;
+    osal_uds_msg_header resp_header;
 
     ret = osal_uds_recv_all(client_state->client_fd, buf, header->len);
     if (ret <= 0) {
@@ -884,9 +871,23 @@ static int osal_uds_cmd_selectdev(osal_uds_msg_header *header, osal_uds_client_s
     read_fd = (unsigned long *)(uintptr_t)select_req->fds;
     write_fd = read_fd + select_req->fds_bytes;
     exp_fd = read_fd + 2 * select_req->fds_bytes; /* 2:exp_fd addr index */
+    res_read = read_fd + 3 * select_req->fds_bytes; /* 3:res_read addr index */
+    res_write = read_fd + 4 * select_req->fds_bytes; /* 4:res_write addr index */
+    res_exp = read_fd + 5 * select_req->fds_bytes; /* 5:res_exp addr index */
+    (void)memset_s(res_read, 3 * select_req->fds_bytes * sizeof(unsigned long), 0, /* 3:result fd sets */
+        3 * select_req->fds_bytes * sizeof(unsigned long)); /* 3:result fd sets */
 
-    ret = osal_select(select_req->nfds, read_fd, write_fd, exp_fd, select_req->dev);
-    return osal_uds_cmd_reply_simple(header, client_state, ret);
+    ret = osal_select(select_req->nfds, read_fd, write_fd, exp_fd, res_read, res_write, res_exp, select_req->dev);
+
+    resp_header.magic = OSAL_UDS_MAGIC;
+    resp_header.seq = header->seq;
+    resp_header.type = OSAL_UDS_RESPONSE;
+    /* Always send the full result buffer so the client's recvmsg (which expects a
+     * fixed payload size) does not block indefinitely on error paths. */
+    resp_header.len = (unsigned int)(3 * select_req->fds_bytes * sizeof(unsigned long)); /* 3:result fd sets */
+    resp_header.ret = ret;
+
+    return osal_uds_cmd_reply(client_state, &resp_header, res_read);
 }
 
 static int osal_uds_cmd_select_small(osal_uds_msg_header *header, osal_uds_client_state *client_state)
@@ -927,12 +928,6 @@ static int osal_uds_cmd_heartbeat(osal_uds_msg_header *header, osal_uds_client_s
     osal_uds_heartbeat_req hb_req_data;
     osal_uds_heartbeat_resp hb_resp_data;
     osal_uds_msg_header resp_header;
-
-    ret = check_client_fd_valid(client_state->client_fd);
-    if (ret != OSAL_SUCCESS) {
-        osal_log("check client %d error:%d(%s)\n", client_state->client_fd, ret, strerror(errno));
-        return OSAL_FAILURE;
-    }
 
     ret = osal_uds_recv_all(client_state->client_fd, &hb_req_data, sizeof(osal_uds_heartbeat_req));
     if (ret <= 0) {
@@ -1010,13 +1005,10 @@ static void *osal_uds_client_handler(void *arg)
     prctl(PR_SET_NAME, "server_process", 0, 0, 0);
     osal_log("client(%d) process thread(%u) START\n", client_state->client_fd, (unsigned int)pthread_self());
 
-    while (g_server.running) {
-        ret = check_client_fd_valid(client_state->client_fd);
-        if (ret != OSAL_SUCCESS) {
-            osal_log("check client %d error:%d(%s)\n", client_state->client_fd, ret, strerror(errno));
-            break;
-        }
+    (void)pthread_once(&g_uds_server_client_key_once, osal_uds_server_client_key_init);
+    (void)pthread_setspecific(g_uds_server_client_key, client_state);
 
+    while (g_server.running) {
         /* recv SCM_RIGHTS */
         (void)memset_s(ctrl_buf, sizeof(ctrl_buf), 0, sizeof(ctrl_buf));
         iov[0].iov_base = &header;
@@ -1089,7 +1081,7 @@ static void *osal_uds_server_loop(void *arg)
         client_state->client_fd = client_fd;
         client_state->client_pid = -1;
         client_state->last_heartbeat = time(NULL);
-        OSAL_INIT_LIST_HEAD(&client_state->fd_list);
+        client_state->shm_retained = 0;
 
         osal_mutex_lock(&g_server.client_mutex);
         osal_list_add(&client_state->node, (struct osal_list_head *)&g_server.client_list);
@@ -1180,12 +1172,10 @@ void osal_uds_server_stop(void)
     }
 
     /* Clean up all clients */
-    osal_mutex_lock(&g_server.client_mutex);
     osal_uds_client_state *client, *tmp;
     osal_list_for_each_entry_safe(client, tmp, (struct osal_list_head *)&g_server.client_list, node) {
         osal_uds_cleanup_client(client);
     }
-    osal_mutex_unlock(&g_server.client_mutex);
 
     osal_mutex_destroy(&g_server.client_mutex);
 

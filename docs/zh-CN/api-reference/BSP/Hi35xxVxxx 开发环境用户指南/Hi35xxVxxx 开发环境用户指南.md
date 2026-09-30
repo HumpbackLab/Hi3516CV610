@@ -38,6 +38,11 @@
 <td class="cellrowborder" valign="top" width="68%" headers="mcps1.1.3.1.2 "><p id="p98081629193812"><a name="p98081629193812"></a><a name="p98081629193812"></a>V100</p>
 </td>
 </tr>
+<tr id="row15872185418335"><td class="cellrowborder" valign="top" width="32%" headers="mcps1.1.3.1.1 "><p id="p51908011347"><a name="p51908011347"></a><a name="p51908011347"></a>Hi3516C</p>
+</td>
+<td class="cellrowborder" valign="top" width="68%" headers="mcps1.1.3.1.2 "><p id="p519040103412"><a name="p519040103412"></a><a name="p519040103412"></a>V710</p>
+</td>
+</tr>
 </tbody>
 </table>
 
@@ -48,63 +53,30 @@
 -   技术支持工程师
 -   软件开发工程师
 
-**符号约定<a name="section133020216410"></a>**
-
-在本文中可能出现下列标志，它们所代表的含义如下。
-
-<a name="table2622507016410"></a>
-<table><thead align="left"><tr id="row1530720816410"><th class="cellrowborder" valign="top" width="20.580000000000002%" id="mcps1.1.3.1.1"><p id="p6450074116410"><a name="p6450074116410"></a><a name="p6450074116410"></a><strong id="b2136615816410"><a name="b2136615816410"></a><a name="b2136615816410"></a>符号</strong></p>
-</th>
-<th class="cellrowborder" valign="top" width="79.42%" id="mcps1.1.3.1.2"><p id="p5435366816410"><a name="p5435366816410"></a><a name="p5435366816410"></a><strong id="b5941558116410"><a name="b5941558116410"></a><a name="b5941558116410"></a>说明</strong></p>
-</th>
-</tr>
-</thead>
-<tbody><tr id="row1372280416410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p3734547016410"><a name="p3734547016410"></a><a name="p3734547016410"></a><a name="image2670064316410"></a><a name="image2670064316410"></a><span><img class="" id="image2670064316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001775840716.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p1757432116410"><a name="p1757432116410"></a><a name="p1757432116410"></a>表示如不避免则将会导致死亡或严重伤害的具有高等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row466863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1432579516410"><a name="p1432579516410"></a><a name="p1432579516410"></a><a name="image4895582316410"></a><a name="image4895582316410"></a><span><img class="" id="image4895582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001822440661.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p959197916410"><a name="p959197916410"></a><a name="p959197916410"></a>表示如不避免则可能导致死亡或严重伤害的具有中等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row123863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1232579516410"><a name="p1232579516410"></a><a name="p1232579516410"></a><a name="image1235582316410"></a><a name="image1235582316410"></a><span><img class="" id="image1235582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001775681080.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p123197916410"><a name="p123197916410"></a><a name="p123197916410"></a>表示如不避免则可能导致轻微或中度伤害的具有低等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row5786682116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p2204984716410"><a name="p2204984716410"></a><a name="p2204984716410"></a><a name="image4504446716410"></a><a name="image4504446716410"></a><span><img class="" id="image4504446716410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001822520685.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4388861916410"><a name="p4388861916410"></a><a name="p4388861916410"></a>用于传递设备或环境安全警示信息。如不避免则可能会导致设备损坏、数据丢失、设备性能降低或其它不可预知的结果。</p>
-<p id="p1238861916410"><a name="p1238861916410"></a><a name="p1238861916410"></a>“须知”不涉及人身伤害。</p>
-</td>
-</tr>
-<tr id="row2856923116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p5555360116410"><a name="p5555360116410"></a><a name="p5555360116410"></a><a name="image799324016410"></a><a name="image799324016410"></a><span><img class="" id="image799324016410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001775840720.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4612588116410"><a name="p4612588116410"></a><a name="p4612588116410"></a>对正文中重点信息的补充说明。</p>
-<p id="p1232588116410"><a name="p1232588116410"></a><a name="p1232588116410"></a>“说明”不是安全警示信息，不涉及人身、设备及环境伤害信息。</p>
-</td>
-</tr>
-</tbody>
-</table>
-
 **修改记录<a name="section2467512116410"></a>**
 
-<a name="table1557726816410"></a>
-<table><thead align="left"><tr id="row2942532716410"><th class="cellrowborder" valign="top" width="20.72%" id="mcps1.1.4.1.1"><p id="p3778275416410"><a name="p3778275416410"></a><a name="p3778275416410"></a><strong id="b5687322716410"><a name="b5687322716410"></a><a name="b5687322716410"></a>文档版本</strong></p>
+<a name="table205709011571"></a>
+<table><thead align="left"><tr id="row357012025719"><th class="cellrowborder" valign="top" width="20.72%" id="mcps1.1.4.1.1"><p id="p85701205571"><a name="p85701205571"></a><a name="p85701205571"></a><strong id="b19570150135710"><a name="b19570150135710"></a><a name="b19570150135710"></a>文档版本</strong></p>
 </th>
-<th class="cellrowborder" valign="top" width="26.119999999999997%" id="mcps1.1.4.1.2"><p id="p5627845516410"><a name="p5627845516410"></a><a name="p5627845516410"></a><strong id="b5800814916410"><a name="b5800814916410"></a><a name="b5800814916410"></a>发布日期</strong></p>
+<th class="cellrowborder" valign="top" width="26.119999999999997%" id="mcps1.1.4.1.2"><p id="p125701045715"><a name="p125701045715"></a><a name="p125701045715"></a><strong id="b75708010571"><a name="b75708010571"></a><a name="b75708010571"></a>发布日期</strong></p>
 </th>
-<th class="cellrowborder" valign="top" width="53.16%" id="mcps1.1.4.1.3"><p id="p2382284816410"><a name="p2382284816410"></a><a name="p2382284816410"></a><strong id="b3316380216410"><a name="b3316380216410"></a><a name="b3316380216410"></a>修改说明</strong></p>
+<th class="cellrowborder" valign="top" width="53.16%" id="mcps1.1.4.1.3"><p id="p75701003570"><a name="p75701003570"></a><a name="p75701003570"></a><strong id="b1757020155714"><a name="b1757020155714"></a><a name="b1757020155714"></a>修改说明</strong></p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="row5947359616410"><td class="cellrowborder" valign="top" width="20.72%" headers="mcps1.1.4.1.1 "><p id="p571mcpsimp"><a name="p571mcpsimp"></a><a name="p571mcpsimp"></a>00B01</p>
+<tbody><tr id="row3570140185710"><td class="cellrowborder" valign="top" width="20.72%" headers="mcps1.1.4.1.1 "><p id="p87380398574"><a name="p87380398574"></a><a name="p87380398574"></a>00B02</p>
 </td>
-<td class="cellrowborder" valign="top" width="26.119999999999997%" headers="mcps1.1.4.1.2 "><p id="p569mcpsimp"><a name="p569mcpsimp"></a><a name="p569mcpsimp"></a><span id="ph5171141017175"><a name="ph5171141017175"></a><a name="ph5171141017175"></a>2026-03-20</span></p>
+<td class="cellrowborder" valign="top" width="26.119999999999997%" headers="mcps1.1.4.1.2 "><p id="p139443312578"><a name="p139443312578"></a><a name="p139443312578"></a>2026-09-30</p>
 </td>
-<td class="cellrowborder" valign="top" width="53.16%" headers="mcps1.1.4.1.3 "><p id="p573mcpsimp"><a name="p573mcpsimp"></a><a name="p573mcpsimp"></a>第1次临时版本发布。</p>
+<td class="cellrowborder" valign="top" width="53.16%" headers="mcps1.1.4.1.3 "><p id="p181424065813"><a name="p181424065813"></a><a name="p181424065813"></a>第2次临时版本发布。</p>
+<p id="p179441331105715"><a name="p179441331105715"></a><a name="p179441331105715"></a>修改4.3.1小节</p>
+</td>
+</tr>
+<tr id="row757180155714"><td class="cellrowborder" valign="top" width="20.72%" headers="mcps1.1.4.1.1 "><p id="p571483915714"><a name="p571483915714"></a><a name="p571483915714"></a>00B01</p>
+</td>
+<td class="cellrowborder" valign="top" width="26.119999999999997%" headers="mcps1.1.4.1.2 "><p id="p19943103116574"><a name="p19943103116574"></a><a name="p19943103116574"></a>2026-03-20</p>
+</td>
+<td class="cellrowborder" valign="top" width="53.16%" headers="mcps1.1.4.1.3 "><p id="p9757201155813"><a name="p9757201155813"></a><a name="p9757201155813"></a>第1次临时版本发布。</p>
 </td>
 </tr>
 </tbody>
@@ -320,7 +292,7 @@ Ubuntu 22.04 LTS
     执行如下命令进行解压：
 
     ```
-    tar xf gcc-xxxxxxxx-arm-vxxcxx-linux-musleabi.tgz
+    tar xf arm-vxxcxx-linux-musleabi.tgz
     ```
 
 2.  安装工具链。
@@ -328,7 +300,7 @@ Ubuntu 22.04 LTS
     运行如下命令，即可完成此工具链的安装。
 
     ```
-    cd gcc-xxxxxxxx-arm-vxxcxx-linux-musleabi
+    cd arm-vxxcxx-linux-musleabi
     sudo ./install_gcc_toolchain.sh
     source /etc/profile
     ```
@@ -352,7 +324,7 @@ Ubuntu 22.04 LTS
 ## 配置并编译内核<a name="ZH-CN_TOPIC_0000001822520681"></a>
 
 >![](public_sys-resources/icon-notice.gif) **须知：** 
->如果对内核和芯片平台没有足够了解，请勿修改默认配置。但可增加需要的模块，下面步骤使用musl库工具链编译spi flash内核为例，若需编译其他介质内核，请参考boards/dmeb路径下的readme。
+>如果对内核和芯片平台没有足够了解，请勿修改默认配置。但可增加需要的模块，下面步骤以musl库工具链编译spi flash内核为例，若需编译其他介质内核，请参考boards/dmeb路径下的readme。
 
 配置并编译内核的操作步骤如下：
 
@@ -528,7 +500,7 @@ drwxrwxr-x  4 xxx XXX 4096 Feb 13 11:41 usr
 
 ### cramfs<a name="ZH-CN_TOPIC_0000001822520665"></a>
 
-cramfs是针对Linux内核2.4之后的版本所设计的一种新型文件系统，使用简单，加载容易，速度快。
+cramfs是针对Linux内核2.4及之后的版本所设计的一种新型文件系统，使用简单，加载容易，速度快。
 
 cramfs的优缺点如下：
 
@@ -537,7 +509,7 @@ cramfs的优缺点如下：
 
 如果想要在单板运行的Linux中提供cramfs的能力，必须要在编译内核时把cramfs的选项加入。在make menuconfig后，进入“File systems”，选择“Miscellaneous filesystems”，最后选中其中的“Compressed ROM file system support \(cramfs\)”（SDK里面提供的内核默认已经选择了该文件系统的支持）。
 
-在boards/dmeb目录下编译完成后，在boards/dmeb/pub目录下将会生成rootfs的压缩包rootfs\_musl\_arm.tgz。解压后，使用rootfs下的mkimg.rootfs工具制作cramfs或cramfs-initrd。
+在boards/dmeb目录下编译完成后，在boards/dmeb/pub目录下将会生成rootfs的压缩包rootfs\_musl\_arm.tgz。解压后，解压该压缩包得到 rootfs\_musl\_arm 目录，使用rootfs\_musl\_arm 下的mkimg.rootfs工具制作cramfs或cramfs-initrd。
 
 ```
 # ./mkimg.rootfs [文件系统源文件目录] [文件系统镜像目标文件目录] [文件系统镜像文件名] [文件系统类型]
@@ -620,7 +592,7 @@ ubifs 具有如下优缺点：
     -   ubifs对flash 尺寸有着很好的扩展性；
     -   回写\(write-back\)：同jffs2的write-through\(立即写入\)相比可以显著的提高文件系统的读写性能。
     -   异常unmount适应度：ubifs是一个日志文件系统可以容忍突然掉电以及unclean重启。
-    -   on-the\_flight compression存储在flash介质上的数据是压缩的，同时也可以灵活的针对单个文件来打开关闭压缩。
+    -   on-the-fly compression存储在flash介质上的数据是压缩的，同时也可以灵活的针对单个文件来打开关闭压缩。
     -   ubifs可以从index破坏后恢复：ubifs中的每一片信息都用一个header来描述，因此可以通过扫描整个flash介质来重构文件系统
     -   完整性：ubifs通过把checksum写到flash 介质上来保证数据的完整性，文件数据或meta-data不会损坏；缺省的情况，ubifs仅仅检查meta-data的CRC 校验。
 
@@ -648,8 +620,8 @@ squashfs文件系统是一套基于Linux内核使用的压缩只读文件系统�
 squashfs具有如下特点：
 
 -   数据\(data\)、节点\(inode\)和目录\(directories\)都被压缩
--   保存了全部的 32 位 UID/GIDS和文件的创建时间
--   最大支持4G文件系统
+-   保存了全部的 32 位 UID/GIDs和文件的创建时间
+-   最大支持4GB文件系统
 -   检测并删除重复文件
 
 使用squashfs文件系统步骤：
@@ -690,7 +662,7 @@ ext4文件系统是一个高效的、优秀的、可靠的和极具特点的文�
 
     >![](public_sys-resources/icon-note.gif) **说明：** 
     >196608=96 \* 1024 \* 1024 / 512
-    >使用ext4类型的文件系统使用打开支持ext4选项的内核镜像
+    >使用ext4类型的文件系统需要加载支持ext4选项的内核镜像
     >rootfs是之前已经制作好的根文件系统目录。
 
 # 应用程序开发简介<a name="ZH-CN_TOPIC_0000001822520653"></a>
@@ -1068,7 +1040,7 @@ ext4文件系统是一个高效的、优秀的、可靠的和极具特点的文�
 </td>
 <td class="cellrowborder" valign="top" width="33.3033303330333%"><p id="p14147135313014"><a name="p14147135313014"></a><a name="p14147135313014"></a>Executable and Linkable Format</p>
 </td>
-<td class="cellrowborder" valign="top" width="33.36333633363336%"><p id="p12147145311018"><a name="p12147145311018"></a><a name="p12147145311018"></a>可执行连接格式文件</p>
+<td class="cellrowborder" valign="top" width="33.36333633363336%"><p id="p12147145311018"><a name="p12147145311018"></a><a name="p12147145311018"></a>可执行<span id="ph18226611105516"><a name="ph18226611105516"></a><a name="ph18226611105516"></a>与可</span><span id="ph564832215556"><a name="ph564832215556"></a><a name="ph564832215556"></a>链接</span>格式文件</p>
 </td>
 </tr>
 <tr id="row17147953709"><td class="cellrowborder" colspan="3" valign="top"><p id="p17147853408"><a name="p17147853408"></a><a name="p17147853408"></a><strong id="b17114216120"><a name="b17114216120"></a><a name="b17114216120"></a>G</strong></p>
@@ -1076,14 +1048,14 @@ ext4文件系统是一个高效的、优秀的、可靠的和极具特点的文�
 </tr>
 <tr id="row1014755313014"><td class="cellrowborder" valign="top" width="33.33333333333333%"><p id="p151481532015"><a name="p151481532015"></a><a name="p151481532015"></a>GCC</p>
 </td>
-<td class="cellrowborder" valign="top" width="33.3033303330333%"><p id="p2014812531707"><a name="p2014812531707"></a><a name="p2014812531707"></a>GNU Complier Collection</p>
+<td class="cellrowborder" valign="top" width="33.3033303330333%"><p id="p2014812531707"><a name="p2014812531707"></a><a name="p2014812531707"></a>GNU Compiler Collection</p>
 </td>
 <td class="cellrowborder" valign="top" width="33.36333633363336%"><p id="p111481253102"><a name="p111481253102"></a><a name="p111481253102"></a>GNU编译器集合</p>
 </td>
 </tr>
 <tr id="row314814531106"><td class="cellrowborder" valign="top" width="33.33333333333333%"><p id="p814811531602"><a name="p814811531602"></a><a name="p814811531602"></a>GNU</p>
 </td>
-<td class="cellrowborder" valign="top" width="33.3033303330333%"><p id="p614816531011"><a name="p614816531011"></a><a name="p614816531011"></a>GNU’s Not UNIX</p>
+<td class="cellrowborder" valign="top" width="33.3033303330333%"><p id="p614816531011"><a name="p614816531011"></a><a name="p614816531011"></a>GNU is Not UNIX</p>
 </td>
 <td class="cellrowborder" valign="top" width="33.36333633363336%"><p id="p614875317012"><a name="p614875317012"></a><a name="p614875317012"></a>GNU</p>
 </td>

@@ -48,47 +48,6 @@
 -   技术支持工程师
 -   软件开发工程师
 
-**符号约定<a name="section331mcpsimp"></a>**
-
-在本文中可能出现下列标志，它们所代表的含义如下。
-
-<a name="table334mcpsimp"></a>
-<table><thead align="left"><tr id="row339mcpsimp"><th class="cellrowborder" valign="top" width="23%" id="mcps1.1.3.1.1"><p id="p341mcpsimp"><a name="p341mcpsimp"></a><a name="p341mcpsimp"></a>符号</p>
-</th>
-<th class="cellrowborder" valign="top" width="77%" id="mcps1.1.3.1.2"><p id="p343mcpsimp"><a name="p343mcpsimp"></a><a name="p343mcpsimp"></a>说明</p>
-</th>
-</tr>
-</thead>
-<tbody><tr id="row345mcpsimp"><td class="cellrowborder" valign="top" width="23%" headers="mcps1.1.3.1.1 "><p class="msonormal" id="p347mcpsimp"><a name="p347mcpsimp"></a><a name="p347mcpsimp"></a><a name="image138"></a><a name="image138"></a><span><img id="image138" src="figures/zh-cn_image_0000001445287828.png" height="27.93" width="75.81"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="77%" headers="mcps1.1.3.1.2 "><p id="p349mcpsimp"><a name="p349mcpsimp"></a><a name="p349mcpsimp"></a>表示如不避免则将会导致死亡或严重伤害的具有高等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row350mcpsimp"><td class="cellrowborder" valign="top" width="23%" headers="mcps1.1.3.1.1 "><p class="msonormal" id="p352mcpsimp"><a name="p352mcpsimp"></a><a name="p352mcpsimp"></a><a name="image139"></a><a name="image139"></a><span><img id="image139" src="figures/zh-cn_image_0000001445287824.png" height="27.93" width="75.81"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="77%" headers="mcps1.1.3.1.2 "><p id="p354mcpsimp"><a name="p354mcpsimp"></a><a name="p354mcpsimp"></a>表示如不避免则可能导致死亡或严重伤害的具有中等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row355mcpsimp"><td class="cellrowborder" valign="top" width="23%" headers="mcps1.1.3.1.1 "><p class="msonormal" id="p357mcpsimp"><a name="p357mcpsimp"></a><a name="p357mcpsimp"></a><a name="image140"></a><a name="image140"></a><span><img id="image140" src="figures/zh-cn_image_0000001494887833.png" height="27.93" width="75.81"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="77%" headers="mcps1.1.3.1.2 "><p id="p359mcpsimp"><a name="p359mcpsimp"></a><a name="p359mcpsimp"></a>表示如不避免则可能导致轻微或中度伤害的具有低等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row360mcpsimp"><td class="cellrowborder" valign="top" width="23%" headers="mcps1.1.3.1.1 "><p class="msonormal" id="p362mcpsimp"><a name="p362mcpsimp"></a><a name="p362mcpsimp"></a><a name="image141"></a><a name="image141"></a><span><img id="image141" src="figures/zh-cn_image_0000001495287821.png" height="27.93" width="75.81"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="77%" headers="mcps1.1.3.1.2 "><p id="p364mcpsimp"><a name="p364mcpsimp"></a><a name="p364mcpsimp"></a>用于传递设备或环境安全警示信息。如不避免则可能会导致设备损坏、数据丢失、设备性能降低或其它不可预知的结果。</p>
-<p id="p365mcpsimp"><a name="p365mcpsimp"></a><a name="p365mcpsimp"></a>“须知”不涉及人身伤害。</p>
-</td>
-</tr>
-<tr id="row366mcpsimp"><td class="cellrowborder" valign="top" width="23%" headers="mcps1.1.3.1.1 "><p class="msonormal" id="p368mcpsimp"><a name="p368mcpsimp"></a><a name="p368mcpsimp"></a><a name="image142"></a><a name="image142"></a><span><img id="image142" src="figures/zh-cn_image_0000001444967932.png" height="27.93" width="75.81"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="77%" headers="mcps1.1.3.1.2 "><p id="p370mcpsimp"><a name="p370mcpsimp"></a><a name="p370mcpsimp"></a>对正文中重点信息的补充说明。</p>
-<p id="p371mcpsimp"><a name="p371mcpsimp"></a><a name="p371mcpsimp"></a>“说明”不是安全警示信息，不涉及人身、设备及环境伤害信息。</p>
-</td>
-</tr>
-</tbody>
-</table>
-
 **修订记录<a name="section372mcpsimp"></a>**
 
 修订记录累积了每次文档更新的说明。最新版本的文档包含以前所有文档版本的更新内容。
@@ -171,7 +130,7 @@ WB统计模块计算Raw图像满足灰点条件的像素点的R, G, B三个颜�
 
 sensor对光谱的响应，在RGB各分量上与人眼对光谱的响应通常是有偏差的，通常通过一个色彩校正矩阵校正光谱响应的交叉效应和响应强度，使前端捕获的图片与人眼视觉在色彩上保持一致。
 
-CCM标定工具支持对24色卡进行3x3 Color Correction Matrix的预校正。支持至少三组，最多七组不同色温的CCM，在ISP运行时，FW根据当前的光照强度即ISO，调整饱和度系数。动态色温校正系数（基于标定的多组CCM插值）与饱和度调整系数一起，实现CCM（Color Correction Matrix）矩阵系数的动态调整。CCM矩阵如[图1](#fig11377163510281)所示。
+CCM标定工具支持对24色卡进行3x3 Color Correction Matrix的预校正。支持至少三组，最多七组不同色温的CCM，在ISP运行时，FW根据当前的光照强度（如ISO值），调整饱和度系数。动态色温校正系数（基于标定的多组CCM插值）与饱和度调整系数一起，实现CCM（Color Correction Matrix）矩阵系数的动态调整。CCM矩阵如[图1](#fig11377163510281)所示。
 
 **图 1**  CCM矩阵<a name="fig11377163510281"></a>  
 ![](figures/CCM矩阵.png "CCM矩阵")
@@ -519,8 +478,8 @@ AWB标定中间光源KI色温会影响色调。客户在6000K色温采集了室�
 1.  利用现有数据进行Auto AWB标定，标定步骤参考 "[自动AWB标定步骤（AWB）](#ZH-CN_TOPIC_0000001444807976)"。因为仅采集到6000K的室外数据，因此，指定A、10K\(也可以是D75\)、6000K室外数据为KI光源进行标定，得到的标定结果如[Figure 1](#_Ref492400038)所示。
 2.  将以上标定结果通过MPI接口或者PQTools配置到ISP。
 3.  调用ot\_mpi\_isp\_cal\_gain\_by\_temp\(\)计算5200K光源对应的增益。上图中5200K对应的增益是\[487, 256, 256, 479\]。关闭GainNorm功能以确保G分量的增益是256。
-4.  半自动模式，校正得到期望的以5200K为中心的AWB参数。请参考[Figure 2](#_Ref492400242)所示。
-5.  [Figure 3](#_Ref492400244)效果对比验证，左图是6000K效果，右图是5200K效果。。
+4.  半自动AWB标定模式，校正得到期望的以5200K为中心的AWB参数。请参考[Figure 2](#_Ref492400242)所示。
+5.  [Figure 3](#_Ref492400244)效果对比验证，左图是6000K效果，右图是5200K效果。
 
     **Figure  1**  Auto AWB 标定<a name="_Ref492400038"></a>  
     ![](figures/Auto-AWB-标定.png "Auto-AWB-标定")
@@ -533,20 +492,20 @@ AWB标定中间光源KI色温会影响色调。客户在6000K色温采集了室�
 
 #### 标定结果的确认\(AWB\)<a name="ZH-CN_TOPIC_0000001494887813"></a>
 
-标定完成，观察Planckian Curve，是否光源分布在曲线两侧，是否有光源点距离普朗克曲线较远，估计的色温是否准确。如果某些光源的误差较大，可调整其权重值，再次进行标定。
+标定完成，观察普朗克曲线\(Planckian Curve\)，是否光源分布在曲线两侧，是否有光源点距离普朗克曲线较远，估计的色温是否准确。如果某些光源的误差较大，可调整其权重值，再次进行标定。
 
 也可以用3A分析工具的AWB功能在线验证标定的准确性，多个光源下灰色块都落在Planckian曲线的附近，说明标定是可靠的。
 
-**图 1**  AWB标定完成的Planckian Curve<a name="fig705mcpsimp"></a>  
-![](figures/AWB标定完成的Planckian-Curve.png "AWB标定完成的Planckian-Curve")
+**图 1**  AWB标定完成的普朗克曲线<a name="fig705mcpsimp"></a>  
+![](figures/AWB标定完成的普朗克曲线.png "AWB标定完成的普朗克曲线")
 
 **图 2**  AWB标定结果确认<a name="_Ref492403568"></a>  
 ![](figures/AWB标定结果确认.png "AWB标定结果确认")
 
 如[图2](#_Ref492403568)所示，Shift的绝对值小于32，6500K以下光源估计色温值和测量值误差小于500K，确认标定结果正确。
 
-**图 3**  使用实际场景raw数据确认AWB标定结果<a name="fig103621435142313"></a>  
-![](figures/使用实际场景raw数据确认AWB标定结果.png "使用实际场景raw数据确认AWB标定结果")
+**图 3**  使用实际场景Raw数据确认AWB标定结果<a name="fig103621435142313"></a>  
+![](figures/使用实际场景Raw数据确认AWB标定结果.png "使用实际场景Raw数据确认AWB标定结果")
 
 如[图3](#fig103621435142313)所示，通过3A分析工具可以看到，灰色地面位于色温曲线上，蓝色天空位于左上方，绿色树木位于左下角，黄色树叶位于右下方。这些物体颜色表面的统计信息在色温曲线上的位置，说明当前标定参数合理。如果灰色地面偏离了色温曲线，则需要检查标定过程是否正确。
 
@@ -1086,7 +1045,7 @@ ot\_isp\_awb\_attr\_ex结构体定义了Advance算法的可调节参数，包括
 <td class="cellrowborder" valign="top" width="37%" headers="mcps1.2.4.1.2 "><p xml:lang="sv-SE" id="p1244mcpsimp"><a name="p1244mcpsimp"></a><a name="p1244mcpsimp"></a>增加或删除区域的中心Cr坐标。</p>
 <p xml:lang="sv-SE" id="p1245mcpsimp"><a name="p1245mcpsimp"></a><a name="p1245mcpsimp"></a>取值范围：[0x0, 0xFFF]，8bit精度。</p>
 </td>
-<td class="cellrowborder" rowspan="2" valign="top" width="47%" headers="mcps1.2.4.1.3 "><p xml:lang="sv-SE" id="p1247mcpsimp"><a name="p1247mcpsimp"></a><a name="p1247mcpsimp"></a>可通过PQTools的3A分析工具配置这两个参数。</p>
+<td class="cellrowborder" rowspan="2" valign="top" width="47%" headers="mcps1.2.4.1.3 "><p xml:lang="sv-SE" id="p1247mcpsimp"><a name="p1247mcpsimp"></a><a name="p1247mcpsimp"></a>可通过PQTools的3A分析工具配置该参数。</p>
 </td>
 </tr>
 <tr id="row1248mcpsimp"><td class="cellrowborder" valign="top" headers="mcps1.2.4.1.1 "><p id="p1250mcpsimp"><a name="p1250mcpsimp"></a><a name="p1250mcpsimp"></a>white_b_gain</p>
@@ -1344,11 +1303,11 @@ CCM标定的原理是，使用sensor抓拍到的24色卡场景下前18个色块�
 
 这时需要对比公式来调节参数。例如：
 
-如果对比发现的红色块的B分量偏大，导致红色块偏水红色，那么根据公式![](figures/zh-cn_formulaimage_0000001445287852.png)，且a<sub>20，</sub>a<sub>21，</sub>a<sub>22 </sub>的正负性分别为负，负，正，**当前水红色的R，G，B值的大小顺序为R\>B\>G**，且已知目标标准是\(175,54,60\)，而且a<sub>20</sub>  + a<sub>21</sub>  + a<sub>22</sub>  = 256，因此可以通过三种方式来实现B’减小的目的：
+如果对比发现的红色块的B分量偏大，导致红色块偏水红色，那么根据公式![](figures/zh-cn_formulaimage_0000001445287852.png)，且a<sub>20，</sub>a<sub>21，</sub>a<sub>22</sub>  的正负性分别为负，负，正，**当前水红色的R，G，B值的大小顺序为R\>B\>G**，且已知目标标准是\(175,54,60\)，而且a<sub>20</sub>  + a<sub>21</sub>  + a<sub>22</sub>  = 256，因此可以通过三种方式来实现B’减小的目的：
 
--   增大a<sub>20 </sub>的绝对值，同时等量减小a<sub>21 </sub>的绝对值；
--   增大a<sub>21 </sub>的绝对值，同时等量增大a<sub>22 </sub>的绝对值；
--   增大a<sub>20 </sub>的绝对值，同时等量增大a<sub>22 </sub>的绝对值。
+-   增大a<sub>20</sub>  的绝对值，同时等量减小a<sub>21</sub>  的绝对值；
+-   增大a<sub>21</sub>  的绝对值，同时等量增大a<sub>22</sub>  的绝对值；
+-   增大a<sub>20</sub>  的绝对值，同时等量增大a<sub>22</sub>  的绝对值。
 
     通过这种方式，减小最终红色块的B’分量的值，从而将水红色的红色块校正回来。**注意：在修改红色块的B分量时，由于其他颜色的RGB大小顺序可能和红色块的冲突会导致其他色块的最终结果受到影响，所以要注意兼顾其他颜色，尤其是绿色块，肤色块，防止由于修改CCM矩阵带来的其他典型色块的偏色问题。**
 
@@ -1380,7 +1339,7 @@ CCM前的色卡数据的颜色特点如[图1](#_Ref505766663)所示。
 
 从二维图中可以看出CCM前数据饱和度低，亮度低。
 
-如果拍摄的raw数据亮度不符合要求，Gamma也为自定义，那么参与运算CCM时建议选择误差评价Cie2000，LCAB。尽量使误差分布在亮度的方向上，而不是分布在饱和度和色度上。侧重保证饱和度低的颜色的准确。如果觉得某些颜色不好看，那就需要调整CCM计算时色块的权重参数，重新计算，反复确认。
+如果拍摄的Raw数据亮度不符合要求，Gamma也为自定义，那么参与运算CCM时建议选择误差评价CIEDE2000，LCAB。尽量使误差分布在亮度的方向上，而不是分布在饱和度和色度上。侧重保证饱和度低的颜色的准确。如果觉得某些颜色不好看，那就需要调整CCM计算时色块的权重参数，重新计算，反复确认。
 
 调试好的CCM后，ISP最终输出色卡图片的颜色特点如[图3](#_Ref504385923)所示。
 
@@ -1405,11 +1364,11 @@ CCM前的色卡数据的颜色特点如[图1](#_Ref505766663)所示。
 
 -   源gamma
 -   目标gamma
--   目标色彩空间：srgb，2020
+-   目标色彩空间：sRGB，BT.2020
 -   源和目标图片的白平衡
 -   源的亮度增益ispdgain
 
-源gamma和目标gamma很重要，因为颜色的达到主要是依赖CCM和gamma共同作用达到。通俗的理解CCM更多的是起到微调颜色方向的作用，而gamma才是颜色调节到位的主力。根本原因是端到端系统对于ISP的要求。显示设备会对ISP传来的数据按照协议做Degamma的运算，还原出线性RGB数据，然后再做处理后显示在屏上。在HDR时代，这样的遵守协议的要求就更高了。源gamma和目标gamma的不匹配会直接造成颜色的误差。
+源gamma和目标gamma很重要，因为颜色的呈现主要是依赖CCM和gamma共同作用达到。通俗的理解CCM更多的是起到微调颜色方向的作用，而gamma才是颜色调节到位的主力。根本原因是端到端系统对于ISP的要求。显示设备会对ISP传来的数据按照协议做Degamma的运算，还原出线性RGB数据，然后再做处理后显示在屏上。在HDR时代，这样的遵守协议的要求就更高了。源gamma和目标gamma的不匹配会直接造成颜色的误差。
 
 源和目标图片的白平衡很重要，因为白平衡增益是决定标定颜色风格的关键因素。AWB可以偏向光源色，也可以完全还原到D65光源。
 
@@ -1427,7 +1386,7 @@ CCM前的色卡数据的颜色特点如[图1](#_Ref505766663)所示。
 
 ### 颜色分析系统思路<a name="ZH-CN_TOPIC_0000002037896833"></a>
 
-系统的颜色主要由AWB+CCM+GAMMA达到，如果需要和目标对齐，首先从亮度和对比度方面对齐，优先调节GAMMA和DRC等模块。
+系统的颜色主要受AWB+CCM+GAMMA影响，如果需要和目标对齐，首先从亮度和对比度方面对齐，优先调节GAMMA和DRC等模块。
 
 AWB和CCM都是全局颜色调节，如果遇到局部颜色不合理，优先考虑检查黑电平，shading等模块。
 
@@ -1436,10 +1395,10 @@ AWB和CCM都是全局颜色调节，如果遇到局部颜色不合理，优先�
 
 ### shading对于颜色的影响<a name="ZH-CN_TOPIC_0000002001895976"></a>
 
-shading会造成画面中间颜色偏红，边缘颜色偏蓝。常见的现象是画面中间的灰色物体偏红。如[图1](#fig1148550111512)所示的辉度箱图像。
+shading会造成画面中间颜色偏红，边缘颜色偏蓝。常见的现象是画面中间的灰色物体偏红。如[图1](#fig1148550111512)所示的灰度箱图像。
 
-**图 1**  辉度箱图像<a name="fig1148550111512"></a>  
-![](figures/辉度箱图像.png "辉度箱图像")
+**图 1**  灰度箱图像<a name="fig1148550111512"></a>  
+![](figures/灰度箱图像.png "灰度箱图像")
 
 由于Color Shading的影响，对于某些Color Shading现象比较严重的镜头或者sensor，在做AWB标定之前需要对AWB的标定采集序列进行MLSC校正，以校正结果作为AWB标定算法的输入才能得到准确的AWB标定结果。
 
@@ -1536,7 +1495,7 @@ Hi3516CV610/Hi3516CV608可以直接调节肤色色调和饱和度，如[图3](#f
 
 ### CLUT标定参数说明<a name="ZH-CN_TOPIC_0000001495008405"></a>
 
-CLUT是一个改变线性RGB值的模块，这个模块把用户的颜色调节需求，转化为源和目标RGB对的数据映射关系。ISP内的CLUT调节目标是可生长完善的，用于所有场景的表。通过交互工具调节后能导出和颜色调节需求等价的CLUT表，在生成CLUT的时候会把有矛盾的需求消除。
+CLUT是一个改变线性RGB值的模块，这个模块把用户的颜色调节需求，转化为源和目标RGB对的数据映射关系。ISP内的CLUT调节目标是可动态调整完善的，用于所有场景的表。通过交互工具调节后能导出和颜色调节需求等价的CLUT表，在生成CLUT的时候会把有矛盾的需求消除。
 
 ### 需求输入的方式<a name="ZH-CN_TOPIC_0000001494887809"></a>
 
@@ -1564,7 +1523,7 @@ CLUT是一个改变线性RGB值的模块，这个模块把用户的颜色调节�
 
 #### HSL参数调节<a name="ZH-CN_TOPIC_0000001445127848"></a>
 
-在没有目标设备的情况下，用源设备拍摄场景后，可以选择想调节的颜色表面，然后通过调整HSL参数来获得目标RGB值，指导CLUT表的生成。hue范围+-20，sat范围0.4-1.6倍，light范围0.6-1.4倍。
+在没有目标设备的情况下，用源设备拍摄场景后，可以选择想调节的颜色表面，然后通过调整HSL参数来获得目标RGB值，指导CLUT表的生成。hue范围±20，sat范围0.4-1.6倍，light范围0.6-1.4倍。
 
 **图 1**  HSL参数调节<a name="fig224mcpsimp"></a>  
 ![](figures/HSL参数调节.png "HSL参数调节")
@@ -1591,13 +1550,13 @@ CLUT是一个改变线性RGB值的模块，这个模块把用户的颜色调节�
 **图 2**  生成色卡RGB对<a name="_Ref515525361"></a>  
 ![](figures/生成色卡RGB对.png "生成色卡RGB对")
 
-如[Figure 2](#_Ref515525361)所示，经过多次操作可以得到2-3组不同亮度下的色卡的RGB对。如果经过确认颜色都符合调节需求，那么这些RGB对生成的CLUT就可以看做是一个基本的调节表。将这个RGB对导出，后续调节可以在这个基础上进一步进行。
+如[Figure 2](#_Ref515525361)所示，经过多次操作可以得到2-3组不同亮度下的色卡的RGB对。如果经过确认颜色都符合调节需求，那么这些RGB对生成的CLUT就可以看作是一个基本的调节表。将这个RGB对导出，后续调节可以在这个基础上进一步进行。
 
 #### 利用颜色值调节<a name="ZH-CN_TOPIC_0000001445127852"></a>
 
 CLUT可以直接使用颜色值进行颜色的调节。下面以肤色调节为例。
 
-在源图和目标图都导入同一张含有颜色分布的图片。这里导入的是含有各种肤色值的图片。
+在源图和目标图都导入同一张含有颜色分布的图片。该图片含有各种肤色值。
 
 通过Color Check Free功能可以将颜色调节趋势的需求转换到RGB对。如[Figure 1](#_Ref515525385)所示。
 

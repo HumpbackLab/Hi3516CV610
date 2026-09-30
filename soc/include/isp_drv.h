@@ -57,5 +57,10 @@ td_bool isp_drv_get_drc_alloc_flag(isp_running_mode running_mode);
 td_bool isp_drv_is_ldci_stt_all_load(td_void);
 td_void  isp_drv_set_ldci_blk_write_addr(const isp_drv_ctx *drv_ctx, isp_be_wo_reg_cfg *be_reg_cfg,
     td_phys_addr_t write_stt_head_addr);
+td_u32 isp_drv_get_isp_fe_int_status(td_u32 vi_pipe);
+td_u32 isp_drv_get_pt_int_status(td_u32 port_id);
+td_u32 isp_drv_get_ch_int_status(td_u32 vi_pipe);
+td_void isp_drv_clear_pt_int_status(td_u32 port_id, td_u32 clr_int);
+td_void isp_drv_clear_isp_fe_int_status(td_u32 isp_pipe, td_u32 clr_int);
 
 #endif /* ISP_DRV_H */

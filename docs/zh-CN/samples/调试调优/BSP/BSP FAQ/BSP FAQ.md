@@ -161,7 +161,7 @@ you must use 'root' to execute this shell
 ./cross.install: 30: Syntax error: "do" unexpected (expecting "fi")
 ```
 
-这是因为SDK发布的脚本都是基于bash的，而您使用的linux服务器可能安装的是dash或者其他的命令行程序。推荐解决方法：卸载dash或者把默认的sh改成bash。一般删除原来的sh软链接，重新建立一个指向bash的软链接即可：
+这是因为SDK发布的脚本都是基于bash的，而您使用的Linux服务器可能安装的是dash或者其他的命令行程序。推荐解决方法：卸载dash或者把默认的sh改成bash。一般删除原来的sh软链接，重新建立一个指向bash的软链接即可：
 
 ```
 cd /bin
@@ -185,7 +185,7 @@ MMZ：Media-Memory-Zone，媒体内存域，也就是分配池。
 
 MMB：Media-Memory-Block，媒体内存块。
 
-MMZ管理的物理内存区域不属于linux内核控制，是单独给媒体驱动（如解码器、DEMUX）使用的物理内存区域。MMB是指从MMZ中分配的内存块。
+MMZ管理的物理内存区域不属于Linux内核控制，是单独给媒体驱动（如解码器、DEMUX）使用的物理内存区域。MMB是指从MMZ中分配的内存块。
 
 ### MMZ的原理<a name="ZH-CN_TOPIC_0000001526787057"></a>
 
@@ -199,10 +199,10 @@ mmz=<name\>,<gfp\>,<phys\_start\_addr\>,<size\>:<name\>,<gfp\>,<phys\_start\_add
 
 -   <name\>：字符串，分配池的名字，例如 ddr。
 -   <gfp\>：数字，表示分配池的属性，主要用于在有多种内存的单板上指定MMZ位于哪种内存上（比如DDR、SDRAM、DDR2、DDR3），为0表示自动，目前一般都直接将该值置为0。
--   <phys\_start\_addr\>：分配池的物理起始位置，16 进制数，如 0x86000000；**注意MMZ的内存区域不能与linux内核的内存区域重叠，MMZ的物理起始位置就要从“内存起始地址+linux内核使用的内存大小”开始**。在某平台上，内存的起始地址固定为0x80000000；举例说明如下：假设单板的bootargs为 'mem=96M console=ttyAMA0,115200 root=xxxx'，这表示linux内核将使用96M的内存空间，那么MMZ的起始地址应该配置为0x80000000+96M = 0x86000000。
--   <size\>：分配池的大小，可以使用如下两种表示方式：0x100000、1M。**注意分配池的大小加上linux内核的内存大小不能超过物理内存的实际大小**。比如单板上的物理内存是256M大小，linux内核使用了96M，MMZ就只能使用最多256-96=160M。
+-   <phys\_start\_addr\>：分配池的物理起始位置，16 进制数，如 0x86000000；**注意MMZ的内存区域不能与Linux内核的内存区域重叠，MMZ的物理起始位置就要从“内存起始地址+Linux内核使用的内存大小”开始**。在某平台上，内存的起始地址固定为0x80000000；举例说明如下：假设单板的bootargs为 'mem=96M console=ttyAMA0,115200 root=xxxx'，这表示Linux内核将使用96M的内存空间，那么MMZ的起始地址应该配置为0x80000000+96M = 0x86000000。
+-   <size\>：分配池的大小，可以使用如下两种表示方式：0x100000、1M。**注意分配池的大小加上Linux内核的内存大小不能超过物理内存的实际大小**。比如单板上的物理内存是256M大小，Linux内核使用了96M，MMZ就只能使用最多256-96=160M。
 
-以上每一个参数都是必需的，参数之间用“,”号分隔，可以指定多个分配池，之间用“:”号分隔。例如：insmod ot\_osal.ko anony=1 mmz\_allocator=ot mmz=anonymous,0,0x70000000,0x40000000:anonymous,0,0x100000000,0x1000000。
+以上每一个参数都是必需的，参数之间用“,”号分隔，可以指定多个分配池，之间用“:”号分隔。例如：insmod ot\_osal.ko anony=1 mmz\_allocator=ot mmz=anonymous,0,0x88000000,0x40000000:anonymous,0,0x100000000,0x1000000。
 
 ## 为什么会有MMB LEAK之类的打印<a name="ZH-CN_TOPIC_0000001476267234"></a>
 
@@ -210,16 +210,16 @@ mmz=<name\>,<gfp\>,<phys\_start\_addr\>,<size\>:<name\>,<gfp\>,<phys\_start\_add
 
 ```
 MMB LEAK(pid=11093): 0x880BA000, 3686400 bytes, ''
-mmz_userdev_release: mmb<0x880BA000> mapped to userspace 0x408d1000 will be force unmaped!
+mmz_userdev_release: mmb<0x880BA000> mapped to userspace 0x408d1000 will be force unmapped!
 MMB LEAK(pid=11093): 0x884FD000, 2764800 bytes, ''
-mmz_userdev_release: mmb<0x884FD000> mapped to userspace 0x40d14000 will be force unmaped!
+mmz_userdev_release: mmb<0x884FD000> mapped to userspace 0x40d14000 will be force unmapped!
 MMB LEAK(pid=11093): 0x8843E000, 520192 bytes, 'decctrl'
-mmz_userdev_release: mmb<0x8843E000> mapped to userspace 0x40c55000 will be force unmaped!
+mmz_userdev_release: mmb<0x8843E000> mapped to userspace 0x40c55000 will be force unmapped!
 MMB LEAK(pid=11093): 0x884BD000, 262144 bytes, 'Hdec'
-mmz_userdev_release: mmb<0x884BD000> mapped to userspace 0x40cd4000 will be force unmaped!
+mmz_userdev_release: mmb<0x884BD000> mapped to userspace 0x40cd4000 will be force unmapped!
 ```
 
-这个打印并不代表内存泄露。这是应用程序在退出时还有资源没有释放干净，SDK检测到这种情况后强制释放资源时给出的提示信息。请检查应用程序的去初始化动作是否完善（比如创建的通道是不是都销毁了，打开的设备是不是都关闭了）。
+这个打印并不代表内存泄漏。这是应用程序在退出时还有资源没有释放干净，SDK检测到这种情况后强制释放资源时给出的提示信息。请检查应用程序的去初始化动作是否完善（比如创建的通道是不是都销毁了，打开的设备是不是都关闭了）。
 
 ## 用fopen打开大于4G的文件失败，如何操作大于4G的文件<a name="ZH-CN_TOPIC_0000001526627157"></a>
 
@@ -237,7 +237,7 @@ mmz_userdev_release: mmb<0x884BD000> mapped to userspace 0x40cd4000 will be forc
 推荐如下的方法挂载NFS：
 
 ```
-mount -t nfs -o nolock -o tcp xxx.xxx.xxx.xxx:/xxx/sdk_root /mnt
+mount -t nfs -o nolock,tcp xxx.xxx.xxx.xxx:/xxx/sdk_root /mnt
 ```
 
 如果有：
@@ -266,14 +266,14 @@ Attempt to write non page aligned data, length 26380992 4096 128
 
 这是由于制作yaffs文件系统的时候指定的pagesize和ecc参数与单板上的nand flash的实际物理参数不匹配导致的，请确认单板上的nand flash的pagesize和ecc参数后重新制作一个文件系统。
 
-注意pagesize和ecc参数错误并不一定导致烧写错误，也可能会烧进去，但还是无法启动，并且打印bad block n之类，碰到此类错误，也请重新制作文件系统，并且用“nand scrub NandFlash地址 长度”命令把yaffs文件系统所在的区域清理一遍才能再次烧写yaffs文件系统， 比如 “nand scrub 400000 1000000”表示从0x400000开始清理64M。如果最后一个参数不传，则表示从此地址开始清理至nand flash结束，比如“nand scrub 400000”表示清理从0x400000开始的所有flash空间。
+注意pagesize和ecc参数错误并不一定导致烧写错误，也可能会烧进去，但还是无法启动，并且打印bad block n之类，碰到此类错误，也请重新制作文件系统，并且用“nand scrub NandFlash地址 长度”命令把yaffs文件系统所在的区域清理一遍才能再次烧写yaffs文件系统， 比如 “nand scrub 0x400000 0x1000000”表示从0x400000开始清理16M。如果最后一个参数不传，则表示从此地址开始清理至nand flash结束，比如“nand scrub 0x400000”表示清理从0x400000开始的所有flash空间。
 
-那么怎样才能知道nand flash的pagesize和ecc类型呢？就看内核启动时的打印， 内核启动时会有许多打印，找到其中的这几句：
+那么怎样才能知道nand flash的pagesize和ecc类型呢？就看内核启动时的打印，内核启动时会有许多打印，找到其中的这几句：
 
 ```
 Nand Flash Controller V300 Device Driver, Version 1.00
 Nand ID: 0xAD 0xDC 0x10 0x95 0x54 0xAD 0xDC 0x10
-Nand(Hardware): Block:128K Page:2K Ecc:1bit Chip:512M OOB:64Byte
+Nand(Hardware): Block:128K Page:2KB Ecc:1bit Chip:512M OOB:64Byte
 NAND device: Manufacturer ID: 0xad, Chip ID: 0xdc (Hynix NAND 512MiB 3,3V 8-bit)
 ```
 
@@ -296,7 +296,7 @@ Kernel panic - not syncing: No init found. Try passing init= option to kernel. S
 可能的原因有以下两项：
 
 1.  yaffs文件系统制作时输入的pagesize和ecctype错误，这两个参数如果与实际nand flash的属性不一样的话，内核将无法识别yaffs文件系统。SDK make build的时候，默认按照随SDK发布的参考板制作文件系统，采用的pagesize和ecctype参数不一定与您的一致。
-2.  bootargs配置错误，比如误把bootargs配置为：setenv bootargs ' bootargs =mem=96M console=ttyAMA0,115200 root=/dev/mtdblock2 rootfstype=yaffs2 mtdparts=nand:4M\(boot\),60M\(rootfs\),-\(others\)'之类或者bootargs中的rootfstype配置错误，比如烧写的是jffs2文件系统，bootargs却配置为yaffs2，也可能导致内核无法识别文件系统。
+2.  bootargs配置错误，比如误把bootargs配置为：setenv bootargs ' bootargs=mem=96M console=ttyAMA0,115200 root=/dev/mtdblock2 rootfstype=yaffs2 mtdparts=nand:4M\(boot\),60M\(rootfs\),-\(others\)'之类或者bootargs中的rootfstype配置错误，比如烧写的是jffs2文件系统，bootargs却配置为yaffs2，也可能导致内核无法识别文件系统。
 
 ## 为什么无法启动文件系统，提示不能打开console<a name="ZH-CN_TOPIC_0000001526787061"></a>
 
@@ -395,7 +395,7 @@ warning: gids truncated to 8 bits \(this may be a security concern\)
 
 客户可以从gdb的官网（[http://www.gnu.org/software/gdb/download/](http://www.gnu.org/software/gdb/download/)）下载gdb软件包，然后使用SDK版本中对应的交叉编译工具链编译gdb。然后将编译生成的gdb拷贝到板端/usr/bin目录来使用，或者挂载nfs目录后，使用gdb的绝对路径运行gdb。
 
-下面以从gdb官网下载的gdb-10.2版本为例（aarch64-v01c01-linux-工具链推荐使用gdb-10.2版本），编译生成gdb的步骤如下：
+下面以从gdb官网下载的gdb-10.2版本为例（aarch64-v01c01-linux-gnu工具链推荐使用gdb-10.2版本），编译生成gdb的步骤如下：
 
 1.  解压压缩包：tar zxf gdb-10.2.tar.gz
 2.  在gdb-10.2的同一级目录创建build目录，并进入build目录：mkdir build; cd build
@@ -410,7 +410,7 @@ warning: gids truncated to 8 bits \(this may be a security concern\)
 
 ## 如何让gdb在调试过程中忽略信号事件<a name="ZH-CN_TOPIC_0000001526787037"></a>
 
-一般碰到的问题是gdb会打印以下信息，然后然后停住等待用户输入命令“c”才继续运行。
+一般碰到的问题是gdb会打印以下信息，然后停住等待用户输入命令“c”才继续运行。
 
 ```
 Program received signal SIG32, Real-time event 32.
@@ -464,14 +464,14 @@ Program received signal SIG32, Real-time event 32.
 
 1.  在单板上运行telnetd&，打开telnet服务。
 2.  运行应用程序，在程序正常运行的状态下（不要按CTRL+Z把程序放到后台），telnet登录单板。
-3.  在telnet终端上运行“top –d 1”，查看哪个pid的线程CPU占有率最高，记下这个值。
+3.  在telnet终端上运行“top -d 1”，查看哪个pid的线程CPU占有率最高，记下这个值。
 4.  按‘q’退出top，或者另外再起一个telnet终端登录单板。
 5.  在telnet终端上运行gdb，不需要带任何参数，进入gdb命令行后，输入“attach pid”，这里的pid指步骤3中记录下的pid的值。Attach完成后，输入bt full，查看堆栈信息，一般情况下，堆栈的最顶端（最先打印出来的那几个函数）就是CPU占用最高的那个线程的函数。检查一下这个线程的循环里面是否有没有释放CPU的操作，加上usleep\(20000\)或者使用其他方式在这个线程里面出让CPU。
 6.  重新编译程序，验证CPU占用率是否有下降，如果没有，重复步骤2至步骤6。
 
 ## 如何查看和修改寄存器<a name="ZH-CN_TOPIC_0000001476307218"></a>
 
-/tools/board/reg-tools-1.0.0/bin目录中有一系列操作寄存器的的工具用，将他们传输置单板/usr/sbin目录下（并赋予执行权限），即可在单板命令行中使用。使用方法如下：
+/tools/board/reg-tools-1.0.0/bin目录中有一系列操作寄存器的工具，将它们传输至单板/usr/sbin目录下（并赋予执行权限），即可在单板命令行中使用。使用方法如下：
 
 <a name="table72921022919"></a>
 <table><thead align="left"><tr id="row32812106299"><th class="cellrowborder" valign="top" width="14.000000000000002%" id="mcps1.1.5.1.1"><p id="p19271010132918"><a name="p19271010132918"></a><a name="p19271010132918"></a>工具</p>
@@ -556,7 +556,7 @@ int main(int argc, char* argv[])
 {
     pid_t pid;
     int err;
-    char *spawnedArgs[] = {"/bin/ls","-l","/home ",NULL};/* posix_spawn需要指定子进程的命令的全路径（绝对路径） */
+    char *spawnedArgs[] = {"/bin/ls","-l","/home",NULL};/* posix_spawn需要指定子进程的命令的全路径（绝对路径） */
     char *spawnedEnv[] = {NULL};
   
     printf("Parent process id=%ld\n", getpid());
@@ -580,7 +580,7 @@ posix\_spawn的更多用法，请自行上网搜索。
 
 ## 为什么有时候udhcpc无法获得IP地址<a name="ZH-CN_TOPIC_0000001476107582"></a>
 
-单板上的 udhcpc 默认只发起3次 IP 请求，有时候服务器反应比较慢，需要增加请求次数。
+单板上的 udhcpc 默认只发起3次 IP 请求，有时候服务器响应比较慢，需要增加请求次数。
 
 增加请求次数的命令参数为：“udhcpc -t 50”。
 
@@ -605,7 +605,7 @@ top工具统计CPU占用的数据来源是/proc/stat信息，/proc/stat信息的
 
 ## mtd-utils交叉编译板端jffs2工具方法<a name="ZH-CN_TOPIC_0000002294406292"></a>
 
-因为版本的SDK包移除了zlib开源组件，所以要交叉编译板端jffs2工具，必须确保third\_party/zlib目录下有zlib-1.2.12.tar.gz、zlib-1.2.12.patch、Makefile三个文件，可从旧版本的SDK包中获取，下面以Hi3519DV500项目为例编成jffs2工具。
+因为版本的SDK包移除了zlib开源组件，所以要交叉编译板端jffs2工具，必须确保third\_party/zlib目录下有zlib-1.2.12.tar.gz、zlib-1.2.12.patch、Makefile三个文件，可从旧版本的SDK包中获取，下面以Hi3519DV500项目为例编译jffs2工具。
 
 1.  third\_party目录下创建zlib目录，并将zlib-1.2.12.tar.gz、zlib-1.2.12.patch、Makefile三个文件放到zlib目录中，然后执行：
 
@@ -631,7 +631,7 @@ top工具统计CPU占用的数据来源是/proc/stat信息，/proc/stat信息的
             @echo $(BOARD_DIR)/$(TOOL_NAME)/configure
             test -f $(BOARD_DIR)/$(TOOL_NAME)/configure || ( pushd $(BOARD_DIR)/$(TOOL_NAME)/; ./autogen.sh; popd )
             cd $(BOARD_DIR)/$(TOOL_NAME)/ && \
-    -               ./configure --without-ubifs --without-jffs --without-xattr --without-lzo --without-zstd --without-crypto \
+    -               ./configure --without-ubifs --without-jffs2 --without-xattr --without-lzo --without-zstd --without-crypto \
     +               ./configure --without-ubifs --without-xattr --without-lzo --without-zstd --without-crypto \
                     --host=$(OSDRV_CROSS) $(CLANG_CROSS) CFLAGS="$(OSDRV_CROSS_CFLAGS) $(INCLUDE)" LDFLAGS="$(OSDRV_CROSS_LDFLAGS)" \
     -               --prefix=$(BOARD_DIR)/$(TOOL_NAME)/$(TOOL_BIN) --disable-tests && \
@@ -666,13 +666,13 @@ top工具统计CPU占用的数据来源是/proc/stat信息，/proc/stat信息的
 
 -   **[应用程序使用socket接口时，如何正确工作在非阻塞模式下](#ZH-CN_TOPIC_0000001526627117)**  
 
--   **[网线插到单板上，为什么还是会报Phy no link](#ZH-CN_TOPIC_0000001476267202)**  
+-   **[网线插到单板上，为什么还是会报PHY no link](#ZH-CN_TOPIC_0000001476267202)**  
 
 -   **[为什么USB3.0口过流保护芯片去掉，会导致某些 USB3.0 U盘上电启动不识别](#ZH-CN_TOPIC_0000001476307214)**  
 
 -   **[I2C内核态接口原子操作注意事项](#ZH-CN_TOPIC_0000001526946985)**  
 
--   **[接USB摄像头拉流时内核刷错误log的解决办法](#ZH-CN_TOPIC_0000001626479201)**  
+-   **[接USB摄像头拉流时内核输出错误日志的解决办法](#ZH-CN_TOPIC_0000001626479201)**  
 
 -   **[对接部分有问题的U盘，可能会出现挂死](#ZH-CN_TOPIC_0000001734197246)**  
 
@@ -751,7 +751,7 @@ Hi3516CV610 默认没有打开 USB 键鼠驱动，需要参考《外围设备驱
 
     现象：PC端ping单板延迟很大，时断时通；
 
-    判断办法：PC端想单板发送ping包，同时拔掉单板对应网口的网线，看是否依然可以ping通。
+    判断办法：PC端向单板发送ping包，同时拔掉单板对应网口的网线，看是否依然可以ping通。
 
 -   MAC地址与其他设备的MAC地址重复：
 
@@ -812,31 +812,31 @@ ethtool -K eth0 gro off
 
 -   **方法1**：fcntl 设置;用F\_GETFL获取flags,用F\_SETFL设置flags|O\_NONBLOCK;
 
-    fcntl 函数可以将一个socket 句柄设置成非阻塞模式:
+    fcntl 函数可以将一个sockfd句柄设置成非阻塞模式:
 
     flags = fcntl\(sockfd, F\_GETFL, 0\);                       //获取文件的flags值。
 
     fcntl\(sockfd, F\_SETFL, flags | O\_NONBLOCK\);   //设置成非阻塞模式；
 
-    设置之后每次对于sockfd 的操作都是**非阻塞**的。
+    设置之后每次对于sockfd的操作都是**非阻塞**的。
 
     flags  = fcntl\(sockfd,F\_GETFL,0\);
 
     fcntl\(sockfd,F\_SETFL,flags&\~O\_NONBLOCK\);    //设置成阻塞模式；
 
-    设置之后每次对于sockfd 的操作都是**阻塞**的。
+    设置之后每次对于sockfd的操作都是**阻塞**的。
 
 -   **方法2：**recv、send 系列的参数。\(读取，发送时，临时将sockfd或filefd设置为非阻塞\)
 
     recv、send 函数的最后有一个flag 参数可以设置成MSG\_DONTWAIT
 
-    临时将sockfd 设置为非阻塞模式，而无论原有是阻塞还是非阻塞。
+    临时将sockfd设置为非阻塞模式，而无论原有是阻塞还是非阻塞。
 
-    recv\(sockfd, buff, buff\_size, MSG\_DONTWAIT\);     //非阻塞模式的消息发送
+    recv\(sockfd, buff, buff\_size, MSG\_DONTWAIT\);     //非阻塞模式的消息接受
 
-    send\(scokfd, buff, buff\_size, MSG\_DONTWAIT\);   //非阻塞模式的消息接受
+    send\(sockfd, buff, buff\_size, MSG\_DONTWAIT\);   //非阻塞模式的消息发送
 
-## 网线插到单板上，为什么还是会报Phy no link<a name="ZH-CN_TOPIC_0000001476267202"></a>
+## 网线插到单板上，为什么还是会报PHY no link<a name="ZH-CN_TOPIC_0000001476267202"></a>
 
 demo板第一次执行网络操作的时候，会出现如下的打印：
 
@@ -866,7 +866,7 @@ No such device: 0:2
 PHY not link!
 ```
 
-明明网线已经连接到单板上了，为什么还会报PHY not link呢？这是因为demo板上的phy需要一些时间与对端设备的phy进行工作模式以及速度的协商，完成后还要一定时间的复位。可能会导致插上网线后立即执行网络操作（ping、tftp或者其他操作）时出现如上失败的情况。只需等到单板phy的电源指示灯（一般为绿色）变亮后，再执行网络操作即可。
+明明网线已经连接到单板上了，为什么还会报PHY not link呢？这是因为demo板上的PHY需要一些时间与对端设备的PHY进行工作模式以及速度的协商，完成后还要一定时间的复位。可能会导致插上网线后立即执行网络操作（ping、tftp或者其他操作）时出现如上所述的失败情况。只需等到单板PHY的电源指示灯（一般为绿色）变亮后，再执行网络操作即可。
 
 ## 为什么USB3.0口过流保护芯片去掉，会导致某些 USB3.0 U盘上电启动不识别<a name="ZH-CN_TOPIC_0000001476307214"></a>
 
@@ -875,7 +875,7 @@ USB3.0口去掉过流保护芯片，发现一款台电科技的USB3.0的U盘插�
 **图 1**  USB3.0 U盘启动识别流程<a name="fig10824113063715"></a>  
 ![](figures/USB3-0-U盘启动识别流程.png "USB3-0-U盘启动识别流程")
 
-去掉过流保护芯片的USB3.0控制器，会先进入USB2.0状态，再reset后进入USB3.0状态。这样，控制器处于USB3.0状态的时间T2远远小于有过流保护芯片直接进入USB3.0状态的时间T1，导致u盘的状态还没有准备好，最终host端发送命令失败。解决方法是在drivers/usb/core/hub.c文件中将HUB\_ROOT\_RESET\_TIME的值延长为100即可：
+去掉过流保护芯片的USB3.0控制器，会先进入USB2.0状态，再reset后进入USB3.0状态。这样，控制器处于USB3.0状态的时间T2远远小于在有过流保护芯片时直接进入USB3.0状态的时间T1，导致U盘的状态还没有准备好，最终host端发送命令失败。解决方法是在drivers/usb/core/hub.c文件中将HUB\_ROOT\_RESET\_TIME的值延长为100即可：
 
 ```
 #define HUB_ROOT_RESET_TIME     100；
@@ -896,7 +896,7 @@ USB3.0口去掉过流保护芯片，发现一款台电科技的USB3.0的U盘插�
 **图 2**  写操作示例图<a name="_Ref449015992"></a>  
 ![](figures/写操作示例图.png "写操作示例图")
 
-## 接USB摄像头拉流时内核刷错误log的解决办法<a name="ZH-CN_TOPIC_0000001626479201"></a>
+## 接USB摄像头拉流时内核输出错误日志的解决办法<a name="ZH-CN_TOPIC_0000001626479201"></a>
 
 当单板的USB口以Host模式，外接UVC摄像头拉流时，串口会报usb控制器（xHCI）的异常log
 
@@ -980,7 +980,7 @@ Host模式，不识别USB外设，发现是端口没有供电，通过原理图�
 
 PCIe自适应：在gen3模式下自动触发Link Equalization的初始自适应。
 
--   在linux下读取0x1034404C\[19:8\]的值，若为"e00", "b01", "701", "b33", "733", "312", "332", "333", "354", "357", "365"其中的值，则说明PCIe自适应已生效。示例如下：
+-   在Linux下读取0x1034404C\[19:8\]的值，若为"e00", "b01", "701", "b33", "733", "312", "332", "333", "354", "357", "365"其中的值，则说明PCIe自适应已生效。示例如下：
 
     ![](figures/zh-cn_image_0000002489407029.png)
 
@@ -1009,7 +1009,7 @@ Hi3516CV610或Hi3511CV100项目的SPI或UART配置工作模式为DMA时，需要
 
 默认情况下，SDK的NAND flash读写函数已经内置了flash坏块处理策略，用户不需要关注。以下方法，仅仅用于用户想要强行标记flash某些块为坏块进行某种测试的场景。正常情况下，不需要使用这些方法。
 
--   u-boot-2022.07下标记坏块方法
+-   U-boot 2022.07下标记坏块方法
 
     标记NAND坏块的命令如下：
 
@@ -1051,7 +1051,7 @@ Hi3516CV610或Hi3511CV100项目的SPI或UART配置工作模式为DMA时，需要
 
     设置offset为0x100000，如上段代码所示。
 
-注意：u-boot-2022.07下的offset是相对与整个NAND的偏移位置，内核下的offset是相对open的对应分区的偏移位置。
+注意：U-boot 2022.07下的offset是相对于整个NAND的偏移位置，内核下的offset是相对open的对应分区的偏移位置。
 
 ## 如何正确使用mtd-utils的nandwrite裸写工具<a name="ZH-CN_TOPIC_0000001476307194"></a>
 
@@ -1140,7 +1140,7 @@ nandwrite是根据镜像文件大小逐页写数据的，并且写page时，会�
 
 -   在内核下支持双片选功能：
 
-从linux 3.18内核开始，SPI Nor Flash驱动适配SPI Nor标准驱动框架，且Soc和board级的拓扑结构统一在DTS（设备树）文件上进行描述。默认都只支持单片SPI Nor Flash。
+从Linux 3.18内核开始，SPI Nor Flash驱动适配SPI Nor标准驱动框架，且Soc和board级的拓扑结构统一在DTS（设备树）文件上进行描述。默认都只支持单片SPI Nor Flash。
 
 以Hi3519DV500为例，若想要支持两颗SPI Nor Flash，就要在board级DTS文件中增加一个SPI Nor器件结点。在arch/arm64/boot/dts/vendor/hi3519dv500-demb.dts文件中，做如下修改：
 
@@ -1183,7 +1183,7 @@ mtdparts=sfc:1M(mtd0),4M(mtd1);nand:4M(mtd2),11M(mtd3)
 ```
 
 >![](public_sys-resources/icon-notice.gif) **须知：** 
->Hi3516CV610的双片选支持版型有两种。其中QFN版型的IPTESTB2单板，由于SPI和SDIO0管脚复用冲突了。所以想支持双片选模式，需要在内核的boards/dmeb/dts/hi3516cv610-demb-flash.dts文件中关闭sdio0的节点，修改如下：
+>Hi3516CV610的双片选支持版型有两种。其中QFN版型的IPTESTB2单板，由于SPI和SDIO0管脚复用冲突了。所以想支持双片选模式，需要在boards/dmeb/dts/hi3516cv610-demb-flash.dts文件中关闭sdio0的节点，修改如下：
 >```
 >&sdio0 {
 >-       status = "okay";
@@ -1457,15 +1457,15 @@ Device Drivers  --->
 
 -   配置boot下的环境变量bootdelay为0
     -   方法：在boot下的命令行中输入：setenv bootdelay 0;saveenv
-    -   说明：为了方便进入boot命令行，boot下默认设置bootdelay为1，配置bootdelay为0可以加快fastplay启动时间约1S\(boot中已修改代码配置默认值为0\)
+    -   说明：为了方便进入boot命令行，boot下默认设置bootdelay为1，配置bootdelay为0可以加快fastboot启动时间约1s\(boot中已修改代码配置默认值为0\)
 
 -   配置boot阶段不做内核校验
     -   方法：在boot下的命令行中输入：setenv verify n;saveenv
-    -   说明：如果内核出错，在boot阶段做不做校验，系统基本都会挂死，因此设置不做校验理论上不会产生影响，该操作可加快启动时间约1S\(boot中已修改代码配置默认值为不做校验\)
+    -   说明：如果内核出错，在boot阶段做不做校验，系统基本都会挂死，因此设置不做校验理论上不会产生影响，该操作可加快启动时间约1s\(boot中已修改代码配置默认值为不做校验\)
 
 -   设置bootcmd命令
     -   方法：配置 setenv bootcmd 'nand read 0x807fffc0 0x100000 0x400000;bootm 0x807fffc0'
-    -   说明：设置成上述bootcmd后，boot直接将内核镜像从flash读到0x807fffc0，然后从0x807fffc0启动。相反如果按照默认bootcmd配置： nand read 0x82000000 0x100000 0x400000;bootm 0x82000000，则boot阶段先将kernel从flash读到0x82000000地址，再将镜像从0x82000000拷贝至0x807fffc0，然后从0x807fffc0启动。
+    -   说明：设置成上述bootcmd后，boot直接将内核镜像从flash读到0x807fffc0，然后从0x807fffc0启动。相反如果按照默认bootcmd配置： nand read 0x82000000 0x100000 0x400000;bootm 0x82000000，则boot阶段先将kernel从flash读到0x82000000地址，再将镜像从0x82000000拷贝至更低地址0x807fffc0，然后从0x807fffc0启动。
 
 # Kernel<a name="ZH-CN_TOPIC_0000001526787045"></a>
 
@@ -1495,7 +1495,7 @@ Device Drivers  --->
 
 task\_struct结构体包含两个字段，pid和tgid。
 
-简单理解: pid为该task\_struct唯一的id号。tgid是该task所在线程组的组长id号，thread group id，若它没组长，则它的tgid = pid。tgid的存在为了兼容posix标准。
+简单理解: pid为该task\_struct唯一的id号。tgid是该task所在线程组的组长id号，thread group id，若它没组长，它自己就是组长，则它的tgid = pid。tgid的存在为了兼容posix标准。
 
 getpid\(\) return tgid。
 
@@ -1550,10 +1550,10 @@ CONFIG_LOG_BUF_SHIFT(例如18 =256K)
 可以在shell下通过设置如下命令来生成core dump文件：
 
 ```
-ulimit –S –c unlimited > /dev/null 2>&1
+ulimit -S -c unlimited > /dev/null 2>&1
 ```
 
-但是要能在core dump文件中能正常的显示出错误信息，则编译可执行文件时，还必须用 -g调试选项来编译生成文件。
+但是要能在core dump文件中正常显示出错误信息，则编译可执行文件时，还必须用 -g调试选项来编译生成文件。
 
 ## 客户跑一个很简单的程序，top信息的loadaverage值比较大，达到2.95，而CPU的占用率比较低是否正常<a name="ZH-CN_TOPIC_0000001476307198"></a>
 
@@ -1590,7 +1590,7 @@ Update：在Linux中，进程分为三种状态，一种是阻塞的进程blocke
 
 命令输出的最后内容表示在过去的1、5、15分钟内运行队列中的平均进程数量。
 
-一般来说只要每个CPU的当前活动进程数不大于3那么系统的性能就是良好的，如果每个CPU的任务数大于5，那么就表示这台机器的性能有严重问题。对于上面的例子来说，假设系统有两个CPU，那么其每个CPU的当前任务数为：8.13/2=4.065。这表示该系统的性能是可以接受的。
+一般来说只要每个CPU的当前活动进程数不大于3那么系统的性能就是良好的，若每个CPU的任务数在5以内，也是可以接受的。当每个CPU的任务数大于5，那么就表示这台机器的性能有严重问题。对于上面的例子来说，假设系统有两个CPU，那么其每个CPU的当前任务数为：8.13/2=4.065。这表示该系统的性能是可以接受的。
 
 从以上的解释可以看出我们每个CPU的当前任务数为2.95/2=1.475，因此我认为是很正常的！
 
@@ -1636,7 +1636,7 @@ thread3
  
 Program received signal SIGINT, Interrupt.
 0x0000007fb7efb3a4 in nanosleep () from /lib64/libc.so.6
-(gdb) info b Quit
+(gdb) info b
 (gdb) info thread
 Id   Target Id         Frame 
 * 1    LWP 1387 "test"   0x0000007fb7efb3a4 in nanosleep ()
@@ -1646,7 +1646,7 @@ from /lib64/libc.so.6
 
 如最后三行的提示，线程调试不可用。
 
-问题的原因：为了减少默认发布版本文件系统的大小，将板端的动态库全部进行strip操作，其中当然也包括线程库libpthread-x.xx.so。使用被strip后的线程库将影响板端GDB的线程调试。
+问题的原因：为了减少默认发布版本文件系统的大小，将板端的动态库全部进行strip操作，其中当然也包括线程调试库libthread\_db.so.1。使用被strip后的线程库将影响板端GDB的线程调试。
 
 解决方法：从对应工具链的安装目录（服务器上）找出该线程库（未strip过的），替换原来strip过的线程库。具体可参考如下操作：
 
@@ -1660,7 +1660,7 @@ $ find . -name "libpthread*.so"
 
 ## 关闭CONFIG\_NO\_HZ选项之后，CPU占用率升高了<a name="ZH-CN_TOPIC_0000001526787021"></a>
 
-使能CONFIG\_NO\_HZ对于那些有可能长时间待机的设备来说，可以显著的降低设备功耗，延长电池使用时间。但对于那些有恒定的业务负载或者实时响应要求很高的应用场景，CONFIG\_NO\_HZ模式反而会因为在正常任务和idle循环之间的切换过程复杂，造成较大的系统时延。考虑到监测后端业务对于电源功耗不太敏感，新版本的linux内核默认都不打开CONFIG\_NO\_HZ。
+使能CONFIG\_NO\_HZ对于那些有可能长时间待机的设备来说，可以显著的降低设备功耗，延长电池使用时间。但对于那些有恒定的业务负载或者实时响应要求很高的应用场景，CONFIG\_NO\_HZ模式反而会因为在正常任务和idle循环之间的切换过程复杂，造成较大的系统时延。考虑到监测后端业务对于电源功耗不太敏感，新版本的Linux内核默认都不打开CONFIG\_NO\_HZ。
 
 在一些场景中，关闭了CONFIG\_NO\_HZ，会影响到top 命令下CPU占用率的统计结果。比如在同一个环境下，使用 iperf 工具进行网络性能测试时，关闭CONFIG\_NO\_HZ的内核版本会比打开CONFIG\_NO\_HZ的内核版本消耗更多的CPU占用率。但这不是真的CPU占用率上升了，它是CONFIG\_NO\_HZ 选项带来的CPU占用率统计上的误差。网络传输中有大量的中断和软中断处理，CONFIG\_NO\_HZ会大幅减少调度中断的触发，CPU时间更新很不及时，系统对各个任务的CPU占用率采样次数也大幅减少，从而影响了统计结果的准确性。用户可以通过打开内核选项CONFIG\_IRQ\_TIME\_ACCOUNTING（默认关闭）来获得更准确的统计结果。
 
@@ -1671,7 +1671,7 @@ $ find . -name "libpthread*.so"
 建议：
 
 -   用户态进程（线程）栈大小最小值不小于32KB；
--   如果非要使用最小16KB的用户态进程（线程）栈，用户可以通过线程库提供的接口自己分配线程栈内存。
+-   如果必须使用最小16KB的用户态进程（线程）栈，用户可以通过线程库提供的接口自己分配线程栈内存。
 
 ## Kswapd线程的 CPU占用率陡然升高的原因<a name="ZH-CN_TOPIC_0000001476267198"></a>
 
@@ -1685,9 +1685,9 @@ $ find . -name "libpthread*.so"
 **图 2**  内核启动打印<a name="_Ref5118390"></a>  
 ![](figures/内核启动打印.png "内核启动打印")
 
-系统内存为125MB，远远没有到达系统low memory 和 vmalloc空间的界线，但启动信息出现了1MB的highmem。
+系统内存为125MB，远远没有到达系统low memory 和 vmalloc空间的阈值，但启动信息出现了1MB的Highmem。
 
-Kswapd的莫名升高和系统保持highmem这个zone的内存平衡有直接关系。当highmem这个区域内存使用超过一定界线后，kswapd就被激活，以回收highmem区域的内存。
+Kswapd的异常升高和系统保持Highmem这个zone的内存平衡有直接关系。当Highmem这个区域内存使用超过一定阈值后，kswapd就被激活，以回收Highmem区域的内存。
 
 -   出现Highmem区域的条件：
     -   Linux内核中使能了CONFIG\_HIGHMEM选项；
@@ -1740,13 +1740,13 @@ Glibc中进程的内存分配由两个系统调用完成：brk和mmap。
 
 -   brk是将数据段\(.data\)的最高地址指针\_edata往高地址推；brk分配的内存需要等到高地址内存释放以后才能释放；
 
-    如果先后通过brk申请了A和B两块内存，在B释放之前，A是不可能释放的，仍然被进程占用，通过TOP查看疑似“内存泄露”。
+    如果先后通过brk申请了A和B两块内存，在B释放之前，A是不可能释放的，仍然被进程占用，通过TOP查看疑似“内存泄漏”。
 
 -   mmap是在进程的虚拟地址空间中申请一块空闲的空间。mmap分配的内存由munmap释放，内存释放时将立即归还操作系统。
 
 默认情况下，大于等于128KB的内存分配会调用mmap/munmap，小于128KB的内存请求调用brk，但可以通过修改M\_MMAP\_THRESHOLD值来调整。
 
-另外，Glibc2.29有一个新特性：M\_MMAP\_THRESHOLD可以动态调整。M\_MMAP\_THRESHOLD的值在128KB到32MB\(32位机\)或者64MB\(64位机\)之间动态调整，如：当申请并释放一个大小为2MB的内存后，M\_MMAP\_THRESHOLD的值被调整为2M到2M + 4K之间的一个值。
+另外，Glibc2.29有一个新特性：M\_MMAP\_THRESHOLD可以动态调整。M\_MMAP\_THRESHOLD的值在128KB到32MB\(32位机\)或者64MB\(64位机\)之间动态调整，如：当申请并释放一个大小为2MB的内存后，M\_MMAP\_THRESHOLD的值被调整为2MB到2MB + 4KB之间的一个值。
 
 因此，当应用程序中申请的内存空间数量多，且先后申请的内存空间的大小变化比较大时，在申请一段大的内存后，M\_MMAP\_THRESHOLD的值被调大，后续的内存申请空间大小 < M\_MMAP\_THRESHOLD时将使用brk申请，而brk需要等到高地址内存释放以后，低地址内存才能释放。当应用程序没有释放高地址内存时，就导致大量低地址内存空间不能及时释放，从而产生“内存空洞”，导致系统内存不足。
 

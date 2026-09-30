@@ -1177,7 +1177,7 @@ static td_void sample_comm_venc_h264_fixqp_param_init(ot_venc_chn_attr *venc_chn
 
 static td_void sample_comm_venc_h265_fixqp_param_init(ot_venc_chn_attr *venc_chn_attr, td_u32 gop, td_u32 frame_rate)
 {
-    ot_venc_h265_fixqp h265_fixqp;
+    ot_venc_h265_fixqp h265_fixqp = {0};
 
     venc_chn_attr->rc_attr.rc_mode = OT_VENC_RC_MODE_H265_FIXQP;
     h265_fixqp.gop = gop;
@@ -1549,7 +1549,7 @@ static td_s32 sample_comm_venc_channel_param_init(sample_comm_venc_chn_param *ch
 td_s32 sample_comm_venc_create(ot_venc_chn venc_chn, sample_comm_venc_chn_param *chn_param)
 {
     td_s32 ret;
-    ot_venc_chn_attr venc_chn_attr;
+    ot_venc_chn_attr venc_chn_attr = {0};
     ot_pic_size size = chn_param->size;
 
     if ((td_s32)size != -1) {
@@ -1673,7 +1673,7 @@ td_s32 sample_comm_venc_mini_buf_en(sample_comm_venc_chn_param *chn_param, td_s3
 td_s32 sample_comm_venc_start(ot_venc_chn venc_chn, sample_comm_venc_chn_param *chn_param)
 {
     td_s32 ret;
-    ot_venc_start_param start_param;
+    ot_venc_start_param start_param = {0};
 
     /* step 1: create encode chnl */
     if ((ret = sample_comm_venc_create(venc_chn, chn_param)) != TD_SUCCESS) {

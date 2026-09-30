@@ -14,6 +14,9 @@
  * limitations under the License.
  */
 
+#include <errno.h>
+#include <limits.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "bsp_type.h"
@@ -32,6 +35,7 @@ int str2number(const char *str, unsigned long *number)
 	if (str == NULL || number == NULL)
 		return TD_FAILURE;
 
+	errno = 0;
 	if (*str == '0' && (*(str + 1) == 'x' || *(str + 1) == 'X')) {
 		if (*(str + HEX_HEAD_LEN) == '\0')
 			return TD_FAILURE;
@@ -41,10 +45,12 @@ int str2number(const char *str, unsigned long *number)
 		start_ptr = str;
 		radix = DECIMAL;
 	}
-
-	*number = strtoul(start_ptr, &end_ptr, radix);
-	if ((start_ptr + strlen(start_ptr)) != end_ptr)
+	unsigned long val = strtoul(start_ptr, &end_ptr, radix);
+	if ((errno == ERANGE && val == ULONG_MAX) || (start_ptr + strlen(start_ptr)) != end_ptr) {
+		printf("failed: please check input value %s\n", str);
 		return TD_FAILURE;
+	}
+	*number = val;
 
 	return TD_SUCCESS;
 }

@@ -12,7 +12,7 @@
 
 
 
-此样例需要参考[《Hi3516CV610 硬件设计用户指南（QFN）》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/05%E7%A1%AC%E4%BB%B6%E6%8C%87%E5%8D%97/%E5%8D%95%E6%9D%BF/Hi3516CV610%20%E7%A1%AC%E4%BB%B6%E8%AE%BE%E8%AE%A1%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97%EF%BC%88QFN%EF%BC%89/Hi3516CV610%20%E7%A1%AC%E4%BB%B6%E8%AE%BE%E8%AE%A1%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97%EF%BC%88QFN%EF%BC%89.md)搭建硬件环境，lcd屏幕管脚与单板连接管脚对应关系如[表1](#table7551151173711)所示：
+此样例需要参考[《Hi3516CV610 硬件设计用户指南（QFN）》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/hardware-guide/%E5%8D%95%E6%9D%BF/Hi3516CV610%20%E7%A1%AC%E4%BB%B6%E8%AE%BE%E8%AE%A1%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97%EF%BC%88QFN%EF%BC%89/Hi3516CV610%20%E7%A1%AC%E4%BB%B6%E8%AE%BE%E8%AE%A1%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97%EF%BC%88QFN%EF%BC%89.md)搭建硬件环境，lcd屏幕管脚与单板连接管脚对应关系如[表1](#table7551151173711)所示：
 
 **表 1**  硬件环境搭建适配
 
@@ -178,7 +178,7 @@
 
 ## 2. 执行准备
 
-在编译本样例之前，请参照[Hi3516CV610环境搭建指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/02%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/Hi3516CV610%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/Hi3516CV610%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97.md)和[快速上手指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/02%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8/%E5%BF%AB%E9%80%9F%E5%90%AF%E5%8A%A8/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97.md)完成编译环境的搭建。
+在编译本样例之前，请参照[Hi3516CV610环境搭建指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/get-started/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97.md)和[快速上手指南](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/get-started/%E5%BF%AB%E9%80%9F%E5%90%AF%E5%8A%A8/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97.md)完成编译环境的搭建。
 
 ### 2.1 编译
 
@@ -204,7 +204,7 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 ./load3516cv610_20s_debug -i
 ```
 
-如果需要调整os和mmz的大小，需要参考`docs/04参考案例/调试调优/BSP/内存布局调整指南`对内存大小进行调整。
+如果需要调整os和mmz的大小，需要参考[《内存布局调整指南》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/samples/%E8%B0%83%E8%AF%95%E8%B0%83%E4%BC%98/BSP/%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80%E8%B0%83%E6%95%B4%E6%8C%87%E5%8D%97/%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80%E8%B0%83%E6%95%B4%E6%8C%87%E5%8D%97.md)对内存大小进行调整。
 
 > 如果是使用社区默认提供的[镜像](https://gitcode.com/HiSpark/Hi3516CV610/releases/tag_V1.0.1)，这些ko已经打包到文件系统中，烧录到单板上后位于`/ko`目录下，在系统启动后会自动加载这些ko。
 
@@ -235,7 +235,7 @@ bspmm 0x11130030 0x1233
 
 在运行样例前，需要提前准备：
 
-- 硬件：参考[《Hi3516CV610 硬件设计用户指南（QFN）》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/05%E7%A1%AC%E4%BB%B6%E6%8C%87%E5%8D%97/%E5%8D%95%E6%9D%BF/Hi3516CV610%20%E7%A1%AC%E4%BB%B6%E8%AE%BE%E8%AE%A1%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97%EF%BC%88QFN%EF%BC%89/Hi3516CV610%20%E7%A1%AC%E4%BB%B6%E8%AE%BE%E8%AE%A1%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97%EF%BC%88QFN%EF%BC%89.md)，保证lcd屏幕管脚与单板连接管脚对应。同时保证引脚复用配置正确：在 `sysconfig` 中配置 SPI_SCL/SPI_MISO/SPI_CSN/DC/TE 引脚到 LCD 屏对应的 GPIO 功能，否则 SPI 时钟与数据/命令切换、TE 帧同步无法工作。
+- 硬件：参考[《Hi3516CV610 硬件设计用户指南（QFN）》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/hardware-guide/%E5%8D%95%E6%9D%BF/Hi3516CV610%20%E7%A1%AC%E4%BB%B6%E8%AE%BE%E8%AE%A1%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97%EF%BC%88QFN%EF%BC%89/Hi3516CV610%20%E7%A1%AC%E4%BB%B6%E8%AE%BE%E8%AE%A1%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97%EF%BC%88QFN%EF%BC%89.md)，保证lcd屏幕管脚与单板连接管脚对应。同时保证引脚复用配置正确：在 `sysconfig` 中配置 SPI_SCL/SPI_MISO/SPI_CSN/DC/TE 引脚到 LCD 屏对应的 GPIO 功能，否则 SPI 时钟与数据/命令切换、TE 帧同步无法工作。
 
 - 指定运行时依赖的so库路径
 
@@ -372,5 +372,4 @@ program exit normally!   # 绿色
 
 **图 2** **数据流程**<a name="fig142018488147"></a>  
 ![](figures/数据流程.png "数据流程")
-
 

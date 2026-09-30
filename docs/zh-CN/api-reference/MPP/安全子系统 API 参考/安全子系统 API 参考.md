@@ -8280,12 +8280,12 @@ typedef enum {
 </thead>
 <tbody><tr id="row137203935514"><td class="cellrowborder" valign="top" width="35%" headers="mcps1.1.3.1.1 "><p id="p12372153995518"><a name="p12372153995518"></a><a name="p12372153995518"></a>CRYPTO_KDF_HARD_ALG_SHA256</p>
 </td>
-<td class="cellrowborder" valign="top" width="65%" headers="mcps1.1.3.1.2 "><p id="p11372339145513"><a name="p11372339145513"></a><a name="p11372339145513"></a>使用SHA256算法派生</p>
+<td class="cellrowborder" valign="top" width="65%" headers="mcps1.1.3.1.2 "><p id="p11372339145513"><a name="p11372339145513"></a><a name="p11372339145513"></a>基于SHA256哈希算法进行KDF派生</p>
 </td>
 </tr>
 <tr id="row53722039205519"><td class="cellrowborder" valign="top" width="35%" headers="mcps1.1.3.1.1 "><p id="p337253955510"><a name="p337253955510"></a><a name="p337253955510"></a>CRYPTO_KDF_HARD_ALG_SM3</p>
 </td>
-<td class="cellrowborder" valign="top" width="65%" headers="mcps1.1.3.1.2 "><p id="p637219395554"><a name="p637219395554"></a><a name="p637219395554"></a>使用SM3算法派生</p>
+<td class="cellrowborder" valign="top" width="65%" headers="mcps1.1.3.1.2 "><p id="p637219395554"><a name="p637219395554"></a><a name="p637219395554"></a>基于SM3哈希算法进行KDF派生</p>
 </td>
 </tr>
 <tr id="row23724397559"><td class="cellrowborder" valign="top" width="35%" headers="mcps1.1.3.1.1 "><p id="p1837214395558"><a name="p1837214395558"></a><a name="p1837214395558"></a>CRYPTO_KDF_HARD_ALG_MAX</p>
@@ -9185,7 +9185,7 @@ enum {
     ECDH算法建议使用密钥长度256bits及以上的密钥。
 
 -   密钥派生算法使用建议：
-    -   迭代次数和安全性成正比例，也与计算时间成正比，迭代次数越大，意味着计算密钥花费时间越长，同时抗暴力破解能力越强。对于性能不敏感或高安全性要求场景推荐迭代次数至少需要10000000次，其他场景迭代次数默认推荐至少10000次；对于性能有特殊要求的产品最低可以迭代1000次（NIST SP 800 -132）。
+    -   迭代次数和安全性成正比，也与计算时间成正比，迭代次数越大，意味着计算密钥花费时间越长，同时抗暴力破解能力越强。对于性能不敏感或高安全性要求场景推荐迭代次数至少需要10000000次，其他场景迭代次数默认推荐至少10000次；对于性能有特殊要求的产品最低可以迭代1000次（NIST SP 800 -132）。
     -   哈希函数推荐选择SHA256或更安全的哈希算法。
     -   盐值至少16字节，应使用安全的随机数。
     -   用于口令单向哈希时，其输出长度应该不小于256bit。

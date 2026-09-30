@@ -15,8 +15,8 @@
  * along with this program; if not, see
  * <https://www.gnu.org/licenses/>.
  */
-#ifndef __IRQ_COMMMON_H__
-#define __IRQ_COMMMON_H__
+#ifndef __IRQ_COMMON_H__
+#define __IRQ_COMMON_H__
 #include "ot_defines.h"
 
 /* For IRQ */
@@ -174,5 +174,5 @@ typedef struct {
     };
 } td_int_reg_info;
 
-#endif /* end of #ifndef __IRQ_COMMMON_H__ */
+#endif /* end of #ifndef __IRQ_COMMON_H__ */
 

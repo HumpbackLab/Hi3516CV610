@@ -1,6 +1,6 @@
 # Hi3516CV610工具说明
 
-本文档对 Hi3516CV610相关的工具简介和下载说明，包含音频质量调试、图像质量调试、SVP NPU 模型转换与推理、单板烧写等工具。详细使用方法请参考 `docs/06.工具中心` 下对应的使用指南。
+本文档对 Hi3516CV610相关的工具简介和下载说明，包含音频质量调试、图像质量调试、SVP NPU 模型转换与推理、单板烧写等工具。详细使用方法请参考 `docs/zh-CN/tools` 下对应的使用指南。
 
 ## 工具说明
 
@@ -18,7 +18,7 @@ AQTools工具用于辅助调试人员进行音频效果及差异化调节，覆�
 | :------- | :-------------------------------------------------------------------------------------------- | :- |
 | 1.2.22.1 | [下载地址](https://gitcode.com/HiSpark/Hi3516CV610/releases/download/Tools_V1.0.1/AQTools.tar.gz) |    |
 
-参考文档：`docs/06.工具中心/AQTools/音频质量调试工具使用指南`
+参考文档：`docs/zh-CN/tools/AQTools/音频质量调试工具使用指南`
 
 ### PQTools（图像质量调试工具）
 
@@ -34,13 +34,12 @@ PQTools工具辅助调试人员进行图像效果及差异化调节，支持在�
 
 * `board/readme.txt`：板端 PQ 部署与 ini 配置注意事项（含场景限制、抓灌数据配置说明）。
 
+| 版本       | 下载链接                                                                                               | 备注 |
+| :------- | :------------------------------------------------------------------------------------------------- | :- |
+| 1.2.60.2 | [下载地址](https://gitcode.com/HiSpark/Hi3516CV610/releases/download/Tools_V1.0.1/PQTools.tar.gz)      |    |
+| 1.2.60.4 | [下载地址](https://gitcode.com/HiSpark/Hi3516CV610/releases/download/Tools_V2.1.0_Beta/PQTools.tar.gz) |    |
 
-
-| 版本       | 下载链接                                                                                          | 备注 |
-| :------- | :-------------------------------------------------------------------------------------------- | :- |
-| 1.2.60.2 | [下载地址](https://gitcode.com/HiSpark/Hi3516CV610/releases/download/Tools_V1.0.1/PQTools.tar.gz) |    |
-
-参考文档：`docs/06.工具中心/PQTools/图像质量调试工具使用指南`
+参考文档：`docs/zh-CN/tools/PQTools/图像质量调试工具使用指南`
 
 ### SVP_NPU（神经网络处理单元工具）
 
@@ -56,13 +55,12 @@ SVP_NNN PC 发布包，用于将开源框架模型（Caffe、ONNX 等）转换�
 
   * **SVP ACL**：基于 C 语言的图像分析应用开发 API 库。
 
+| 版本       | 下载链接                                                                                              | 备注 |
+| :------- | :------------------------------------------------------------------------------------------------ | :- |
+| 5.0.3.11 | [下载地址](https://gitcode.com/HiSpark/Hi3516CV610/releases/download/Tools_V1.0.1/SVP_PC.tar.gz)      |    |
+| 5.0.3.14 | [下载地址](https://gitcode.com/HiSpark/Hi3516CV610/releases/download/Tools_V2.1.0_Beta/SVP_PC.tar.gz) |    |
 
-
-| 版本       | 下载链接                                                                                         | 备注 |
-| :------- | :------------------------------------------------------------------------------------------- | :- |
-| 5.0.3.11 | [下载地址](https://gitcode.com/HiSpark/Hi3516CV610/releases/download/Tools_V1.0.1/SVP_PC.tar.gz) |    |
-
-参考文档：`docs/06.工具中心/SVP_NPU/`（含快速上手、ATC、AMCT、MindCmd、应用开发、驱动安装等指南）
+参考文档：`docs/zh-CN/tools/SVP_NPU/`（含快速上手、ATC、AMCT、MindCmd、应用开发、驱动安装等指南）
 
 ### ToolPlatform（烧录工具）
 
@@ -72,10 +70,21 @@ SVP_NNN PC 发布包，用于将开源框架模型（Caffe、ONNX 等）转换�
 
   * **BurnTool**：单板烧写工具，支持空板烧写 boot、按地址烧写镜像、一键烧写全部镜像等场景。
 
-
-
 | 版本     | 下载链接                                                                                               | 备注 |
 | :----- | :------------------------------------------------------------------------------------------------- | :- |
 | 5.7.14 | [下载地址](https://gitcode.com/HiSpark/Hi3516CV610/releases/download/Tools_V1.0.1/ToolPlatform.tar.gz) |    |
 
-参考文档：`docs/06.工具中心/ToolPlatform/`（含 ToolPlatform 平台使用指南与 BurnTool 烧写指南）
+参考文档：`docs/zh-CN/tools/ToolPlatform/`（含 ToolPlatform 平台使用指南与 BurnTool 烧写指南）
+
+
+
+### TinyML（自动启机学习工具）
+
+TinyML包含库和文件，提供端侧芯片的自动机器学习相关接口。
+
+
+
+| 版本       | 下载链接                                                                                              | 备注 |
+| :------- | :------------------------------------------------------------------------------------------------ | :- |
+| 1.1.2.23 | [下载地址](https://gitcode.com/HiSpark/Hi3516CV610/releases/download/Tools_V2.1.0_Beta/TinyML.tar.gz) |    |
+

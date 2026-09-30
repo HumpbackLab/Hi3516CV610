@@ -53,65 +53,33 @@
 -   熟悉Linux基本命令。
 -   对机器学习、图像分析方法有一定的了解。
 
-**符号约定<a name="section133020216410"></a>**
-
-在本文中可能出现下列标志，它们所代表的含义如下。
-
-<a name="table2622507016410"></a>
-<table><thead align="left"><tr id="row1530720816410"><th class="cellrowborder" valign="top" width="20.580000000000002%" id="mcps1.1.3.1.1"><p id="p6450074116410"><a name="p6450074116410"></a><a name="p6450074116410"></a>符号</p>
-</th>
-<th class="cellrowborder" valign="top" width="79.42%" id="mcps1.1.3.1.2"><p id="p5435366816410"><a name="p5435366816410"></a><a name="p5435366816410"></a>说明</p>
-</th>
-</tr>
-</thead>
-<tbody><tr id="row1372280416410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p3734547016410"><a name="p3734547016410"></a><a name="p3734547016410"></a><a name="image2670064316410"></a><a name="image2670064316410"></a><span><img class="" id="image2670064316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001565331577.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p1757432116410"><a name="p1757432116410"></a><a name="p1757432116410"></a>表示如不避免则将会导致死亡或严重伤害的具有高等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row466863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1432579516410"><a name="p1432579516410"></a><a name="p1432579516410"></a><a name="image4895582316410"></a><a name="image4895582316410"></a><span><img class="" id="image4895582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001565451461.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p959197916410"><a name="p959197916410"></a><a name="p959197916410"></a>表示如不避免则可能导致死亡或严重伤害的具有中等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row123863216410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p1232579516410"><a name="p1232579516410"></a><a name="p1232579516410"></a><a name="image1235582316410"></a><a name="image1235582316410"></a><span><img class="" id="image1235582316410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001514171700.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p123197916410"><a name="p123197916410"></a><a name="p123197916410"></a>表示如不避免则可能导致轻微或中度伤害的具有低等级风险的危害。</p>
-</td>
-</tr>
-<tr id="row5786682116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p2204984716410"><a name="p2204984716410"></a><a name="p2204984716410"></a><a name="image4504446716410"></a><a name="image4504446716410"></a><span><img class="" id="image4504446716410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001514012116.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4388861916410"><a name="p4388861916410"></a><a name="p4388861916410"></a>用于传递设备或环境安全警示信息。如不避免则可能会导致设备损坏、数据丢失、设备性能降低或其它不可预知的结果。</p>
-<p id="p1238861916410"><a name="p1238861916410"></a><a name="p1238861916410"></a>“须知”不涉及人身伤害。</p>
-</td>
-</tr>
-<tr id="row2856923116410"><td class="cellrowborder" valign="top" width="20.580000000000002%" headers="mcps1.1.3.1.1 "><p id="p5555360116410"><a name="p5555360116410"></a><a name="p5555360116410"></a><a name="image799324016410"></a><a name="image799324016410"></a><span><img class="" id="image799324016410" height="25.270000000000003" width="67.83" src="figures/zh-cn_image_0000001565691213.png"></span></p>
-</td>
-<td class="cellrowborder" valign="top" width="79.42%" headers="mcps1.1.3.1.2 "><p id="p4612588116410"><a name="p4612588116410"></a><a name="p4612588116410"></a>对正文中重点信息的补充说明。</p>
-<p id="p1232588116410"><a name="p1232588116410"></a><a name="p1232588116410"></a>“说明”不是安全警示信息，不涉及人身、设备及环境伤害信息。</p>
-</td>
-</tr>
-</tbody>
-</table>
-
 **修订记录<a name="section249mcpsimp"></a>**
 
 修订记录累积了每次文档更新的说明。最新版本的文档包含以前所有文档版本的更新内容。
 
-<a name="table252mcpsimp"></a>
-<table><thead align="left"><tr id="row258mcpsimp"><th class="cellrowborder" valign="top" width="10.001000100010002%" id="mcps1.1.4.1.1"><p id="p262mcpsimp"><a name="p262mcpsimp"></a><a name="p262mcpsimp"></a>版本</p>
+<a name="table107831621163416"></a>
+<table><thead align="left"><tr id="row16783721193415"><th class="cellrowborder" valign="top" width="10.001000100010002%" id="mcps1.1.4.1.1"><p id="p1278417215344"><a name="p1278417215344"></a><a name="p1278417215344"></a>版本</p>
 </th>
-<th class="cellrowborder" valign="top" width="15.661566156615661%" id="mcps1.1.4.1.2"><p id="p3701122374218"><a name="p3701122374218"></a><a name="p3701122374218"></a>日期</p>
+<th class="cellrowborder" valign="top" width="15.661566156615661%" id="mcps1.1.4.1.2"><p id="p14784182112341"><a name="p14784182112341"></a><a name="p14784182112341"></a>日期</p>
 </th>
-<th class="cellrowborder" valign="top" width="74.33743374337433%" id="mcps1.1.4.1.3"><p id="p264mcpsimp"><a name="p264mcpsimp"></a><a name="p264mcpsimp"></a>修改描述</p>
+<th class="cellrowborder" valign="top" width="74.33743374337433%" id="mcps1.1.4.1.3"><p id="p15784182111345"><a name="p15784182111345"></a><a name="p15784182111345"></a>修改描述</p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="row266mcpsimp"><td class="cellrowborder" valign="top" width="10.001000100010002%" headers="mcps1.1.4.1.1 "><p id="p270mcpsimp"><a name="p270mcpsimp"></a><a name="p270mcpsimp"></a>00B01</p>
+<tbody><tr id="row478472114347"><td class="cellrowborder" valign="top" width="10.001000100010002%" headers="mcps1.1.4.1.1 "><p id="p13177528153417"><a name="p13177528153417"></a><a name="p13177528153417"></a>00B02</p>
 </td>
-<td class="cellrowborder" valign="top" width="15.661566156615661%" headers="mcps1.1.4.1.2 "><p id="p1770152324219"><a name="p1770152324219"></a><a name="p1770152324219"></a>2026-06-30</p>
+<td class="cellrowborder" valign="top" width="15.661566156615661%" headers="mcps1.1.4.1.2 "><p id="p1176122853410"><a name="p1176122853410"></a><a name="p1176122853410"></a>2026-09-30</p>
 </td>
-<td class="cellrowborder" valign="top" width="74.33743374337433%" headers="mcps1.1.4.1.3 "><p id="p272mcpsimp"><a name="p272mcpsimp"></a><a name="p272mcpsimp"></a>第1次临时版本发布</p>
+<td class="cellrowborder" valign="top" width="74.33743374337433%" headers="mcps1.1.4.1.3 "><p id="p207707577347"><a name="p207707577347"></a><a name="p207707577347"></a>第2次临时版本发布</p>
+<p id="p10134171063419"><a name="p10134171063419"></a><a name="p10134171063419"></a>“--insert_op_conf”和“--fusion_switch_file”小节涉及修改</p>
+<p id="p29612196355"><a name="p29612196355"></a><a name="p29612196355"></a>新增“ReduceL2&lt;=17”和“ReduceL2/version18”小节</p>
+</td>
+</tr>
+<tr id="row378462115349"><td class="cellrowborder" valign="top" width="10.001000100010002%" headers="mcps1.1.4.1.1 "><p id="p179991735183412"><a name="p179991735183412"></a><a name="p179991735183412"></a>00B01</p>
+</td>
+<td class="cellrowborder" valign="top" width="15.661566156615661%" headers="mcps1.1.4.1.2 "><p id="p15999143543413"><a name="p15999143543413"></a><a name="p15999143543413"></a>2026-06-30</p>
+</td>
+<td class="cellrowborder" valign="top" width="74.33743374337433%" headers="mcps1.1.4.1.3 "><p id="p1299911350344"><a name="p1299911350344"></a><a name="p1299911350344"></a>第1次临时版本发布</p>
 </td>
 </tr>
 </tbody>
@@ -157,6 +125,8 @@ ATC工具功能架构如[图1](#fig12231848193916)所示。从[图1](#fig1223184
 
 -   **[设置环境变量](#ZH-CN_TOPIC_0000001382801364)**  
 
+-   **[硬件约束](#ZH-CN_TOPIC_0000002722927406)**  
+
 ### 获取ATC工具<a name="ZH-CN_TOPIC_0000001383120460"></a>
 
 独立安装CANN包，详请请参见《驱动和开发环境安装指南》"2.3.4 软件包安装"。
@@ -181,6 +151,10 @@ export LD_LIBRARY_PATH=${install_path}/Ascend/ascend-toolkit/{software version}/
 ```
 source ${install_path}/Ascend/ascend-toolkit/{software version}/x86_64-linux/script/setenv.sh
 ```
+
+### 硬件约束<a name="ZH-CN_TOPIC_0000002722927406"></a>
+
+为了充分利用ATC并行加速的特性，建议运行服务器的核心数大于等于20。
 
 ## 转换样例<a name="ZH-CN_TOPIC_0000001433520481"></a>
 
@@ -302,6 +276,7 @@ source ${install_path}/Ascend/ascend-toolkit/{software version}/x86_64-linux/scr
 -   只支持“[算子规格说明](#ZH-CN_TOPIC_0000001382960832)”中的算子，并需满足算子限制条件。不支持的算子需用户在板端使用CPU实现，把网络切分编译多个om，然后调用板端ACL API串通网络。
 -   当模型输入是4维或2维，且第0维\>1时，ATC识别第0维为batch，为节省work buffer，把第0维改为1。
 -   模型中所有输入输出的名字和算子层的名字都需要小于255个字符。
+-   融合子网的中间节点如果配置为输出节点，默认不支持融合。
 -   以下参数仅Hi3516CV610 AIISP场景支持，非AIISP模型请勿配置：
 
     <a name="table15061930123410"></a>
@@ -894,6 +869,7 @@ ATC 支持2种配置方式，支持同样的参数。
 >    -   其他输入格式要求输入channel为4。
 >7.  在使能AIPP功能时，您只能选择静态AIPP或动态AIPP方式来处理图片，不能同时配置静态AIPP和动态AIPP两种方式，使能AIPP时可以通过aipp\_mode参数控制。动态AIPP的参数每次推理需要计算，计算需要耗时，所以动态AIPP的性能比静态AIPP性能要差。
 >8.  当开启preproc为动态时，需与静态preproc结果一致时，生成离线模型时动态insert\_op\_conf文件需将静态对应的preproc参数一块配置。
+>9.  Hi3516CV610 输入数据大小\>80k, 且C\>1场景不支持动态aipp设置input\_format为FM和VUSP。
 
 将配置好的_insert\_op.cfg_文件上传到ATC工具所在服务器任意目录，例如上传到_/home/test /_，使用示例如下：
 
@@ -3540,7 +3516,8 @@ np.savetxt("anchors_txt", anchors, fmt="%.6f")
 -   SwishMergeToConv: Swish/Gelu层融合到Conv层
 -   SigmoidMergeToConv: Sigmoid层融合到Conv层
 -   GemmTransformToFc：Flatten/Reshape+Gemm转成FC层，H3519DV500不支持该配置。
--   TransformerFusion：开启开源swin/vit等transformer网络结构优化，转换为picovison对应结构
+-   TransformerFusion：开启开源swin/vit等transformer网络结构优化，转换为picovison对应结构。
+-   PermuteOptimizeFusion：Permute消除图优化，消除冗余permute和reshape，开启会性能提升。默认开启。
 
 配置文件样例如下，冒号前面为融合规则名，后面字段表示融合规则是否开启（文件名举例为_fusion\_switch.txt_：
 
@@ -4403,7 +4380,6 @@ atc --mode=1 --om=$HOME/test/resnet50.prototxt  --json=$HOME/test/out/resnet50.j
 </td>
 <td class="cellrowborder" valign="top" width="39.15%" headers="mcps1.1.5.1.4 "><p id="p834564617389"><a name="p834564617389"></a><a name="p834564617389"></a>NNIE：文件内容为非线性量化参数。</p>
 <p id="p534514643814"><a name="p534514643814"></a><a name="p534514643814"></a>ATC：文件内容为线性量化参数。</p>
-<p id="p164921163810"><a name="p164921163810"></a><a name="p164921163810"></a></p>
 </td>
 </tr>
 <tr id="row1349219183811"><td class="cellrowborder" valign="top" width="18.08%" headers="mcps1.1.5.1.1 "><p id="p54928183818"><a name="p54928183818"></a><a name="p54928183818"></a>image_height</p>
@@ -4424,7 +4400,6 @@ atc --mode=1 --om=$HOME/test/resnet50.prototxt  --json=$HOME/test/out/resnet50.j
 </td>
 <td class="cellrowborder" valign="top" width="39.15%" headers="mcps1.1.5.1.4 "><p id="p1250692116419"><a name="p1250692116419"></a><a name="p1250692116419"></a>NNIE：支持的图片格式：".bmp", ".dib", ".jpeg", ".jpg", ".jpe", ".jp2", ".png", ".webp", ".pbm", ".pgm", ".ppm", ".sr", ".ras", ".tiff", ".tif", ".BMP", ".DIB", ".JPEG", ".JPG", ".JPE", ".JP2", ".PNG", ".WEBP", ".PBM", ".PGM", ".PPM", ".SR", ".RAS", ".TIFF", ".TIF"。</p>
 <p id="p1052524784112"><a name="p1052524784112"></a><a name="p1052524784112"></a>ATC：支持图片后缀bmp，jpeg，jpg，jpe，jp2，png。</p>
-<p id="p17731946154320"><a name="p17731946154320"></a><a name="p17731946154320"></a></p>
 </td>
 </tr>
 <tr id="row14130135515436"><td class="cellrowborder" valign="top" width="18.08%" headers="mcps1.1.5.1.1 "><p id="p151306553435"><a name="p151306553435"></a><a name="p151306553435"></a>image_type</p>
@@ -4912,11 +4887,11 @@ layer {
 
 #### 具有额外的固定输入（expose\_hidden=false，3输入，1输出）<a name="ZH-CN_TOPIC_0000001433560513"></a>
 
-_Input: x_<sub>_t_</sub>_\(_1_\~T\),cont\(1\~T\)_,_ x_<sub>_static_</sub>
+_Input: x_<sub>_t_</sub>_\(_1_\~T\),cont\(1\~T\)_,  _x_<sub>_static_</sub>
 
 _Output: h_<sub>_t_</sub>_\(_1_\~T\)_
 
-Prototxt示例如下，有3个bottom和1个top，其中bottom\[0\]对应_x_<sub>_t_</sub>_\(_1_\~T\)_，bottom\[1\]对应_cont\(1\~T\)，_<sub>_ _</sub>bottom\[2\]对应_x_<sub>_static_</sub>，top\[0\]对应_h_<sub>_t_</sub>_\(_1_\~T\)_；
+Prototxt示例如下，有3个bottom和1个top，其中bottom\[0\]对应_x_<sub>_t_</sub>_\(_1_\~T\)_，bottom\[1\]对应_cont\(1\~T\)，_  bottom\[2\]对应_x_<sub>_static_</sub>，top\[0\]对应_h_<sub>_t_</sub>_\(_1_\~T\)_；
 
 -   _x_<sub>_t_</sub>_\(_1_\~T\)_和_cont\(1\~T\)_的向量维度，必须与_x_<sub>_static_</sub>的向量维度一致；
 -   只有前两个bottom与第一个top有时间的维度；
@@ -4948,13 +4923,13 @@ layer {
 
 #### 既有固定输入，又有显式的隐藏参数（expose\_hidden=true，5输入，3输出）<a name="ZH-CN_TOPIC_0000001433360673"></a>
 
-_Input: x_<sub>_t_</sub>_\(_1_\~T\),cont\(1\~T\)_,_x_<sub>_static _</sub>,_h_<sub>_0_</sub>_ , c_<sub>_0_</sub>
+_Input: x_<sub>_t_</sub>_\(_1_\~T\),cont\(1\~T\)_,_x_<sub>static</sub>  ,_h_<sub>_0_</sub> _, c_<sub>_0_</sub>
 
-_Output: h_<sub>_t_</sub>_\(_1_\~T\)_  ,_h_<sub>_T _</sub>,  _c_<sub>_T_</sub>
+_Output: h_<sub>_t_</sub>_\(_1_\~T\)_  ,_h_<sub>T</sub>  ,  _c_<sub>_T_</sub>
 
 Prototxt示例如下，有5个bottom和3个top，其中bottom\[0\]对应_x_<sub>_t_</sub>_\(_1_\~T\)_，bottom\[1\]对应_cont\(1\~T\)_，bottom\[2\]对应_x_<sub>_static_</sub>，bottom\[3\]对应_h_<sub>_0_</sub>，bottom\[4\]对应_c_<sub>_0_</sub>，top\[0\]对应_h_<sub>_t_</sub>_\(_1_\~T\)_，top\[1\]对应_h_<sub>_T_</sub>，top\[2\]对应_c_<sub>_T_</sub>；
 
--   _h_<sub>_0_</sub>_ ,c_<sub>_0_</sub>的向量维度必须与recurrent\_param的num\_output一致；
+-   _h_<sub>_0_</sub> _,c_<sub>_0_</sub>的向量维度必须与recurrent\_param的num\_output一致；
 -   _x_<sub>_t_</sub>_\(_1_\~T\)_和_cont\(1\~T\)_的向量维度，必须与_x_<sub>_static_</sub>的向量维度一致；
 -   只有前两个bottom与第一个top有时间的维度；
 -   不支持recurrent\_param 的debug\_info，配置不会生效；
@@ -4992,13 +4967,13 @@ layer {
 
 GRU的基本计算公式如下 \(与Caffe一致\)：
 
-重置门：_R_<sub>_t _</sub>=  _sigmoid_\(_w_<sub>_xr_</sub>_x_<sub>_t_</sub>+_w_<sub>_hr_</sub>_h_<sub>_t-1_</sub>+_b_<sub>_i_</sub>\)
+重置门：_R_<sub>t</sub>  =  _sigmoid_\(_w_<sub>_xr_</sub>_x_<sub>_t_</sub>+_w_<sub>_hr_</sub>_h_<sub>_t-1_</sub>+_b_<sub>_i_</sub>\)
 
-更新门：_Z_<sub>_t _</sub>=  _sigmoid_\(_w_<sub>_xz_</sub>_x_<sub>_t_</sub>+_w_<sub>_hz_</sub>_h_<sub>_t-1_</sub>+_b_<sub>_f_</sub>\)
+更新门：_Z_<sub>t</sub>  =  _sigmoid_\(_w_<sub>_xz_</sub>_x_<sub>_t_</sub>+_w_<sub>_hz_</sub>_h_<sub>_t-1_</sub>+_b_<sub>_f_</sub>\)
 
-中间结果：_h_<sub>_hatt _</sub>=  _tanh_\(_w_<sub>_hhat_</sub>_\(R_<sub>_t_</sub>_ \* h_<sub>_t-1_</sub>_\)_+_b_<sub>_g_</sub>\)
+中间结果：_h_<sub>hatt</sub>  =  _tanh_\(_w_<sub>_hhat_</sub>_\(R_<sub>_t_</sub> _\* h_<sub>_t-1_</sub>_\)_+_b_<sub>_g_</sub>\)
 
-输出门：_h_<sub>_t _</sub>=  _sigmoid_\(_\(1 - Z_<sub>_t_</sub>_\) \* h_<sub>_t-1 _</sub>_+ Z_<sub>_t _</sub>_\* h_<sub>_hatt_</sub>\) 
+输出门：_h_<sub>t</sub>  =  _sigmoid_\(_\(1 - Z_<sub>_t_</sub>_\) \* h_<sub>t-1</sub> _+ Z_<sub>t</sub> _\* h_<sub>_hatt_</sub>\) 
 
 若有额外固定输入向量_x_<sub>_static_</sub>，计算公式变为：
 
@@ -5006,9 +4981,9 @@ GRU的基本计算公式如下 \(与Caffe一致\)：
 
 更新门：_Z_<sub>_t_</sub>  =  _sigmoid_\(_w_<sub>_xz_</sub>_x_<sub>_t_</sub>+_w_<sub>_hz_</sub>_h_<sub>_t-1_</sub>+_w_<sub>_sz_</sub>_x_<sub>_static_</sub>+_b_<sub>_f_</sub>\)
 
-中间结果：_h_<sub>_hatt_</sub>  =  _tanh_\(_w_<sub>_hhat_</sub>_\(R_<sub>_t_</sub>_ \* h_<sub>_t-1_</sub>_\)_+_b_<sub>_g_</sub>\)
+中间结果：_h_<sub>_hatt_</sub>  =  _tanh_\(_w_<sub>_hhat_</sub>_\(R_<sub>_t_</sub> _\* h_<sub>_t-1_</sub>_\)_+_b_<sub>_g_</sub>\)
 
-输出门：_h_<sub>_t _</sub>=  _sigmoid_\(_\(1 - Z_<sub>_t_</sub>_\) \* h_<sub>_t-1 _</sub>_+ Z_<sub>_t _</sub>_\* h_<sub>_hatt_</sub>\) 
+输出门：_h_<sub>t</sub>  =  _sigmoid_\(_\(1 - Z_<sub>_t_</sub>_\) \* h_<sub>t-1</sub> _+ Z_<sub>t</sub> _\* h_<sub>_hatt_</sub>\) 
 
 基于以上计算公式，GRU的prototxt有以下4种场景：
 
@@ -5093,7 +5068,7 @@ layer {
 
 #### 具有额外的固定输入（expose\_hidden=false，3输入，1输出）<a name="ZH-CN_TOPIC_0000001433680369"></a>
 
-_Input: x_<sub>_t_</sub>_\(_1_\~T\)__,cont\(1\~T\)_,_ x_<sub>_static_</sub>
+_Input: x_<sub>_t_</sub>_\(_1_\~T\)__,cont\(1\~T\)_,  _x_<sub>_static_</sub>
 
 _Output: h_<sub>_t_</sub>_\(_1_\~T\)_
 
@@ -5129,7 +5104,7 @@ layer {
 
 #### 既有固定输入，又有显式的隐藏参数（expose\_hidden=true，4输入，2输出）<a name="ZH-CN_TOPIC_0000001382960792"></a>
 
-_Input: x_<sub>_t_</sub>_\(_1_\~T\)__,cont\(1\~T\)_,_x_<sub>_static _</sub>,_h_<sub>_0_</sub>
+_Input: x_<sub>_t_</sub>_\(_1_\~T\)__,cont\(1\~T\)_,_x_<sub>static</sub>  ,_h_<sub>_0_</sub>
 
 _Output: h_<sub>_t_</sub>_\(_1_\~T\)_,_h_<sub>_T_</sub>
 
@@ -5714,7 +5689,7 @@ _DecWidth_  =  _exp_\(_dw\(P\)_\) \*  _priWidth_
 
 _DecHeight_  =  _exp_\(_dh\(P\)_\) \*  _priHeight_
 
-其中_DecCx_,  _DecCy_,  _DecWidth_,  _DecHeight_分别对应检测框的中心点和宽高；_ priWidth_,  _priHeight_,  _priCx_,  _priCy_为锚点的宽高和中心点坐标。锚点的坐标由外部输入文件anchor.txt（对应 \[generate\_anchors\_file\]配置项）提供。具体格式为N行4列的数据，N为锚点的数量，4列数据分别对应锚点的xmin, ymin, xmax, ymax， 输入数据为大于0的整数，数据类型为float类型。其他四组输入_dx\(P\), dy\(P\), dw\(P\), dh\(P\)_与图中的bottom对应。具体细节可参考sample用例。
+其中_DecCx_,  _DecCy_,  _DecWidth_,  _DecHeight_分别对应检测框的中心点和宽高；  _priWidth_,  _priHeight_,  _priCx_,  _priCy_为锚点的宽高和中心点坐标。锚点的坐标由外部输入文件anchor.txt（对应 \[generate\_anchors\_file\]配置项）提供。具体格式为N行4列的数据，N为锚点的数量，4列数据分别对应锚点的xmin, ymin, xmax, ymax， 输入数据为大于0的整数，数据类型为float类型。其他四组输入_dx\(P\), dy\(P\), dw\(P\), dh\(P\)_与图中的bottom对应。具体细节可参考sample用例。
 
 Faster RCNN Proposal硬化层的输出信息由两个report层构成。第一个report层的输出信息为检测框的数量，第二个report层的输出信息为：xmin, ymin, xmax, ymax, 得分以及类别，检测框的输出顺序按分数由大到小排列。假设最终有300个检测框，则第一个report层的输出信息为：检测框数量\(300\)；第二个report层的信息为：检测框的xmin（300个xmin），检测框的ymin（300个ymin），检测框的xmax（300个max），检测框的ymax\(300个ymax\)，对应的框的得分\(300个分数，由大到小\)，以及对应的框的类别（300个classs ID）。注意，由于proposal层的类别信息（即classID）仅分为前景和背景，图中bottom0只对应前景的分数信息，因此实际最终的输出信息只有前景的检测框的个数、坐标、分数以及classID。
 
@@ -5798,7 +5773,7 @@ _cX = \(col + x\) / gridNumWidth_
 
 _halfW = w \* w \* 0.5_
 
-_pMinX = cX __- hallfW_
+_pMinX = cX_ _- hallfW_
 
 _pMaxX = cX + halfW_
 
@@ -5824,11 +5799,11 @@ YOLOV2相比于YOLOV1在计算检测框宽高时增加了bias1, bias2两个参�
 
 x方向（y方向计算流程与x方向类似）：
 
-_cX = \(sigmoid\(X\) + col\) / gridNumWidth __\* img\_w_
+_cX = \(sigmoid\(X\) + col\) / gridNumWidth_ _\* img\_w_
 
-_halfW = exp\(w\) \* bias / gridNumWidth \* 0.5__ \* img\_w_
+_halfW = exp\(w\) \* bias / gridNumWidth \* 0.5_ _\* img\_w_
 
-_pMinX = cX __- hallfW_
+_pMinX = cX_ _- hallfW_
 
 _pMaxX = cX + halfW_
 
@@ -5851,13 +5826,13 @@ YoloV3/V4/V5/V7的输入tensor规格以及prototxt中bias的规格与YOLOV2相�
 
 x方向（y方向计算流程与x方向类似）：
 
-_cX = \(sigmoid\(X\) + col\) / gridNumWidth__ \* img\_w_
+_cX = \(sigmoid\(X\) + col\) / gridNumWidth_ _\* img\_w_
 
 _halfW = exp\(w\) \* bias  \* 0.5_
 
-_pMinX = cX__ - halfW_
+_pMinX = cX_ _- halfW_
 
-_pMaxX = cX__ + halfW_
+_pMaxX = cX_ _+ halfW_
 
 score：
 
@@ -5867,7 +5842,7 @@ YOLOV5/V7的计算公式如下：
 
 x方向（y方向计算流程与x方向类似）：
 
-_cX = \(2 \* sigmoid\(X\) - 0.5 + col\) / gridNumWidth__ \* img\_w_
+_cX = \(2 \* sigmoid\(X\) - 0.5 + col\) / gridNumWidth_ _\* img\_w_
 
 _halfW = 2\*sigmoid\(w\) \* 2\*sigmoid\(w\) \* bias / gridNumWidth \* 0.5 \* img\_w_
 
@@ -6371,156 +6346,156 @@ data\_bit\_num 表示计算数据位宽，当计算数据类型为U4/S4时，dat
 <th class="cellrowborder" colspan="2" valign="top" id="mcps1.1.6.1.4"><p id="p1797644165313"><a name="p1797644165313"></a><a name="p1797644165313"></a>规格</p>
 </th>
 </tr>
-<tr id="row1759713462180"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.1"><p id="p115974460181"><a name="p115974460181"></a><a name="p115974460181"></a>Hi3519DV500</p>
+<tr id="row1759713462180"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.4"><p id="p115974460181"><a name="p115974460181"></a><a name="p115974460181"></a>Hi3519DV500</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.1.6.2.2"><p id="p16597194601819"><a name="p16597194601819"></a><a name="p16597194601819"></a>Hi3516CV610</p>
+<th class="cellrowborder" valign="top" id="mcps1.1.6.2.5"><p id="p16597194601819"><a name="p16597194601819"></a><a name="p16597194601819"></a>Hi3516CV610</p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="row106268321607"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p1626432502"><a name="p1626432502"></a><a name="p1626432502"></a>num_output</p>
+<tbody><tr id="row106268321607"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p1626432502"><a name="p1626432502"></a><a name="p1626432502"></a>num_output</p>
 </td>
-<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p4626032601"><a name="p4626032601"></a><a name="p4626032601"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p4626032601"><a name="p4626032601"></a><a name="p4626032601"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 "><p id="p146261132701"><a name="p146261132701"></a><a name="p146261132701"></a>输出的channel大小</p>
+<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p146261132701"><a name="p146261132701"></a><a name="p146261132701"></a>输出的channel大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="26.88%" headers="mcps1.1.6.1.4 "><p id="p262611322018"><a name="p262611322018"></a><a name="p262611322018"></a>支持配置，最大32768</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.47%" headers="mcps1.1.6.1.4 "><p id="p11508123471915"><a name="p11508123471915"></a><a name="p11508123471915"></a>支持配置，最大16384</p>
 </td>
 </tr>
-<tr id="row9626103218011"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p156261432104"><a name="p156261432104"></a><a name="p156261432104"></a>bias_term</p>
+<tr id="row9626103218011"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p156261432104"><a name="p156261432104"></a><a name="p156261432104"></a>bias_term</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p262693219010"><a name="p262693219010"></a><a name="p262693219010"></a>bool</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p262693219010"><a name="p262693219010"></a><a name="p262693219010"></a>bool</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p96262322012"><a name="p96262322012"></a><a name="p96262322012"></a>默认为1，表示是否加bias</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p96262322012"><a name="p96262322012"></a><a name="p96262322012"></a>默认为1，表示是否加bias</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p156261832506"><a name="p156261832506"></a><a name="p156261832506"></a>支持配置0或1</p>
 </td>
 </tr>
-<tr id="row062603215016"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p1262673216013"><a name="p1262673216013"></a><a name="p1262673216013"></a>pad</p>
+<tr id="row062603215016"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p1262673216013"><a name="p1262673216013"></a><a name="p1262673216013"></a>pad</p>
 </td>
-<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p16267321308"><a name="p16267321308"></a><a name="p16267321308"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p16267321308"><a name="p16267321308"></a><a name="p16267321308"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 "><p id="p196266321106"><a name="p196266321106"></a><a name="p196266321106"></a>默认为0，表示补边的大小</p>
+<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p196266321106"><a name="p196266321106"></a><a name="p196266321106"></a>默认为0，表示补边的大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="26.88%" headers="mcps1.1.6.1.4 "><p id="p1962611326010"><a name="p1962611326010"></a><a name="p1962611326010"></a>支持，配置范围：[0, 15]；不能与pad_h或者pad_w同时配置</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.47%" headers="mcps1.1.6.1.4 "><p id="p1850811344193"><a name="p1850811344193"></a><a name="p1850811344193"></a>支持，配置范围：[0, 7]；不能与pad_h或者pad_w同时配置</p>
 </td>
 </tr>
-<tr id="row1962613217012"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p56268321809"><a name="p56268321809"></a><a name="p56268321809"></a>kernel_size</p>
+<tr id="row1962613217012"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p56268321809"><a name="p56268321809"></a><a name="p56268321809"></a>kernel_size</p>
 </td>
-<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p2062663213016"><a name="p2062663213016"></a><a name="p2062663213016"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p2062663213016"><a name="p2062663213016"></a><a name="p2062663213016"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 "><p id="p1626832708"><a name="p1626832708"></a><a name="p1626832708"></a>kernel的大小</p>
+<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1626832708"><a name="p1626832708"></a><a name="p1626832708"></a>kernel的大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="26.88%" headers="mcps1.1.6.1.4 "><p id="p2062616321013"><a name="p2062616321013"></a><a name="p2062616321013"></a>支持范围：[1, 64]，受dilation、输入数据类型和输出数据类型的影响</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.47%" headers="mcps1.1.6.1.4 "><p id="p1950893421916"><a name="p1950893421916"></a><a name="p1950893421916"></a>支持范围：[1, 15]，受dilation、输入数据类型和输出数据类型的影响</p>
 </td>
 </tr>
-<tr id="row462613321306"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p126262329013"><a name="p126262329013"></a><a name="p126262329013"></a>stride</p>
+<tr id="row462613321306"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p126262329013"><a name="p126262329013"></a><a name="p126262329013"></a>stride</p>
 </td>
-<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p156262032602"><a name="p156262032602"></a><a name="p156262032602"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p156262032602"><a name="p156262032602"></a><a name="p156262032602"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 "><p id="p20626143210019"><a name="p20626143210019"></a><a name="p20626143210019"></a>默认为1，stride的大小</p>
+<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p20626143210019"><a name="p20626143210019"></a><a name="p20626143210019"></a>默认为1，stride的大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="26.88%" headers="mcps1.1.6.1.4 "><p id="p7626183211010"><a name="p7626183211010"></a><a name="p7626183211010"></a>支持范围：[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.47%" headers="mcps1.1.6.1.4 "><p id="p850819342194"><a name="p850819342194"></a><a name="p850819342194"></a>支持范围：[1, 16]</p>
 </td>
 </tr>
-<tr id="row176261632606"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p17626932906"><a name="p17626932906"></a><a name="p17626932906"></a>dilation</p>
+<tr id="row176261632606"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p17626932906"><a name="p17626932906"></a><a name="p17626932906"></a>dilation</p>
 </td>
-<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1462633217013"><a name="p1462633217013"></a><a name="p1462633217013"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1462633217013"><a name="p1462633217013"></a><a name="p1462633217013"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 "><p id="p146266328011"><a name="p146266328011"></a><a name="p146266328011"></a>默认为1，dilation的大小</p>
+<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p146266328011"><a name="p146266328011"></a><a name="p146266328011"></a>默认为1，dilation的大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="26.88%" headers="mcps1.1.6.1.4 "><p id="p136265321209"><a name="p136265321209"></a><a name="p136265321209"></a>支持范围：[1, 15]，配置后(kernel-1)×dilation+1&lt;=255</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.47%" headers="mcps1.1.6.1.4 "><p id="p850818343192"><a name="p850818343192"></a><a name="p850818343192"></a>支持范围：[1, 8]</p>
 </td>
 </tr>
-<tr id="row1662612321102"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p96264321900"><a name="p96264321900"></a><a name="p96264321900"></a>pad_h</p>
+<tr id="row1662612321102"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p96264321900"><a name="p96264321900"></a><a name="p96264321900"></a>pad_h</p>
 </td>
-<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1362617321008"><a name="p1362617321008"></a><a name="p1362617321008"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1362617321008"><a name="p1362617321008"></a><a name="p1362617321008"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 "><p id="p1262617321009"><a name="p1262617321009"></a><a name="p1262617321009"></a>默认为0，表示height方向的padding</p>
+<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1262617321009"><a name="p1262617321009"></a><a name="p1262617321009"></a>默认为0，表示height方向的padding</p>
 </td>
 <td class="cellrowborder" valign="top" width="26.88%" headers="mcps1.1.6.1.4 "><p id="p362618326013"><a name="p362618326013"></a><a name="p362618326013"></a>支持，配置范围：[0, 15]，且须满足pad_h &lt;=(kernel_h-1)×dilation_h+1；不能与pad同时配置</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.47%" headers="mcps1.1.6.1.4 "><p id="p10508183417191"><a name="p10508183417191"></a><a name="p10508183417191"></a>支持，配置范围：[0, 7]，且须满足pad_h &lt;=(kernel_h-1)×dilation_h+1；不能与pad同时配置</p>
 </td>
 </tr>
-<tr id="row3626532901"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p26262032806"><a name="p26262032806"></a><a name="p26262032806"></a>pad_w</p>
+<tr id="row3626532901"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p26262032806"><a name="p26262032806"></a><a name="p26262032806"></a>pad_w</p>
 </td>
-<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p46268320013"><a name="p46268320013"></a><a name="p46268320013"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p46268320013"><a name="p46268320013"></a><a name="p46268320013"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 "><p id="p15627632205"><a name="p15627632205"></a><a name="p15627632205"></a>默认为0，表示width方向的padding</p>
+<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p15627632205"><a name="p15627632205"></a><a name="p15627632205"></a>默认为0，表示width方向的padding</p>
 </td>
 <td class="cellrowborder" valign="top" width="26.88%" headers="mcps1.1.6.1.4 "><p id="p116272329010"><a name="p116272329010"></a><a name="p116272329010"></a>支持，配置范围：[0, 15]，且须满足pad_w &lt;=(kernel_w-1)×dilation_w+1；不能与pad同时配置</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.47%" headers="mcps1.1.6.1.4 "><p id="p195094340190"><a name="p195094340190"></a><a name="p195094340190"></a>支持，配置范围：[0, 7]，且须满足pad_w &lt;=(kernel_w-1)×dilation_w+1；不能与pad同时配置</p>
 </td>
 </tr>
-<tr id="row16271432709"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p1362773214016"><a name="p1362773214016"></a><a name="p1362773214016"></a>kernel_h</p>
+<tr id="row16271432709"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p1362773214016"><a name="p1362773214016"></a><a name="p1362773214016"></a>kernel_h</p>
 </td>
-<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1662793218019"><a name="p1662793218019"></a><a name="p1662793218019"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1662793218019"><a name="p1662793218019"></a><a name="p1662793218019"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 "><p id="p176271329012"><a name="p176271329012"></a><a name="p176271329012"></a>kernel的height大小</p>
+<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p176271329012"><a name="p176271329012"></a><a name="p176271329012"></a>kernel的height大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="26.88%" headers="mcps1.1.6.1.4 "><p id="p10627173213020"><a name="p10627173213020"></a><a name="p10627173213020"></a>支持，配置范围：[1,255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.47%" headers="mcps1.1.6.1.4 "><p id="p165094346198"><a name="p165094346198"></a><a name="p165094346198"></a>支持，配置范围：[1,15]</p>
 </td>
 </tr>
-<tr id="row126276320019"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p1862711323013"><a name="p1862711323013"></a><a name="p1862711323013"></a>kernel_w</p>
+<tr id="row126276320019"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p1862711323013"><a name="p1862711323013"></a><a name="p1862711323013"></a>kernel_w</p>
 </td>
-<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p2062713321102"><a name="p2062713321102"></a><a name="p2062713321102"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p2062713321102"><a name="p2062713321102"></a><a name="p2062713321102"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 "><p id="p10627123211019"><a name="p10627123211019"></a><a name="p10627123211019"></a>kernel的width大小</p>
+<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p10627123211019"><a name="p10627123211019"></a><a name="p10627123211019"></a>kernel的width大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="26.88%" headers="mcps1.1.6.1.4 "><p id="p46273321803"><a name="p46273321803"></a><a name="p46273321803"></a>支持，配置范围：[1,255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.47%" headers="mcps1.1.6.1.4 "><p id="p175093346199"><a name="p175093346199"></a><a name="p175093346199"></a>支持，配置范围：[1,15]</p>
 </td>
 </tr>
-<tr id="row66271132706"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p1662717328016"><a name="p1662717328016"></a><a name="p1662717328016"></a>stride_h</p>
+<tr id="row66271132706"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p1662717328016"><a name="p1662717328016"></a><a name="p1662717328016"></a>stride_h</p>
 </td>
-<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p15627132906"><a name="p15627132906"></a><a name="p15627132906"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p15627132906"><a name="p15627132906"></a><a name="p15627132906"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 "><p id="p106279321703"><a name="p106279321703"></a><a name="p106279321703"></a>stride的height大小</p>
+<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p106279321703"><a name="p106279321703"></a><a name="p106279321703"></a>stride的height大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="26.88%" headers="mcps1.1.6.1.4 "><p id="p66271232609"><a name="p66271232609"></a><a name="p66271232609"></a>支持范围：[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.47%" headers="mcps1.1.6.1.4 "><p id="p1550918349195"><a name="p1550918349195"></a><a name="p1550918349195"></a>支持范围：[1, 16]</p>
 </td>
 </tr>
-<tr id="row8627143217011"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p196278321503"><a name="p196278321503"></a><a name="p196278321503"></a>stride_w</p>
+<tr id="row8627143217011"><td class="cellrowborder" valign="top" width="11.78%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p196278321503"><a name="p196278321503"></a><a name="p196278321503"></a>stride_w</p>
 </td>
-<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p146271032801"><a name="p146271032801"></a><a name="p146271032801"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="9.16%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p146271032801"><a name="p146271032801"></a><a name="p146271032801"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 "><p id="p16271322003"><a name="p16271322003"></a><a name="p16271322003"></a>stride的width大小</p>
+<td class="cellrowborder" valign="top" width="26.71%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p16271322003"><a name="p16271322003"></a><a name="p16271322003"></a>stride的width大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="26.88%" headers="mcps1.1.6.1.4 "><p id="p66271832806"><a name="p66271832806"></a><a name="p66271832806"></a>支持范围：[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.47%" headers="mcps1.1.6.1.4 "><p id="p0509143413191"><a name="p0509143413191"></a><a name="p0509143413191"></a>支持范围：[1, 16]</p>
 </td>
 </tr>
-<tr id="row15627133217019"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p19627203212015"><a name="p19627203212015"></a><a name="p19627203212015"></a>group</p>
+<tr id="row15627133217019"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p19627203212015"><a name="p19627203212015"></a><a name="p19627203212015"></a>group</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1162710322008"><a name="p1162710322008"></a><a name="p1162710322008"></a>uint32</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1162710322008"><a name="p1162710322008"></a><a name="p1162710322008"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p1762712328020"><a name="p1762712328020"></a><a name="p1762712328020"></a>默认为1，group的大小</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1762712328020"><a name="p1762712328020"></a><a name="p1762712328020"></a>默认为1，group的大小</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p562716321004"><a name="p562716321004"></a><a name="p562716321004"></a>支持</p>
 </td>
 </tr>
-<tr id="row662716322019"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p5627173216011"><a name="p5627173216011"></a><a name="p5627173216011"></a>axis</p>
+<tr id="row662716322019"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p5627173216011"><a name="p5627173216011"></a><a name="p5627173216011"></a>axis</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p962710321202"><a name="p962710321202"></a><a name="p962710321202"></a>int32</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p962710321202"><a name="p962710321202"></a><a name="p962710321202"></a>int32</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p5627163213015"><a name="p5627163213015"></a><a name="p5627163213015"></a>默认为1，axis值之前的维度认为是独立输入，axis之后的维度认为是空间维度，即在做卷积时会求和。</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p5627163213015"><a name="p5627163213015"></a><a name="p5627163213015"></a>默认为1，axis值之前的维度认为是独立输入，axis之后的维度认为是空间维度，即在做卷积时会求和。</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p166271232508"><a name="p166271232508"></a><a name="p166271232508"></a>不支持配置</p>
 </td>
@@ -6584,156 +6559,156 @@ data\_bit\_num 表示计算数据位宽，当计算数据类型为U4/S4时，dat
 <th class="cellrowborder" colspan="2" valign="top" id="mcps1.1.6.1.4"><p id="p1911624117360"><a name="p1911624117360"></a><a name="p1911624117360"></a>规格</p>
 </th>
 </tr>
-<tr id="row16561240144114"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.1"><p id="p20657124034119"><a name="p20657124034119"></a><a name="p20657124034119"></a>Hi3519DV500</p>
+<tr id="row16561240144114"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.4"><p id="p20657124034119"><a name="p20657124034119"></a><a name="p20657124034119"></a>Hi3519DV500</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.1.6.2.2"><p id="p265714404412"><a name="p265714404412"></a><a name="p265714404412"></a>Hi3516CV610</p>
+<th class="cellrowborder" valign="top" id="mcps1.1.6.2.5"><p id="p265714404412"><a name="p265714404412"></a><a name="p265714404412"></a>Hi3516CV610</p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="row6963122714"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p139621210715"><a name="p139621210715"></a><a name="p139621210715"></a>num_output</p>
+<tbody><tr id="row6963122714"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p139621210715"><a name="p139621210715"></a><a name="p139621210715"></a>num_output</p>
 </td>
-<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p396212177"><a name="p396212177"></a><a name="p396212177"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p396212177"><a name="p396212177"></a><a name="p396212177"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 "><p id="p1196101218716"><a name="p1196101218716"></a><a name="p1196101218716"></a>输出的channel大小</p>
+<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1196101218716"><a name="p1196101218716"></a><a name="p1196101218716"></a>输出的channel大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.95%" headers="mcps1.1.6.1.4 "><p id="p13968121270"><a name="p13968121270"></a><a name="p13968121270"></a>支持配置，最大32768</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.7%" headers="mcps1.1.6.1.4 "><p id="p557665410424"><a name="p557665410424"></a><a name="p557665410424"></a>支持配置，最大16384；</p>
 </td>
 </tr>
-<tr id="row149616121716"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p179618121570"><a name="p179618121570"></a><a name="p179618121570"></a>bias_term</p>
+<tr id="row149616121716"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p179618121570"><a name="p179618121570"></a><a name="p179618121570"></a>bias_term</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p16961129718"><a name="p16961129718"></a><a name="p16961129718"></a>bool</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p16961129718"><a name="p16961129718"></a><a name="p16961129718"></a>bool</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p29617121574"><a name="p29617121574"></a><a name="p29617121574"></a>默认为1，表示是否加bias</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p29617121574"><a name="p29617121574"></a><a name="p29617121574"></a>默认为1，表示是否加bias</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p119619126720"><a name="p119619126720"></a><a name="p119619126720"></a>支持配置0或1</p>
 </td>
 </tr>
-<tr id="row396812573"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p0964127720"><a name="p0964127720"></a><a name="p0964127720"></a>pad</p>
+<tr id="row396812573"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p0964127720"><a name="p0964127720"></a><a name="p0964127720"></a>pad</p>
 </td>
-<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p696131219716"><a name="p696131219716"></a><a name="p696131219716"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p696131219716"><a name="p696131219716"></a><a name="p696131219716"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 "><p id="p2967121275"><a name="p2967121275"></a><a name="p2967121275"></a>默认为0，表示补边的大小</p>
+<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p2967121275"><a name="p2967121275"></a><a name="p2967121275"></a>默认为0，表示补边的大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.95%" headers="mcps1.1.6.1.4 "><p id="p16961412476"><a name="p16961412476"></a><a name="p16961412476"></a>支持，配置范围：[0, 15]，kernel、stride和dilation影响支持范围；不能与pad_h或者pad_w同时配置</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.7%" headers="mcps1.1.6.1.4 "><p id="p457605484216"><a name="p457605484216"></a><a name="p457605484216"></a>支持，配置范围：[0, 7]，kernel、stride和dilation影响支持范围；不能与pad_h或者pad_w同时配置</p>
 </td>
 </tr>
-<tr id="row1796101217712"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p19631210718"><a name="p19631210718"></a><a name="p19631210718"></a>kernel_size</p>
+<tr id="row1796101217712"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p19631210718"><a name="p19631210718"></a><a name="p19631210718"></a>kernel_size</p>
 </td>
-<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1996912974"><a name="p1996912974"></a><a name="p1996912974"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1996912974"><a name="p1996912974"></a><a name="p1996912974"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 "><p id="p119621216716"><a name="p119621216716"></a><a name="p119621216716"></a>kernel的大小</p>
+<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p119621216716"><a name="p119621216716"></a><a name="p119621216716"></a>kernel的大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.95%" headers="mcps1.1.6.1.4 "><p id="p696012072"><a name="p696012072"></a><a name="p696012072"></a>支持范围：[1,64]，受dilation、input_channel、输入数据类型和输出数据类型的影响</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.7%" headers="mcps1.1.6.1.4 "><p id="p15577154144217"><a name="p15577154144217"></a><a name="p15577154144217"></a>支持范围：[1,15]，受dilation、input_channel、输入数据类型和输出数据类型的影响</p>
 </td>
 </tr>
-<tr id="row189611211714"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p69691217713"><a name="p69691217713"></a><a name="p69691217713"></a>stride</p>
+<tr id="row189611211714"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p69691217713"><a name="p69691217713"></a><a name="p69691217713"></a>stride</p>
 </td>
-<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p896612779"><a name="p896612779"></a><a name="p896612779"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p896612779"><a name="p896612779"></a><a name="p896612779"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 "><p id="p149615121714"><a name="p149615121714"></a><a name="p149615121714"></a>默认为1，stride的大小</p>
+<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p149615121714"><a name="p149615121714"></a><a name="p149615121714"></a>默认为1，stride的大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.95%" headers="mcps1.1.6.1.4 "><p id="p096181215713"><a name="p096181215713"></a><a name="p096181215713"></a>支持范围：[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.7%" headers="mcps1.1.6.1.4 "><p id="p1757715464211"><a name="p1757715464211"></a><a name="p1757715464211"></a>支持范围：[1, 16]</p>
 </td>
 </tr>
-<tr id="row096171214716"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p596112871"><a name="p596112871"></a><a name="p596112871"></a>dilation</p>
+<tr id="row096171214716"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p596112871"><a name="p596112871"></a><a name="p596112871"></a>dilation</p>
 </td>
-<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1961512271"><a name="p1961512271"></a><a name="p1961512271"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1961512271"><a name="p1961512271"></a><a name="p1961512271"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 "><p id="p15963121576"><a name="p15963121576"></a><a name="p15963121576"></a>默认为1，dilation的大小</p>
+<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p15963121576"><a name="p15963121576"></a><a name="p15963121576"></a>默认为1，dilation的大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.95%" headers="mcps1.1.6.1.4 "><p id="p159611121173"><a name="p159611121173"></a><a name="p159611121173"></a>支持范围：[1, 15]，配置后(kernel-1)*dilation+1&lt;=255;</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.7%" headers="mcps1.1.6.1.4 "><p id="p1157745415427"><a name="p1157745415427"></a><a name="p1157745415427"></a>支持范围：[1, 8]</p>
 </td>
 </tr>
-<tr id="row2096812972"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p79616121376"><a name="p79616121376"></a><a name="p79616121376"></a>pad_h</p>
+<tr id="row2096812972"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p79616121376"><a name="p79616121376"></a><a name="p79616121376"></a>pad_h</p>
 </td>
-<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p13971412674"><a name="p13971412674"></a><a name="p13971412674"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p13971412674"><a name="p13971412674"></a><a name="p13971412674"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 "><p id="p397101213719"><a name="p397101213719"></a><a name="p397101213719"></a>默认为0，表示height方向的padding</p>
+<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p397101213719"><a name="p397101213719"></a><a name="p397101213719"></a>默认为0，表示height方向的padding</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.95%" headers="mcps1.1.6.1.4 "><p id="p17979122075"><a name="p17979122075"></a><a name="p17979122075"></a>支持，配置范围：[0, 15]，kernel、stride和dilation影响支持范围；不能与pad同时配置</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.7%" headers="mcps1.1.6.1.4 "><p id="p85771545428"><a name="p85771545428"></a><a name="p85771545428"></a>支持，配置范围：[0, 7]，kernel、stride和dilation影响支持范围；不能与pad同时配置</p>
 </td>
 </tr>
-<tr id="row397181218715"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p1297812779"><a name="p1297812779"></a><a name="p1297812779"></a>pad_w</p>
+<tr id="row397181218715"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p1297812779"><a name="p1297812779"></a><a name="p1297812779"></a>pad_w</p>
 </td>
-<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p69716121716"><a name="p69716121716"></a><a name="p69716121716"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p69716121716"><a name="p69716121716"></a><a name="p69716121716"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 "><p id="p397112072"><a name="p397112072"></a><a name="p397112072"></a>默认为0，表示width方向的padding</p>
+<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p397112072"><a name="p397112072"></a><a name="p397112072"></a>默认为0，表示width方向的padding</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.95%" headers="mcps1.1.6.1.4 "><p id="p129751218714"><a name="p129751218714"></a><a name="p129751218714"></a>支持，配置范围：[0, 15]，kernel、stride和dilation影响支持范围；不能与pad同时配置</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.7%" headers="mcps1.1.6.1.4 "><p id="p135772054154219"><a name="p135772054154219"></a><a name="p135772054154219"></a>支持，配置范围：[0, 7]，kernel、stride和dilation影响支持范围；不能与pad同时配置</p>
 </td>
 </tr>
-<tr id="row59710121774"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p14971612174"><a name="p14971612174"></a><a name="p14971612174"></a>kernel_h</p>
+<tr id="row59710121774"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p14971612174"><a name="p14971612174"></a><a name="p14971612174"></a>kernel_h</p>
 </td>
-<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p179711216713"><a name="p179711216713"></a><a name="p179711216713"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p179711216713"><a name="p179711216713"></a><a name="p179711216713"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 "><p id="p1097512578"><a name="p1097512578"></a><a name="p1097512578"></a>kernel的height大小</p>
+<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1097512578"><a name="p1097512578"></a><a name="p1097512578"></a>kernel的height大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.95%" headers="mcps1.1.6.1.4 "><p id="p6971812774"><a name="p6971812774"></a><a name="p6971812774"></a>支持，配置范围：[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.7%" headers="mcps1.1.6.1.4 "><p id="p057712548429"><a name="p057712548429"></a><a name="p057712548429"></a>支持，配置范围：[1, 15]</p>
 </td>
 </tr>
-<tr id="row797161219713"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p179761213716"><a name="p179761213716"></a><a name="p179761213716"></a>kernel_w</p>
+<tr id="row797161219713"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p179761213716"><a name="p179761213716"></a><a name="p179761213716"></a>kernel_w</p>
 </td>
-<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p189718121771"><a name="p189718121771"></a><a name="p189718121771"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p189718121771"><a name="p189718121771"></a><a name="p189718121771"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 "><p id="p897212775"><a name="p897212775"></a><a name="p897212775"></a>kernel的width大小</p>
+<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p897212775"><a name="p897212775"></a><a name="p897212775"></a>kernel的width大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.95%" headers="mcps1.1.6.1.4 "><p id="p597191218710"><a name="p597191218710"></a><a name="p597191218710"></a>支持，配置范围：[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.7%" headers="mcps1.1.6.1.4 "><p id="p18577154154215"><a name="p18577154154215"></a><a name="p18577154154215"></a>支持，配置范围：[1, 15]</p>
 </td>
 </tr>
-<tr id="row197161212713"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p18979121377"><a name="p18979121377"></a><a name="p18979121377"></a>stride_h</p>
+<tr id="row197161212713"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p18979121377"><a name="p18979121377"></a><a name="p18979121377"></a>stride_h</p>
 </td>
-<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1797131213712"><a name="p1797131213712"></a><a name="p1797131213712"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1797131213712"><a name="p1797131213712"></a><a name="p1797131213712"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 "><p id="p1971124710"><a name="p1971124710"></a><a name="p1971124710"></a>stride的height大小</p>
+<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1971124710"><a name="p1971124710"></a><a name="p1971124710"></a>stride的height大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.95%" headers="mcps1.1.6.1.4 "><p id="p09716127713"><a name="p09716127713"></a><a name="p09716127713"></a>支持范围：[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.7%" headers="mcps1.1.6.1.4 "><p id="p05773545426"><a name="p05773545426"></a><a name="p05773545426"></a>支持范围：[1, 16]</p>
 </td>
 </tr>
-<tr id="row1972121971"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p4979124712"><a name="p4979124712"></a><a name="p4979124712"></a>stride_w</p>
+<tr id="row1972121971"><td class="cellrowborder" valign="top" width="11.88%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p4979124712"><a name="p4979124712"></a><a name="p4979124712"></a>stride_w</p>
 </td>
-<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p497131212715"><a name="p497131212715"></a><a name="p497131212715"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="13.919999999999998%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p497131212715"><a name="p497131212715"></a><a name="p497131212715"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 "><p id="p9974121176"><a name="p9974121176"></a><a name="p9974121176"></a>stride的width大小</p>
+<td class="cellrowborder" valign="top" width="24.55%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p9974121176"><a name="p9974121176"></a><a name="p9974121176"></a>stride的width大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.95%" headers="mcps1.1.6.1.4 "><p id="p49761217714"><a name="p49761217714"></a><a name="p49761217714"></a>支持范围：[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.7%" headers="mcps1.1.6.1.4 "><p id="p115771054204215"><a name="p115771054204215"></a><a name="p115771054204215"></a>支持范围：[1, 16]</p>
 </td>
 </tr>
-<tr id="row89771212712"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p09741216714"><a name="p09741216714"></a><a name="p09741216714"></a>group</p>
+<tr id="row89771212712"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p09741216714"><a name="p09741216714"></a><a name="p09741216714"></a>group</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p11978126719"><a name="p11978126719"></a><a name="p11978126719"></a>uint32</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p11978126719"><a name="p11978126719"></a><a name="p11978126719"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p2973129713"><a name="p2973129713"></a><a name="p2973129713"></a>默认为1，group的大小</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p2973129713"><a name="p2973129713"></a><a name="p2973129713"></a>默认为1，group的大小</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p29741216718"><a name="p29741216718"></a><a name="p29741216718"></a>支持</p>
 </td>
 </tr>
-<tr id="row19971712777"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p1997161216716"><a name="p1997161216716"></a><a name="p1997161216716"></a>axis</p>
+<tr id="row19971712777"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p1997161216716"><a name="p1997161216716"></a><a name="p1997161216716"></a>axis</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p8976121377"><a name="p8976121377"></a><a name="p8976121377"></a>int32</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p8976121377"><a name="p8976121377"></a><a name="p8976121377"></a>int32</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p8971512077"><a name="p8971512077"></a><a name="p8971512077"></a>默认为1，axis值之前的维度认为是独立输入，axis之后的维度认为是空间维度，即在做卷积时会求和。</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p8971512077"><a name="p8971512077"></a><a name="p8971512077"></a>默认为1，axis值之前的维度认为是独立输入，axis之后的维度认为是空间维度，即在做卷积时会求和。</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p149761216711"><a name="p149761216711"></a><a name="p149761216711"></a>不支持配置</p>
 </td>
@@ -6764,147 +6739,147 @@ data\_bit\_num 表示计算数据位宽，当计算数据类型为U4/S4时，dat
 <th class="cellrowborder" colspan="2" valign="top" id="mcps1.1.6.1.4"><p id="p1911624117360"><a name="p1911624117360"></a><a name="p1911624117360"></a>规格</p>
 </th>
 </tr>
-<tr id="row944614489468"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.1"><p id="p20657124034119"><a name="p20657124034119"></a><a name="p20657124034119"></a>Hi3519DV500</p>
+<tr id="row944614489468"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.4"><p id="p20657124034119"><a name="p20657124034119"></a><a name="p20657124034119"></a>Hi3519DV500</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.1.6.2.2"><p id="p265714404412"><a name="p265714404412"></a><a name="p265714404412"></a>Hi3516CV610</p>
+<th class="cellrowborder" valign="top" id="mcps1.1.6.2.5"><p id="p265714404412"><a name="p265714404412"></a><a name="p265714404412"></a>Hi3516CV610</p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="row18837114812910"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p88388481493"><a name="p88388481493"></a><a name="p88388481493"></a>num_output</p>
+<tbody><tr id="row18837114812910"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p88388481493"><a name="p88388481493"></a><a name="p88388481493"></a>num_output</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p9838748395"><a name="p9838748395"></a><a name="p9838748395"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p9838748395"><a name="p9838748395"></a><a name="p9838748395"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 "><p id="p28386485915"><a name="p28386485915"></a><a name="p28386485915"></a>输出的channel大小</p>
+<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p28386485915"><a name="p28386485915"></a><a name="p28386485915"></a>输出的channel大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.47%" headers="mcps1.1.6.1.4 "><p id="p583874815920"><a name="p583874815920"></a><a name="p583874815920"></a>支持配置，最大32768，需要=input_channel</p>
 </td>
 <td class="cellrowborder" valign="top" width="20.97%" headers="mcps1.1.6.1.4 "><p id="p1935953934616"><a name="p1935953934616"></a><a name="p1935953934616"></a>支持配置，最大16384，需要=input_channel</p>
 </td>
 </tr>
-<tr id="row9838114817917"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p2838194810913"><a name="p2838194810913"></a><a name="p2838194810913"></a>bias_term</p>
+<tr id="row9838114817917"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p2838194810913"><a name="p2838194810913"></a><a name="p2838194810913"></a>bias_term</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1783854819918"><a name="p1783854819918"></a><a name="p1783854819918"></a>bool</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1783854819918"><a name="p1783854819918"></a><a name="p1783854819918"></a>bool</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p1983811481692"><a name="p1983811481692"></a><a name="p1983811481692"></a>默认为1，表示是否加bias</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1983811481692"><a name="p1983811481692"></a><a name="p1983811481692"></a>默认为1，表示是否加bias</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p1383844812917"><a name="p1383844812917"></a><a name="p1383844812917"></a>支持配置0或1</p>
 </td>
 </tr>
-<tr id="row1583811488918"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p1483817481999"><a name="p1483817481999"></a><a name="p1483817481999"></a>pad</p>
+<tr id="row1583811488918"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p1483817481999"><a name="p1483817481999"></a><a name="p1483817481999"></a>pad</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p283817487915"><a name="p283817487915"></a><a name="p283817487915"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p283817487915"><a name="p283817487915"></a><a name="p283817487915"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 "><p id="p7838144819919"><a name="p7838144819919"></a><a name="p7838144819919"></a>默认为0，表示补边的大小</p>
+<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p7838144819919"><a name="p7838144819919"></a><a name="p7838144819919"></a>默认为0，表示补边的大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.47%" headers="mcps1.1.6.1.4 "><p id="p12838948194"><a name="p12838948194"></a><a name="p12838948194"></a>支持，配置范围：[0, 15]，且pad&lt;=kernel_size；不能与pad_h或者pad_w同时配置</p>
 </td>
 <td class="cellrowborder" valign="top" width="20.97%" headers="mcps1.1.6.1.4 "><p id="p79462037124820"><a name="p79462037124820"></a><a name="p79462037124820"></a>支持，配置范围：[0, 7]，且pad&lt;=kernel_size；不能与pad_h或者pad_w同时配置</p>
 </td>
 </tr>
-<tr id="row178383481295"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p283817486914"><a name="p283817486914"></a><a name="p283817486914"></a>kernel_size</p>
+<tr id="row178383481295"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p283817486914"><a name="p283817486914"></a><a name="p283817486914"></a>kernel_size</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p158382048392"><a name="p158382048392"></a><a name="p158382048392"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p158382048392"><a name="p158382048392"></a><a name="p158382048392"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 "><p id="p283811481299"><a name="p283811481299"></a><a name="p283811481299"></a>kernel的大小</p>
+<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p283811481299"><a name="p283811481299"></a><a name="p283811481299"></a>kernel的大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.47%" headers="mcps1.1.6.1.4 "><p id="p983811485914"><a name="p983811485914"></a><a name="p983811485914"></a>支持范围：[1,64]，受dilation、stride、input_channel、输入数据类型和输出数据类型的影响</p>
 </td>
 <td class="cellrowborder" valign="top" width="20.97%" headers="mcps1.1.6.1.4 "><p id="p99467374486"><a name="p99467374486"></a><a name="p99467374486"></a>支持范围：[1,15]，受dilation、stride、input_channel、输入数据类型和输出数据类型的影响</p>
 </td>
 </tr>
-<tr id="row14838204812912"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p10838348698"><a name="p10838348698"></a><a name="p10838348698"></a>stride</p>
+<tr id="row14838204812912"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p10838348698"><a name="p10838348698"></a><a name="p10838348698"></a>stride</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1583813482916"><a name="p1583813482916"></a><a name="p1583813482916"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1583813482916"><a name="p1583813482916"></a><a name="p1583813482916"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 "><p id="p483844816917"><a name="p483844816917"></a><a name="p483844816917"></a>默认为1，stride的大小</p>
+<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p483844816917"><a name="p483844816917"></a><a name="p483844816917"></a>默认为1，stride的大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.47%" headers="mcps1.1.6.1.4 "><p id="p7838164817918"><a name="p7838164817918"></a><a name="p7838164817918"></a>支持范围：[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="20.97%" headers="mcps1.1.6.1.4 "><p id="p13946123716489"><a name="p13946123716489"></a><a name="p13946123716489"></a>支持范围：[1, 16]</p>
 </td>
 </tr>
-<tr id="row883818485918"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p198387481495"><a name="p198387481495"></a><a name="p198387481495"></a>dilation</p>
+<tr id="row883818485918"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p198387481495"><a name="p198387481495"></a><a name="p198387481495"></a>dilation</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p183819483920"><a name="p183819483920"></a><a name="p183819483920"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p183819483920"><a name="p183819483920"></a><a name="p183819483920"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 "><p id="p883814483910"><a name="p883814483910"></a><a name="p883814483910"></a>默认为1，dilation的大小</p>
+<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p883814483910"><a name="p883814483910"></a><a name="p883814483910"></a>默认为1，dilation的大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.47%" headers="mcps1.1.6.1.4 "><p id="p18393163411382"><a name="p18393163411382"></a><a name="p18393163411382"></a>支持范围：[1, 15]，配置后(kernel-1)×dilation+1&lt;=255</p>
 </td>
 <td class="cellrowborder" valign="top" width="20.97%" headers="mcps1.1.6.1.4 "><p id="p1394611378482"><a name="p1394611378482"></a><a name="p1394611378482"></a>支持范围：[1, 8]</p>
 </td>
 </tr>
-<tr id="row883817481494"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p7838144817913"><a name="p7838144817913"></a><a name="p7838144817913"></a>pad_h</p>
+<tr id="row883817481494"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p7838144817913"><a name="p7838144817913"></a><a name="p7838144817913"></a>pad_h</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p14838248692"><a name="p14838248692"></a><a name="p14838248692"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p14838248692"><a name="p14838248692"></a><a name="p14838248692"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 "><p id="p1283814485916"><a name="p1283814485916"></a><a name="p1283814485916"></a>默认为0，表示height方向的padding</p>
+<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1283814485916"><a name="p1283814485916"></a><a name="p1283814485916"></a>默认为0，表示height方向的padding</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.47%" headers="mcps1.1.6.1.4 "><p id="p1883854816919"><a name="p1883854816919"></a><a name="p1883854816919"></a>支持，配置范围：[0, 15]，且pad_h&lt;=kernel_h；不能与pad同时配置</p>
 </td>
 <td class="cellrowborder" valign="top" width="20.97%" headers="mcps1.1.6.1.4 "><p id="p694673794810"><a name="p694673794810"></a><a name="p694673794810"></a>支持，配置范围：[0, 7]，且pad_h&lt;=kernel_h；不能与pad同时配置</p>
 </td>
 </tr>
-<tr id="row383864817919"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p58382481395"><a name="p58382481395"></a><a name="p58382481395"></a>pad_w</p>
+<tr id="row383864817919"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p58382481395"><a name="p58382481395"></a><a name="p58382481395"></a>pad_w</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p48381448190"><a name="p48381448190"></a><a name="p48381448190"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p48381448190"><a name="p48381448190"></a><a name="p48381448190"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 "><p id="p283814486912"><a name="p283814486912"></a><a name="p283814486912"></a>默认为0，表示width方向的padding</p>
+<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p283814486912"><a name="p283814486912"></a><a name="p283814486912"></a>默认为0，表示width方向的padding</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.47%" headers="mcps1.1.6.1.4 "><p id="p1183917487913"><a name="p1183917487913"></a><a name="p1183917487913"></a>支持，配置范围：[0, 15]，且pad_w&lt;=kernel_w；不能与pad同时配置</p>
 </td>
 <td class="cellrowborder" valign="top" width="20.97%" headers="mcps1.1.6.1.4 "><p id="p994663719484"><a name="p994663719484"></a><a name="p994663719484"></a>支持，配置范围：[0, 7]，且pad_w&lt;=kernel_w；不能与pad同时配置</p>
 </td>
 </tr>
-<tr id="row483984815916"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p9839848595"><a name="p9839848595"></a><a name="p9839848595"></a>kernel_h</p>
+<tr id="row483984815916"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p9839848595"><a name="p9839848595"></a><a name="p9839848595"></a>kernel_h</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p483912483910"><a name="p483912483910"></a><a name="p483912483910"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p483912483910"><a name="p483912483910"></a><a name="p483912483910"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 "><p id="p9839134815917"><a name="p9839134815917"></a><a name="p9839134815917"></a>kernel的height大小</p>
+<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p9839134815917"><a name="p9839134815917"></a><a name="p9839134815917"></a>kernel的height大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.47%" headers="mcps1.1.6.1.4 "><p id="p1683934818911"><a name="p1683934818911"></a><a name="p1683934818911"></a>支持，配置范围：[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="20.97%" headers="mcps1.1.6.1.4 "><p id="p8947193764818"><a name="p8947193764818"></a><a name="p8947193764818"></a>支持，配置范围：[1, 15]</p>
 </td>
 </tr>
-<tr id="row1839114818910"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p78391488911"><a name="p78391488911"></a><a name="p78391488911"></a>kernel_w</p>
+<tr id="row1839114818910"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p78391488911"><a name="p78391488911"></a><a name="p78391488911"></a>kernel_w</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p2839134812915"><a name="p2839134812915"></a><a name="p2839134812915"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p2839134812915"><a name="p2839134812915"></a><a name="p2839134812915"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 "><p id="p9839144810911"><a name="p9839144810911"></a><a name="p9839144810911"></a>kernel的width大小</p>
+<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p9839144810911"><a name="p9839144810911"></a><a name="p9839144810911"></a>kernel的width大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.47%" headers="mcps1.1.6.1.4 "><p id="p10839174814917"><a name="p10839174814917"></a><a name="p10839174814917"></a>支持，配置范围：[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="20.97%" headers="mcps1.1.6.1.4 "><p id="p5947437124814"><a name="p5947437124814"></a><a name="p5947437124814"></a>支持，配置范围：[1, 15]</p>
 </td>
 </tr>
-<tr id="row38398481394"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p19839154819917"><a name="p19839154819917"></a><a name="p19839154819917"></a>stride_h</p>
+<tr id="row38398481394"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p19839154819917"><a name="p19839154819917"></a><a name="p19839154819917"></a>stride_h</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p083918481096"><a name="p083918481096"></a><a name="p083918481096"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p083918481096"><a name="p083918481096"></a><a name="p083918481096"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 "><p id="p1883913483918"><a name="p1883913483918"></a><a name="p1883913483918"></a>stride的height大小</p>
+<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1883913483918"><a name="p1883913483918"></a><a name="p1883913483918"></a>stride的height大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.47%" headers="mcps1.1.6.1.4 "><p id="p138394481495"><a name="p138394481495"></a><a name="p138394481495"></a>支持范围：[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="20.97%" headers="mcps1.1.6.1.4 "><p id="p1094773718485"><a name="p1094773718485"></a><a name="p1094773718485"></a>支持范围：[1, 16]</p>
 </td>
 </tr>
-<tr id="row108391548496"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p683918485920"><a name="p683918485920"></a><a name="p683918485920"></a>stride_w</p>
+<tr id="row108391548496"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p683918485920"><a name="p683918485920"></a><a name="p683918485920"></a>stride_w</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1683916481291"><a name="p1683916481291"></a><a name="p1683916481291"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1683916481291"><a name="p1683916481291"></a><a name="p1683916481291"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 "><p id="p28391048197"><a name="p28391048197"></a><a name="p28391048197"></a>stride的width大小</p>
+<td class="cellrowborder" valign="top" width="24.93%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p28391048197"><a name="p28391048197"></a><a name="p28391048197"></a>stride的width大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.47%" headers="mcps1.1.6.1.4 "><p id="p58391648994"><a name="p58391648994"></a><a name="p58391648994"></a>支持范围：[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="20.97%" headers="mcps1.1.6.1.4 "><p id="p11947183711488"><a name="p11947183711488"></a><a name="p11947183711488"></a>支持范围：[1, 16]</p>
 </td>
 </tr>
-<tr id="row198396485914"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p28398480914"><a name="p28398480914"></a><a name="p28398480914"></a>axis</p>
+<tr id="row198396485914"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p28398480914"><a name="p28398480914"></a><a name="p28398480914"></a>axis</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p88397481494"><a name="p88397481494"></a><a name="p88397481494"></a>int32</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p88397481494"><a name="p88397481494"></a><a name="p88397481494"></a>int32</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p12839548691"><a name="p12839548691"></a><a name="p12839548691"></a>默认为1，axis值之前的维度认为是独立输入，axis之后的维度认为是空间维度，即在做卷积时会求和。</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p12839548691"><a name="p12839548691"></a><a name="p12839548691"></a>默认为1，axis值之前的维度认为是独立输入，axis之后的维度认为是空间维度，即在做卷积时会求和。</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p98391548498"><a name="p98391548498"></a><a name="p98391548498"></a>不支持配置</p>
 </td>
@@ -7284,37 +7259,37 @@ data\_bit\_num 表示计算数据位宽，当计算数据类型为U4/S4时，dat
 <th class="cellrowborder" colspan="2" valign="top" id="mcps1.1.6.1.4"><p id="p1911624117360"><a name="p1911624117360"></a><a name="p1911624117360"></a>规格</p>
 </th>
 </tr>
-<tr id="row17830144414499"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.1"><p id="p20657124034119"><a name="p20657124034119"></a><a name="p20657124034119"></a>Hi3519DV500</p>
+<tr id="row17830144414499"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.4"><p id="p20657124034119"><a name="p20657124034119"></a><a name="p20657124034119"></a>Hi3519DV500</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.1.6.2.2"><p id="p265714404412"><a name="p265714404412"></a><a name="p265714404412"></a>Hi3516CV610</p>
+<th class="cellrowborder" valign="top" id="mcps1.1.6.2.5"><p id="p265714404412"><a name="p265714404412"></a><a name="p265714404412"></a>Hi3516CV610</p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="row95281651173212"><td class="cellrowborder" valign="top" width="15.641564156415644%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p45380495355"><a name="p45380495355"></a><a name="p45380495355"></a>num_output</p>
+<tbody><tr id="row95281651173212"><td class="cellrowborder" valign="top" width="15.641564156415644%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p45380495355"><a name="p45380495355"></a><a name="p45380495355"></a>num_output</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.92119211921192%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p17538549153520"><a name="p17538549153520"></a><a name="p17538549153520"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.92119211921192%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p17538549153520"><a name="p17538549153520"></a><a name="p17538549153520"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="37.13371337133714%" headers="mcps1.1.6.1.3 "><p id="p353816491353"><a name="p353816491353"></a><a name="p353816491353"></a>默认为0，输出的维度大小</p>
+<td class="cellrowborder" valign="top" width="37.13371337133714%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p353816491353"><a name="p353816491353"></a><a name="p353816491353"></a>默认为0，输出的维度大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="17.761776177617765%" headers="mcps1.1.6.1.4 "><p id="p16538649193513"><a name="p16538649193513"></a><a name="p16538649193513"></a>支持，最大支持8192</p>
 </td>
 <td class="cellrowborder" valign="top" width="17.54175417541754%" headers="mcps1.1.6.1.4 "><p id="p9776123694917"><a name="p9776123694917"></a><a name="p9776123694917"></a>支持，最大支持1872</p>
 </td>
 </tr>
-<tr id="row6528185123215"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p5538134923510"><a name="p5538134923510"></a><a name="p5538134923510"></a>debug_info</p>
+<tr id="row6528185123215"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p5538134923510"><a name="p5538134923510"></a><a name="p5538134923510"></a>debug_info</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p4538749183514"><a name="p4538749183514"></a><a name="p4538749183514"></a>bool</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p4538749183514"><a name="p4538749183514"></a><a name="p4538749183514"></a>bool</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p3538144914358"><a name="p3538144914358"></a><a name="p3538144914358"></a>默认为false，是否输出debug_info</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p3538144914358"><a name="p3538144914358"></a><a name="p3538144914358"></a>默认为false，是否输出debug_info</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p15538174918352"><a name="p15538174918352"></a><a name="p15538174918352"></a>不支持配置</p>
 </td>
 </tr>
-<tr id="row1252810516328"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p1853854912351"><a name="p1853854912351"></a><a name="p1853854912351"></a>expose_hidden</p>
+<tr id="row1252810516328"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p1853854912351"><a name="p1853854912351"></a><a name="p1853854912351"></a>expose_hidden</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p3538114915357"><a name="p3538114915357"></a><a name="p3538114915357"></a>bool</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p3538114915357"><a name="p3538114915357"></a><a name="p3538114915357"></a>bool</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p2538184913517"><a name="p2538184913517"></a><a name="p2538184913517"></a>默认为false，表示是否增加额外输入输出层，对于GRU是同时增加1层</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p2538184913517"><a name="p2538184913517"></a><a name="p2538184913517"></a>默认为false，表示是否增加额外输入输出层，对于GRU是同时增加1层</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p8538134911355"><a name="p8538134911355"></a><a name="p8538134911355"></a>支持配置false或true</p>
 </td>
@@ -7365,46 +7340,46 @@ data\_bit\_num 表示计算数据位宽，当计算数据类型为U4/S4时，dat
 <th class="cellrowborder" colspan="2" valign="top" id="mcps1.1.6.1.4"><p id="p1911624117360"><a name="p1911624117360"></a><a name="p1911624117360"></a>规格</p>
 </th>
 </tr>
-<tr id="row126988185319"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.1"><p id="p116991811534"><a name="p116991811534"></a><a name="p116991811534"></a>Hi3519DV500</p>
+<tr id="row126988185319"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.4"><p id="p116991811534"><a name="p116991811534"></a><a name="p116991811534"></a>Hi3519DV500</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.1.6.2.2"><p id="p2699161105316"><a name="p2699161105316"></a><a name="p2699161105316"></a>Hi3516CV610</p>
+<th class="cellrowborder" valign="top" id="mcps1.1.6.2.5"><p id="p2699161105316"><a name="p2699161105316"></a><a name="p2699161105316"></a>Hi3516CV610</p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="row95281651173212"><td class="cellrowborder" valign="top" width="17.36826317368263%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p162212350372"><a name="p162212350372"></a><a name="p162212350372"></a>num_output</p>
+<tbody><tr id="row95281651173212"><td class="cellrowborder" valign="top" width="17.36826317368263%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p162212350372"><a name="p162212350372"></a><a name="p162212350372"></a>num_output</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.688831116888311%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p2222183573720"><a name="p2222183573720"></a><a name="p2222183573720"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.688831116888311%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p2222183573720"><a name="p2222183573720"></a><a name="p2222183573720"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="22.827717228277173%" headers="mcps1.1.6.1.3 "><p id="p1222217356378"><a name="p1222217356378"></a><a name="p1222217356378"></a>输出的维度大小</p>
+<td class="cellrowborder" valign="top" width="22.827717228277173%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1222217356378"><a name="p1222217356378"></a><a name="p1222217356378"></a>输出的维度大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="27.217278272172784%" headers="mcps1.1.6.1.4 "><p id="p12222835163710"><a name="p12222835163710"></a><a name="p12222835163710"></a>支持，最大支持32768</p>
 </td>
 <td class="cellrowborder" valign="top" width="20.897910208979102%" headers="mcps1.1.6.1.4 "><p id="p9713164955214"><a name="p9713164955214"></a><a name="p9713164955214"></a>支持，最大支持16384</p>
 </td>
 </tr>
-<tr id="row6528185123215"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p322273512376"><a name="p322273512376"></a><a name="p322273512376"></a>bias_term</p>
+<tr id="row6528185123215"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p322273512376"><a name="p322273512376"></a><a name="p322273512376"></a>bias_term</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p2222535163720"><a name="p2222535163720"></a><a name="p2222535163720"></a>bool</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p2222535163720"><a name="p2222535163720"></a><a name="p2222535163720"></a>bool</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p16222183533713"><a name="p16222183533713"></a><a name="p16222183533713"></a>是否加bias</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p16222183533713"><a name="p16222183533713"></a><a name="p16222183533713"></a>是否加bias</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p1922283514378"><a name="p1922283514378"></a><a name="p1922283514378"></a>支持配置0或1</p>
 </td>
 </tr>
-<tr id="row1252810516328"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p1422211353371"><a name="p1422211353371"></a><a name="p1422211353371"></a>axis</p>
+<tr id="row1252810516328"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p1422211353371"><a name="p1422211353371"></a><a name="p1422211353371"></a>axis</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p132223357378"><a name="p132223357378"></a><a name="p132223357378"></a>int32</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p132223357378"><a name="p132223357378"></a><a name="p132223357378"></a>int32</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p192226354377"><a name="p192226354377"></a><a name="p192226354377"></a>默认为1，进行内积计算的维度</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p192226354377"><a name="p192226354377"></a><a name="p192226354377"></a>默认为1，进行内积计算的维度</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p62226355370"><a name="p62226355370"></a><a name="p62226355370"></a>当Recurrent层后面紧接FC，或两者通过其他算子间接相连时，支持且仅支持axis=2，其他场景不支持配置。</p>
 </td>
 </tr>
-<tr id="row101991120173718"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p1322219359377"><a name="p1322219359377"></a><a name="p1322219359377"></a>transpose</p>
+<tr id="row101991120173718"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p1322219359377"><a name="p1322219359377"></a><a name="p1322219359377"></a>transpose</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p82224352372"><a name="p82224352372"></a><a name="p82224352372"></a>bool</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p82224352372"><a name="p82224352372"></a><a name="p82224352372"></a>bool</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p10222173518374"><a name="p10222173518374"></a><a name="p10222173518374"></a>是否转置权值矩阵</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p10222173518374"><a name="p10222173518374"></a><a name="p10222173518374"></a>是否转置权值矩阵</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p1122220350372"><a name="p1122220350372"></a><a name="p1122220350372"></a>支持配置0或1</p>
 </td>
@@ -7645,39 +7620,39 @@ Hi3516CV610硬件约束：输入shape维度大小需满足N \* ceil\(C/8\) <=213
 <th class="cellrowborder" colspan="2" valign="top" id="mcps1.1.6.1.4"><p id="p1911624117360"><a name="p1911624117360"></a><a name="p1911624117360"></a>规格</p>
 </th>
 </tr>
-<tr id="row5908236937"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.1"><p id="p116991811534"><a name="p116991811534"></a><a name="p116991811534"></a>Hi3519DV500</p>
+<tr id="row5908236937"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.4"><p id="p116991811534"><a name="p116991811534"></a><a name="p116991811534"></a>Hi3519DV500</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.1.6.2.2"><p id="p2699161105316"><a name="p2699161105316"></a><a name="p2699161105316"></a>Hi3516CV610</p>
+<th class="cellrowborder" valign="top" id="mcps1.1.6.2.5"><p id="p2699161105316"><a name="p2699161105316"></a><a name="p2699161105316"></a>Hi3516CV610</p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="row462642273916"><td class="cellrowborder" valign="top" width="18.68186818681868%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p10623141294618"><a name="p10623141294618"></a><a name="p10623141294618"></a>num_output</p>
+<tbody><tr id="row462642273916"><td class="cellrowborder" valign="top" width="18.68186818681868%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p10623141294618"><a name="p10623141294618"></a><a name="p10623141294618"></a>num_output</p>
 </td>
-<td class="cellrowborder" valign="top" width="14.711471147114711%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p10623171211465"><a name="p10623171211465"></a><a name="p10623171211465"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="14.711471147114711%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p10623171211465"><a name="p10623171211465"></a><a name="p10623171211465"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="30.49304930493049%" headers="mcps1.1.6.1.3 "><p id="p8623121210460"><a name="p8623121210460"></a><a name="p8623121210460"></a>默认为0，输出的维度大小</p>
+<td class="cellrowborder" valign="top" width="30.49304930493049%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p8623121210460"><a name="p8623121210460"></a><a name="p8623121210460"></a>默认为0，输出的维度大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="17.29172917291729%" headers="mcps1.1.6.1.4 "><p id="p4623131211463"><a name="p4623131211463"></a><a name="p4623131211463"></a>支持，最大支持8192</p>
 </td>
 <td class="cellrowborder" valign="top" width="18.82188218821882%" headers="mcps1.1.6.1.4 "><p id="p149238291031"><a name="p149238291031"></a><a name="p149238291031"></a>支持，最大支持1872</p>
 </td>
 </tr>
-<tr id="row46261822173919"><td class="cellrowborder" valign="top" width="18.68186818681868%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p186231912164620"><a name="p186231912164620"></a><a name="p186231912164620"></a>debug_info</p>
+<tr id="row46261822173919"><td class="cellrowborder" valign="top" width="18.68186818681868%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p186231912164620"><a name="p186231912164620"></a><a name="p186231912164620"></a>debug_info</p>
 </td>
-<td class="cellrowborder" valign="top" width="14.711471147114711%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p156231912154615"><a name="p156231912154615"></a><a name="p156231912154615"></a>bool</p>
+<td class="cellrowborder" valign="top" width="14.711471147114711%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p156231912154615"><a name="p156231912154615"></a><a name="p156231912154615"></a>bool</p>
 </td>
-<td class="cellrowborder" valign="top" width="30.49304930493049%" headers="mcps1.1.6.1.3 "><p id="p1562315124465"><a name="p1562315124465"></a><a name="p1562315124465"></a>默认为false,是否输出debug_info</p>
+<td class="cellrowborder" valign="top" width="30.49304930493049%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1562315124465"><a name="p1562315124465"></a><a name="p1562315124465"></a>默认为false,是否输出debug_info</p>
 </td>
 <td class="cellrowborder" valign="top" width="17.29172917291729%" headers="mcps1.1.6.1.4 "><p id="p1262310128461"><a name="p1262310128461"></a><a name="p1262310128461"></a>不支持配置</p>
 </td>
 <td class="cellrowborder" valign="top" width="18.82188218821882%" headers="mcps1.1.6.1.4 "><p id="p09234295319"><a name="p09234295319"></a><a name="p09234295319"></a>-</p>
 </td>
 </tr>
-<tr id="row1262652219396"><td class="cellrowborder" valign="top" width="18.68186818681868%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p106231912164619"><a name="p106231912164619"></a><a name="p106231912164619"></a>expose_hidden</p>
+<tr id="row1262652219396"><td class="cellrowborder" valign="top" width="18.68186818681868%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p106231912164619"><a name="p106231912164619"></a><a name="p106231912164619"></a>expose_hidden</p>
 </td>
-<td class="cellrowborder" valign="top" width="14.711471147114711%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p86232123465"><a name="p86232123465"></a><a name="p86232123465"></a>bool</p>
+<td class="cellrowborder" valign="top" width="14.711471147114711%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p86232123465"><a name="p86232123465"></a><a name="p86232123465"></a>bool</p>
 </td>
-<td class="cellrowborder" valign="top" width="30.49304930493049%" headers="mcps1.1.6.1.3 "><p id="p862471204618"><a name="p862471204618"></a><a name="p862471204618"></a>默认为false,表示是否增加额外输入输出层，对于LSTM是同时增加2层</p>
+<td class="cellrowborder" valign="top" width="30.49304930493049%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p862471204618"><a name="p862471204618"></a><a name="p862471204618"></a>默认为false,表示是否增加额外输入输出层，对于LSTM是同时增加2层</p>
 </td>
 <td class="cellrowborder" valign="top" width="17.29172917291729%" headers="mcps1.1.6.1.4 "><p id="p962451234618"><a name="p962451234618"></a><a name="p962451234618"></a>支持配置true或false</p>
 </td>
@@ -7860,39 +7835,39 @@ Hi3516CV610硬件约束：输入shape维度大小需满足N \* ceil\(C/8\) <=213
 <th class="cellrowborder" colspan="2" valign="top" id="mcps1.1.6.1.4"><p id="p1911624117360"><a name="p1911624117360"></a><a name="p1911624117360"></a>规格</p>
 </th>
 </tr>
-<tr id="row1121883582319"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.1"><p id="p1121913519234"><a name="p1121913519234"></a><a name="p1121913519234"></a>Hi3519DV500</p>
+<tr id="row1121883582319"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.4"><p id="p1121913519234"><a name="p1121913519234"></a><a name="p1121913519234"></a>Hi3519DV500</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.1.6.2.2"><p id="p182191035112317"><a name="p182191035112317"></a><a name="p182191035112317"></a>Hi3516CV610</p>
+<th class="cellrowborder" valign="top" id="mcps1.1.6.2.5"><p id="p182191035112317"><a name="p182191035112317"></a><a name="p182191035112317"></a>Hi3516CV610</p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="row462642273916"><td class="cellrowborder" valign="top" width="18.678132186781323%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p12871175418542"><a name="p12871175418542"></a><a name="p12871175418542"></a>num_output</p>
+<tbody><tr id="row462642273916"><td class="cellrowborder" valign="top" width="18.678132186781323%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p12871175418542"><a name="p12871175418542"></a><a name="p12871175418542"></a>num_output</p>
 </td>
-<td class="cellrowborder" valign="top" width="15.058494150584941%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1387135418547"><a name="p1387135418547"></a><a name="p1387135418547"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="15.058494150584941%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1387135418547"><a name="p1387135418547"></a><a name="p1387135418547"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="20.387961203879613%" headers="mcps1.1.6.1.3 "><p id="p187165475417"><a name="p187165475417"></a><a name="p187165475417"></a>输出C维度，默认为0</p>
+<td class="cellrowborder" valign="top" width="20.387961203879613%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p187165475417"><a name="p187165475417"></a><a name="p187165475417"></a>输出C维度，默认为0</p>
 </td>
 <td class="cellrowborder" valign="top" width="15.568443155684433%" headers="mcps1.1.6.1.4 "><p id="p7871145475411"><a name="p7871145475411"></a><a name="p7871145475411"></a>支持[1, 40000]</p>
 </td>
 <td class="cellrowborder" valign="top" width="30.306969303069693%" headers="mcps1.1.6.1.4 "><p id="p13953529155818"><a name="p13953529155818"></a><a name="p13953529155818"></a>支持[1, 4096]</p>
 </td>
 </tr>
-<tr id="row46261822173919"><td class="cellrowborder" valign="top" width="18.678132186781323%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p2871185495410"><a name="p2871185495410"></a><a name="p2871185495410"></a>block_height</p>
+<tr id="row46261822173919"><td class="cellrowborder" valign="top" width="18.678132186781323%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p2871185495410"><a name="p2871185495410"></a><a name="p2871185495410"></a>block_height</p>
 </td>
-<td class="cellrowborder" valign="top" width="15.058494150584941%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p7871205485414"><a name="p7871205485414"></a><a name="p7871205485414"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="15.058494150584941%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p7871205485414"><a name="p7871205485414"></a><a name="p7871205485414"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="20.387961203879613%" headers="mcps1.1.6.1.3 "><p id="p287175413545"><a name="p287175413545"></a><a name="p287175413545"></a>默认为0</p>
+<td class="cellrowborder" valign="top" width="20.387961203879613%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p287175413545"><a name="p287175413545"></a><a name="p287175413545"></a>默认为0</p>
 </td>
 <td class="cellrowborder" valign="top" width="15.568443155684433%" headers="mcps1.1.6.1.4 "><p id="p2871135475413"><a name="p2871135475413"></a><a name="p2871135475413"></a>支持[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="30.306969303069693%" headers="mcps1.1.6.1.4 "><p id="p1327191713240"><a name="p1327191713240"></a><a name="p1327191713240"></a>支持[2, 16]，且要被输入h整除</p>
 </td>
 </tr>
-<tr id="row1262652219396"><td class="cellrowborder" valign="top" width="18.678132186781323%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p188711542541"><a name="p188711542541"></a><a name="p188711542541"></a>block_width</p>
+<tr id="row1262652219396"><td class="cellrowborder" valign="top" width="18.678132186781323%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p188711542541"><a name="p188711542541"></a><a name="p188711542541"></a>block_width</p>
 </td>
-<td class="cellrowborder" valign="top" width="15.058494150584941%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p18719541545"><a name="p18719541545"></a><a name="p18719541545"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="15.058494150584941%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p18719541545"><a name="p18719541545"></a><a name="p18719541545"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="20.387961203879613%" headers="mcps1.1.6.1.3 "><p id="p10871125495410"><a name="p10871125495410"></a><a name="p10871125495410"></a>默认为0</p>
+<td class="cellrowborder" valign="top" width="20.387961203879613%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p10871125495410"><a name="p10871125495410"></a><a name="p10871125495410"></a>默认为0</p>
 </td>
 <td class="cellrowborder" valign="top" width="15.568443155684433%" headers="mcps1.1.6.1.4 "><p id="p1487175415544"><a name="p1487175415544"></a><a name="p1487175415544"></a>支持[1, 255]</p>
 </td>
@@ -7959,187 +7934,187 @@ Hi3516CV610硬件约束：输入shape维度大小需满足N \* ceil\(C/8\) <=213
 <th class="cellrowborder" colspan="2" valign="top" id="mcps1.1.6.1.4"><p id="p1911624117360"><a name="p1911624117360"></a><a name="p1911624117360"></a>规格</p>
 </th>
 </tr>
-<tr id="row1325025113513"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.1"><p id="p102511051193513"><a name="p102511051193513"></a><a name="p102511051193513"></a>Hi3519DV500</p>
+<tr id="row1325025113513"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.4"><p id="p102511051193513"><a name="p102511051193513"></a><a name="p102511051193513"></a>Hi3519DV500</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.1.6.2.2"><p id="p11251135116358"><a name="p11251135116358"></a><a name="p11251135116358"></a>Hi3516CV610</p>
+<th class="cellrowborder" valign="top" id="mcps1.1.6.2.5"><p id="p11251135116358"><a name="p11251135116358"></a><a name="p11251135116358"></a>Hi3516CV610</p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="row449314321018"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p114938315106"><a name="p114938315106"></a><a name="p114938315106"></a>pool</p>
+<tbody><tr id="row449314321018"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p114938315106"><a name="p114938315106"></a><a name="p114938315106"></a>pool</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1649353131020"><a name="p1649353131020"></a><a name="p1649353131020"></a>PoolMethod</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1649353131020"><a name="p1649353131020"></a><a name="p1649353131020"></a>PoolMethod</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p74935319103"><a name="p74935319103"></a><a name="p74935319103"></a>默认为MAX，pooling的类型，另一种是AVE</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p74935319103"><a name="p74935319103"></a><a name="p74935319103"></a>默认为MAX，pooling的类型，另一种是AVE</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p204932371020"><a name="p204932371020"></a><a name="p204932371020"></a>支持</p>
 </td>
 </tr>
-<tr id="row18493133121013"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p1449314341016"><a name="p1449314341016"></a><a name="p1449314341016"></a>pad</p>
+<tr id="row18493133121013"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p1449314341016"><a name="p1449314341016"></a><a name="p1449314341016"></a>pad</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p949310321016"><a name="p949310321016"></a><a name="p949310321016"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p949310321016"><a name="p949310321016"></a><a name="p949310321016"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 "><p id="p849319331013"><a name="p849319331013"></a><a name="p849319331013"></a>默认为0，表示补边的大小</p>
+<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p849319331013"><a name="p849319331013"></a><a name="p849319331013"></a>默认为0，表示补边的大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.78%" headers="mcps1.1.6.1.4 "><p id="p104931313107"><a name="p104931313107"></a><a name="p104931313107"></a>支持，配置范围：[0, 15]</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.28%" headers="mcps1.1.6.1.4 "><p id="p5373153633711"><a name="p5373153633711"></a><a name="p5373153633711"></a>支持，配置范围：[0, 11]</p>
 </td>
 </tr>
-<tr id="row17493632100"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p144931314108"><a name="p144931314108"></a><a name="p144931314108"></a>pad_h</p>
+<tr id="row17493632100"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p144931314108"><a name="p144931314108"></a><a name="p144931314108"></a>pad_h</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1349312361020"><a name="p1349312361020"></a><a name="p1349312361020"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1349312361020"><a name="p1349312361020"></a><a name="p1349312361020"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 "><p id="p19493233105"><a name="p19493233105"></a><a name="p19493233105"></a>默认为0，表示height方向的padding</p>
+<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p19493233105"><a name="p19493233105"></a><a name="p19493233105"></a>默认为0，表示height方向的padding</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.78%" headers="mcps1.1.6.1.4 "><p id="p17493103101011"><a name="p17493103101011"></a><a name="p17493103101011"></a>支持，配置范围：[0, 15]</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.28%" headers="mcps1.1.6.1.4 "><p id="p33731036153716"><a name="p33731036153716"></a><a name="p33731036153716"></a>支持，配置范围：[0, 11]</p>
 </td>
 </tr>
-<tr id="row1849310315104"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p18493163111019"><a name="p18493163111019"></a><a name="p18493163111019"></a>pad_w</p>
+<tr id="row1849310315104"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p18493163111019"><a name="p18493163111019"></a><a name="p18493163111019"></a>pad_w</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p649311314104"><a name="p649311314104"></a><a name="p649311314104"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p649311314104"><a name="p649311314104"></a><a name="p649311314104"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 "><p id="p1249311312103"><a name="p1249311312103"></a><a name="p1249311312103"></a>默认为0，表示width方向的padding</p>
+<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1249311312103"><a name="p1249311312103"></a><a name="p1249311312103"></a>默认为0，表示width方向的padding</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.78%" headers="mcps1.1.6.1.4 "><p id="p1649319361016"><a name="p1649319361016"></a><a name="p1649319361016"></a>支持，配置范围：[0, 15]</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.28%" headers="mcps1.1.6.1.4 "><p id="p153731836103718"><a name="p153731836103718"></a><a name="p153731836103718"></a>支持，配置范围：[0, 11]</p>
 </td>
 </tr>
-<tr id="row114461911134"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p24477119311"><a name="p24477119311"></a><a name="p24477119311"></a>pad_up</p>
+<tr id="row114461911134"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p24477119311"><a name="p24477119311"></a><a name="p24477119311"></a>pad_up</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p34478115317"><a name="p34478115317"></a><a name="p34478115317"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p34478115317"><a name="p34478115317"></a><a name="p34478115317"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 "><p id="p0447121113315"><a name="p0447121113315"></a><a name="p0447121113315"></a>默认为0，表示上面的padding</p>
+<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p0447121113315"><a name="p0447121113315"></a><a name="p0447121113315"></a>默认为0，表示上面的padding</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.78%" headers="mcps1.1.6.1.4 "><p id="p64477111830"><a name="p64477111830"></a><a name="p64477111830"></a>支持，配置范围：[0, 15]</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.28%" headers="mcps1.1.6.1.4 "><p id="p13374133633718"><a name="p13374133633718"></a><a name="p13374133633718"></a>支持，配置范围：[0, 11]</p>
 </td>
 </tr>
-<tr id="row48751115836"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p287517151831"><a name="p287517151831"></a><a name="p287517151831"></a>pad_down</p>
+<tr id="row48751115836"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p287517151831"><a name="p287517151831"></a><a name="p287517151831"></a>pad_down</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p5875111512310"><a name="p5875111512310"></a><a name="p5875111512310"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p5875111512310"><a name="p5875111512310"></a><a name="p5875111512310"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 "><p id="p987512153312"><a name="p987512153312"></a><a name="p987512153312"></a>默认为0，表示下面的padding</p>
+<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p987512153312"><a name="p987512153312"></a><a name="p987512153312"></a>默认为0，表示下面的padding</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.78%" headers="mcps1.1.6.1.4 "><p id="p1187561520315"><a name="p1187561520315"></a><a name="p1187561520315"></a>支持，配置范围：[0, 15]</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.28%" headers="mcps1.1.6.1.4 "><p id="p133742362379"><a name="p133742362379"></a><a name="p133742362379"></a>支持，配置范围：[0, 11]</p>
 </td>
 </tr>
-<tr id="row11389718137"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p16389718434"><a name="p16389718434"></a><a name="p16389718434"></a>pad_left</p>
+<tr id="row11389718137"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p16389718434"><a name="p16389718434"></a><a name="p16389718434"></a>pad_left</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p163891181938"><a name="p163891181938"></a><a name="p163891181938"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p163891181938"><a name="p163891181938"></a><a name="p163891181938"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 "><p id="p1938915181134"><a name="p1938915181134"></a><a name="p1938915181134"></a>默认为0，表示左面的padding</p>
+<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1938915181134"><a name="p1938915181134"></a><a name="p1938915181134"></a>默认为0，表示左面的padding</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.78%" headers="mcps1.1.6.1.4 "><p id="p17389918136"><a name="p17389918136"></a><a name="p17389918136"></a>支持，配置范围：[0, 15]</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.28%" headers="mcps1.1.6.1.4 "><p id="p3374143673714"><a name="p3374143673714"></a><a name="p3374143673714"></a>支持，配置范围：[0, 11]</p>
 </td>
 </tr>
-<tr id="row998820224312"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p129881522735"><a name="p129881522735"></a><a name="p129881522735"></a>pad_right</p>
+<tr id="row998820224312"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p129881522735"><a name="p129881522735"></a><a name="p129881522735"></a>pad_right</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p159887221539"><a name="p159887221539"></a><a name="p159887221539"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p159887221539"><a name="p159887221539"></a><a name="p159887221539"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 "><p id="p398811226316"><a name="p398811226316"></a><a name="p398811226316"></a>默认为0，表示右面的padding</p>
+<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p398811226316"><a name="p398811226316"></a><a name="p398811226316"></a>默认为0，表示右面的padding</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.78%" headers="mcps1.1.6.1.4 "><p id="p13988172215317"><a name="p13988172215317"></a><a name="p13988172215317"></a>支持，配置范围：[0, 15]</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.28%" headers="mcps1.1.6.1.4 "><p id="p163741336133719"><a name="p163741336133719"></a><a name="p163741336133719"></a>支持，配置范围：[0, 11]</p>
 </td>
 </tr>
-<tr id="row1912917274310"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p181299279318"><a name="p181299279318"></a><a name="p181299279318"></a>pad_value</p>
+<tr id="row1912917274310"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p181299279318"><a name="p181299279318"></a><a name="p181299279318"></a>pad_value</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p21296270315"><a name="p21296270315"></a><a name="p21296270315"></a>float</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p21296270315"><a name="p21296270315"></a><a name="p21296270315"></a>float</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p2130202715311"><a name="p2130202715311"></a><a name="p2130202715311"></a>默认为0，表示padding的值</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p2130202715311"><a name="p2130202715311"></a><a name="p2130202715311"></a>默认为0，表示padding的值</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p6130327432"><a name="p6130327432"></a><a name="p6130327432"></a>支持，配置范围：[-65536,65536], 值约束范围在[输入的最小值，0]或[0, 输入的最大值]</p>
 </td>
 </tr>
-<tr id="row19493103151012"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p154930320107"><a name="p154930320107"></a><a name="p154930320107"></a>kernel_size</p>
+<tr id="row19493103151012"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p154930320107"><a name="p154930320107"></a><a name="p154930320107"></a>kernel_size</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p149319391018"><a name="p149319391018"></a><a name="p149319391018"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p149319391018"><a name="p149319391018"></a><a name="p149319391018"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 "><p id="p114932036107"><a name="p114932036107"></a><a name="p114932036107"></a>kernel的大小</p>
+<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p114932036107"><a name="p114932036107"></a><a name="p114932036107"></a>kernel的大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.78%" headers="mcps1.1.6.1.4 "><p id="p64931633107"><a name="p64931633107"></a><a name="p64931633107"></a>支持，配置范围：[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.28%" headers="mcps1.1.6.1.4 "><p id="p861318133814"><a name="p861318133814"></a><a name="p861318133814"></a>支持，配置范围：[1, 127]</p>
 </td>
 </tr>
-<tr id="row17493738104"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p949312351014"><a name="p949312351014"></a><a name="p949312351014"></a>kernel_h</p>
+<tr id="row17493738104"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p949312351014"><a name="p949312351014"></a><a name="p949312351014"></a>kernel_h</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1149316316101"><a name="p1149316316101"></a><a name="p1149316316101"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1149316316101"><a name="p1149316316101"></a><a name="p1149316316101"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 "><p id="p1949310371016"><a name="p1949310371016"></a><a name="p1949310371016"></a>kernel的height大小</p>
+<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1949310371016"><a name="p1949310371016"></a><a name="p1949310371016"></a>kernel的height大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.78%" headers="mcps1.1.6.1.4 "><p id="p349320361017"><a name="p349320361017"></a><a name="p349320361017"></a>支持，配置范围：[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.28%" headers="mcps1.1.6.1.4 "><p id="p186121816385"><a name="p186121816385"></a><a name="p186121816385"></a>支持，配置范围：[1, 127]</p>
 </td>
 </tr>
-<tr id="row104931837102"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p1549318331017"><a name="p1549318331017"></a><a name="p1549318331017"></a>kernel_w</p>
+<tr id="row104931837102"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p1549318331017"><a name="p1549318331017"></a><a name="p1549318331017"></a>kernel_w</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1449319371010"><a name="p1449319371010"></a><a name="p1449319371010"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1449319371010"><a name="p1449319371010"></a><a name="p1449319371010"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 "><p id="p184933320103"><a name="p184933320103"></a><a name="p184933320103"></a>kernel的width大小</p>
+<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p184933320103"><a name="p184933320103"></a><a name="p184933320103"></a>kernel的width大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.78%" headers="mcps1.1.6.1.4 "><p id="p114930311104"><a name="p114930311104"></a><a name="p114930311104"></a>支持，配置范围：[1, 255]</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.28%" headers="mcps1.1.6.1.4 "><p id="p196171883816"><a name="p196171883816"></a><a name="p196171883816"></a>支持，配置范围：[1, 127]</p>
 </td>
 </tr>
-<tr id="row149315318102"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p2049343191015"><a name="p2049343191015"></a><a name="p2049343191015"></a>stride</p>
+<tr id="row149315318102"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p2049343191015"><a name="p2049343191015"></a><a name="p2049343191015"></a>stride</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1449411331013"><a name="p1449411331013"></a><a name="p1449411331013"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1449411331013"><a name="p1449411331013"></a><a name="p1449411331013"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 "><p id="p64949312106"><a name="p64949312106"></a><a name="p64949312106"></a>默认为1，stride的大小</p>
+<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p64949312106"><a name="p64949312106"></a><a name="p64949312106"></a>默认为1，stride的大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.78%" headers="mcps1.1.6.1.4 "><p id="p64941437105"><a name="p64941437105"></a><a name="p64941437105"></a>支持，配置范围：[1, 255]，stride &lt;= input_size</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.28%" headers="mcps1.1.6.1.4 "><p id="p26141893812"><a name="p26141893812"></a><a name="p26141893812"></a>支持，配置范围：[1, 16]，stride &lt;= input_size</p>
 </td>
 </tr>
-<tr id="row049411331015"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p1749411391016"><a name="p1749411391016"></a><a name="p1749411391016"></a>stride_h</p>
+<tr id="row049411331015"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p1749411391016"><a name="p1749411391016"></a><a name="p1749411391016"></a>stride_h</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p15494183131012"><a name="p15494183131012"></a><a name="p15494183131012"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p15494183131012"><a name="p15494183131012"></a><a name="p15494183131012"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 "><p id="p104946311011"><a name="p104946311011"></a><a name="p104946311011"></a>stride的height大小</p>
+<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p104946311011"><a name="p104946311011"></a><a name="p104946311011"></a>stride的height大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.78%" headers="mcps1.1.6.1.4 "><p id="p1349414316105"><a name="p1349414316105"></a><a name="p1349414316105"></a>支持，配置范围：[1, 255]，stride_h &lt;= input_h</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.28%" headers="mcps1.1.6.1.4 "><p id="p46918123816"><a name="p46918123816"></a><a name="p46918123816"></a>支持，配置范围：[1, 16]，stride_h &lt;= input_h</p>
 </td>
 </tr>
-<tr id="row949416316106"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p19494193141020"><a name="p19494193141020"></a><a name="p19494193141020"></a>stride_w</p>
+<tr id="row949416316106"><td class="cellrowborder" valign="top" width="12.01%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p19494193141020"><a name="p19494193141020"></a><a name="p19494193141020"></a>stride_w</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p54942036104"><a name="p54942036104"></a><a name="p54942036104"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.04%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p54942036104"><a name="p54942036104"></a><a name="p54942036104"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 "><p id="p15494133111012"><a name="p15494133111012"></a><a name="p15494133111012"></a>stride的width大小</p>
+<td class="cellrowborder" valign="top" width="27.889999999999997%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p15494133111012"><a name="p15494133111012"></a><a name="p15494133111012"></a>stride的width大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="23.78%" headers="mcps1.1.6.1.4 "><p id="p449433111010"><a name="p449433111010"></a><a name="p449433111010"></a>支持，配置范围：[1, 255]，stride_w &lt;= input_w</p>
 </td>
 <td class="cellrowborder" valign="top" width="25.28%" headers="mcps1.1.6.1.4 "><p id="p76161816389"><a name="p76161816389"></a><a name="p76161816389"></a>支持，配置范围：[1, 16]，stride_w &lt;= input_w</p>
 </td>
 </tr>
-<tr id="row949412315102"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p04944320109"><a name="p04944320109"></a><a name="p04944320109"></a>round_mode</p>
+<tr id="row949412315102"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p04944320109"><a name="p04944320109"></a><a name="p04944320109"></a>round_mode</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p8494143171015"><a name="p8494143171015"></a><a name="p8494143171015"></a>RoundMode</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p8494143171015"><a name="p8494143171015"></a><a name="p8494143171015"></a>RoundMode</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p549413320103"><a name="p549413320103"></a><a name="p549413320103"></a>默认为CEIL，计算输出形状的取整方式。</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p549413320103"><a name="p549413320103"></a><a name="p549413320103"></a>默认为CEIL，计算输出形状的取整方式。</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p449411371010"><a name="p449411371010"></a><a name="p449411371010"></a>支持配置CEIL或FLOOR</p>
 </td>
 </tr>
-<tr id="row4494835106"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p649483191010"><a name="p649483191010"></a><a name="p649483191010"></a>global_pooling</p>
+<tr id="row4494835106"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p649483191010"><a name="p649483191010"></a><a name="p649483191010"></a>global_pooling</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p2049411351015"><a name="p2049411351015"></a><a name="p2049411351015"></a>bool</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p2049411351015"><a name="p2049411351015"></a><a name="p2049411351015"></a>bool</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p1249413141020"><a name="p1249413141020"></a><a name="p1249413141020"></a>默认为false，是否全平面做pooling</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1249413141020"><a name="p1249413141020"></a><a name="p1249413141020"></a>默认为false，是否全平面做pooling</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p149410316104"><a name="p149410316104"></a><a name="p149410316104"></a>支持配置0或1</p>
 </td>
@@ -8358,17 +8333,17 @@ Hi3516CV610硬件约束：输入shape维度大小需满足N \* H \* W <=3496。
 <th class="cellrowborder" colspan="2" valign="top" id="mcps1.1.6.1.4"><p id="p17550133741311"><a name="p17550133741311"></a><a name="p17550133741311"></a>规格</p>
 </th>
 </tr>
-<tr id="row13377195131313"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.1"><p id="p03772512130"><a name="p03772512130"></a><a name="p03772512130"></a>Hi3519DV500</p>
+<tr id="row13377195131313"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.4"><p id="p03772512130"><a name="p03772512130"></a><a name="p03772512130"></a>Hi3519DV500</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.1.6.2.2"><p id="p182191035112317"><a name="p182191035112317"></a><a name="p182191035112317"></a>Hi3516CV610</p>
+<th class="cellrowborder" valign="top" id="mcps1.1.6.2.5"><p id="p182191035112317"><a name="p182191035112317"></a><a name="p182191035112317"></a>Hi3516CV610</p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="row449314321018"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p5947151314184"><a name="p5947151314184"></a><a name="p5947151314184"></a>stride</p>
+<tbody><tr id="row449314321018"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p5947151314184"><a name="p5947151314184"></a><a name="p5947151314184"></a>stride</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p194718133183"><a name="p194718133183"></a><a name="p194718133183"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.97%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p194718133183"><a name="p194718133183"></a><a name="p194718133183"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="16.76%" headers="mcps1.1.6.1.3 "><p id="p1594713131182"><a name="p1594713131182"></a><a name="p1594713131182"></a>折叠的像素。</p>
+<td class="cellrowborder" valign="top" width="16.76%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1594713131182"><a name="p1594713131182"></a><a name="p1594713131182"></a>折叠的像素。</p>
 </td>
 <td class="cellrowborder" valign="top" width="24.94%" headers="mcps1.1.6.1.4 "><p id="p1853462171510"><a name="p1853462171510"></a><a name="p1853462171510"></a>支持[2, 255]，输出C维度支持[1, 4096]</p>
 </td>
@@ -8469,37 +8444,37 @@ Hi3516CV610硬件约束：输入shape维度大小需满足N \* H \* W <=3496。
 <th class="cellrowborder" colspan="2" valign="top" id="mcps1.1.6.1.4"><p id="p1911624117360"><a name="p1911624117360"></a><a name="p1911624117360"></a>规格</p>
 </th>
 </tr>
-<tr id="row1563004618499"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.1"><p id="p863074614491"><a name="p863074614491"></a><a name="p863074614491"></a>Hi3519DV500</p>
+<tr id="row1563004618499"><th class="cellrowborder" valign="top" id="mcps1.1.6.2.4"><p id="p863074614491"><a name="p863074614491"></a><a name="p863074614491"></a>Hi3519DV500</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.1.6.2.2"><p id="p156305465493"><a name="p156305465493"></a><a name="p156305465493"></a>Hi3516CV610</p>
+<th class="cellrowborder" valign="top" id="mcps1.1.6.2.5"><p id="p156305465493"><a name="p156305465493"></a><a name="p156305465493"></a>Hi3516CV610</p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="row449314321018"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p10723756182413"><a name="p10723756182413"></a><a name="p10723756182413"></a>num_output</p>
+<tbody><tr id="row449314321018"><td class="cellrowborder" valign="top" width="18.66%" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p10723756182413"><a name="p10723756182413"></a><a name="p10723756182413"></a>num_output</p>
 </td>
-<td class="cellrowborder" valign="top" width="11.799999999999999%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p87231556152415"><a name="p87231556152415"></a><a name="p87231556152415"></a>uint32</p>
+<td class="cellrowborder" valign="top" width="11.799999999999999%" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p87231556152415"><a name="p87231556152415"></a><a name="p87231556152415"></a>uint32</p>
 </td>
-<td class="cellrowborder" valign="top" width="26.950000000000003%" headers="mcps1.1.6.1.3 "><p id="p1172320565240"><a name="p1172320565240"></a><a name="p1172320565240"></a>默认为0，输出的维度大小</p>
+<td class="cellrowborder" valign="top" width="26.950000000000003%" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1172320565240"><a name="p1172320565240"></a><a name="p1172320565240"></a>默认为0，输出的维度大小</p>
 </td>
 <td class="cellrowborder" valign="top" width="21.310000000000002%" headers="mcps1.1.6.1.4 "><p id="p12723195632419"><a name="p12723195632419"></a><a name="p12723195632419"></a>支持，最大支持8192</p>
 </td>
 <td class="cellrowborder" valign="top" width="21.279999999999998%" headers="mcps1.1.6.1.4 "><p id="p82341136115014"><a name="p82341136115014"></a><a name="p82341136115014"></a>支持，最大支持1872</p>
 </td>
 </tr>
-<tr id="row18493133121013"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p1072335692419"><a name="p1072335692419"></a><a name="p1072335692419"></a>debug_info</p>
+<tr id="row18493133121013"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p1072335692419"><a name="p1072335692419"></a><a name="p1072335692419"></a>debug_info</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p1572345614242"><a name="p1572345614242"></a><a name="p1572345614242"></a>bool</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p1572345614242"><a name="p1572345614242"></a><a name="p1572345614242"></a>bool</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p11723456102413"><a name="p11723456102413"></a><a name="p11723456102413"></a>默认为false,是否输出debug_info</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p11723456102413"><a name="p11723456102413"></a><a name="p11723456102413"></a>默认为false,是否输出debug_info</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p572345632419"><a name="p572345632419"></a><a name="p572345632419"></a>不支持配置</p>
 </td>
 </tr>
-<tr id="row17493632100"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 "><p id="p15723125612414"><a name="p15723125612414"></a><a name="p15723125612414"></a>expose_hidden</p>
+<tr id="row17493632100"><td class="cellrowborder" valign="top" headers="mcps1.1.6.1.1 mcps1.1.6.2.1 mcps1.1.6.2.4 "><p id="p15723125612414"><a name="p15723125612414"></a><a name="p15723125612414"></a>expose_hidden</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 "><p id="p572325611247"><a name="p572325611247"></a><a name="p572325611247"></a>bool</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.2 mcps1.1.6.2.2 mcps1.1.6.2.5 "><p id="p572325611247"><a name="p572325611247"></a><a name="p572325611247"></a>bool</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 "><p id="p1072365612244"><a name="p1072365612244"></a><a name="p1072365612244"></a>默认为false,表示是否增加额外输入输出层，对于RNN是增加1层</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.6.1.3 mcps1.1.6.2.3 "><p id="p1072365612244"><a name="p1072365612244"></a><a name="p1072365612244"></a>默认为false,表示是否增加额外输入输出层，对于RNN是增加1层</p>
 </td>
 <td class="cellrowborder" colspan="2" valign="top" headers="mcps1.1.6.1.4 "><p id="p372365618247"><a name="p372365618247"></a><a name="p372365618247"></a>支持配置0或1</p>
 </td>
@@ -9073,6 +9048,8 @@ Hi3516CV610 需满足:
 
 -   **[Exp](#ZH-CN_TOPIC_0000001433520201)**  
 
+-   **[Expand](#ZH-CN_TOPIC_0000002752838343)**  
+
 -   **[Erf](#ZH-CN_TOPIC_0000001738841925)**  
 
 -   **[Filter](#ZH-CN_TOPIC_0000001467374350)**  
@@ -9084,6 +9061,8 @@ Hi3516CV610 需满足:
 -   **[FilterVector](#ZH-CN_TOPIC_0000001960438382)**  
 
 -   **[Gather](#ZH-CN_TOPIC_0000001433360253)**  
+
+-   **[GatherElements](#ZH-CN_TOPIC_0000002749248701)**  
 
 -   **[Gemm](#ZH-CN_TOPIC_0000001433520001)**  
 
@@ -9157,6 +9136,10 @@ Hi3516CV610 需满足:
 
 -   **[ReduceL1/version18](#ZH-CN_TOPIC_0000002622120631)**  
 
+-   **[ReduceL2<=17](#ZH-CN_TOPIC_0000002691588752)**  
+
+-   **[ReduceL2/version18](#ZH-CN_TOPIC_0000002721308279)**  
+
 -   **[ReduceMax/version<=17](#ZH-CN_TOPIC_0000001555110884)**  
 
 -   **[ReduceMax/version18](#ZH-CN_TOPIC_0000002622040505)**  
@@ -9194,6 +9177,8 @@ Hi3516CV610 需满足:
 -   **[Scan](#ZH-CN_TOPIC_0000001433680461)**  
 
 -   **[Scatter/ScatterElements](#ZH-CN_TOPIC_0000001383120584)**  
+
+-   **[ScatterND](#ZH-CN_TOPIC_0000002761590203)**  
 
 -   **[Selu](#ZH-CN_TOPIC_0000001619887466)**  
 
@@ -11049,6 +11034,53 @@ opset version: 13
 </tbody>
 </table>
 
+#### Expand<a name="ZH-CN_TOPIC_0000002752838343"></a>
+
+功能描述：将输入tensor广播成输出tensor。
+
+<a name="table158121244193812"></a>
+<table><thead align="left"><tr id="row181214413384"><th class="cellrowborder" valign="top" width="13.328667133286674%" id="mcps1.1.7.1.1"><p id="p981217449386"><a name="p981217449386"></a><a name="p981217449386"></a>参数名</p>
+</th>
+<th class="cellrowborder" valign="top" width="13.328667133286674%" id="mcps1.1.7.1.2"><p id="p781264443819"><a name="p781264443819"></a><a name="p781264443819"></a>参数/输入</p>
+</th>
+<th class="cellrowborder" valign="top" width="10.66893310668933%" id="mcps1.1.7.1.3"><p id="p67361657125817"><a name="p67361657125817"></a><a name="p67361657125817"></a>数据类型</p>
+</th>
+<th class="cellrowborder" valign="top" width="19.998000199980005%" id="mcps1.1.7.1.4"><p id="p11812144183819"><a name="p11812144183819"></a><a name="p11812144183819"></a>参数含义</p>
+</th>
+<th class="cellrowborder" valign="top" width="24.007599240075994%" id="mcps1.1.7.1.5"><p id="p17812194443816"><a name="p17812194443816"></a><a name="p17812194443816"></a>规格</p>
+</th>
+<th class="cellrowborder" valign="top" width="18.66813318668133%" id="mcps1.1.7.1.6"><p id="p16812124414383"><a name="p16812124414383"></a><a name="p16812124414383"></a>是否支持离线data输入</p>
+</th>
+</tr>
+</thead>
+<tbody><tr id="row98129442389"><td class="cellrowborder" valign="top" width="13.328667133286674%" headers="mcps1.1.7.1.1 "><p id="p10397459101413"><a name="p10397459101413"></a><a name="p10397459101413"></a>X</p>
+</td>
+<td class="cellrowborder" valign="top" width="13.328667133286674%" headers="mcps1.1.7.1.2 "><p id="p5397159201415"><a name="p5397159201415"></a><a name="p5397159201415"></a>input</p>
+</td>
+<td class="cellrowborder" valign="top" width="10.66893310668933%" headers="mcps1.1.7.1.3 "><p id="p18397459131420"><a name="p18397459131420"></a><a name="p18397459131420"></a>float</p>
+</td>
+<td class="cellrowborder" valign="top" width="19.998000199980005%" headers="mcps1.1.7.1.4 "><p id="p139717598142"><a name="p139717598142"></a><a name="p139717598142"></a>数据</p>
+</td>
+<td class="cellrowborder" rowspan="2" valign="top" width="24.007599240075994%" headers="mcps1.1.7.1.5 "><p id="p911368154"><a name="p911368154"></a><a name="p911368154"></a>支持。</p>
+<p id="p8815141334118"><a name="p8815141334118"></a><a name="p8815141334118"></a>shape必须离线</p>
+<p id="p8527182516403"><a name="p8527182516403"></a><a name="p8527182516403"></a>当满足以下条件中任意一个时，走CPU分支：</p>
+<a name="ul5792141815232"></a><a name="ul5792141815232"></a><ul id="ul5792141815232"><li>X离线。</li><li>shape的维度&gt;X的维度。</li><li>除了CHW以外的其余维度需要广播。</li></ul>
+</td>
+<td class="cellrowborder" rowspan="2" align="left" valign="top" width="18.66813318668133%" headers="mcps1.1.7.1.6 "><p id="p1139705941417"><a name="p1139705941417"></a><a name="p1139705941417"></a>是</p>
+</td>
+</tr>
+<tr id="row14931156151412"><td class="cellrowborder" valign="top" headers="mcps1.1.7.1.1 "><p id="p133971159161413"><a name="p133971159161413"></a><a name="p133971159161413"></a>shape</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.2 "><p id="p4397105931418"><a name="p4397105931418"></a><a name="p4397105931418"></a>input</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.3 "><p id="p1239755913144"><a name="p1239755913144"></a><a name="p1239755913144"></a>int64</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.4 "><p id="p103971459161414"><a name="p103971459161414"></a><a name="p103971459161414"></a>指示输出的形状</p>
+</td>
+</tr>
+</tbody>
+</table>
+
 #### Erf<a name="ZH-CN_TOPIC_0000001738841925"></a>
 
 opset version: 13
@@ -11336,6 +11368,75 @@ opset version: 13
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.8.1.5 "><p id="p997394291519"><a name="p997394291519"></a><a name="p997394291519"></a>支持scalar/tensor输入。</p>
 <a name="ul18423912294"></a><a name="ul18423912294"></a><ul id="ul18423912294"><li>indices为在线输入时：[0,s-1]，s=shape(axis)</li><li>indices为离线输入时：[-s,s-1]，s=shape(axis)</li></ul>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.6 "><p id="p15745172282019"><a name="p15745172282019"></a><a name="p15745172282019"></a>是</p>
+</td>
+</tr>
+<tr id="row228514314412"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 "><p id="p120820149419"><a name="p120820149419"></a><a name="p120820149419"></a>axis</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.2 "><p id="p12081414246"><a name="p12081414246"></a><a name="p12081414246"></a>attribute</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.3 "><p id="p620820144412"><a name="p620820144412"></a><a name="p620820144412"></a>int32</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.4 "><p id="p5208014849"><a name="p5208014849"></a><a name="p5208014849"></a>gather的轴</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.5 "><p id="p112088141348"><a name="p112088141348"></a><a name="p112088141348"></a>[-r,r-1]，r=rank(input)</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.6 "><p id="p167458226201"><a name="p167458226201"></a><a name="p167458226201"></a>不涉及</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+#### GatherElements<a name="ZH-CN_TOPIC_0000002749248701"></a>
+
+功能描述：将指定轴方向指定indices的数据逐元素聚合在一起。
+
+opset version: 13
+
+<a name="table148616412366"></a>
+<table><thead align="left"><tr id="row1811634117362"><th class="cellrowborder" valign="top" width="7.519248075192481%" id="mcps1.1.8.1.1"><p id="p611654111369"><a name="p611654111369"></a><a name="p611654111369"></a>参数名</p>
+</th>
+<th class="cellrowborder" valign="top" width="8.909109089091091%" id="mcps1.1.8.1.2"><p id="p311624118367"><a name="p311624118367"></a><a name="p311624118367"></a>参数/输入</p>
+</th>
+<th class="cellrowborder" valign="top" width="9.009099090090992%" id="mcps1.1.8.1.3"><p id="p17116154113613"><a name="p17116154113613"></a><a name="p17116154113613"></a>数据类型</p>
+</th>
+<th class="cellrowborder" valign="top" width="11.58884111588841%" id="mcps1.1.8.1.4"><p id="p12886172819362"><a name="p12886172819362"></a><a name="p12886172819362"></a>参数含义</p>
+</th>
+<th class="cellrowborder" valign="top" width="29.927007299270077%" id="mcps1.1.8.1.5"><p id="p01479397346"><a name="p01479397346"></a><a name="p01479397346"></a>规格</p>
+</th>
+<th class="cellrowborder" valign="top" width="13.198680131986801%" id="mcps1.1.8.1.6"><p id="p16970144673414"><a name="p16970144673414"></a><a name="p16970144673414"></a>是否支持离线输入</p>
+</th>
+<th class="cellrowborder" valign="top" width="19.848015198480155%" id="mcps1.1.8.1.7"><p id="p4916132012481"><a name="p4916132012481"></a><a name="p4916132012481"></a>其他约束</p>
+</th>
+</tr>
+</thead>
+<tbody><tr id="row191162416362"><td class="cellrowborder" valign="top" width="7.519248075192481%" headers="mcps1.1.8.1.1 "><p id="p18208214449"><a name="p18208214449"></a><a name="p18208214449"></a>data</p>
+</td>
+<td class="cellrowborder" valign="top" width="8.909109089091091%" headers="mcps1.1.8.1.2 "><p id="p1208201415418"><a name="p1208201415418"></a><a name="p1208201415418"></a>input</p>
+</td>
+<td class="cellrowborder" valign="top" width="9.009099090090992%" headers="mcps1.1.8.1.3 "><p id="p72088148412"><a name="p72088148412"></a><a name="p72088148412"></a>float</p>
+</td>
+<td class="cellrowborder" align="left" valign="top" width="11.58884111588841%" headers="mcps1.1.8.1.4 "><p id="p120841412417"><a name="p120841412417"></a><a name="p120841412417"></a>数据</p>
+</td>
+<td class="cellrowborder" align="left" valign="top" width="29.927007299270077%" headers="mcps1.1.8.1.5 "><p id="p1730964412362"><a name="p1730964412362"></a><a name="p1730964412362"></a>当axis为W轴时，输入W支持的最大值。</p>
+<a name="ul9396551384"></a><a name="ul9396551384"></a><ul id="ul9396551384"><li>Hi3519DV500：65535</li></ul>
+</td>
+<td class="cellrowborder" align="left" valign="top" width="13.198680131986801%" headers="mcps1.1.8.1.6 "><p id="p220841417414"><a name="p220841417414"></a><a name="p220841417414"></a>是</p>
+</td>
+<td class="cellrowborder" rowspan="3" valign="top" width="19.848015198480155%" headers="mcps1.1.8.1.7 "><p id="p391612010482"><a name="p391612010482"></a><a name="p391612010482"></a>走图像分析引擎需满足：axis对应的shape维度，小于U16最大值65535的约束，其余走CPU模式。</p>
+</td>
+</tr>
+<tr id="row18336021845"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 "><p id="p620815141548"><a name="p620815141548"></a><a name="p620815141548"></a>indices</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.2 "><p id="p11208171419412"><a name="p11208171419412"></a><a name="p11208171419412"></a>input</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.3 "><p id="p820821410413"><a name="p820821410413"></a><a name="p820821410413"></a>int32/int64</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.4 "><p id="p1220816141416"><a name="p1220816141416"></a><a name="p1220816141416"></a>需要提取的indices</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.5 "><p id="p997394291519"><a name="p997394291519"></a><a name="p997394291519"></a>支持scalar/tensor输入。</p>
+<a name="ul18423912294"></a><a name="ul18423912294"></a><ul id="ul18423912294"><li>indices为在线输入时：[0,s-1]，s=shape(axis)</li><li>indices为离线输入时：[-s,s-1]，s=shape(axis)</li><li>indices为在线输入，shape(axis)&lt;=65535且rank(indices)&gt;1时：shape[-1]&lt;4096</li></ul>
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.8.1.6 "><p id="p15745172282019"><a name="p15745172282019"></a><a name="p15745172282019"></a>是</p>
 </td>
@@ -13373,7 +13474,7 @@ opset version：13
 <td class="cellrowborder" valign="top" width="27.42725727427257%" headers="mcps1.1.7.1.4 "><p id="p1098541520326"><a name="p1098541520326"></a><a name="p1098541520326"></a>第一路输入，来自GridSampleXDec</p>
 </td>
 <td class="cellrowborder" valign="top" width="28.507149285071492%" headers="mcps1.1.7.1.5 "><p id="p18985615123210"><a name="p18985615123210"></a><a name="p18985615123210"></a>仅支持shape结构为5维, [n1, nx0, c, h, w]，且n1*nx0*c需&lt;4096；Hi3516CV610需满足n1*nx0*c&lt;4000;</p>
-<p id="p489914225612"><a name="p489914225612"></a><a name="p489914225612"></a>Hi3516CV610需满足，n1*nx0*c&lt;3000且n1*nx0&lt;2800, n1&lt;=120, nx0&lt;=40</p>
+<p id="p489914225612"><a name="p489914225612"></a><a name="p489914225612"></a>Hi3516CV610需满足，n1*nx0*c&lt;<span id="ph20814141214480"><a name="ph20814141214480"></a><a name="ph20814141214480"></a>4096</span>且n1*nx0&lt;2800, n1&lt;=120, nx0&lt;=40<span id="ph556193317487"><a name="ph556193317487"></a><a name="ph556193317487"></a>, 当c不是8的倍数且n1=1且h*w不等于1时，nx0</span><span id="ph46026421926"><a name="ph46026421926"></a><a name="ph46026421926"></a>*c&lt;=3500</span><span id="ph16440226636"><a name="ph16440226636"></a><a name="ph16440226636"></a>.</span></p>
 </td>
 <td class="cellrowborder" rowspan="3" valign="top" width="15.858414158584141%" headers="mcps1.1.7.1.6 "><p id="p49856156324"><a name="p49856156324"></a><a name="p49856156324"></a>否</p>
 </td>
@@ -13387,7 +13488,7 @@ opset version：13
 <td class="cellrowborder" valign="top" headers="mcps1.1.7.1.4 "><p id="p19851015173215"><a name="p19851015173215"></a><a name="p19851015173215"></a>第二路输入，来自Softmax</p>
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p1398581514323"><a name="p1398581514323"></a><a name="p1398581514323"></a>仅支持shape结构为5维,</p>
-<p id="p159850156325"><a name="p159850156325"></a><a name="p159850156325"></a>[n1, ny0, c, h, w]，其中n1, c, h, w必须与X中对应轴一致，且n1*ny0*c需&lt;4096；Hi3516CV610需满足，n1*ny0*c&lt;3000且n1*ny0&lt;2800, n1&lt;=120, ny0&lt;=40</p>
+<p id="p159850156325"><a name="p159850156325"></a><a name="p159850156325"></a>[n1, ny0, c, h, w]，其中n1, c, h, w必须与X中对应轴一致，且n1*ny0*c需&lt;4096；Hi3516CV610需满足，n1*ny0*c&lt;<span id="ph13671384487"><a name="ph13671384487"></a><a name="ph13671384487"></a>4096</span>且n1*ny0&lt;2800, n1&lt;=120, ny0&lt;=40</p>
 </td>
 </tr>
 <tr id="row16985121512329"><td class="cellrowborder" valign="top" headers="mcps1.1.7.1.1 "><p id="p39851815113215"><a name="p39851815113215"></a><a name="p39851815113215"></a>index</p>
@@ -13859,6 +13960,149 @@ opset version: 18
 <p id="p815613244310"><a name="p815613244310"></a><a name="p815613244310"></a>1、axes是除N轴(axis=0/-r)外的任意轴组合</p>
 <p id="p17428151015523"><a name="p17428151015523"></a><a name="p17428151015523"></a>2、输入数据维度=3或4，且第一维shape=1。</p>
 <p id="p143717493233"><a name="p143717493233"></a><a name="p143717493233"></a>3、Hi3516CV610需满足data的shape在reduce轴不大于4096</p>
+</td>
+</tr>
+<tr id="row114102398436"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 "><p id="p99831845154312"><a name="p99831845154312"></a><a name="p99831845154312"></a>axes</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.2 "><p id="p998324510432"><a name="p998324510432"></a><a name="p998324510432"></a>input</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.3 "><p id="p998394517438"><a name="p998394517438"></a><a name="p998394517438"></a>list of ints</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.4 "><p id="p16983114554319"><a name="p16983114554319"></a><a name="p16983114554319"></a>reduce的轴</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.5 "><p id="p16983945154315"><a name="p16983945154315"></a><a name="p16983945154315"></a>支持</p>
+</td>
+</tr>
+<tr id="row1092114054313"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 "><p id="p199831445154320"><a name="p199831445154320"></a><a name="p199831445154320"></a>noop_with_empty_axes</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.2 "><p id="p149831345124311"><a name="p149831345124311"></a><a name="p149831345124311"></a>attribute</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.3 "><p id="p13983164594312"><a name="p13983164594312"></a><a name="p13983164594312"></a>int</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.4 "><p id="p5983045154314"><a name="p5983045154314"></a><a name="p5983045154314"></a>当没有设置axes的时候，如果该处为false，则对所有轴规约，否则返回原data</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.5 "><p id="p20983845194316"><a name="p20983845194316"></a><a name="p20983845194316"></a>list中的每个axis[-r,r-1]，r=rank(input)</p>
+</td>
+</tr>
+<tr id="row1470024118434"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 "><p id="p698314454439"><a name="p698314454439"></a><a name="p698314454439"></a>keepdims</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.2 "><p id="p9983194564318"><a name="p9983194564318"></a><a name="p9983194564318"></a>attribute</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.3 "><p id="p10983345184317"><a name="p10983345184317"></a><a name="p10983345184317"></a>int</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.4 "><p id="p18983445114313"><a name="p18983445114313"></a><a name="p18983445114313"></a>是否保留reduce的轴</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.5 "><p id="p18983945194313"><a name="p18983945194313"></a><a name="p18983945194313"></a>支持，默认为1</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+#### ReduceL2<=17<a name="ZH-CN_TOPIC_0000002691588752"></a>
+
+opset version: 13
+
+功能描述：对指定的轴计算l2\_norm。
+
+<a name="table148616412366"></a>
+<table><thead align="left"><tr id="row1811634117362"><th class="cellrowborder" valign="top" width="12.328767123287673%" id="mcps1.1.8.1.1"><p id="p611654111369"><a name="p611654111369"></a><a name="p611654111369"></a>参数名</p>
+</th>
+<th class="cellrowborder" valign="top" width="10.48895110488951%" id="mcps1.1.8.1.2"><p id="p311624118367"><a name="p311624118367"></a><a name="p311624118367"></a>参数/输入</p>
+</th>
+<th class="cellrowborder" valign="top" width="11.70882911708829%" id="mcps1.1.8.1.3"><p id="p67361657125817"><a name="p67361657125817"></a><a name="p67361657125817"></a>数据类型</p>
+</th>
+<th class="cellrowborder" valign="top" width="13.00869913008699%" id="mcps1.1.8.1.4"><p id="p12886172819362"><a name="p12886172819362"></a><a name="p12886172819362"></a>参数含义</p>
+</th>
+<th class="cellrowborder" valign="top" width="13.218678132186781%" id="mcps1.1.8.1.5"><p id="p01479397346"><a name="p01479397346"></a><a name="p01479397346"></a>规格</p>
+</th>
+<th class="cellrowborder" valign="top" width="12.50874912508749%" id="mcps1.1.8.1.6"><p id="p16970144673414"><a name="p16970144673414"></a><a name="p16970144673414"></a>是否支持离线data输入</p>
+</th>
+<th class="cellrowborder" valign="top" width="26.73732626737327%" id="mcps1.1.8.1.7"><p id="p1060483364216"><a name="p1060483364216"></a><a name="p1060483364216"></a>约束</p>
+</th>
+</tr>
+</thead>
+<tbody><tr id="row191162416362"><td class="cellrowborder" valign="top" width="12.328767123287673%" headers="mcps1.1.8.1.1 "><p id="p419816413310"><a name="p419816413310"></a><a name="p419816413310"></a>data</p>
+</td>
+<td class="cellrowborder" valign="top" width="10.48895110488951%" headers="mcps1.1.8.1.2 "><p id="p13198243331"><a name="p13198243331"></a><a name="p13198243331"></a>input</p>
+</td>
+<td class="cellrowborder" valign="top" width="11.70882911708829%" headers="mcps1.1.8.1.3 "><p id="p71982410332"><a name="p71982410332"></a><a name="p71982410332"></a>float</p>
+</td>
+<td class="cellrowborder" valign="top" width="13.00869913008699%" headers="mcps1.1.8.1.4 "><p id="p21981745336"><a name="p21981745336"></a><a name="p21981745336"></a>数据</p>
+</td>
+<td class="cellrowborder" valign="top" width="13.218678132186781%" headers="mcps1.1.8.1.5 "><p id="p919874143317"><a name="p919874143317"></a><a name="p919874143317"></a>支持</p>
+</td>
+<td class="cellrowborder" rowspan="3" align="left" valign="top" width="12.50874912508749%" headers="mcps1.1.8.1.6 "><p id="p1719894193312"><a name="p1719894193312"></a><a name="p1719894193312"></a>是</p>
+</td>
+<td class="cellrowborder" rowspan="3" valign="top" width="26.73732626737327%" headers="mcps1.1.8.1.7 "><p id="p1420210210476"><a name="p1420210210476"></a><a name="p1420210210476"></a>走图像分析引擎需满足以下约束，其余走cpu模式</p>
+<p id="p815613244310"><a name="p815613244310"></a><a name="p815613244310"></a>1、axes是除N轴(axis=0/-r)外的任意轴组合</p>
+<p id="p17428151015523"><a name="p17428151015523"></a><a name="p17428151015523"></a>2、输入数据维度=3或4，且第一维shape=1。</p>
+<p id="p143717493233"><a name="p143717493233"></a><a name="p143717493233"></a>3、Hi3516CV610需满足data的shape在reduce轴不大于4096，Hi19DV500不支持图像分析引擎，走cpu模式</p>
+</td>
+</tr>
+<tr id="row1469655973210"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 "><p id="p111981043331"><a name="p111981043331"></a><a name="p111981043331"></a>axes</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.2 "><p id="p1919814163317"><a name="p1919814163317"></a><a name="p1919814163317"></a>attribute</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.3 "><p id="p519814433312"><a name="p519814433312"></a><a name="p519814433312"></a>list of ints</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.4 "><p id="p201990463318"><a name="p201990463318"></a><a name="p201990463318"></a>reduce的轴</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.5 "><p id="p1219913423318"><a name="p1219913423318"></a><a name="p1219913423318"></a>list中的每个axis[-r,r-1]，r=rank(input)</p>
+</td>
+</tr>
+<tr id="row197701107334"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 "><p id="p019994183318"><a name="p019994183318"></a><a name="p019994183318"></a>keepdims</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.2 "><p id="p171997473319"><a name="p171997473319"></a><a name="p171997473319"></a>attribute</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.3 "><p id="p1119934153316"><a name="p1119934153316"></a><a name="p1119934153316"></a>int</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.4 "><p id="p7199746337"><a name="p7199746337"></a><a name="p7199746337"></a>是否保留reduce的轴</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.5 "><p id="p5199547338"><a name="p5199547338"></a><a name="p5199547338"></a>支持，默认为1</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+#### ReduceL2/version18<a name="ZH-CN_TOPIC_0000002721308279"></a>
+
+opset version: 18
+
+功能描述：对指定的轴计算l2\_norm。
+
+<a name="table148616412366"></a>
+<table><thead align="left"><tr id="row1811634117362"><th class="cellrowborder" valign="top" width="11.968803119688031%" id="mcps1.1.8.1.1"><p id="p611654111369"><a name="p611654111369"></a><a name="p611654111369"></a>参数名</p>
+</th>
+<th class="cellrowborder" valign="top" width="8.289171082891711%" id="mcps1.1.8.1.2"><p id="p311624118367"><a name="p311624118367"></a><a name="p311624118367"></a>参数/输入</p>
+</th>
+<th class="cellrowborder" valign="top" width="13.488651134886512%" id="mcps1.1.8.1.3"><p id="p67361657125817"><a name="p67361657125817"></a><a name="p67361657125817"></a>数据类型</p>
+</th>
+<th class="cellrowborder" valign="top" width="12.638736126387363%" id="mcps1.1.8.1.4"><p id="p12886172819362"><a name="p12886172819362"></a><a name="p12886172819362"></a>参数含义</p>
+</th>
+<th class="cellrowborder" valign="top" width="14.87851214878512%" id="mcps1.1.8.1.5"><p id="p01479397346"><a name="p01479397346"></a><a name="p01479397346"></a>规格</p>
+</th>
+<th class="cellrowborder" valign="top" width="13.428657134286572%" id="mcps1.1.8.1.6"><p id="p16970144673414"><a name="p16970144673414"></a><a name="p16970144673414"></a>是否支持离线data输入</p>
+</th>
+<th class="cellrowborder" valign="top" width="25.307469253074693%" id="mcps1.1.8.1.7"><p id="p991353916585"><a name="p991353916585"></a><a name="p991353916585"></a>约束</p>
+</th>
+</tr>
+</thead>
+<tbody><tr id="row191162416362"><td class="cellrowborder" valign="top" width="11.968803119688031%" headers="mcps1.1.8.1.1 "><p id="p0983164574314"><a name="p0983164574314"></a><a name="p0983164574314"></a>data</p>
+</td>
+<td class="cellrowborder" valign="top" width="8.289171082891711%" headers="mcps1.1.8.1.2 "><p id="p1298318454438"><a name="p1298318454438"></a><a name="p1298318454438"></a>input</p>
+</td>
+<td class="cellrowborder" valign="top" width="13.488651134886512%" headers="mcps1.1.8.1.3 "><p id="p8983124515435"><a name="p8983124515435"></a><a name="p8983124515435"></a>float</p>
+</td>
+<td class="cellrowborder" valign="top" width="12.638736126387363%" headers="mcps1.1.8.1.4 "><p id="p11983144517439"><a name="p11983144517439"></a><a name="p11983144517439"></a>数据</p>
+</td>
+<td class="cellrowborder" valign="top" width="14.87851214878512%" headers="mcps1.1.8.1.5 "><p id="p8983164594317"><a name="p8983164594317"></a><a name="p8983164594317"></a>支持</p>
+</td>
+<td class="cellrowborder" rowspan="4" align="left" valign="top" width="13.428657134286572%" headers="mcps1.1.8.1.6 "><p id="p1098304514434"><a name="p1098304514434"></a><a name="p1098304514434"></a>是（axes仅支持离线输入）</p>
+</td>
+<td class="cellrowborder" rowspan="4" valign="top" width="25.307469253074693%" headers="mcps1.1.8.1.7 "><p id="p1420210210476"><a name="p1420210210476"></a><a name="p1420210210476"></a>走图像分析引擎需满足以下约束，其余走cpu模式</p>
+<p id="p815613244310"><a name="p815613244310"></a><a name="p815613244310"></a>1、axes是除N轴(axis=0/-r)外的任意轴组合</p>
+<p id="p17428151015523"><a name="p17428151015523"></a><a name="p17428151015523"></a>2、输入数据维度=3或4，且第一维shape=1。</p>
+<p id="p143717493233"><a name="p143717493233"></a><a name="p143717493233"></a>3、Hi3516CV610需满足data的shape在reduce轴不大于4096，Hi19DV500不支持图像分析引擎，走cpu模式</p>
 </td>
 </tr>
 <tr id="row114102398436"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 "><p id="p99831845154312"><a name="p99831845154312"></a><a name="p99831845154312"></a>axes</p>
@@ -14815,7 +15059,7 @@ opset version: 13 11 10
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.7.1.4 "><p id="p178312026162617"><a name="p178312026162617"></a><a name="p178312026162617"></a>沿各个轴的缩放倍数</p>
 </td>
-<td class="cellrowborder" rowspan="2" valign="top" headers="mcps1.1.7.1.5 "><p id="p10831726142612"><a name="p10831726142612"></a><a name="p10831726142612"></a>必须且只能离线配置scales或者sizes中的一个。nearest模式，scales只支持(1,1,2,2)，sizes只支持hw扩大两倍。</p>
+<td class="cellrowborder" rowspan="2" valign="top" headers="mcps1.1.7.1.5 "><p id="p5157236101917"><a name="p5157236101917"></a><a name="p5157236101917"></a>必须且只能离线配置scales或者sizes中的一个。nearest模式，scales仅支持(1,1,2,2)、(1,1,4,4)和(1,1,8,8)，sizes只支持hw扩大2倍、4倍和8倍。</p>
 </td>
 </tr>
 <tr id="row882217159265"><td class="cellrowborder" valign="top" headers="mcps1.1.7.1.1 "><p id="p2831102619263"><a name="p2831102619263"></a><a name="p2831102619263"></a>sizes</p>
@@ -15470,6 +15714,71 @@ opset version: 11
 </tbody>
 </table>
 
+#### ScatterND<a name="ZH-CN_TOPIC_0000002761590203"></a>
+
+功能描述：替换输入数据指定位置的值。
+
+opset version: 13
+
+<a name="table148616412366"></a>
+<table><thead align="left"><tr id="row1811634117362"><th class="cellrowborder" valign="top" width="12.33%" id="mcps1.1.8.1.1"><p id="p611654111369"><a name="p611654111369"></a><a name="p611654111369"></a>参数名</p>
+</th>
+<th class="cellrowborder" valign="top" width="12.33%" id="mcps1.1.8.1.2"><p id="p311624118367"><a name="p311624118367"></a><a name="p311624118367"></a>参数/输入</p>
+</th>
+<th class="cellrowborder" valign="top" width="9.87%" id="mcps1.1.8.1.3"><p id="p67361657125817"><a name="p67361657125817"></a><a name="p67361657125817"></a>数据类型</p>
+</th>
+<th class="cellrowborder" valign="top" width="14.85%" id="mcps1.1.8.1.4"><p id="p12886172819362"><a name="p12886172819362"></a><a name="p12886172819362"></a>参数含义</p>
+</th>
+<th class="cellrowborder" valign="top" width="8.9%" id="mcps1.1.8.1.5"><p id="p01479397346"><a name="p01479397346"></a><a name="p01479397346"></a>规格</p>
+</th>
+<th class="cellrowborder" valign="top" width="13.58%" id="mcps1.1.8.1.6"><p id="p16970144673414"><a name="p16970144673414"></a><a name="p16970144673414"></a>是否支持离线data输入</p>
+</th>
+<th class="cellrowborder" valign="top" width="28.139999999999997%" id="mcps1.1.8.1.7"><p id="p386711201324"><a name="p386711201324"></a><a name="p386711201324"></a>其他约束</p>
+</th>
+</tr>
+</thead>
+<tbody><tr id="row69234164115"><td class="cellrowborder" valign="top" width="12.33%" headers="mcps1.1.8.1.1 "><p id="p16741630161111"><a name="p16741630161111"></a><a name="p16741630161111"></a>data</p>
+</td>
+<td class="cellrowborder" valign="top" width="12.33%" headers="mcps1.1.8.1.2 "><p id="p15741030181118"><a name="p15741030181118"></a><a name="p15741030181118"></a>input</p>
+</td>
+<td class="cellrowborder" valign="top" width="9.87%" headers="mcps1.1.8.1.3 "><p id="p1674830151114"><a name="p1674830151114"></a><a name="p1674830151114"></a>float</p>
+</td>
+<td class="cellrowborder" valign="top" width="14.85%" headers="mcps1.1.8.1.4 "><p id="p0741130141117"><a name="p0741130141117"></a><a name="p0741130141117"></a>数据</p>
+</td>
+<td class="cellrowborder" valign="top" width="8.9%" headers="mcps1.1.8.1.5 "><p id="p1574123021114"><a name="p1574123021114"></a><a name="p1574123021114"></a>支持</p>
+</td>
+<td class="cellrowborder" rowspan="3" align="left" valign="top" width="13.58%" headers="mcps1.1.8.1.6 "><p id="p834373220507"><a name="p834373220507"></a><a name="p834373220507"></a>是</p>
+</td>
+<td class="cellrowborder" rowspan="3" valign="top" width="28.139999999999997%" headers="mcps1.1.8.1.7 "><p id="p198311336213"><a name="p198311336213"></a><a name="p198311336213"></a>Hi3519DV500：满足以下规格使用图像分析引擎实现：</p>
+<a name="ol121173014714"></a><a name="ol121173014714"></a><ol id="ol121173014714"><li>data 的各维≤32768且C维≤4096</li><li>data 输入不被其他算子共享消费</li><li>离线 indices 值在 [-32768, 32767] 范围内</li><li>updates 为在线输入</li></ol>
+<p id="p152435148017"><a name="p152435148017"></a><a name="p152435148017"></a>Hi3516CV610：使用CPU实现</p>
+</td>
+</tr>
+<tr id="row19861017101110"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 "><p id="p17744302115"><a name="p17744302115"></a><a name="p17744302115"></a>indices</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.2 "><p id="p674153015111"><a name="p674153015111"></a><a name="p674153015111"></a>input</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.3 "><p id="p6740308119"><a name="p6740308119"></a><a name="p6740308119"></a>int64</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.4 "><p id="p1974103016115"><a name="p1974103016115"></a><a name="p1974103016115"></a>要替换的数据切片在输出中的坐标值</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.5 "><p id="p1674193051112"><a name="p1674193051112"></a><a name="p1674193051112"></a>支持</p>
+</td>
+</tr>
+<tr id="row109752011118"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 "><p id="p17453018119"><a name="p17453018119"></a><a name="p17453018119"></a>updates</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.2 "><p id="p117433012115"><a name="p117433012115"></a><a name="p117433012115"></a>input</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.3 "><p id="p67443019110"><a name="p67443019110"></a><a name="p67443019110"></a>float</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.4 "><p id="p07417303114"><a name="p07417303114"></a><a name="p07417303114"></a>要替换的值</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.5 "><p id="p1974113012114"><a name="p1974113012114"></a><a name="p1974113012114"></a>支持</p>
+</td>
+</tr>
+</tbody>
+</table>
+
 #### Selu<a name="ZH-CN_TOPIC_0000001619887466"></a>
 
 opset version: 13
@@ -15934,32 +16243,32 @@ opset version: 11
 <th class="cellrowborder" rowspan="2" valign="top" id="mcps1.1.8.1.6"><p id="p16970144673414"><a name="p16970144673414"></a><a name="p16970144673414"></a>是否支持离线data输入</p>
 </th>
 </tr>
-<tr id="row13252184184010"><th class="cellrowborder" valign="top" id="mcps1.1.8.2.1"><p id="p825215413401"><a name="p825215413401"></a><a name="p825215413401"></a>Hi3519DV500</p>
+<tr id="row13252184184010"><th class="cellrowborder" valign="top" id="mcps1.1.8.2.5"><p id="p825215413401"><a name="p825215413401"></a><a name="p825215413401"></a>Hi3519DV500</p>
 </th>
-<th class="cellrowborder" valign="top" id="mcps1.1.8.2.2"><p id="p125244174019"><a name="p125244174019"></a><a name="p125244174019"></a>Hi3516CV610</p>
+<th class="cellrowborder" valign="top" id="mcps1.1.8.2.6"><p id="p125244174019"><a name="p125244174019"></a><a name="p125244174019"></a>Hi3516CV610</p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="row191162416362"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 mcps1.1.8.2.1 "><p id="p7350205517305"><a name="p7350205517305"></a><a name="p7350205517305"></a>input</p>
+<tbody><tr id="row191162416362"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 mcps1.1.8.2.1 mcps1.1.8.2.5 "><p id="p7350205517305"><a name="p7350205517305"></a><a name="p7350205517305"></a>input</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.2 mcps1.1.8.2.2 "><p id="p33501555183010"><a name="p33501555183010"></a><a name="p33501555183010"></a>input</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.2 mcps1.1.8.2.2 mcps1.1.8.2.6 "><p id="p33501555183010"><a name="p33501555183010"></a><a name="p33501555183010"></a>input</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.3 "><p id="p14350155515307"><a name="p14350155515307"></a><a name="p14350155515307"></a>float</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.3 mcps1.1.8.2.3 "><p id="p14350155515307"><a name="p14350155515307"></a><a name="p14350155515307"></a>float</p>
 </td>
-<td class="cellrowborder" align="left" valign="top" headers="mcps1.1.8.1.4 "><p id="p73511255133014"><a name="p73511255133014"></a><a name="p73511255133014"></a>数据</p>
+<td class="cellrowborder" align="left" valign="top" headers="mcps1.1.8.1.4 mcps1.1.8.2.4 "><p id="p73511255133014"><a name="p73511255133014"></a><a name="p73511255133014"></a>数据</p>
 </td>
 <td class="cellrowborder" colspan="2" align="left" valign="top" headers="mcps1.1.8.1.5 "><a name="ol13987473121"></a><a name="ol13987473121"></a><ol id="ol13987473121"><li>仅支持4D shape NCHW，且N=1。</li><li>H/W必须是blocksize的整数倍。</li></ol>
 </td>
-<td class="cellrowborder" rowspan="2" align="left" valign="top" headers="mcps1.1.8.1.6 "><p id="p535113552303"><a name="p535113552303"></a><a name="p535113552303"></a>是</p>
+<td class="cellrowborder" rowspan="2" align="left" valign="top" headers="mcps1.1.8.1.6 mcps1.1.8.2.7 "><p id="p535113552303"><a name="p535113552303"></a><a name="p535113552303"></a>是</p>
 </td>
 </tr>
-<tr id="row192172448301"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 mcps1.1.8.2.1 "><p id="p193511955153017"><a name="p193511955153017"></a><a name="p193511955153017"></a>blocksize</p>
+<tr id="row192172448301"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 mcps1.1.8.2.1 mcps1.1.8.2.5 "><p id="p193511955153017"><a name="p193511955153017"></a><a name="p193511955153017"></a>blocksize</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.2 mcps1.1.8.2.2 "><p id="p1535175518307"><a name="p1535175518307"></a><a name="p1535175518307"></a>attribute</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.2 mcps1.1.8.2.2 mcps1.1.8.2.6 "><p id="p1535175518307"><a name="p1535175518307"></a><a name="p1535175518307"></a>attribute</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.3 "><p id="p93516559309"><a name="p93516559309"></a><a name="p93516559309"></a>int</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.3 mcps1.1.8.2.3 "><p id="p93516559309"><a name="p93516559309"></a><a name="p93516559309"></a>int</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.4 "><p id="p235125583013"><a name="p235125583013"></a><a name="p235125583013"></a>取空间的大小</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.4 mcps1.1.8.2.4 "><p id="p235125583013"><a name="p235125583013"></a><a name="p235125583013"></a>取空间的大小</p>
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.8.1.5 "><p id="p57381711104020"><a name="p57381711104020"></a><a name="p57381711104020"></a>支持[1, 255]</p>
 </td>
@@ -16906,8 +17215,6 @@ opset version: 11
 
 -   **[ReduceProd](#ZH-CN_TOPIC_0000001433680337)**  
 
--   **[ScatterND](#ZH-CN_TOPIC_0000001722006905)**  
-
 -   **[Selu](#ZH-CN_TOPIC_0000001619567642)**  
 
 -   **[Shrink](#ZH-CN_TOPIC_0000001433360301)**  
@@ -17652,7 +17959,8 @@ opset version: 13
 </td>
 <td class="cellrowborder" valign="top" width="16.14838516148385%" headers="mcps1.1.7.1.4 "><p id="p19885154217317"><a name="p19885154217317"></a><a name="p19885154217317"></a>坐标</p>
 </td>
-<td class="cellrowborder" valign="top" width="27.85721427857214%" headers="mcps1.1.7.1.5 "><p id="p1688515421533"><a name="p1688515421533"></a><a name="p1688515421533"></a>shape为[N,H,W,2]，数值范围[-1,1]</p>
+<td class="cellrowborder" valign="top" width="27.85721427857214%" headers="mcps1.1.7.1.5 "><p id="p1688515421533"><a name="p1688515421533"></a><a name="p1688515421533"></a>shape为[N,H,W,2]，</p>
+<p id="p1961948151210"><a name="p1961948151210"></a><a name="p1961948151210"></a>数值范围大部分值应在 [-1, 1] 范围内。如果网格的值超出 [-1, 1] 范围，则相应的输出将按照 padding_mode 的定义进行处理。</p>
 </td>
 <td class="cellrowborder" valign="top" width="18.66813318668133%" headers="mcps1.1.7.1.6 "><p id="p1813716263146"><a name="p1813716263146"></a><a name="p1813716263146"></a>否</p>
 </td>
@@ -18744,65 +19052,6 @@ opset version: 13
 </tbody>
 </table>
 
-#### ScatterND<a name="ZH-CN_TOPIC_0000001722006905"></a>
-
-功能描述：替换输入数据指定位置的值。
-
-opset version: 13
-
-<a name="table148616412366"></a>
-<table><thead align="left"><tr id="row1811634117362"><th class="cellrowborder" valign="top" width="13.328667133286674%" id="mcps1.1.7.1.1"><p id="p611654111369"><a name="p611654111369"></a><a name="p611654111369"></a>参数名</p>
-</th>
-<th class="cellrowborder" valign="top" width="13.328667133286674%" id="mcps1.1.7.1.2"><p id="p311624118367"><a name="p311624118367"></a><a name="p311624118367"></a>参数/输入</p>
-</th>
-<th class="cellrowborder" valign="top" width="10.66893310668933%" id="mcps1.1.7.1.3"><p id="p67361657125817"><a name="p67361657125817"></a><a name="p67361657125817"></a>数据类型</p>
-</th>
-<th class="cellrowborder" valign="top" width="19.998000199980005%" id="mcps1.1.7.1.4"><p id="p12886172819362"><a name="p12886172819362"></a><a name="p12886172819362"></a>参数含义</p>
-</th>
-<th class="cellrowborder" valign="top" width="24.007599240075994%" id="mcps1.1.7.1.5"><p id="p01479397346"><a name="p01479397346"></a><a name="p01479397346"></a>规格</p>
-</th>
-<th class="cellrowborder" valign="top" width="18.66813318668133%" id="mcps1.1.7.1.6"><p id="p16970144673414"><a name="p16970144673414"></a><a name="p16970144673414"></a>是否支持离线data输入</p>
-</th>
-</tr>
-</thead>
-<tbody><tr id="row69234164115"><td class="cellrowborder" valign="top" width="13.328667133286674%" headers="mcps1.1.7.1.1 "><p id="p16741630161111"><a name="p16741630161111"></a><a name="p16741630161111"></a>data</p>
-</td>
-<td class="cellrowborder" valign="top" width="13.328667133286674%" headers="mcps1.1.7.1.2 "><p id="p15741030181118"><a name="p15741030181118"></a><a name="p15741030181118"></a>input</p>
-</td>
-<td class="cellrowborder" valign="top" width="10.66893310668933%" headers="mcps1.1.7.1.3 "><p id="p1674830151114"><a name="p1674830151114"></a><a name="p1674830151114"></a>float</p>
-</td>
-<td class="cellrowborder" valign="top" width="19.998000199980005%" headers="mcps1.1.7.1.4 "><p id="p0741130141117"><a name="p0741130141117"></a><a name="p0741130141117"></a>数据</p>
-</td>
-<td class="cellrowborder" valign="top" width="24.007599240075994%" headers="mcps1.1.7.1.5 "><p id="p1574123021114"><a name="p1574123021114"></a><a name="p1574123021114"></a>支持</p>
-</td>
-<td class="cellrowborder" rowspan="3" align="left" valign="top" width="18.66813318668133%" headers="mcps1.1.7.1.6 "><p id="p834373220507"><a name="p834373220507"></a><a name="p834373220507"></a>是</p>
-</td>
-</tr>
-<tr id="row19861017101110"><td class="cellrowborder" valign="top" headers="mcps1.1.7.1.1 "><p id="p17744302115"><a name="p17744302115"></a><a name="p17744302115"></a>indices</p>
-</td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.2 "><p id="p674153015111"><a name="p674153015111"></a><a name="p674153015111"></a>input</p>
-</td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.3 "><p id="p6740308119"><a name="p6740308119"></a><a name="p6740308119"></a>int64</p>
-</td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.4 "><p id="p1974103016115"><a name="p1974103016115"></a><a name="p1974103016115"></a>要替换的数据切片在输出中的坐标值</p>
-</td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p1674193051112"><a name="p1674193051112"></a><a name="p1674193051112"></a>支持</p>
-</td>
-</tr>
-<tr id="row109752011118"><td class="cellrowborder" valign="top" headers="mcps1.1.7.1.1 "><p id="p17453018119"><a name="p17453018119"></a><a name="p17453018119"></a>updates</p>
-</td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.2 "><p id="p117433012115"><a name="p117433012115"></a><a name="p117433012115"></a>input</p>
-</td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.3 "><p id="p67443019110"><a name="p67443019110"></a><a name="p67443019110"></a>float</p>
-</td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.4 "><p id="p07417303114"><a name="p07417303114"></a><a name="p07417303114"></a>要替换的值</p>
-</td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p1974113012114"><a name="p1974113012114"></a><a name="p1974113012114"></a>支持</p>
-</td>
-</tr>
-</tbody>
-</table>
-
 #### Selu<a name="ZH-CN_TOPIC_0000001619567642"></a>
 
 opset version: 13
@@ -19301,8 +19550,7 @@ ATC工具支持两种ROI输入格式。
 </tr>
 <tr id="row16961844135319"><td class="cellrowborder" valign="top" width="18.11%" headers="mcps1.1.3.1.1 "><p id="p196973441535"><a name="p196973441535"></a><a name="p196973441535"></a>input_c</p>
 </td>
-<td class="cellrowborder" valign="top" width="81.89%" headers="mcps1.1.3.1.2 "><p id="p11697124495315"><a name="p11697124495315"></a><a name="p11697124495315"></a>input_c % (64 / data_bit_num) = 0</p>
-<p id="p029215222261"><a name="p029215222261"></a><a name="p029215222261"></a>input_c &lt;= 8192</p>
+<td class="cellrowborder" valign="top" width="81.89%" headers="mcps1.1.3.1.2 "><p id="p1312799121413"><a name="p1312799121413"></a><a name="p1312799121413"></a>input_c % (64 / data_bit_num) = 0，且 input_c &lt;= 8192</p>
 </td>
 </tr>
 <tr id="row176252039105313"><td class="cellrowborder" valign="top" width="18.11%" headers="mcps1.1.3.1.1 "><p id="p8625123985317"><a name="p8625123985317"></a><a name="p8625123985317"></a>kernel</p>
@@ -19362,7 +19610,7 @@ ATC工具支持两种ROI输入格式。
 <td class="cellrowborder" valign="top" width="83.93%" headers="mcps1.1.3.1.2 "><p id="p6855172514453"><a name="p6855172514453"></a><a name="p6855172514453"></a>output_w % 16 = 0</p>
 </td>
 </tr>
-<tr id="row18116941193611"><td class="cellrowborder" valign="top" width="16.07%" headers="mcps1.1.3.1.1 "><p id="p7855172564516"><a name="p7855172564516"></a><a name="p7855172564516"></a>ouput_h</p>
+<tr id="row18116941193611"><td class="cellrowborder" valign="top" width="16.07%" headers="mcps1.1.3.1.1 "><p id="p7855172564516"><a name="p7855172564516"></a><a name="p7855172564516"></a><span id="ph165961647171220"><a name="ph165961647171220"></a><a name="ph165961647171220"></a>output_h</span></p>
 </td>
 <td class="cellrowborder" valign="top" width="83.93%" headers="mcps1.1.3.1.2 "><p id="p385512515452"><a name="p385512515452"></a><a name="p385512515452"></a>&gt; 1</p>
 </td>

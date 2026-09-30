@@ -8,7 +8,7 @@
 #include <sys/socket.h>
 #include "ot_osal.h"
 
-#define OSAL_UDS_SOCKET_PATH            "/tmp/osal_uds_server.sock"
+#define OSAL_UDS_SOCKET_PATH            "/run/sdk_server/osal_uds_server.sock"
 #define OSAL_UDS_MAGIC                  0x4F53414C                  /* 'OSAL' */
 #define OSAL_UDS_MAX_DEV_NAME_LEN       48                          /* same with OSAL_MAX_DEV_NAME_LEN */
 #define OSAL_UDS_HEARTBEAT_INTERVAL     3                           /* heartbeat interval (seconds) */
@@ -36,6 +36,9 @@ int osal_uds_copy_to_shm(int shmfd, size_t shm_size, const void *data, size_t da
     osal_uds_copy_to_shm_func copy_to_shm);
 int osal_uds_copy_to_usr(int shmfd, size_t shm_size, void *data, size_t data_size,
     osal_uds_copy_to_usr_func copy_to_usr);
+
+void osal_uds_retain_shm(void);
+void osal_uds_release_shm(void *shm_addr, size_t shm_size);
 
 /* Message types */
 typedef enum {
