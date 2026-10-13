@@ -25,6 +25,9 @@ common_clean:
 $(target):common
 	@echo "~~~~~~~~~~Start build $@~~~~~~~~~~"
 	@cd $@ && make
+
+kol:scene_auto
+
 $(target_clean):
 	@echo "~~~~~~~~~~Start clean $(subst _clean,,$@)~~~~~~~~~~"
 	@cd $(subst _clean,,$@) && make clean
