@@ -55,10 +55,11 @@ SVP_NNN PC 发布包，用于将开源框架模型（Caffe、ONNX 等）转换�
 
   * **SVP ACL**：基于 C 语言的图像分析应用开发 API 库。
 
-| 版本       | 下载链接                                                                                              | 备注 |
-| :------- | :------------------------------------------------------------------------------------------------ | :- |
-| 5.0.3.11 | [下载地址](https://gitcode.com/HiSpark/Hi3516CV610/releases/download/Tools_V1.0.1/SVP_PC.tar.gz)      |    |
-| 5.0.3.14 | [下载地址](https://gitcode.com/HiSpark/Hi3516CV610/releases/download/Tools_V2.1.0_Beta/SVP_PC.tar.gz) |    |
+| 版本     | 下载链接                                                     | 备注 |
+| :------- | :----------------------------------------------------------- | :--- |
+| 5.0.3.11 | [下载地址](https://gitcode.com/HiSpark/Hi3516CV610/releases/download/Tools_V1.0.1/SVP_PC.tar.gz) |      |
+| 5.0.3.14 | [下载地址](https://gitcode.com/HiSpark/Hi3516CV610/releases/download/Tools_V2.1.0_Beta/SVP_PC.tar.gz) |      |
+| 5.0.3.17 | [下载地址](https://gitcode.com/HiSpark/Hi3516CV610/releases/download/Tools_V2.2.0_Beta/SVP_PC_V5.0.3.17.rar) |      |
 
 参考文档：`docs/zh-CN/tools/SVP_NPU/`（含快速上手、ATC、AMCT、MindCmd、应用开发、驱动安装等指南）
 
