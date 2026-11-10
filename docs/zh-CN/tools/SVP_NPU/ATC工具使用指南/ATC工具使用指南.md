@@ -2693,7 +2693,7 @@ CUBE算子：Conv,ConvTranspose,DepthwiseConv,InnerProduct,Gemm,MatMul,Pooling�
 --matmul_per_channel_enable=1
 ```
 
-依赖约束：Hi3516CV610不支持
+依赖约束：Hi3516CV610仅支持Matmul算子
 
 #### --data\_symmetric\_quant\_enable<a name="ZH-CN_TOPIC_0000002282004772"></a>
 
@@ -3518,6 +3518,7 @@ np.savetxt("anchors_txt", anchors, fmt="%.6f")
 -   GemmTransformToFc：Flatten/Reshape+Gemm转成FC层，H3519DV500不支持该配置。
 -   TransformerFusion：开启开源swin/vit等transformer网络结构优化，转换为picovison对应结构。
 -   PermuteOptimizeFusion：Permute消除图优化，消除冗余permute和reshape，开启会性能提升。默认开启。
+-   RopeFusion：识别匹配rope结构，融合成rope单算子，开启后性能会提升。默认开启。
 
 配置文件样例如下，冒号前面为融合规则名，后面字段表示融合规则是否开启（文件名举例为_fusion\_switch.txt_：
 
@@ -3736,7 +3737,7 @@ Hi3519DV500支持不指定fusion\_switch.txt文件路径，直接配置融合规
 --gelu_high_precision_mode=1
 ```
 
-依赖约束：仅支持Hi3519DV500。
+依赖约束：仅支持Hi3519DV500、Hi3516CV610。
 
 #### --group\_conv\_trans\_depthwise\_enable<a name="ZH-CN_TOPIC_0000002187914596"></a>
 
@@ -3848,6 +3849,8 @@ Hi3519DV500支持不指定fusion\_switch.txt文件路径，直接配置融合规
 -   **[--cutoff\_layer](#ZH-CN_TOPIC_0000001549399797)**  
 
 -   **[--board\_single\_push\_enable](#ZH-CN_TOPIC_0000002223351865)**  
+
+-   **[--log\_size\_limit\_enable](#ZH-CN_TOPIC_0000002755123346)**  
 
 #### --save\_original\_model<a name="ZH-CN_TOPIC_0000001433560789"></a>
 
@@ -4058,6 +4061,30 @@ atc --mode=1 --om=$HOME/test/resnet50.prototxt  --json=$HOME/test/out/resnet50.j
 ```
 
 依赖约束：Hi3516DV500不支持。
+
+#### --log\_size\_limit\_enable<a name="ZH-CN_TOPIC_0000002755123346"></a>
+
+功能说明：是否使能日志大小限制。
+
+参数取值：
+
+-   参数值
+
+    −false：关闭日志大小限制。
+
+    −true： 开启日志大小限制，mapper\_error.log和mapper\_debug.log最大1G，超过1G不再记录日志。
+
+-   参数默认值：true
+
+    推荐配置及收益：无
+
+    示例：
+
+    ```
+    --log_size_limit_enable=false
+    ```
+
+    依赖约束：无
 
 ## 仅文件方式支持的参数<a name="ZH-CN_TOPIC_0000001544609257"></a>
 
@@ -9064,6 +9091,8 @@ Hi3516CV610 需满足:
 
 -   **[GatherElements](#ZH-CN_TOPIC_0000002749248701)**  
 
+-   **[GatherND](#ZH-CN_TOPIC_0000002773015357)**  
+
 -   **[Gemm](#ZH-CN_TOPIC_0000001433520001)**  
 
 -   **[GlobalAveragePool](#ZH-CN_TOPIC_0000001604574621)**  
@@ -10213,7 +10242,7 @@ opset version: 11
 规格约束：
 
 -   Hi3519DV500：当Convolution的输入NCHW的N不等于1时， 输入和输出channel 需满足以下条件：（data\_bit\_num \* channel） % 64 == 0，例如当输入为8bit，channel需为8的倍数；当Convolution输入是数据层时，输入无上述限制；支持图片输入，支持的类型包括YUV420SP、YVU420SP、BGR\_PLANNAR、RGB\_PLANNAR、BGR\_PACKAGE、RGB\_PACKAGE；不支持group \> 1。
--   Hi3516CV610：当Convolution的输入NCHW的N不等于1时， 输入和输出channel都需为8的倍数；不支持图片输入；不支持group \> 1；不支持S16计算，如果配置S16会回退为S8。
+-   Hi3516CV610：当Convolution的输入NCHW（或者Conv1d的NCW）的N不等于1时， 输入和输出channel都需为8的倍数；不支持图片输入；不支持group \> 1；不支持S16计算，如果配置S16会回退为S8。
 
 data\_bit\_num 表示计算数据位宽，当计算数据类型为U4/S4时，data\_bit\_num = 4；当计算数据类型为U8/S8时，data\_bit\_num = 8；当计算数据类型为U16/S16时，data\_bit\_num = 16。
 
@@ -10240,7 +10269,8 @@ data\_bit\_num 表示计算数据位宽，当计算数据类型为U4/S4时，dat
 </td>
 <td class="cellrowborder" align="left" valign="top" width="23.200000000000003%" headers="mcps1.1.7.1.4 "><p id="p19412183955419"><a name="p19412183955419"></a><a name="p19412183955419"></a>数据</p>
 </td>
-<td class="cellrowborder" align="left" valign="top" width="25.259999999999998%" headers="mcps1.1.7.1.5 "><p id="p11412193915412"><a name="p11412193915412"></a><a name="p11412193915412"></a>N×C×H×W</p>
+<td class="cellrowborder" align="left" valign="top" width="25.259999999999998%" headers="mcps1.1.7.1.5 "><p id="p1268463116318"><a name="p1268463116318"></a><a name="p1268463116318"></a>N×C×W（Conv1d）</p>
+<p id="p11412193915412"><a name="p11412193915412"></a><a name="p11412193915412"></a>N×C×H×W（Conv2d）</p>
 <p id="p2412203919541"><a name="p2412203919541"></a><a name="p2412203919541"></a></p>
 </td>
 <td class="cellrowborder" rowspan="9" align="left" valign="top" width="12.540000000000001%" headers="mcps1.1.7.1.6 "><p id="p12412039205414"><a name="p12412039205414"></a><a name="p12412039205414"></a>否</p>
@@ -10254,7 +10284,7 @@ data\_bit\_num 表示计算数据位宽，当计算数据类型为U4/S4时，dat
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.7.1.4 "><p id="p16412439145419"><a name="p16412439145419"></a><a name="p16412439145419"></a>权重</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p165831533113418"><a name="p165831533113418"></a><a name="p165831533113418"></a>必须为离线，M×C/group×kH×kW</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p165831533113418"><a name="p165831533113418"></a><a name="p165831533113418"></a>必须为离线，Conv1d：C×M/group×kW，Conv2d：M×C/group×kH×kW</p>
 </td>
 </tr>
 <tr id="row4955813125415"><td class="cellrowborder" valign="top" headers="mcps1.1.7.1.1 "><p id="p1741253925411"><a name="p1741253925411"></a><a name="p1741253925411"></a>B</p>
@@ -10287,7 +10317,7 @@ data\_bit\_num 表示计算数据位宽，当计算数据类型为U4/S4时，dat
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.7.1.4 "><p id="p4413239125413"><a name="p4413239125413"></a><a name="p4413239125413"></a>沿各轴dilation的大小</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p154134392541"><a name="p154134392541"></a><a name="p154134392541"></a>大小为2，配置后 (kernel-1) × dilation + 1 &lt; 255</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p154134392541"><a name="p154134392541"></a><a name="p154134392541"></a><span id="ph18940038164417"><a name="ph18940038164417"></a><a name="ph18940038164417"></a>Conv1d大小为1；Conv2d</span>大小为2<span id="ph175883347447"><a name="ph175883347447"></a><a name="ph175883347447"></a>；</span>配置后 (kernel-1) × dilation + 1 &lt; 255</p>
 </td>
 </tr>
 <tr id="row20175161785418"><td class="cellrowborder" valign="top" headers="mcps1.1.7.1.1 "><p id="p1841313935413"><a name="p1841313935413"></a><a name="p1841313935413"></a>group</p>
@@ -10309,7 +10339,8 @@ data\_bit\_num 表示计算数据位宽，当计算数据类型为U4/S4时，dat
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.7.1.4 "><p id="p1641315395548"><a name="p1641315395548"></a><a name="p1641315395548"></a>卷积kernel的大小</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p20413183915413"><a name="p20413183915413"></a><a name="p20413183915413"></a>大小为2，顺序为(height, width),受dilation、输入数据类型和输出数据类型的影响</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p8519195119410"><a name="p8519195119410"></a><a name="p8519195119410"></a>Conv1d kernel_shape 大小为1；</p>
+<p id="p20413183915413"><a name="p20413183915413"></a><a name="p20413183915413"></a>Conv2d kernel_shape 大小为2，顺序为(height, width),受dilation、输入数据类型和输出数据类型的影响</p>
 <a name="ul167426107198"></a><a name="ul167426107198"></a><ul id="ul167426107198"><li>Hi3519DV500：高，宽配置范围[1, 64]</li><li>Hi3516CV610：高，宽配置范围[1, 15]</li></ul>
 </td>
 </tr>
@@ -10321,7 +10352,7 @@ data\_bit\_num 表示计算数据位宽，当计算数据类型为U4/S4时，dat
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.7.1.4 "><p id="p1641320392549"><a name="p1641320392549"></a><a name="p1641320392549"></a>各轴起始位置补边的大小</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p9413939155410"><a name="p9413939155410"></a><a name="p9413939155410"></a>格式为 [x1_begin, x2_begin...x1_end, x2_end,...]，不可与auto_pad同时配置，配置范围：</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p9413939155410"><a name="p9413939155410"></a><a name="p9413939155410"></a><span id="ph773612674815"><a name="ph773612674815"></a><a name="ph773612674815"></a>Conv1d格式为</span><span id="ph1662421174811"><a name="ph1662421174811"></a><a name="ph1662421174811"></a>[x1_begin, x1_end]，Conv2d</span>格式为 [x1_begin, x2_begin...x1_end, x2_end,...]，不可与auto_pad同时配置，配置范围：</p>
 <a name="ul1926814132013"></a><a name="ul1926814132013"></a><ul id="ul1926814132013"><li>Hi3519DV500：[0, 15]</li><li>Hi3516CV610：[0, 7]</li></ul>
 <p id="p1024141282312"><a name="p1024141282312"></a><a name="p1024141282312"></a>且须满足pad &lt;=(kernel-1)×dilation+1</p>
 </td>
@@ -10334,7 +10365,8 @@ data\_bit\_num 表示计算数据位宽，当计算数据类型为U4/S4时，dat
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.7.1.4 "><p id="p841383955411"><a name="p841383955411"></a><a name="p841383955411"></a>沿各轴stride的大小</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p1241318399548"><a name="p1241318399548"></a><a name="p1241318399548"></a>大小为2，顺序为(height, width), 配置范围：</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p05027211762"><a name="p05027211762"></a><a name="p05027211762"></a>Conv1d strides大小为1；</p>
+<p id="p1241318399548"><a name="p1241318399548"></a><a name="p1241318399548"></a>Conv2d strides大小为2，顺序为(height, width), 配置范围：</p>
 <a name="ul72872232114"></a><a name="ul72872232114"></a><ul id="ul72872232114"><li>Hi3519DV500：[1, 255]</li><li>Hi3516CV610：[1, 16]</li></ul>
 </td>
 </tr>
@@ -10356,9 +10388,9 @@ opset version: 11
 </th>
 <th class="cellrowborder" valign="top" width="15%" id="mcps1.1.7.1.3"><p id="p17116154113613"><a name="p17116154113613"></a><a name="p17116154113613"></a>数据类型</p>
 </th>
-<th class="cellrowborder" valign="top" width="21.12%" id="mcps1.1.7.1.4"><p id="p12886172819362"><a name="p12886172819362"></a><a name="p12886172819362"></a>参数含义</p>
+<th class="cellrowborder" valign="top" width="20.8%" id="mcps1.1.7.1.4"><p id="p12886172819362"><a name="p12886172819362"></a><a name="p12886172819362"></a>参数含义</p>
 </th>
-<th class="cellrowborder" valign="top" width="26.619999999999997%" id="mcps1.1.7.1.5"><p id="p01479397346"><a name="p01479397346"></a><a name="p01479397346"></a>规格</p>
+<th class="cellrowborder" valign="top" width="26.939999999999998%" id="mcps1.1.7.1.5"><p id="p01479397346"><a name="p01479397346"></a><a name="p01479397346"></a>规格</p>
 </th>
 <th class="cellrowborder" valign="top" width="13.26%" id="mcps1.1.7.1.6"><p id="p16970144673414"><a name="p16970144673414"></a><a name="p16970144673414"></a>是否支持离线data输入</p>
 </th>
@@ -10370,9 +10402,9 @@ opset version: 11
 </td>
 <td class="cellrowborder" valign="top" width="15%" headers="mcps1.1.7.1.3 "><p id="p5348142916566"><a name="p5348142916566"></a><a name="p5348142916566"></a>float</p>
 </td>
-<td class="cellrowborder" align="left" valign="top" width="21.12%" headers="mcps1.1.7.1.4 "><p id="p10348102912566"><a name="p10348102912566"></a><a name="p10348102912566"></a>数据</p>
+<td class="cellrowborder" align="left" valign="top" width="20.8%" headers="mcps1.1.7.1.4 "><p id="p10348102912566"><a name="p10348102912566"></a><a name="p10348102912566"></a>数据</p>
 </td>
-<td class="cellrowborder" align="left" valign="top" width="26.619999999999997%" headers="mcps1.1.7.1.5 "><p id="p13481429155610"><a name="p13481429155610"></a><a name="p13481429155610"></a>支持</p>
+<td class="cellrowborder" align="left" valign="top" width="26.939999999999998%" headers="mcps1.1.7.1.5 "><p id="p13481429155610"><a name="p13481429155610"></a><a name="p13481429155610"></a>支持 3D 和 4D shape，分别对应ConvTranspose1d和ConvTranspose2d</p>
 </td>
 <td class="cellrowborder" rowspan="11" align="left" valign="top" width="13.26%" headers="mcps1.1.7.1.6 "><p id="p15348529185611"><a name="p15348529185611"></a><a name="p15348529185611"></a>否</p>
 </td>
@@ -10385,7 +10417,7 @@ opset version: 11
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.7.1.4 "><p id="p183481629145616"><a name="p183481629145616"></a><a name="p183481629145616"></a>权重</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p10985165216358"><a name="p10985165216358"></a><a name="p10985165216358"></a>必须为离线，C×M/group×kH×kW</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p10985165216358"><a name="p10985165216358"></a><a name="p10985165216358"></a>必须为离线，ConvTranspose1d：C×M/group×kW，ConvTranspose2d：C×M/group×kH×kW</p>
 </td>
 </tr>
 <tr id="row4955813125415"><td class="cellrowborder" valign="top" headers="mcps1.1.7.1.1 "><p id="p12348029175615"><a name="p12348029175615"></a><a name="p12348029175615"></a>B</p>
@@ -10418,7 +10450,8 @@ opset version: 11
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.7.1.4 "><p id="p15348132915610"><a name="p15348132915610"></a><a name="p15348132915610"></a>沿各轴dilation的大小</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p1034842965613"><a name="p1034842965613"></a><a name="p1034842965613"></a>dilation的个数等于输入维度大小，支持1~15，配置后 (kernel-1) × dilation + 1 &lt; 255</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p1034842965613"><a name="p1034842965613"></a><a name="p1034842965613"></a>dilation的个数等于输入维度大小，配置后 (kernel-1) × dilation + 1 &lt; 255</p>
+<a name="ul33561249143012"></a><a name="ul33561249143012"></a><ul id="ul33561249143012"><li>Hi3519DV500：配置范围[1, 15]</li><li>Hi3516CV610：配置范围[1, 8]</li></ul>
 </td>
 </tr>
 <tr id="row20175161785418"><td class="cellrowborder" valign="top" headers="mcps1.1.7.1.1 "><p id="p10348122915562"><a name="p10348122915562"></a><a name="p10348122915562"></a>group</p>
@@ -10440,7 +10473,7 @@ opset version: 11
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.7.1.4 "><p id="p834918290561"><a name="p834918290561"></a><a name="p834918290561"></a>卷积kernel的大小</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p234910293560"><a name="p234910293560"></a><a name="p234910293560"></a>大小为2，顺序为(height, width)受dilation、stride、input_channel、输入数据类型和输出数据类型的影响</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p234910293560"><a name="p234910293560"></a><a name="p234910293560"></a>ConvTranspose1d kernel_shape大小为1；ConvTranspose2d kernel_shape大小为2，顺序为(height, width)受dilation、stride、input_channel、输入数据类型和输出数据类型的影响</p>
 <a name="ul167426107198"></a><a name="ul167426107198"></a><ul id="ul167426107198"><li>Hi3519DV500：高，宽配置范围[1, 64]</li><li>Hi3516CV610：高，宽配置范围[1, 15]</li></ul>
 </td>
 </tr>
@@ -10474,7 +10507,7 @@ opset version: 11
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.7.1.4 "><p id="p1034952916566"><a name="p1034952916566"></a><a name="p1034952916566"></a>各轴起始位置补边的大小</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p1634916297564"><a name="p1634916297564"></a><a name="p1634916297564"></a>格式为 [x1_begin, x2_begin...x1_end, x2_end,...]，不可与auto_pad同时配置;若配置该项，须配置4个数[padUp, padLeft, padDown, padRight ]，分别表示配置的上、左、下、右补边数. kernel、stride和dilation影响支持范围</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p1634916297564"><a name="p1634916297564"></a><a name="p1634916297564"></a>格式为 [x1_begin, x2_begin...x1_end, x2_end,...]，不可与auto_pad同时配置;若配置该项，ConvTranspose1d须配置2个数[padLeft, padRight ]，分别表示配置的左、右补边数；ConvTranspose2d须配置4个数[padUp, padLeft, padDown, padRight ]，分别表示配置的上、左、下、右补边数. kernel、stride和dilation影响支持范围</p>
 <a name="ul1926814132013"></a><a name="ul1926814132013"></a><ul id="ul1926814132013"><li>Hi3519DV500：配置范围[0, 15]</li><li>Hi3516CV610：配置范围[0, 7]</li></ul>
 </td>
 </tr>
@@ -10486,7 +10519,7 @@ opset version: 11
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.7.1.4 "><p id="p33493296565"><a name="p33493296565"></a><a name="p33493296565"></a>沿各轴stride的大小</p>
 </td>
-<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p334912914562"><a name="p334912914562"></a><a name="p334912914562"></a>大小为2，顺序为(height, width), 配置范围：</p>
+<td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p334912914562"><a name="p334912914562"></a><a name="p334912914562"></a>ConvTranspose1d strides大小为1；ConvTranspose2d strides大小为2，顺序为(height, width),配置范围：</p>
 <a name="ul72872232114"></a><a name="ul72872232114"></a><ul id="ul72872232114"><li>Hi3519DV500：[1, 255]</li><li>Hi3516CV610：[1, 16]</li></ul>
 </td>
 </tr>
@@ -11336,9 +11369,9 @@ opset version: 13
 </th>
 <th class="cellrowborder" valign="top" width="29.927007299270077%" id="mcps1.1.8.1.5"><p id="p01479397346"><a name="p01479397346"></a><a name="p01479397346"></a>规格</p>
 </th>
-<th class="cellrowborder" valign="top" width="13.198680131986801%" id="mcps1.1.8.1.6"><p id="p16970144673414"><a name="p16970144673414"></a><a name="p16970144673414"></a>是否支持离线输入</p>
+<th class="cellrowborder" valign="top" width="13.18868113188681%" id="mcps1.1.8.1.6"><p id="p16970144673414"><a name="p16970144673414"></a><a name="p16970144673414"></a>是否支持离线输入</p>
 </th>
-<th class="cellrowborder" valign="top" width="19.848015198480155%" id="mcps1.1.8.1.7"><p id="p4916132012481"><a name="p4916132012481"></a><a name="p4916132012481"></a>其他约束</p>
+<th class="cellrowborder" valign="top" width="19.858014198580143%" id="mcps1.1.8.1.7"><p id="p4916132012481"><a name="p4916132012481"></a><a name="p4916132012481"></a>其他约束</p>
 </th>
 </tr>
 </thead>
@@ -11353,9 +11386,9 @@ opset version: 13
 <td class="cellrowborder" align="left" valign="top" width="29.927007299270077%" headers="mcps1.1.8.1.5 "><p id="p1730964412362"><a name="p1730964412362"></a><a name="p1730964412362"></a>当axis为W轴时，输入W支持的最大值。</p>
 <a name="ul9396551384"></a><a name="ul9396551384"></a><ul id="ul9396551384"><li>Hi3519DV500：65535</li><li>Hi3516CV610：4095</li></ul>
 </td>
-<td class="cellrowborder" align="left" valign="top" width="13.198680131986801%" headers="mcps1.1.8.1.6 "><p id="p220841417414"><a name="p220841417414"></a><a name="p220841417414"></a>是</p>
+<td class="cellrowborder" align="left" valign="top" width="13.18868113188681%" headers="mcps1.1.8.1.6 "><p id="p220841417414"><a name="p220841417414"></a><a name="p220841417414"></a>是</p>
 </td>
-<td class="cellrowborder" rowspan="3" valign="top" width="19.848015198480155%" headers="mcps1.1.8.1.7 "><p id="p391612010482"><a name="p391612010482"></a><a name="p391612010482"></a>走图像分析引擎需满足：axis对应的shape维度，小于U16最大值65535的约束，其余走CPU模式。</p>
+<td class="cellrowborder" rowspan="3" valign="top" width="19.858014198580143%" headers="mcps1.1.8.1.7 "><p id="p391612010482"><a name="p391612010482"></a><a name="p391612010482"></a>走图像分析引擎需满足：axis对应的shape维度，小于U16最大值65535的约束，其余走CPU模式。</p>
 </td>
 </tr>
 <tr id="row18336021845"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 "><p id="p620815141548"><a name="p620815141548"></a><a name="p620815141548"></a>indices</p>
@@ -11424,7 +11457,10 @@ opset version: 13
 </td>
 <td class="cellrowborder" align="left" valign="top" width="13.198680131986801%" headers="mcps1.1.8.1.6 "><p id="p220841417414"><a name="p220841417414"></a><a name="p220841417414"></a>是</p>
 </td>
-<td class="cellrowborder" rowspan="3" valign="top" width="19.848015198480155%" headers="mcps1.1.8.1.7 "><p id="p391612010482"><a name="p391612010482"></a><a name="p391612010482"></a>走图像分析引擎需满足：axis对应的shape维度，小于U16最大值65535的约束，其余走CPU模式。</p>
+<td class="cellrowborder" rowspan="3" valign="top" width="19.848015198480155%" headers="mcps1.1.8.1.7 "><p id="p14207131914011"><a name="p14207131914011"></a><a name="p14207131914011"></a>走图像分析引擎需满足：</p>
+<p id="p391612010482"><a name="p391612010482"></a><a name="p391612010482"></a>axis对应shape维度需小于等于U16最大值65535</p>
+<p id="p1271184152214"><a name="p1271184152214"></a><a name="p1271184152214"></a>indices所有维度相乘小于等于32768。</p>
+<p id="p472931829"><a name="p472931829"></a><a name="p472931829"></a>其余情况走CPU模式。</p>
 </td>
 </tr>
 <tr id="row18336021845"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 "><p id="p620815141548"><a name="p620815141548"></a><a name="p620815141548"></a>indices</p>
@@ -11436,7 +11472,7 @@ opset version: 13
 <td class="cellrowborder" valign="top" headers="mcps1.1.8.1.4 "><p id="p1220816141416"><a name="p1220816141416"></a><a name="p1220816141416"></a>需要提取的indices</p>
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.8.1.5 "><p id="p997394291519"><a name="p997394291519"></a><a name="p997394291519"></a>支持scalar/tensor输入。</p>
-<a name="ul18423912294"></a><a name="ul18423912294"></a><ul id="ul18423912294"><li>indices为在线输入时：[0,s-1]，s=shape(axis)</li><li>indices为离线输入时：[-s,s-1]，s=shape(axis)</li><li>indices为在线输入，shape(axis)&lt;=65535且rank(indices)&gt;1时：shape[-1]&lt;4096</li></ul>
+<a name="ul18423912294"></a><a name="ul18423912294"></a><ul id="ul18423912294"><li>indices为在线输入时：[0,s-1]，s=shape(axis)，在线输入负索引存在精度异常</li><li>indices为离线输入时：[-s,s-1]，s=shape(axis)</li><li>indices为在线输入，shape(axis)&lt;=65535且rank(indices)&gt;1时：shape[-1]&lt;=4096，大于4096时ATC转换失败</li></ul>
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.8.1.6 "><p id="p15745172282019"><a name="p15745172282019"></a><a name="p15745172282019"></a>是</p>
 </td>
@@ -11452,6 +11488,76 @@ opset version: 13
 <td class="cellrowborder" valign="top" headers="mcps1.1.8.1.5 "><p id="p112088141348"><a name="p112088141348"></a><a name="p112088141348"></a>[-r,r-1]，r=rank(input)</p>
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.8.1.6 "><p id="p167458226201"><a name="p167458226201"></a><a name="p167458226201"></a>不涉及</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+#### GatherND<a name="ZH-CN_TOPIC_0000002773015357"></a>
+
+功能描述：将指定轴方向指定indices的数据聚合在一起。
+
+opset version: 13
+
+<a name="table16535205225013"></a>
+<table><thead align="left"><tr id="row1953519527505"><th class="cellrowborder" valign="top" width="7.7976607017894635%" id="mcps1.1.8.1.1"><p id="p85361652195012"><a name="p85361652195012"></a><a name="p85361652195012"></a>参数名</p>
+</th>
+<th class="cellrowborder" valign="top" width="9.91702489253224%" id="mcps1.1.8.1.2"><p id="p1853615525501"><a name="p1853615525501"></a><a name="p1853615525501"></a>参数/输入</p>
+</th>
+<th class="cellrowborder" valign="top" width="8.987303808857343%" id="mcps1.1.8.1.3"><p id="p17116154113613"><a name="p17116154113613"></a><a name="p17116154113613"></a>数据类型</p>
+</th>
+<th class="cellrowborder" valign="top" width="13.206038188543436%" id="mcps1.1.8.1.4"><p id="p3536652205018"><a name="p3536652205018"></a><a name="p3536652205018"></a>参数含义</p>
+</th>
+<th class="cellrowborder" valign="top" width="31.520543836848947%" id="mcps1.1.8.1.5"><p id="p01479397346"><a name="p01479397346"></a><a name="p01479397346"></a>规格</p>
+</th>
+<th class="cellrowborder" valign="top" width="10.00699790062981%" id="mcps1.1.8.1.6"><p id="p16970144673414"><a name="p16970144673414"></a><a name="p16970144673414"></a>是否支持离线输入</p>
+</th>
+<th class="cellrowborder" valign="top" width="18.564430670798764%" id="mcps1.1.8.1.7"><p id="p4916132012481"><a name="p4916132012481"></a><a name="p4916132012481"></a>其他约束</p>
+</th>
+</tr>
+</thead>
+<tbody><tr id="row12536185210504"><td class="cellrowborder" valign="top" width="7.7976607017894635%" headers="mcps1.1.8.1.1 "><p id="p653616527504"><a name="p653616527504"></a><a name="p653616527504"></a>data</p>
+</td>
+<td class="cellrowborder" valign="top" width="9.91702489253224%" headers="mcps1.1.8.1.2 "><p id="p4536155218500"><a name="p4536155218500"></a><a name="p4536155218500"></a>input</p>
+</td>
+<td class="cellrowborder" valign="top" width="8.987303808857343%" headers="mcps1.1.8.1.3 "><p id="p25369526502"><a name="p25369526502"></a><a name="p25369526502"></a>float</p>
+</td>
+<td class="cellrowborder" valign="top" width="13.206038188543436%" headers="mcps1.1.8.1.4 "><p id="p195361452125018"><a name="p195361452125018"></a><a name="p195361452125018"></a>参数</p>
+</td>
+<td class="cellrowborder" valign="top" width="31.520543836848947%" headers="mcps1.1.8.1.5 "><a name="ul9396551384"></a><a name="ul9396551384"></a><ul id="ul9396551384"><li><span id="ph165731716587"><a name="ph165731716587"></a><a name="ph165731716587"></a>Hi3516CV610：不支持5D</span></li></ul>
+</td>
+<td class="cellrowborder" valign="top" width="10.00699790062981%" headers="mcps1.1.8.1.6 "><p id="p3536105210503"><a name="p3536105210503"></a><a name="p3536105210503"></a>是</p>
+</td>
+<td class="cellrowborder" rowspan="3" valign="top" width="18.564430670798764%" headers="mcps1.1.8.1.7 "><p id="p15536152105013"><a name="p15536152105013"></a><a name="p15536152105013"></a>索引对应的shape维度，<span id="ph1075492919258"><a name="ph1075492919258"></a><a name="ph1075492919258"></a>需</span>小于U16最大值65535。</p>
+<p id="p853665217503"><a name="p853665217503"></a><a name="p853665217503"></a></p>
+<p id="p16536252115018"><a name="p16536252115018"></a><a name="p16536252115018"></a></p>
+</td>
+</tr>
+<tr id="row1353685217506"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 "><p id="p135361752125013"><a name="p135361752125013"></a><a name="p135361752125013"></a>indices</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.2 "><p id="p4536252175016"><a name="p4536252175016"></a><a name="p4536252175016"></a>input</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.3 "><p id="p1653616528502"><a name="p1653616528502"></a><a name="p1653616528502"></a>int64</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.4 "><p id="p1220816141416"><a name="p1220816141416"></a><a name="p1220816141416"></a>需要提取的indices</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.5 "><p id="p997394291519"><a name="p997394291519"></a><a name="p997394291519"></a>支持scalar/tensor输入。</p>
+<a name="ul18423912294"></a><a name="ul18423912294"></a><ul id="ul18423912294"><li>indices为在线输入时：[0,s-1]，即indices[...,i]&lt;=data_shape[i]-1</li><li>indices为离线输入时：[-s,s-1]，即-data_shape[i]&lt;=indices[...,i]&lt;=data_shape[i]-1</li></ul>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.6 "><p id="p9536175215505"><a name="p9536175215505"></a><a name="p9536175215505"></a>是</p>
+</td>
+</tr>
+<tr id="row45361752135016"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 "><p id="p853665255016"><a name="p853665255016"></a><a name="p853665255016"></a>batch_dims</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.2 "><p id="p1299312775415"><a name="p1299312775415"></a><a name="p1299312775415"></a>attribute</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.3 "><p id="p1753675217504"><a name="p1753675217504"></a><a name="p1753675217504"></a>int32</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.4 "><p id="p25361552145019"><a name="p25361552145019"></a><a name="p25361552145019"></a>批维度的数量</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.5 "><p id="p1253635295010"><a name="p1253635295010"></a><a name="p1253635295010"></a>小于min(q, r)，q=rank(data) r=rank(indices)</p>
+</td>
+<td class="cellrowborder" valign="top" headers="mcps1.1.8.1.6 "><p id="p1253615525501"><a name="p1253615525501"></a><a name="p1253615525501"></a>不涉及</p>
 </td>
 </tr>
 </tbody>
@@ -13474,7 +13580,7 @@ opset version：13
 <td class="cellrowborder" valign="top" width="27.42725727427257%" headers="mcps1.1.7.1.4 "><p id="p1098541520326"><a name="p1098541520326"></a><a name="p1098541520326"></a>第一路输入，来自GridSampleXDec</p>
 </td>
 <td class="cellrowborder" valign="top" width="28.507149285071492%" headers="mcps1.1.7.1.5 "><p id="p18985615123210"><a name="p18985615123210"></a><a name="p18985615123210"></a>仅支持shape结构为5维, [n1, nx0, c, h, w]，且n1*nx0*c需&lt;4096；Hi3516CV610需满足n1*nx0*c&lt;4000;</p>
-<p id="p489914225612"><a name="p489914225612"></a><a name="p489914225612"></a>Hi3516CV610需满足，n1*nx0*c&lt;<span id="ph20814141214480"><a name="ph20814141214480"></a><a name="ph20814141214480"></a>4096</span>且n1*nx0&lt;2800, n1&lt;=120, nx0&lt;=40<span id="ph556193317487"><a name="ph556193317487"></a><a name="ph556193317487"></a>, 当c不是8的倍数且n1=1且h*w不等于1时，nx0</span><span id="ph46026421926"><a name="ph46026421926"></a><a name="ph46026421926"></a>*c&lt;=3500</span><span id="ph16440226636"><a name="ph16440226636"></a><a name="ph16440226636"></a>.</span></p>
+<p id="p489914225612"><a name="p489914225612"></a><a name="p489914225612"></a>Hi3516CV610需满足，n1*nx0*c&lt;4096且n1*nx0&lt;2800, n1&lt;=120, nx0&lt;=40, 当c不是8的倍数且n1=1且h*w不等于1时，nx0*c&lt;=3500.</p>
 </td>
 <td class="cellrowborder" rowspan="3" valign="top" width="15.858414158584141%" headers="mcps1.1.7.1.6 "><p id="p49856156324"><a name="p49856156324"></a><a name="p49856156324"></a>否</p>
 </td>
@@ -13488,7 +13594,7 @@ opset version：13
 <td class="cellrowborder" valign="top" headers="mcps1.1.7.1.4 "><p id="p19851015173215"><a name="p19851015173215"></a><a name="p19851015173215"></a>第二路输入，来自Softmax</p>
 </td>
 <td class="cellrowborder" valign="top" headers="mcps1.1.7.1.5 "><p id="p1398581514323"><a name="p1398581514323"></a><a name="p1398581514323"></a>仅支持shape结构为5维,</p>
-<p id="p159850156325"><a name="p159850156325"></a><a name="p159850156325"></a>[n1, ny0, c, h, w]，其中n1, c, h, w必须与X中对应轴一致，且n1*ny0*c需&lt;4096；Hi3516CV610需满足，n1*ny0*c&lt;<span id="ph13671384487"><a name="ph13671384487"></a><a name="ph13671384487"></a>4096</span>且n1*ny0&lt;2800, n1&lt;=120, ny0&lt;=40</p>
+<p id="p159850156325"><a name="p159850156325"></a><a name="p159850156325"></a>[n1, ny0, c, h, w]，其中n1, c, h, w必须与X中对应轴一致，且n1*ny0*c需&lt;4096；Hi3516CV610需满足，n1*ny0*c&lt;4096且n1*ny0&lt;2800, n1&lt;=120, ny0&lt;=40</p>
 </td>
 </tr>
 <tr id="row16985121512329"><td class="cellrowborder" valign="top" headers="mcps1.1.7.1.1 "><p id="p39851815113215"><a name="p39851815113215"></a><a name="p39851815113215"></a>index</p>
@@ -15721,37 +15827,36 @@ opset version: 11
 opset version: 13
 
 <a name="table148616412366"></a>
-<table><thead align="left"><tr id="row1811634117362"><th class="cellrowborder" valign="top" width="12.33%" id="mcps1.1.8.1.1"><p id="p611654111369"><a name="p611654111369"></a><a name="p611654111369"></a>参数名</p>
+<table><thead align="left"><tr id="row1811634117362"><th class="cellrowborder" valign="top" width="8.7%" id="mcps1.1.8.1.1"><p id="p611654111369"><a name="p611654111369"></a><a name="p611654111369"></a>参数名</p>
 </th>
-<th class="cellrowborder" valign="top" width="12.33%" id="mcps1.1.8.1.2"><p id="p311624118367"><a name="p311624118367"></a><a name="p311624118367"></a>参数/输入</p>
+<th class="cellrowborder" valign="top" width="11.4%" id="mcps1.1.8.1.2"><p id="p311624118367"><a name="p311624118367"></a><a name="p311624118367"></a>参数/输入</p>
 </th>
-<th class="cellrowborder" valign="top" width="9.87%" id="mcps1.1.8.1.3"><p id="p67361657125817"><a name="p67361657125817"></a><a name="p67361657125817"></a>数据类型</p>
+<th class="cellrowborder" valign="top" width="11.940000000000001%" id="mcps1.1.8.1.3"><p id="p67361657125817"><a name="p67361657125817"></a><a name="p67361657125817"></a>数据类型</p>
 </th>
-<th class="cellrowborder" valign="top" width="14.85%" id="mcps1.1.8.1.4"><p id="p12886172819362"><a name="p12886172819362"></a><a name="p12886172819362"></a>参数含义</p>
+<th class="cellrowborder" valign="top" width="17.34%" id="mcps1.1.8.1.4"><p id="p12886172819362"><a name="p12886172819362"></a><a name="p12886172819362"></a>参数含义</p>
 </th>
-<th class="cellrowborder" valign="top" width="8.9%" id="mcps1.1.8.1.5"><p id="p01479397346"><a name="p01479397346"></a><a name="p01479397346"></a>规格</p>
+<th class="cellrowborder" valign="top" width="5.58%" id="mcps1.1.8.1.5"><p id="p01479397346"><a name="p01479397346"></a><a name="p01479397346"></a>规格</p>
 </th>
-<th class="cellrowborder" valign="top" width="13.58%" id="mcps1.1.8.1.6"><p id="p16970144673414"><a name="p16970144673414"></a><a name="p16970144673414"></a>是否支持离线data输入</p>
+<th class="cellrowborder" valign="top" width="10.67%" id="mcps1.1.8.1.6"><p id="p16970144673414"><a name="p16970144673414"></a><a name="p16970144673414"></a>是否支持离线data输入</p>
 </th>
-<th class="cellrowborder" valign="top" width="28.139999999999997%" id="mcps1.1.8.1.7"><p id="p386711201324"><a name="p386711201324"></a><a name="p386711201324"></a>其他约束</p>
+<th class="cellrowborder" valign="top" width="34.37%" id="mcps1.1.8.1.7"><p id="p386711201324"><a name="p386711201324"></a><a name="p386711201324"></a>其他约束</p>
 </th>
 </tr>
 </thead>
-<tbody><tr id="row69234164115"><td class="cellrowborder" valign="top" width="12.33%" headers="mcps1.1.8.1.1 "><p id="p16741630161111"><a name="p16741630161111"></a><a name="p16741630161111"></a>data</p>
+<tbody><tr id="row69234164115"><td class="cellrowborder" valign="top" width="8.7%" headers="mcps1.1.8.1.1 "><p id="p16741630161111"><a name="p16741630161111"></a><a name="p16741630161111"></a>data</p>
 </td>
-<td class="cellrowborder" valign="top" width="12.33%" headers="mcps1.1.8.1.2 "><p id="p15741030181118"><a name="p15741030181118"></a><a name="p15741030181118"></a>input</p>
+<td class="cellrowborder" valign="top" width="11.4%" headers="mcps1.1.8.1.2 "><p id="p15741030181118"><a name="p15741030181118"></a><a name="p15741030181118"></a>input</p>
 </td>
-<td class="cellrowborder" valign="top" width="9.87%" headers="mcps1.1.8.1.3 "><p id="p1674830151114"><a name="p1674830151114"></a><a name="p1674830151114"></a>float</p>
+<td class="cellrowborder" valign="top" width="11.940000000000001%" headers="mcps1.1.8.1.3 "><p id="p1674830151114"><a name="p1674830151114"></a><a name="p1674830151114"></a>float</p>
 </td>
-<td class="cellrowborder" valign="top" width="14.85%" headers="mcps1.1.8.1.4 "><p id="p0741130141117"><a name="p0741130141117"></a><a name="p0741130141117"></a>数据</p>
+<td class="cellrowborder" valign="top" width="17.34%" headers="mcps1.1.8.1.4 "><p id="p0741130141117"><a name="p0741130141117"></a><a name="p0741130141117"></a>数据</p>
 </td>
-<td class="cellrowborder" valign="top" width="8.9%" headers="mcps1.1.8.1.5 "><p id="p1574123021114"><a name="p1574123021114"></a><a name="p1574123021114"></a>支持</p>
+<td class="cellrowborder" valign="top" width="5.58%" headers="mcps1.1.8.1.5 "><p id="p1574123021114"><a name="p1574123021114"></a><a name="p1574123021114"></a>支持</p>
 </td>
-<td class="cellrowborder" rowspan="3" align="left" valign="top" width="13.58%" headers="mcps1.1.8.1.6 "><p id="p834373220507"><a name="p834373220507"></a><a name="p834373220507"></a>是</p>
+<td class="cellrowborder" rowspan="3" align="left" valign="top" width="10.67%" headers="mcps1.1.8.1.6 "><p id="p834373220507"><a name="p834373220507"></a><a name="p834373220507"></a>是</p>
 </td>
-<td class="cellrowborder" rowspan="3" valign="top" width="28.139999999999997%" headers="mcps1.1.8.1.7 "><p id="p198311336213"><a name="p198311336213"></a><a name="p198311336213"></a>Hi3519DV500：满足以下规格使用图像分析引擎实现：</p>
-<a name="ol121173014714"></a><a name="ol121173014714"></a><ol id="ol121173014714"><li>data 的各维≤32768且C维≤4096</li><li>data 输入不被其他算子共享消费</li><li>离线 indices 值在 [-32768, 32767] 范围内</li><li>updates 为在线输入</li></ol>
-<p id="p152435148017"><a name="p152435148017"></a><a name="p152435148017"></a>Hi3516CV610：使用CPU实现</p>
+<td class="cellrowborder" rowspan="3" valign="top" width="34.37%" headers="mcps1.1.8.1.7 "><a name="ul860113513216"></a><a name="ul860113513216"></a><ul id="ul860113513216"><li>Hi3519DV500：满足以下规格使用图像分析引擎实现：<a name="ul1584941652113"></a><a name="ul1584941652113"></a><ul id="ul1584941652113"><li>data 的各维≤32768且C维≤4096</li><li>data 输入不被其他算子共享消费</li><li>离线 indices 值在 [-32768, 32767] 范围内</li><li>updates 为在线输入</li></ul>
+</li><li>Hi3516CV610：使用CPU实现</li></ul>
 </td>
 </tr>
 <tr id="row19861017101110"><td class="cellrowborder" valign="top" headers="mcps1.1.8.1.1 "><p id="p17744302115"><a name="p17744302115"></a><a name="p17744302115"></a>indices</p>
@@ -19610,7 +19715,7 @@ ATC工具支持两种ROI输入格式。
 <td class="cellrowborder" valign="top" width="83.93%" headers="mcps1.1.3.1.2 "><p id="p6855172514453"><a name="p6855172514453"></a><a name="p6855172514453"></a>output_w % 16 = 0</p>
 </td>
 </tr>
-<tr id="row18116941193611"><td class="cellrowborder" valign="top" width="16.07%" headers="mcps1.1.3.1.1 "><p id="p7855172564516"><a name="p7855172564516"></a><a name="p7855172564516"></a><span id="ph165961647171220"><a name="ph165961647171220"></a><a name="ph165961647171220"></a>output_h</span></p>
+<tr id="row18116941193611"><td class="cellrowborder" valign="top" width="16.07%" headers="mcps1.1.3.1.1 "><p id="p7855172564516"><a name="p7855172564516"></a><a name="p7855172564516"></a>output_h</p>
 </td>
 <td class="cellrowborder" valign="top" width="83.93%" headers="mcps1.1.3.1.2 "><p id="p385512515452"><a name="p385512515452"></a><a name="p385512515452"></a>&gt; 1</p>
 </td>
