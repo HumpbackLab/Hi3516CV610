@@ -24,7 +24,7 @@ patches:
     type: cve
     applied_in_source: true
     description: "exfat_load_bitmap() bh 未释放导致内存泄漏"
-    ref: "third_party/linux/内存泄漏.patch"
+    ref: "open_source/linux/内存泄漏.patch"
     upstream_commit: d2b537b3e533
 
   # ==================== software_node backport ====================

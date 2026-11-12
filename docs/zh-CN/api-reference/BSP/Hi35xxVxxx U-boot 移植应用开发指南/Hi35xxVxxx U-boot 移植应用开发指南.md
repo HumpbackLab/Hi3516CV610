@@ -210,7 +210,7 @@ U-boot镜像生成步骤如下：
     make CHIP=hi3516cv610
     cd ../../
     cp components/gsl/pub/gsl.bin ./tools/pc/image_tool/input
-    cp ../../third_party/u-boot/u-boot-2022.07/u-boot-hi3516cv610.bin ./tools/pc/image_tool/input/u-boot-original.bin
+    cp ../../open_source/u-boot/u-boot-2022.07/u-boot-hi3516cv610.bin ./tools/pc/image_tool/input/u-boot-original.bin
     cp tools/pc/boot_tools/reg_info.bin ./tools/pc/image_tool/input
     cd tools/pc/image_tool
     python oem/oem_quick_build.py

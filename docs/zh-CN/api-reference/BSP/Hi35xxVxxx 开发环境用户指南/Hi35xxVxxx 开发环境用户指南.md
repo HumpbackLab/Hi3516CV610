@@ -276,7 +276,7 @@ Ubuntu 22.04 LTS
 
 2.  检查以上软件包是否安装成功
 
-    请使用安装检测脚本检测以上工具是否安装成功，检测脚本位置位于SDK版本包scripts目录：scripts/installed\_package\_check.sh；请注意，该脚本适用于Ubuntu环境。
+    请使用安装检测脚本检测以上工具是否安装成功，检测脚本位置位于SDK版本包build/scripts目录：build/scripts/installed\_package\_check.sh；请注意，该脚本适用于Ubuntu环境。
 
 ## 安装交叉编译工具<a name="ZH-CN_TOPIC_0000001775681068"></a>
 
@@ -410,7 +410,7 @@ Linux的目录结构的最顶层是一个被称为“/”的根目录。系统�
 进入busybox所在目录，进行配置操作需要输入如下命令：
 
 ```
-cd third_party/busybox/busybox-1.34.1
+cd open_source/busybox/busybox-1.34.1
  cp ../../../boards/dmeb/tools/build_scripts/busybox/config_arm_a7_softfp_neon .config //指定配置文件
  make menuconfig
 ```

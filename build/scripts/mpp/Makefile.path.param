@@ -23,13 +23,13 @@ endif
 export WORK_PATH?=/hiwork
 #*******************************************************************************
 #Set the sdk source code and include path
-export SDK_PATH         := $(shell cd $(BUILD_PARAM_DIR)/../../soc; pwd)
+export SDK_PATH         := $(shell cd $(BUILD_PARAM_DIR)/../../../soc; pwd)
 export SDK_CONFIG_PATH  := $(SDK_PATH)/config
 export PLATFORM_PATH    := $(SDK_PATH)/platform
 export TEMP_PATH        := $(SDK_PATH)/../output/temp
 export SOURCE_PATH      := $(SDK_PATH)/drivers
 export VENDOR_ROOT      := $(SDK_PATH)/vendor
-export OPEN_SOURCE_PATH := $(SDK_PATH)/../third_party
+    export OPEN_SOURCE_PATH := $(SDK_PATH)/../open_source
 export MPP_PATH         := $(SOURCE_PATH)/mpp
 export DRV_ROOT         := $(SOURCE_PATH)/interdrv
 export OSAL_ROOT        := $(SDK_PATH)/drivers/osal
@@ -108,7 +108,7 @@ else
     export EXTDRV           := vendor/extdrv
     export REL_DIR          := $(SDK_PATH)/../output/mpp
     export SAMPLE_DIR       := $(SDK_PATH)/mpp/sample
-    export OPEN_SOURCE_PATH := $(SDK_PATH)/../third_party
+export OPEN_SOURCE_PATH := $(SDK_PATH)/../open_source
     export OPTEE_PATH := $(SDK_PATH)/../a55_optee
 endif
 
@@ -197,7 +197,7 @@ export SPACE_TYPE_PATH              := $(OSTYPE)
 export MAKE_FILE_USER_SPACE         := $(MAKE_FILE).$(CONFIG_DRIVER_SPACE_TYPE)
 export SPACE_TYPE_PATH_USER_SPACE   := $(SPACE_TYPE_PATH)_$(CONFIG_DRIVER_SPACE_TYPE)
 
-export MAKE_DRV_FILE :=  $(SDK_PATH)/../scripts/mpp/$(MAKE_FILE)
-export MAKE_MPI_FILE := $(SDK_PATH)/../scripts/mpp/Makefile.mpi
-export MAKE_MACO_FILE := $(SDK_PATH)/../scripts/mpp/Makefile.maco
-export MAKE_DRV_FILE_USER_SPACE := $(SDK_PATH)/../scripts/mpp/$(MAKE_FILE_USER_SPACE)
+export MAKE_DRV_FILE :=  $(SDK_PATH)/../build/scripts/mpp/$(MAKE_FILE)
+export MAKE_MPI_FILE := $(SDK_PATH)/../build/scripts/mpp/Makefile.mpi
+export MAKE_MACO_FILE := $(SDK_PATH)/../build/scripts/mpp/Makefile.maco
+export MAKE_DRV_FILE_USER_SPACE := $(SDK_PATH)/../build/scripts/mpp/$(MAKE_FILE_USER_SPACE)

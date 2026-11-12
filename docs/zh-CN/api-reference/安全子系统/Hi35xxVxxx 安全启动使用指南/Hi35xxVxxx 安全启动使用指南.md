@@ -1826,7 +1826,7 @@ SCS\_simulate 字段的子配置项。
     在编译 U-Boot 时执行 make ARCH=arm menuconfig 命令进入配置选择页面，依次进入 Product ---\> verify boot enable，按 Y 选中保存并退出。
 
     ```
-    cd third_party/u-boot/u-boot-2022.07
+    cd open_source/u-boot/u-boot-2022.07
     cp configs/hi35xxvxxx_debug_defconfig .config
     make ARCH=arm menuconfig  //使能product下的verify boot enable
     cp .config configs/hi35xxvxxx_debug_defconfig   //拷贝.config文件为默认配置文件

@@ -241,7 +241,7 @@ Buffer 0/0 mapped
 
 2. 内核默认不支持NV21，参考`samples/mpp/host_uvc/readme.txt`修改，并重新编译烧写内核；
 
-3. 拉取YUV数据流时，如果CPU占用率较高，可以在`third_party`/linux/linux-5.10.y/drivers/media/usb/uvc/`uvc_video`.c文件的前面添加如下一行，确保USB驱动分配使用的内存带Cache属性，然后编译烧写内核。
+3. 拉取YUV数据流时，如果CPU占用率较高，可以在`open_source`/linux/linux-5.10.y/drivers/media/usb/uvc/`uvc_video`.c文件的前面添加如下一行，确保USB驱动分配使用的内存带Cache属性，然后编译烧写内核。
 
    ```
    #define CONFIG_DMA_NONCOHERENT

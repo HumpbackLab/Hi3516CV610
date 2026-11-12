@@ -21,7 +21,7 @@ ifeq ($(CONFIG_OT_AENC_MP3_SUPPORT),y)
 endif
 
 ifeq ($(CONFIG_OT_AUDIO_SUPPORT), y)
-MAKE_MACO_FILE ?=  $(CBB_ROOT)/../../scripts/Makefile.maco
+MAKE_MACO_FILE ?=  $(SDK_PATH)/../build/scripts/mpp/Makefile.maco
 include $(MAKE_MACO_FILE)
 
 ifneq ($(MPP_BUILD), y)
