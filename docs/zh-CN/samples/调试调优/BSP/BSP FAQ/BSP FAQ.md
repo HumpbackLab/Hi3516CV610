@@ -426,7 +426,7 @@ Program received signal SIG32, Real-time event 32.
 1.  进入到 busybox
 
     ```
-    cd third_party/busybox/busybox-1.34.1
+    cd open_source/busybox/busybox-1.34.1
     ```
 
 1.  打开 telnet 或者 tftp服务（建议客户按需打开）
@@ -607,10 +607,10 @@ top工具统计CPU占用的数据来源是/proc/stat信息，/proc/stat信息的
 
 因为版本的SDK包移除了zlib开源组件，所以要交叉编译板端jffs2工具，必须确保third\_party/zlib目录下有zlib-1.2.12.tar.gz、zlib-1.2.12.patch、Makefile三个文件，可从旧版本的SDK包中获取，下面以Hi3519DV500项目为例编译jffs2工具。
 
-1.  third\_party目录下创建zlib目录，并将zlib-1.2.12.tar.gz、zlib-1.2.12.patch、Makefile三个文件放到zlib目录中，然后执行：
+1.  open\_source目录下创建zlib目录，并将zlib-1.2.12.tar.gz、zlib-1.2.12.patch、Makefile三个文件放到zlib目录中，然后执行：
 
     ```
-    cd third_party/zlib
+    cd open_source/zlib
     make OSDRV_CROSS=aarch64-v01c01-linux-musl  
     ```
 

@@ -12,8 +12,9 @@
     │   ├── dmeb                                    # 610 demo 板相关内容
     │   └── README.md                               # 对各个板级支持的说明
     ├── build                                       # 构建总入口
-    │   ├── README.md                               # 构建说明
-    │   └── build.sh                                # 构建脚本
+    │   ├── README.md                               # 构建说明
+    │   ├── build.sh                                # 构建脚本
+    │   └── scripts                                 # 构建脚本和配置
     ├── docs                                        # 文档资料
     │   ├── README.md                               # 文档资料说明
     ├── licenses                                    # 开源许可文档存放目录
@@ -27,7 +28,6 @@
     ├── samples                                     # 样例
     │   ├── mpp                                     # 媒体驱动使用样例
     │   └── README.md                               # 样例目录说明
-    ├── scripts                                     # 构建脚本和配置
     ├── soc                                         # 芯片SDK
     │   ├── config                                  # 配置文件
     │   ├── drivers                                 # 媒体驱动/库对应的源码
@@ -35,11 +35,12 @@
     │   ├── libs                                    # SDK对外库
     │   ├── platform                                # 平台依赖
     │   └── README.md                               # SDK目录说明
-    ├── third_party                                 # 三方开源软件，提供配置指导和定制补丁
-    │   ├── busybox
-    │   ├── gzip
-    │   ├── linux
-    │   └── u-boot
+    ├── open_source                                 # 开源软件，提供配置指导和定制补丁
+    │   ├── busybox
+    │   ├── gzip
+    │   ├── linux
+    │   └── u-boot
+    ├── vendor                                      # 存放合作厂商的开发板硬件和软件资料，包含案例代码、硬件原理图、案例开发指南文档
     └── tools                                       # 工具目录
         ├── README.md
         └── ToolPlatform

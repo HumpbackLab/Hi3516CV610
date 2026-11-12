@@ -1,9 +1,9 @@
-[submodule "third_party/linux/linux-5.10.y"]
-	path = third_party/linux/linux-5.10.y
+[submodule "open_source/linux/linux-5.10.y"]
+	path = open_source/linux/linux-5.10.y
 	url = https://gitcode.com/HiSpark/linux.git
-[submodule "third_party/u-boot/u-boot-2022.07"]
-	path = third_party/u-boot/u-boot-2022.07
+[submodule "open_source/u-boot/u-boot-2022.07"]
+	path = open_source/u-boot/u-boot-2022.07
 	url = https://gitcode.com/HiSpark/u-boot.git
-[submodule "third_party/busybox/busybox-1.34.1"]
-	path = third_party/busybox/busybox-1.34.1
+[submodule "open_source/busybox/busybox-1.34.1"]
+	path = open_source/busybox/busybox-1.34.1
 	url = https://gitcode.com/HiSpark/busybox.git

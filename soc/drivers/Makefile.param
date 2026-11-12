@@ -24,18 +24,18 @@ else
 endif
 
 ifeq ($(BUILD_PARAM_FILE), )
-    BUILD_PARAM_FILE:=$(PARAM_DIR)/../../scripts/mpp/Makefile.build.param
+    BUILD_PARAM_FILE:=$(PARAM_DIR)/../../build/scripts/mpp/Makefile.build.param
     include $(BUILD_PARAM_FILE)
 endif
 ifeq ($(PATH_PARAM_FILE), )
-    PATH_PARAM_FILE:=$(PARAM_DIR)/../../scripts/mpp/Makefile.path.param
+    PATH_PARAM_FILE:=$(PARAM_DIR)/../../build/scripts/mpp/Makefile.path.param
     include $(PATH_PARAM_FILE)
 endif
 ifeq ($(CFLAGS_PARAM_FILE), )
-    CFLAGS_PARAM_FILE:=$(PARAM_DIR)/../../scripts/mpp/Makefile.cflags.param
+    CFLAGS_PARAM_FILE:=$(PARAM_DIR)/../../build/scripts/mpp/Makefile.cflags.param
     include $(CFLAGS_PARAM_FILE)
 endif
 
 # include the config file of platform
-include $(PARAM_DIR)/../../scripts/mpp/Makefile.$(OSTYPE).param
+include $(PARAM_DIR)/../../build/scripts/mpp/Makefile.$(OSTYPE).param
 # End!!

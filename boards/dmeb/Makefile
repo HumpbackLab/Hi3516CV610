@@ -9,11 +9,11 @@ export KOL?=0
 
 export FASTBOOT_ENABLE ?= 0
 
-ifeq ($(OSDRV_DIR)/../../third_party, $(wildcard $(OSDRV_DIR)/../../third_party))
-OPEN_SOURCE=$(OSDRV_DIR)/../../third_party
+ifeq ($(OSDRV_DIR)/../../open_source, $(wildcard $(OSDRV_DIR)/../../open_source))
+OPEN_SOURCE=$(OSDRV_DIR)/../../open_source
 else
 $(warning "---------------------------------------------------------------------")
-$(warning "   Cannot found the third_party Contents!!       ")
+$(warning "   Cannot found the open_source Contents!!       ")
 $(warning "---------------------------------------------------------------------")
 $(error )
 endif
