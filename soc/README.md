@@ -20,7 +20,6 @@
 │   ├── readme_en.txt
 │   └── tools
 ├── platform                # 平台库依赖，当前是华为安全函数库
-├── middleware              # 基于SDK接口提供的通用平台，用于支撑多芯片平台开发，提供录像、播放器、文件封装、文件管理日志等核心组件lib库和头文件
 └── README.md
 ```
 
