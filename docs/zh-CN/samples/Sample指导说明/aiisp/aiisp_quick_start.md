@@ -28,7 +28,7 @@
 进入样例目录执行 make 即可完成编译：
 
 ```shell
-cd samples/mpp/aiisp && make
+cd examples/mpp/aiisp && make
 ```
 
 编译成功之后，在当前目录下会生成一个`sample_aiisp`的可执行文件，可以放社区支持的开发板上运行。
@@ -82,10 +82,10 @@ for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy00
 
 - 启动MPP服务
 
-  当前MPP媒体模块处于用户态，通过一个独立进程提供相关接口的调用服务，该进程位于`samples/mpp/sdk_server`下，执行如下命令即可生成`sdk_server`可执行文件：
+  当前MPP媒体模块处于用户态，通过一个独立进程提供相关接口的调用服务，该进程位于`examples/mpp/sdk_server`下，执行如下命令即可生成`sdk_server`可执行文件：
 
   ```shell
-  cd samples/mpp/sdk_server && make
+  cd examples/mpp/sdk_server && make
   ```
 
   在单板上执行`./sdk_server &`即可启动MPP服务。
@@ -147,7 +147,7 @@ for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy00
    >
    >   该功能由sdk_server服务进程提供，默认情况下profile=0，因此需要打开它重新编译sdk_server，具体方法如下
    >
-   >   1）修改文件`samples/mpp/common/sdk_init`函数`sys_init`，修改后如下：
+   >   1）修改文件`examples/mpp/common/sdk_init`函数`sys_init`，修改后如下：
    >
    >   ```c
    >   static td_s32 sys_init(td_void)
@@ -157,7 +157,7 @@ for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy00
    >   }
    >   ```
    >
-   >   2）进入`samples/mpp/sdk_server`执行`make clean;make`重编`sdk_server`
+   >   2）进入`examples/mpp/sdk_server`执行`make clean;make`重编`sdk_server`
    >
    >   3）将新的`sdk_server`替换掉单板当前运行的`sdk_server`后，重新启动`sdk_server`
    >

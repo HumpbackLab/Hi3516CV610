@@ -1,5 +1,5 @@
 Compile Instructions:
-1. In samples/mpp/svp/ai_component/aidetect , run command "make" to compile
+1. In examples/mpp/svp/ai_component/aidetect , run command "make" to compile
 
 Execute Instructions:
 1. Before run the sample, set the LD_LIBRARY_PATH:

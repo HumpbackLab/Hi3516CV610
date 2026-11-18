@@ -17,7 +17,7 @@
 进入样例目录执行 make 即可完成编译：
 
 ```shell
-cd samples/mpp/region && make
+cd examples/mpp/region && make
 ```
 
 编译成功之后，在当前目录下会生成一个`sample_region`的可执行文件，可以放社区支持的开发板上运行。
@@ -75,10 +75,10 @@ for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy00
 
 - 启动MPP服务
 
-  当前MPP媒体模块处于用户态，通过一个独立进程提供相关接口的调用服务，该进程位于`samples/mpp/sdk_server`下，执行如下命令即可生成`sdk_server`可执行文件：
+  当前MPP媒体模块处于用户态，通过一个独立进程提供相关接口的调用服务，该进程位于`examples/mpp/sdk_server`下，执行如下命令即可生成`sdk_server`可执行文件：
 
   ```shell
-  cd samples/mpp/sdk_server && make
+  cd examples/mpp/sdk_server && make
   ```
 
   在单板上执行`./sdk_server &`即可启动MPP服务。
@@ -88,7 +88,7 @@ for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy00
 
 - 样例运行时候需要的资源文件
 
-  对于本样例，为`samples/mpp/region/res/mm.bmp`，需要将res目录放置于本样例运行的同目录下。
+  对于本样例，为`examples/mpp/region/res/mm.bmp`，需要将res目录放置于本样例运行的同目录下。
 
 
 
@@ -189,7 +189,7 @@ COVEREX的数据流图如[图2](#fig64931037182510)所示。
 
 > 位图使用
 >
-> -   SDK包提供了根据不同像素格式将BMP图转化为相应内存形式的方法，具体可参考如下文件：samples/mpp/common/loadbmp.c
+> -   SDK包提供了根据不同像素格式将BMP图转化为相应内存形式的方法，具体可参考如下文件：examples/mpp/common/loadbmp.c
 > -   只有将位图转化为内存形式后，才能对位图进行叠加、更新等相应的操作
 > -   位图更新的方法有两种，通过调用相应接口来实现：`set_bmp` 或 `get_canvas` + `update_canvas`。其中要实现局部更新，只能使用接口 `get_canvas` + `update_canvas`
 

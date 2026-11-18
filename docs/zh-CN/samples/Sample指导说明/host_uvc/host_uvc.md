@@ -24,12 +24,12 @@
 进入样例目录执行 make 即可完成编译：
 
 ```shell
-cd samples/mpp/host_uvc && make
+cd examples/mpp/host_uvc && make
 ```
 
 编译成功之后，在当前目录下会生成一个`sample_host_uvc`的可执行文件，可以放社区支持的开发板上运行。
 
-> 请参考`samples/mpp/host_uvc/readme.txt`说明查看更多注意事项。
+> 请参考`examples/mpp/host_uvc/readme.txt`说明查看更多注意事项。
 
 
 
@@ -239,7 +239,7 @@ Buffer 0/0 mapped
 
 1. sample可能会因系统内存不足被杀掉，可以通过增大OS内存和减小MMZ内存来解决，参考`docs/04参考案例/调试调优/BSP/内存布局调整指南`对内存大小进行调整。
 
-2. 内核默认不支持NV21，参考`samples/mpp/host_uvc/readme.txt`修改，并重新编译烧写内核；
+2. 内核默认不支持NV21，参考`examples/mpp/host_uvc/readme.txt`修改，并重新编译烧写内核；
 
 3. 拉取YUV数据流时，如果CPU占用率较高，可以在`open_source`/linux/linux-5.10.y/drivers/media/usb/uvc/`uvc_video`.c文件的前面添加如下一行，确保USB驱动分配使用的内存带Cache属性，然后编译烧写内核。
 

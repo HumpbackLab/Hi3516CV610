@@ -61,7 +61,7 @@ sensor 时钟配置涉及的寄存器如下：
 
 ### 4.1 修改 Makefile.param
 
-- **文件位置**：`samples/mpp/Makefile.param`
+- **文件位置**：`examples/mpp/Makefile.param`
 - **修改要点**：切换或新增 sample 使用的 sensor 宏定义。
 
 修改内容示例如下：

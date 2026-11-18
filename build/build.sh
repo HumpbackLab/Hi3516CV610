@@ -183,7 +183,7 @@ clean_mpp() {
 
 clean_sample() {
     log_info "Cleaning samples..."
-    pushd "${PROJECT_ROOT}/samples/mpp" > /dev/null
+    pushd "${PROJECT_ROOT}/examples/mpp" > /dev/null
     make clean
     popd > /dev/null
     log_info "Samples clean done."
@@ -221,7 +221,7 @@ build_mpp() {
 
 build_sample() {
     log_info "Building samples..."
-    pushd "${PROJECT_ROOT}/samples/mpp" > /dev/null
+    pushd "${PROJECT_ROOT}/examples/mpp" > /dev/null
     make -j
     popd > /dev/null
     log_info "Samples build completed."
@@ -254,7 +254,7 @@ populate_rootfs() {
     # --- Copy sdk_server and sample_vie to rootfs/usr/bin ---
     mkdir -p "${ROOTFS_DIR}/usr/bin"
 
-    local SDK_SERVER="${PROJECT_ROOT}/samples/mpp/sdk_server/sdk_server"
+    local SDK_SERVER="${PROJECT_ROOT}/examples/mpp/sdk_server/sdk_server"
     if [ -f "${SDK_SERVER}" ]; then
         cp -v "${SDK_SERVER}" "${ROOTFS_DIR}/usr/bin/"
         chmod +x "${ROOTFS_DIR}/usr/bin/sdk_server"
@@ -263,7 +263,7 @@ populate_rootfs() {
         log_warn "sdk_server binary not found"
     fi
 
-    local SAMPLE_VIE="${PROJECT_ROOT}/samples/mpp/vie/sample_vie"
+    local SAMPLE_VIE="${PROJECT_ROOT}/examples/mpp/vie/sample_vie"
     if [ -f "${SAMPLE_VIE}" ]; then
         cp -v "${SAMPLE_VIE}" "${ROOTFS_DIR}/usr/bin/"
         chmod +x "${ROOTFS_DIR}/usr/bin/sample_vie"
@@ -430,7 +430,7 @@ collect_output() {
 
     # --- Collect sample ---
     local SAMPLE_FOUND=0
-    for sample_dir in "${PROJECT_ROOT}/samples/mpp/"*/; do
+    for sample_dir in "${PROJECT_ROOT}/examples/mpp/"*/; do
         local dir_name=$(basename "${sample_dir}")
         [ "${dir_name}" = "common" ] && continue
         if [ -f "${sample_dir}/sample_${dir_name}" ]; then
@@ -438,8 +438,8 @@ collect_output() {
             SAMPLE_FOUND=1
         fi
     done
-    if [ -f "${PROJECT_ROOT}/samples/mpp/sdk_server/sdk_server" ]; then
-        cp -v "${PROJECT_ROOT}/samples/mpp/sdk_server/sdk_server" "${OUTPUT_SAMPLE}/"
+    if [ -f "${PROJECT_ROOT}/examples/mpp/sdk_server/sdk_server" ]; then
+        cp -v "${PROJECT_ROOT}/examples/mpp/sdk_server/sdk_server" "${OUTPUT_SAMPLE}/"
         SAMPLE_FOUND=1
     fi
     if [ ${SAMPLE_FOUND} -eq 1 ]; then
@@ -475,7 +475,7 @@ case "${COMMAND}" in
         # Collect sample binaries to output
         mkdir -p "${OUTPUT_SAMPLE}"
         local SAMPLE_FOUND=0
-        for sample_dir in "${PROJECT_ROOT}/samples/mpp/"*/; do
+        for sample_dir in "${PROJECT_ROOT}/examples/mpp/"*/; do
             local dir_name=$(basename "${sample_dir}")
             [ "${dir_name}" = "common" ] && continue
             if [ -f "${sample_dir}/sample_${dir_name}" ]; then
@@ -483,8 +483,8 @@ case "${COMMAND}" in
                 SAMPLE_FOUND=1
             fi
         done
-        if [ -f "${PROJECT_ROOT}/samples/mpp/sdk_server/sdk_server" ]; then
-            cp -v "${PROJECT_ROOT}/samples/mpp/sdk_server/sdk_server" "${OUTPUT_SAMPLE}/"
+        if [ -f "${PROJECT_ROOT}/examples/mpp/sdk_server/sdk_server" ]; then
+            cp -v "${PROJECT_ROOT}/examples/mpp/sdk_server/sdk_server" "${OUTPUT_SAMPLE}/"
             SAMPLE_FOUND=1
         fi
         log_info "Sample build completed successfully!"

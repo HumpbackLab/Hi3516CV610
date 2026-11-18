@@ -13,7 +13,7 @@
 ### 2.1 编译
 
 ```bash
-cd samples/mpp/security_subsys && make
+cd examples/mpp/security_subsys && make
 ```
 
 编译成功之后，在当前目录下会生成一个`sample_cipher`的可执行文件，可以放社区支持的开发板上运行。
@@ -75,10 +75,10 @@ insmod ot_otp.ko
 
 - 启动MPP服务
 
-  当前MPP媒体模块处于用户态，通过一个独立进程提供相关接口的调用服务，该进程位于`samples/mpp/sdk_server`下，执行如下命令即可生成`sdk_server`可执行文件：
+  当前MPP媒体模块处于用户态，通过一个独立进程提供相关接口的调用服务，该进程位于`examples/mpp/sdk_server`下，执行如下命令即可生成`sdk_server`可执行文件：
 
   ```shell
-  cd samples/mpp/sdk_server && make
+  cd examples/mpp/sdk_server && make
   ```
 
   在单板上执行`./sdk_server &`即可启动MPP服务。

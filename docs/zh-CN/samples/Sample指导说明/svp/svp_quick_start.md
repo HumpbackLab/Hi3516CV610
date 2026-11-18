@@ -4,8 +4,8 @@
 
 本文档包含对两个独立模块样例的说明：
 
-- `ive` ：对应`samples/mpp/svp/ive`，演示 HiSilicon IVE（Intelligent Video Engine）固定功能 CV 加速器的各种算子
-- `svp_npu` ：对应`samples/mpp/svp/svp_npu`，演示通过 SVP_ACL 接口调用 NPU 。
+- `ive` ：对应`examples/mpp/svp/ive`，演示 HiSilicon IVE（Intelligent Video Engine）固定功能 CV 加速器的各种算子
+- `svp_npu` ：对应`examples/mpp/svp/svp_npu`，演示通过 SVP_ACL 接口调用 NPU 。
 
 
 
@@ -40,7 +40,7 @@
 进入样例目录执行 make 即可完成编译：
 
 ```shell
-cd samples/mpp/svp/ive && make
+cd examples/mpp/svp/ive && make
 ```
 
 编译成功之后，在当前目录下会生成一个`sample_ive_main`的可执行文件，可以放社区支持的开发板上运行。
@@ -98,10 +98,10 @@ for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy00
 
 - 启动MPP服务
 
-  当前MPP媒体模块处于用户态，通过一个独立进程提供相关接口的调用服务，该进程位于`samples/mpp/sdk_server`下，执行如下命令即可生成`sdk_server`可执行文件：
+  当前MPP媒体模块处于用户态，通过一个独立进程提供相关接口的调用服务，该进程位于`examples/mpp/sdk_server`下，执行如下命令即可生成`sdk_server`可执行文件：
 
   ```shell
-  cd samples/mpp/sdk_server && make
+  cd examples/mpp/sdk_server && make
   ```
 
   在单板上执行`./sdk_server &`即可启动MPP服务。
@@ -111,7 +111,7 @@ for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy00
 
 - 样例运行时候需要的资源文件
 
-  对于本样例，依赖文件位于`samples/mpp/svp/ive/data/ `，包括：
+  对于本样例，依赖文件位于`examples/mpp/svp/ive/data/ `，包括：
 
   > - `input/canny/canny.yuv` — 414720 字节
   > - `input/gmm2/gmm2_352x288_sp400_frm1000.yuv` — 约 97MB
@@ -168,7 +168,7 @@ Canny 操作是一种经典的边缘检测算法，Sample中共提供了两种�
 
   执行命令：`./sample_ive_main 0 0`
 
-  执行结果验证： 执行无报错，执行结果输出在`samples/mpp/svp/ive/data/output/canny/cannyout_complete_0.yuv`。
+  执行结果验证： 执行无报错，执行结果输出在`examples/mpp/svp/ive/data/output/canny/cannyout_complete_0.yuv`。
 
   
 
@@ -187,7 +187,7 @@ Canny 操作是一种经典的边缘检测算法，Sample中共提供了两种�
   
   执行命令：`./sample_ive_main 0 1`
   
-  执行结果验证: 执行无报错，执行结果输出在`samples/mpp/svp/ive/data/output/canny/cannyout_complete_1.yuv`。
+  执行结果验证: 执行无报错，执行结果输出在`examples/mpp/svp/ive/data/output/canny/cannyout_complete_1.yuv`。
 
 ### A.3.2 case 1 - Gmm2
 
@@ -206,7 +206,7 @@ Gmm2效果如[图5](#fig10612153665612)和[图6](#fig1929845805619)所示。
 
 执行命令：`./sample_ive_main 1`
 
-执行结果验证: 执行无报错，执行结果输出在`samples/mpp/svp/ive/data/output/gmm2/`下，`bg_352x288_sp400.yuv`（背景识别）和`fg_352x288_sp400.yuv`(前景提取)。
+执行结果验证: 执行无报错，执行结果输出在`examples/mpp/svp/ive/data/output/gmm2/`下，`bg_352x288_sp400.yuv`（背景识别）和`fg_352x288_sp400.yuv`(前景提取)。
 
 ### A.3.3 case 2 - Memory test
 
@@ -217,7 +217,7 @@ DMA操作示例。主要演示了如何创建直接内存访问任务。sample�
 
 执行命令：`./sample_ive_main 2`
 
-执行结果验证: 执行无报错，执行结果输出在`samples/mpp/svp/ive/data/output/testmem/test_mem_out.yuv`。
+执行结果验证: 执行无报错，执行结果输出在`examples/mpp/svp/ive/data/output/testmem/test_mem_out.yuv`。
 
 ### A.3.4 case 3 - Sobel
 
@@ -228,7 +228,7 @@ Sobel示例，主要演示了Sobel的用法，同时演示了`mmz_alloc_cache`�
 
 执行命令：`./sample_ive_main 3`
 
-执行结果验证: 执行无报错，执行结果输出在`samples/mpp/svp/ive/data/output/sobel/`下。
+执行结果验证: 执行无报错，执行结果输出在`examples/mpp/svp/ive/data/output/sobel/`下。
 
 ### A.3.5 case 4 - St&LK
 
@@ -239,7 +239,7 @@ ShiTomasi + LK 示例。主要演示了如何利用角点提取及LK跟踪，具
 
 执行命令：`./sample_ive_main 4`
 
-执行结果验证: 执行无报错，执行结果输出在`samples/mpp/svp/ive/data/output/stlk/`下。
+执行结果验证: 执行无报错，执行结果输出在`examples/mpp/svp/ive/data/output/stlk/`下。
 
 ### A.3.6 case 5 - PerspTrans
 
@@ -250,7 +250,7 @@ ShiTomasi + LK 示例。主要演示了如何利用角点提取及LK跟踪，具
 
 执行命令：`./sample_ive_main 5`
 
-执行结果验证: 执行无报错，执行结果输出在`samples/mpp/svp/ive/data/output/psp/`下。
+执行结果验证: 执行无报错，执行结果输出在`examples/mpp/svp/ive/data/output/psp/`下。
 
 ### A.3.7 case 6 - OD
 
@@ -263,7 +263,7 @@ ShiTomasi + LK 示例。主要演示了如何利用角点提取及LK跟踪，具
 
 执行命令：`./sample_ive_main 6`
 
-执行结果验证: 执行无报错，摄像头采集画面会保存在`samples/mpp/svp/ive/stream_chn0.h264`, 当镜头出现遮挡时，控制台打印 “Occlusion detected!”。
+执行结果验证: 执行无报错，摄像头采集画面会保存在`examples/mpp/svp/ive/stream_chn0.h264`, 当镜头出现遮挡时，控制台打印 “Occlusion detected!”。
 
 ### A.3.8 case 7 - MD
 
@@ -274,7 +274,7 @@ ShiTomasi + LK 示例。主要演示了如何利用角点提取及LK跟踪，具
 
 执行命令：`./sample_ive_main 7`
 
-执行结果验证：执行无报错， 摄像头采集画面会保存在`samples/mpp/svp/ive/stream_chn0.h264`，会对移动物体进行画框。
+执行结果验证：执行无报错， 摄像头采集画面会保存在`examples/mpp/svp/ive/stream_chn0.h264`，会对移动物体进行画框。
 
 ### A.3.9 case 8 - Resize
 
@@ -289,7 +289,7 @@ Sample Resize效果如[图13](#fig14822205175012)所示。
 
 执行命令：`./sample_ive_main 8`
 
-执行结果验证：执行无报错， 执行结果输出在`samples/mpp/svp/ive/data/output/resize/resize_out_360x288_420sp.yuv`。
+执行结果验证：执行无报错， 执行结果输出在`examples/mpp/svp/ive/data/output/resize/resize_out_360x288_420sp.yuv`。
 
 如需根据业务调整以上Sample对应配置的接口参数，请参考[《IVE API 参考》](https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/api-reference/SVP/IVE%20API%20%E5%8F%82%E8%80%83/IVE%20API%20%E5%8F%82%E8%80%83.md)进行配置。
 
@@ -323,7 +323,7 @@ Sample Resize效果如[图13](#fig14822205175012)所示。
 进入样例目录执行 make 即可完成编译：
 
 ```shell
-cd samples/mpp/svp/svp_npu && make
+cd examples/mpp/svp/svp_npu && make
 ```
 
 编译成功之后，在当前目录下会生成一个`sample_svp_npu_main`的可执行文件，可以放社区支持的开发板上运行。
@@ -362,10 +362,10 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 
 - 启动MPP服务
 
-  当前MPP媒体模块处于用户态，通过一个独立进程提供相关接口的调用服务，该进程位于`samples/mpp/sdk_server`下，执行如下命令即可生成`sdk_server`可执行文件：
+  当前MPP媒体模块处于用户态，通过一个独立进程提供相关接口的调用服务，该进程位于`examples/mpp/sdk_server`下，执行如下命令即可生成`sdk_server`可执行文件：
 
   ```shell
-  cd samples/mpp/sdk_server && make
+  cd examples/mpp/sdk_server && make
   ```
 
   在单板上执行`./sdk_server &`即可启动MPP服务。
@@ -375,7 +375,7 @@ ko加载脚本位于 `output/mpp/ko/load_ko`，有两个脚本，`load3516cv610_
 
 - 样例运行时候需要的资源文件
 
-  对于本样例，依赖文件位于`samples/mpp/svp/svp_npu/data/ `，包括：
+  对于本样例，依赖文件位于`examples/mpp/svp/svp_npu/data/ `，包括：
 
   > - `model/`：`resnet50.om`（26MB）、`resnet50_with_preemption.om`（26MB）、`lstm.om`（45KB）、`yolov5.om`（8.5MB）、`yolov8.om`（3.9MB）
   > - `image/`：`3_224_224_batch_1.bgr`（150KB）、`3_224_224_batch_8.bgr`（1.2MB）、`dolls_video.h264`（2.9MB）、`st_lk_720x576_420sp.yuv`（622KB）
@@ -500,4 +500,4 @@ yolov8模型示例代码，主要演示了如何全流程跑通VI、VPSS、NPU�
 
 执行命令：`./sample_svp_npu_main a 8`
 
-执行结果验证：执行无报错。输出结果文件在`samples/mpp/svp/svp_npu/stream_chn0.h264`，对摄像头采集画面的物体进行识别画框。
+执行结果验证：执行无报错。输出结果文件在`examples/mpp/svp/svp_npu/stream_chn0.h264`，对摄像头采集画面的物体进行识别画框。

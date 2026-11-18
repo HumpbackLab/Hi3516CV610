@@ -28,7 +28,7 @@ lsc标定旨在减少由于镜头光学特性导致的图像边缘暗角现象�
 进入样例目录执行 make 即可完成编译：
 
 ```shell
-cd samples/mpp/lsc_online_cali && make
+cd examples/mpp/lsc_online_cali && make
 ```
 
 编译成功之后，在当前目录下会生成一个`sample_lsc_online_cali`的可执行文件，可以放社区支持的开发板上运行。
@@ -86,10 +86,10 @@ for example: ./load3516cv610_20s_debug -i -sensor0 hy006_3814_0011 -sensor1 hy00
 
 - 启动MPP服务
 
-  当前MPP媒体模块处于用户态，通过一个独立进程提供相关接口的调用服务，该进程位于`samples/mpp/sdk_server`下，执行如下命令即可生成`sdk_server`可执行文件：
+  当前MPP媒体模块处于用户态，通过一个独立进程提供相关接口的调用服务，该进程位于`examples/mpp/sdk_server`下，执行如下命令即可生成`sdk_server`可执行文件：
 
   ```shell
-  cd samples/mpp/sdk_server && make
+  cd examples/mpp/sdk_server && make
   ```
 
   在单板上执行`./sdk_server &`即可启动MPP服务。
