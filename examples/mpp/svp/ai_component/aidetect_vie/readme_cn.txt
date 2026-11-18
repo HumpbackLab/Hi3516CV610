@@ -4,10 +4,10 @@ sample说明：
         └──aidetect-vgs-venc    chn_1
     1) 码流录制通路：vi-vpss-venc
     2) AI业务通路：vi-vpss-aidetect-vgs-venc
-2. sample_aidetect_vie使用的sensor和sdk sample一致，请在samples/mpp/Makefile.param中修改。
+2. sample_aidetect_vie使用的sensor和sdk sample一致，请在examples/mpp/Makefile.param中修改。
 
 编译说明：
-1. 在 samples/mpp/svp/ai_component/aidetect_vie 目录执行make命令即可
+1. 在 examples/mpp/svp/ai_component/aidetect_vie 目录执行make命令即可
 
 使用说明：
 1. 在运行 sample 前设置 LD_LIBRARY_PATH：

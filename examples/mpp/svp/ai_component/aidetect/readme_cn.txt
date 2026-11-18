@@ -1,5 +1,5 @@
 编译说明：
-1. 在 samples/mpp/svp/ai_component/aidetect 目录执行make命令即可
+1. 在 examples/mpp/svp/ai_component/aidetect 目录执行make命令即可
 
 使用说明：
 1. 在运行 sample 前设置 LD_LIBRARY_PATH：

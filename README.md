@@ -25,9 +25,9 @@
     │   └── mpp                                     # 媒体驱动构建结果
     ├── prebuilts                                   # 构建工具链
     ├── README.md                                   # 项目总体说明
-    ├── samples                                     # 样例
-    │   ├── mpp                                     # 媒体驱动使用样例
-    │   └── README.md                               # 样例目录说明
+    ├── examples                                    # 样例
+    │   ├── mpp                                     # 媒体驱动使用样例
+    │   └── README.md                               # 样例目录说明
     ├── soc                                         # 芯片SDK
     │   ├── config                                  # 配置文件
     │   ├── drivers                                 # 媒体驱动/库对应的源码
@@ -159,7 +159,7 @@ cd build
 ### 1. 项目许可证
 
 - **Apache License 2.0**
-  - 适用于本SDK的用户态代码和组件，包括`samples/mpp`、`soc/config`、`soc/drivers/mpp/cbb/isp`、`soc/drivers/osal/src/linux/userspace`、`boards/dmeb`、`soc/include`。
+  - 适用于本SDK的用户态代码和组件，包括`examples/mpp`、`soc/config`、`soc/drivers/mpp/cbb/isp`、`soc/drivers/osal/src/linux/userspace`、`boards/dmeb`、`soc/include`。
   - 详细许可证内容请参见 [licenses/Apache License 2.0.txt](licenses/Apache%20License%202.0.txt)
 
 - **GPL v2**

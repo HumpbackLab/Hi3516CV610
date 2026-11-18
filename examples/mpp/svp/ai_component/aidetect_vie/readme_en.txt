@@ -5,10 +5,10 @@ Sample Description:
     1) stream save path: vi-vpss-venc
     2) AI service path: vi-vpss-aidetect-vgs-venc
 2. The sensor used in sample_aidetect_vie is same as other SDK sample.
-   Please modify it in the samples/mpp/Makefile.param.
+   Please modify it in the examples/mpp/Makefile.param.
 
 Compile Instructions:
-1. In samples/mpp/svp/ai_component/aidetect_vie , run command "make" to compile
+1. In examples/mpp/svp/ai_component/aidetect_vie , run command "make" to compile
 
 Execute Instructions:
 1. Before run the sample, set the LD_LIBRARY_PATH:
