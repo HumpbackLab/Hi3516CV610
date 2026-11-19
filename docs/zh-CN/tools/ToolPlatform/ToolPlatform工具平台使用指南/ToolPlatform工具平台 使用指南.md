@@ -1,3 +1,7 @@
+---
+docs-build.title: ToolPlatform工具平台 使用指南
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001493592961"></a>
 
 **概述<a name="section192942238173"></a>**

@@ -1,3 +1,7 @@
+---
+docs-build.title: AMCT使用指南（Caffe）
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001433560553"></a>
 
 **概述<a name="section4102mcpsimp"></a>**

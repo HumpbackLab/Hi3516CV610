@@ -1,3 +1,7 @@
+---
+docs-build.title: Hisilicon IP Camera 图像质量测试标准
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001820011468"></a>
 
 **概述<a name="section102mcpsimp"></a>**

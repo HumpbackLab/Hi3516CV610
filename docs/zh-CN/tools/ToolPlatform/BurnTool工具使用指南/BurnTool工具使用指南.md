@@ -1,3 +1,7 @@
+---
+docs-build.title: BurnTool工具使用指南
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001443952846"></a>
 
 **概述<a name="section94015722114"></a>**

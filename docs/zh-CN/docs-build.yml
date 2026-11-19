@@ -1,0 +1,29 @@
+# 项目名称
+project: Hi3516CV610 开发者中心
+view_source: true
+# 顶层导航
+root_toctree:
+  - 概览: index
+  - 整体架构: overall-architecture/index
+  - 快速入门: get-started/index
+  - 参考案例: samples/index
+  - API参考: api-reference/index
+  - 硬件指南: hardware-guide/index
+  - 工具中心: tools/index
+  - FAQ: FAQ/index
+# 概览 映射
+homepage_alias: overview/Hi3516CV610 超高清智慧视觉 SoC 产品简介/Hi3516CV610 超高清智慧视觉 SoC 产品简介
+# 屏蔽构建
+exclude_patterns:
+  - '**/*.rst'
+# 离线包
+offline_package: true
+html_context:
+  feedback_url: https://gitcode.com/HiSpark/Hi3516CV610/issues
+  version_selector:
+    repo_path: Hi3516CV610
+    version: main
+  # 下载按钮
+  download:
+    href: Hi3516CV610-main.zip
+    tooltip: 下载HTML

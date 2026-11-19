@@ -1,3 +1,7 @@
+---
+docs-build.title: ATC自定义算子开发指南
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001382802196"></a>
 
 **概述<a name="section996mcpsimp"></a>**

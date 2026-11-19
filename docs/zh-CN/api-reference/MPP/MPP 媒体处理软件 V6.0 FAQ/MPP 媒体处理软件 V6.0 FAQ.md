@@ -1,3 +1,7 @@
+---
+docs-build.title: MPP 媒体处理软件 V6.0 FAQ
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001338111670"></a>
 
 **概述<a name="section102mcpsimp"></a>**

@@ -1,3 +1,7 @@
+---
+docs-build.title: Hi35xxVxxx 安全启动使用指南
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001834374449"></a>
 
 **概述<a name="section931mcpsimp"></a>**

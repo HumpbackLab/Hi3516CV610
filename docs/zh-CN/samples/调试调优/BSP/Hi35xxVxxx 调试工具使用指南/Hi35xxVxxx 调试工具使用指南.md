@@ -1,3 +1,7 @@
+---
+docs-build.title: Hi35xxVxxx 调试工具使用指南
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001624254878"></a>
 
 **概述<a name="section4537382116410"></a>**

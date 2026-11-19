@@ -1,3 +1,7 @@
+---
+docs-build.title: svp_quick_start
+---
+
 # svp 快速入门（ive 与 svp_npu）
 
 ## 1. 概述与作用

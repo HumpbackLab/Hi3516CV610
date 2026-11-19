@@ -1,3 +1,7 @@
+---
+docs-build.title: ATC Graph开发指南
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001433520673"></a>
 
 **概述<a name="section2832mcpsimp"></a>**

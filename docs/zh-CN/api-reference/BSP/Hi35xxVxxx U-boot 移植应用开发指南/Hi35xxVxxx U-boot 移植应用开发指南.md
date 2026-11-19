@@ -1,3 +1,7 @@
+---
+docs-build.title: Hi35xxVxxx U-boot 移植应用开发指南
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001822358153"></a>
 
 **概述<a name="section143mcpsimp"></a>**

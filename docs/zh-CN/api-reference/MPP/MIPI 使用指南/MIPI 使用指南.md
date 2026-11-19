@@ -1,3 +1,7 @@
+---
+docs-build.title: MIPI 使用指南
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001388876777"></a>
 
 **产品版本<a name="section178mcpsimp"></a>**

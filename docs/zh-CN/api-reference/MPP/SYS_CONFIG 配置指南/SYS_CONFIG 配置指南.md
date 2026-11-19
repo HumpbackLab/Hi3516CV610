@@ -1,3 +1,7 @@
+---
+docs-build.title: SYS_CONFIG 配置指南
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001822394529"></a>
 
 **概述<a name="section142mcpsimp"></a>**
