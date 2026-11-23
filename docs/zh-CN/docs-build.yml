@@ -19,7 +19,7 @@ exclude_patterns:
 # 离线包
 offline_package: true
 html_context:
-  feedback_url: https://gitcode.com/HiSpark/Hi3516CV610/issues
+  feedback_url: https://atomgit.com/HiSpark/Hi3516CV610/issues
   version_selector:
     repo_path: Hi3516CV610
     version: main
