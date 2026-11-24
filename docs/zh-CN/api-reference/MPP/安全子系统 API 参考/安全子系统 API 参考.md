@@ -1,3 +1,7 @@
+---
+docs-build.title: 安全子系统 API 参考
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001427652810"></a>
 
 **概述<a name="section4537382116410"></a>**

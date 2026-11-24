@@ -1,3 +1,7 @@
+---
+docs-build.title: Sensor 调试指南
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001387840712"></a>
 
 **概述<a name="section97845552224"></a>**

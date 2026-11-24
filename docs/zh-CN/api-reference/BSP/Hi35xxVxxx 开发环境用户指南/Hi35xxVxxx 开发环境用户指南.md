@@ -1,3 +1,7 @@
+---
+docs-build.title: Hi35xxVxxx 开发环境用户指南
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001775681044"></a>
 
 **概述<a name="section512mcpsimp"></a>**

@@ -1,3 +1,7 @@
+---
+docs-build.title: 音频组件 API参考
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001338736826"></a>
 
 **概述<a name="section143mcpsimp"></a>**

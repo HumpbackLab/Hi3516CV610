@@ -1,3 +1,7 @@
+---
+docs-build.title: Hi35xxVxxx 快速启动优化指南
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000002024985801"></a>
 
 **概述<a name="zh-cn_topic_0000001885927369_section1727715121391"></a>**

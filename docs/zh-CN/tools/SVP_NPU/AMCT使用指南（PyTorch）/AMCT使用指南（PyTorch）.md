@@ -1,3 +1,7 @@
+---
+docs-build.title: AMCT使用指南（PyTorch）
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001446990022"></a>
 
 **概述<a name="section5246mcpsimp"></a>**

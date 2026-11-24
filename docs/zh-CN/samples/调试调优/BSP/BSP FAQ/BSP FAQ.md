@@ -1,3 +1,7 @@
+---
+docs-build.title: BSP FAQ
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001476587026"></a>
 
 **概述<a name="section834mcpsimp"></a>**

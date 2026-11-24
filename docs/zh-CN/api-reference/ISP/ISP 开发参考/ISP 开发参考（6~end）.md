@@ -1,3 +1,7 @@
+---
+docs-build.title: ISP 开发参考（6~end）
+---
+
 # IMP<a name="ZH-CN_TOPIC_0000001338117226"></a>
 
 IMP是指影响图像效果的模块，对应API接口必须在调用[ss\_mpi\_isp\_init](#ZH-CN_TOPIC_0000001388797285)接口之后才能调用。

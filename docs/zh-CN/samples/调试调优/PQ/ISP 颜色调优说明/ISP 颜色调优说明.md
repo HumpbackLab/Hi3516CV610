@@ -1,3 +1,7 @@
+---
+docs-build.title: ISP 颜色调优说明
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001494887825"></a>
 
 **概述<a name="section302mcpsimp"></a>**

@@ -1,3 +1,7 @@
+---
+docs-build.title: Hi35xxVxxx 安全子系统使用说明
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001425309658"></a>
 
 **产品版本<a name="section11740115752612"></a>**

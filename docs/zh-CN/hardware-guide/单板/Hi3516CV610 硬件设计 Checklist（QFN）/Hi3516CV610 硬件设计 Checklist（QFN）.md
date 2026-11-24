@@ -1,3 +1,7 @@
+---
+docs-build.title: Hi3516CV610 硬件设计 Checklist（QFN）
+---
+
 # 前言<a name="ZH-CN_TOPIC_0000001775036764"></a>
 
 **概述<a name="section4537382116410"></a>**
