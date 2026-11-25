@@ -10,7 +10,7 @@ docs-build.stub: true
 :titlesonly:
 :maxdepth: 1
 
-AIISP 开发参考 <AIISP 开发参考/index>
-ISP FAQ <ISP FAQ/index>
+AIISP 开发参考 <AIISP 开发参考/AIISP 开发参考>
+ISP FAQ <ISP FAQ/ISP FAQ>
 ISP 开发参考 <ISP 开发参考/index>
 ```

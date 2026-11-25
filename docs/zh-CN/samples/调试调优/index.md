@@ -13,5 +13,5 @@ docs-build.stub: true
 BSP <BSP/index>
 MPP <MPP/index>
 PQ <PQ/index>
-硬件 <硬件/index>
+Hi3516CV610 DDR3 参数配置方法 <硬件/Hi3516CV610 DDR3 参数配置方法/Hi3516CV610 DDR3 参数配置方法>
 ```

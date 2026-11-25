@@ -13,3 +13,15 @@
 ## 说明
 
 - 发布时间按年月记录，详细变更以各版本文档为准。
+
+```{toctree}
+:hidden:
+:titlesonly:
+:maxdepth: 1
+
+v2.2.0 beta <v2.2.0-beta>
+v2.1.0 beta <v2.1.0-beta>
+v2.0.0 beta <v2.0.0-beta>
+v1.0.0 beta <v1.0.0-beta>
+v0.0.1 Beta <v0.0.1-beta>
+```

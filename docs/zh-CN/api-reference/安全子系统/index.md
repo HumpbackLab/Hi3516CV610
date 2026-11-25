@@ -10,7 +10,7 @@ docs-build.stub: true
 :titlesonly:
 :maxdepth: 1
 
-Hi35xxVxxx 安全启动使用指南 <Hi35xxVxxx 安全启动使用指南/index>
-Hi35xxVxxx 安全子系统使用说明 <Hi35xxVxxx 安全子系统使用说明/index>
-SELinux开发指南 <SELinux开发指南/index>
+Hi35xxVxxx 安全启动使用指南 <Hi35xxVxxx 安全启动使用指南/Hi35xxVxxx 安全启动使用指南>
+Hi35xxVxxx 安全子系统使用说明 <Hi35xxVxxx 安全子系统使用说明/Hi35xxVxxx 安全子系统使用说明>
+SELinux开发指南 <SELinux开发指南/SELinux开发指南>
 ```
