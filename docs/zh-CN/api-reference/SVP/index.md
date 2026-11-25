@@ -10,7 +10,7 @@ docs-build.stub: true
 :titlesonly:
 :maxdepth: 1
 
-IVE API 参考 <IVE API 参考/index>
-IVS API 参考 <IVS API 参考/index>
-智能视频处理软件V1.0开发参考 <智能视频处理软件V1.0开发参考/index>
+IVE API 参考 <IVE API 参考/IVE API 参考>
+IVS API 参考 <IVS API 参考/IVS API 参考>
+智能视频处理软件V1.0开发参考 <智能视频处理软件V1.0开发参考/智能视频处理软件V1.0开发参考>
 ```

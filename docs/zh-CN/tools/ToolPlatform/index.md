@@ -10,6 +10,6 @@ docs-build.stub: true
 :titlesonly:
 :maxdepth: 1
 
-BurnTool工具使用指南 <BurnTool工具使用指南/index>
-ToolPlatform工具平台使用指南 <ToolPlatform工具平台使用指南/index>
+BurnTool工具使用指南 <BurnTool工具使用指南/BurnTool工具使用指南>
+ToolPlatform工具平台 使用指南 <ToolPlatform工具平台使用指南/ToolPlatform工具平台 使用指南>
 ```
