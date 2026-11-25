@@ -13,5 +13,6 @@ docs-build.stub: true
 Hi3516CV610 超高清智慧视觉 SoC 用户指南 <Hi3516CV610 超高清智慧视觉 SoC 用户指南/index>
 版本号规范说明 <版本号规范说明>
 版本说明 <版本说明>
+版本更新记录 <release-notes/index>
 版本配套关系 <版本配套关系>
 ```
