@@ -474,9 +474,9 @@ case "${COMMAND}" in
         build_sample
         # Collect sample binaries to output
         mkdir -p "${OUTPUT_SAMPLE}"
-        local SAMPLE_FOUND=0
+        SAMPLE_FOUND=0
         for sample_dir in "${PROJECT_ROOT}/examples/mpp/"*/; do
-            local dir_name=$(basename "${sample_dir}")
+            dir_name=$(basename "${sample_dir}")
             [ "${dir_name}" = "common" ] && continue
             if [ -f "${sample_dir}/sample_${dir_name}" ]; then
                 cp -v "${sample_dir}/sample_${dir_name}" "${OUTPUT_SAMPLE}/"
@@ -493,7 +493,7 @@ case "${COMMAND}" in
         build_mpp
         # Collect ko to output
         mkdir -p "${OUTPUT_KO}"
-        local MPP_KO_DIR="${PROJECT_ROOT}/output/mpp/ko"
+        MPP_KO_DIR="${PROJECT_ROOT}/output/mpp/ko"
         if [ -d "${MPP_KO_DIR}" ]; then
             cp -rv "${MPP_KO_DIR}/"* "${OUTPUT_KO}/"
         fi
