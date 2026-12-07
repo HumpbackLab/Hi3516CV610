@@ -101,6 +101,10 @@ all: apply-patches
 	rm -f $(BUILD_DIR)/$(KERNEL_VER)/str_firmware.bin
 	$(MAKE) -C $(BUILD_DIR)/$(KERNEL_VER) ARCH=$(ARCH_TYPE) LLVM=$(LLVM) LLVM_IAS=$(LLVM) $(CROSS) distclean
 	$(MAKE) -C $(BUILD_DIR)/$(KERNEL_VER) ARCH=$(ARCH_TYPE) LLVM=$(LLVM) LLVM_IAS=$(LLVM) $(CROSS) $(KERNEL_CFG)
+ifneq ($(strip $(KERNEL_CONFIG_FRAGMENT)),)
+	cd "$(BUILD_DIR)/$(KERNEL_VER)" && scripts/kconfig/merge_config.sh -m .config "$(KERNEL_CONFIG_FRAGMENT)"
+	$(MAKE) -C $(BUILD_DIR)/$(KERNEL_VER) ARCH=$(ARCH_TYPE) LLVM=$(LLVM) LLVM_IAS=$(LLVM) $(CROSS) olddefconfig
+endif
 
 ifeq ($(CHIP_FAMILY),hi3516cv610)
 ifeq ($(TEE_ENABLE),1)

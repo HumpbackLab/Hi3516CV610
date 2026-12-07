@@ -1,4 +1,5 @@
 DTS_SOURCE_DIR := $(shell pwd)
+DTS_INCLUDE_DIR ?= $(DTS_SOURCE_DIR)
 OSDRV_DIR := $(shell cd .. && pwd)
 DTC := dtc
 CHIP ?= hi3516cv610
@@ -15,8 +16,8 @@ LINUX_INCLUDE := $(OPEN_SOURCE)/linux/linux-5.10.y/include
 # Determine dtb to compile based on CHIP and BOOT_MEDIA
 ifeq ($(CHIP), hi3516cv610)
     ifeq ($(BOOT_MEDIA), spi)
-        DTB_SOURCE := hi3516cv610-demb-flash.dts
-        DTB_TARGET := hi3516cv610-demb-flash.dtb
+        DTB_SOURCE ?= hi3516cv610-demb-flash.dts
+        DTB_TARGET ?= hi3516cv610-demb-flash.dtb
     else ifeq ($(BOOT_MEDIA), spi_nand)
         DTB_SOURCE := hi3516cv610-demb-flash.dts
         DTB_TARGET := hi3516cv610-demb-flash.dtb
@@ -53,13 +54,14 @@ endif
 
  all: $(DTB_TARGET)
 
- $(DTB_TARGET): $(DTB_SOURCE) $(DTSI_FILE) $(USB_DTSI_FILE) $(DEMB_DTS)
+ $(DTB_TARGET): $(DTB_SOURCE) $(addprefix $(DTS_INCLUDE_DIR)/,$(DTSI_FILE) $(USB_DTSI_FILE) $(DEMB_DTS)) $(DTS_EXTRA_DEPS)
 	@echo "Building DTB: $(DTB_TARGET) from $(DTB_SOURCE) for CHIP=$(CHIP)..."
-	@gcc -E -nostdinc -I$(DTS_SOURCE_DIR) -I$(LINUX_INCLUDE) -undef -D__DTS__ -x assembler-with-cpp -o $(DTB_SOURCE).tmp $(DTB_SOURCE)
-	@$(DTC) -i $(DTS_SOURCE_DIR) -i $(LINUX_INCLUDE) -O dtb -o $(DTB_TARGET) $(DTB_SOURCE).tmp
+	@gcc -E -nostdinc -I$(DTS_SOURCE_DIR) -I$(DTS_INCLUDE_DIR) -I$(LINUX_INCLUDE) -undef -D__DTS__ -x assembler-with-cpp -o $(DTB_SOURCE).tmp $(DTB_SOURCE)
+	@$(DTC) -i $(DTS_SOURCE_DIR) -i $(DTS_INCLUDE_DIR) -i $(LINUX_INCLUDE) -O dtb -o $(DTB_TARGET) $(DTB_SOURCE).tmp
 	@rm -f $(DTB_SOURCE).tmp
 
  clean:
+	rm -f $(DTB_TARGET)
 	rm -f hi3516cv610-demb.dtb hi3516cv610-demb-flash.dtb hi3516cv610-demb-emmc.dtb
 	rm -f hi3516cv608-demb.dtb hi3516cv608-demb-flash.dtb hi3516cv608-demb-emmc.dtb
 	rm -f *.tmp

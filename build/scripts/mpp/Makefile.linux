@@ -43,7 +43,7 @@ drv:
 	@mkdir -p $(BUILD_DIR)
 	@touch $(BUILD_DIR_MAKEFILE)
 	@$(call maco_cp, $(MODULE_OBJ), $(BUILD_DIR))
-	@$(MAKE) -C $(KERNEL_ROOT) M=$(BUILD_DIR) src=$(CURDIR) O=$(KERNEL_ROOT) $(CLANG_CROSS) V=10 modules -j 24
+	@$(MAKE) -C $(KERNEL_ROOT) M=$(BUILD_DIR) src=$(CURDIR) PWD=$(CURDIR) O=$(KERNEL_ROOT) $(CLANG_CROSS) V=10 modules -j 24
 ifeq ($(OT_GDB), n)
 	@$(STRIP) --strip-unneeded $(BUILD_DIR)/$(TARGET).ko
 ifneq ($(CONFIG_DRIVER_SPACE_TYPE),user_space)
