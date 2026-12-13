@@ -1,0 +1,212 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/gpio/gpio.h>
+#include "hi3516cv610-demb-flash.dts"
+
+/ {
+	model = "TideSense Nano (Hi3516CV610)";
+	compatible = "tidesense,tidesense-nano", "hisilicon,hi3516cv610";
+
+	/delete-node/ gpio-keys;
+
+	sensor0_crg: clock-controller@11018440 {
+		compatible = "hisilicon,hi3516cv610-sensor0-crg";
+		reg = <0x11018440 0x4>;
+		#clock-cells = <1>;
+		#reset-cells = <2>;
+		/* The MPP SYS driver owns the enclosing CRG register bank. */
+		status = "disabled";
+	};
+
+	ioconfig2: pinctrl@17940000 {
+		compatible = "pinctrl-single";
+		reg = <0x17940000 0xa0>;
+		#pinctrl-cells = <1>;
+		pinctrl-single,register-width = <32>;
+		pinctrl-single,function-mask = <0xffff>;
+
+		camera_i2c_pins: camera-i2c-pins {
+			/* QFN pins 44 and 43: I2C0 SDA and SCL. */
+			pinctrl-single,pins = <0x98 0x1135>, <0x9c 0x1135>;
+		};
+
+		camera_pins: camera-pins {
+			/* QFN pins 51 and 47: SENSOR0_CLK and SENSOR0_RSTN. */
+			pinctrl-single,pins = <0x84 0x1211>, <0x8c 0x1115>;
+		};
+	};
+
+	cam1v2: regulator-cam1v2 {
+		compatible = "regulator-fixed";
+		regulator-name = "CAM1V2";
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1200000>;
+		regulator-always-on;
+		vin-supply = <&cam2v8>;
+	};
+
+	cam1v8: regulator-cam1v8 {
+		compatible = "regulator-fixed";
+		regulator-name = "CAM1V8";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		regulator-always-on;
+	};
+
+	cam2v8: regulator-cam2v8 {
+		compatible = "regulator-fixed";
+		regulator-name = "CAM2V8";
+		regulator-min-microvolt = <2800000>;
+		regulator-max-microvolt = <2800000>;
+		regulator-always-on;
+	};
+};
+
+&uart1 {
+	status = "disabled";
+};
+
+&{/soc/pm} {
+	/* Nano does not ship the vendor suspend-to-RAM firmware. */
+	status = "disabled";
+};
+
+&uart2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart2_pins>;
+};
+
+&i2c_bus0 {
+	clock-frequency = <100000>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&camera_i2c_pins>;
+
+	camera@70 {
+		compatible = "ovti,ov9281";
+		reg = <0x70>;
+		/* Nano capture programs the sensor directly through I2C and MPP. */
+		status = "disabled";
+		pinctrl-names = "default";
+		pinctrl-0 = <&camera_pins>;
+		clocks = <&sensor0_crg HI3516CV610_SENSOR0_CLK>;
+		assigned-clocks = <&sensor0_crg HI3516CV610_SENSOR0_MUX>;
+		assigned-clock-parents = <&clock HI3516CV610_FIXED_24M>;
+		resets = <&sensor0_crg 0 0>, <&sensor0_crg 0 1>;
+		avdd-supply = <&cam2v8>;
+		dovdd-supply = <&cam1v8>;
+		dvdd-supply = <&cam1v2>;
+
+		port {
+			ov9281_out: endpoint {
+				remote-endpoint = <&mipi_rx_in>;
+				clock-lanes = <0>;
+				data-lanes = <1 2>;
+				link-frequencies = /bits/ 64 <400000000>;
+			};
+		};
+	};
+};
+
+&mipi_rx {
+	port {
+		mipi_rx_in: endpoint {
+			remote-endpoint = <&ov9281_out>;
+			clock-lanes = <0>;
+			/* Data lanes RX_D0 and RX_D2, after clock lane 0. */
+			data-lanes = <1 3>;
+			link-frequencies = /bits/ 64 <400000000>;
+		};
+	};
+};
+
+&i2c_bus1 {
+	status = "disabled";
+};
+
+&i2c_bus2 {
+	status = "disabled";
+};
+
+&spi_bus0 {
+	status = "disabled";
+	/delete-node/ spidev@0;
+	/delete-node/ spidev@1;
+};
+
+&spi_bus1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi1_pins>;
+	/delete-node/ spidev@0;
+
+	imu@0 {
+		compatible = "st,lsm6dso";
+		reg = <0>;
+		spi-max-frequency = <1000000>;
+		spi-cpol;
+		spi-cpha;
+		pinctrl-names = "default";
+		pinctrl-0 = <&imu_int1_pin &camera_fsin_pin>;
+		interrupt-parent = <&gpio_chip0>;
+		interrupts = <6 IRQ_TYPE_EDGE_RISING>;
+		st,drdy-int-pin = <1>;
+		/* INT2 shares the OV9281 STROBE net. */
+		st,int2-input;
+		fsin-gpios = <&gpio_chip7 4 GPIO_ACTIVE_HIGH>;
+	};
+};
+
+&gpio_chip0 {
+	interrupt-controller;
+	#address-cells = <0>;
+	#interrupt-cells = <2>;
+};
+
+&gpio_chip7 {
+	gpio-controller;
+};
+
+&ioconfig1 {
+	compatible = "pinctrl-single", "vendor,ioconfig", "syscon";
+	reg = <0x11130000 0x58>;
+	#pinctrl-cells = <1>;
+	pinctrl-single,register-width = <32>;
+	pinctrl-single,function-mask = <0xf>;
+
+	spi1_pins: spi1-pins {
+		/* QFN pins 25, 24, 23 and 22: MOSI, MISO, CSN and SCLK. */
+		pinctrl-single,pins = <0x38 0x6>, <0x3c 0x6>, <0x40 0x6>, <0x44 0x6>;
+	};
+
+	imu_int1_pin: imu-int1-pin {
+		/* QFN pin 27: GPIO0_6. */
+		pinctrl-single,pins = <0x30 0x2>;
+	};
+
+	camera_fsin_pin: camera-fsin-pin {
+		/* QFN pin 18: GPIO7_4. */
+		pinctrl-single,pins = <0x54 0x5>;
+	};
+
+	uart2_pins: uart2-pins {
+		/* QFN pins 21 and 20: RX and TX. */
+		pinctrl-single,pins = <0x48 0x5>, <0x4c 0x5>;
+	};
+};
+
+&sfc {
+	sfc@0 {
+		spi-max-frequency = <50000000>;
+	};
+};
+
+&snfc {
+	status = "disabled";
+};
+
+&sdio0 {
+	no-1-8-v;
+};
+
+&sdio1 {
+	status = "disabled";
+};

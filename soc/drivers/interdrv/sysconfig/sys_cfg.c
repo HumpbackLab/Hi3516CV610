@@ -449,8 +449,11 @@ static int __init ot_sysconfig_init(void)
 
     sys_config_parse_mod_param();
     clk_cfg();
-    pin_mux();
-    sensor_cfg();
+    /* Nano uses a different sensor and board-managed pin configuration. */
+    if (!of_machine_is_compatible("tidesense,tidesense-nano")) {
+        pin_mux();
+        sensor_cfg();
+    }
 #ifndef CONFIG_OT_SYS_KOL_SUPPORT
     sysconfig_exit(true);
 #endif

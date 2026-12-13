@@ -1,0 +1,26 @@
+#!/bin/sh
+
+set -e
+
+for device in /sys/bus/iio/devices/iio:device*; do
+    [ -r "$device/name" ] || continue
+    case "$(cat "$device/name")" in
+        lsm6dso_gyro)
+            # +/-2000 dps, 70 mdps/LSB in rad/s.
+            attr=$device/in_anglvel_scale
+            scale=0.001221729
+            ;;
+        lsm6dso_accel)
+            # +/-16 g, 488 ug/LSB in m/s^2.
+            attr=$device/in_accel_scale
+            scale=0.004785645
+            ;;
+        *) continue ;;
+    esac
+    [ "$(cat "$attr")" != "$scale" ] || continue
+    echo "$scale" > "$attr"
+    if [ "$(cat "$attr")" != "$scale" ]; then
+        echo "Failed to set $attr to $scale" >&2
+        exit 1
+    fi
+done

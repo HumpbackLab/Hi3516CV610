@@ -1,0 +1,83 @@
+#!/bin/sh
+
+set -e
+export PATH=/sbin:/bin:/usr/sbin:/usr/bin
+
+configfs=/sys/kernel/config
+gadget=$configfs/usb_gadget/tidesense_rndis
+configuration=$gadget/configs/c.1
+rndis=$gadget/functions/rndis.usb0
+serial_file=/etc/tidesense-rndis-serial
+
+find_udc()
+{
+    attempts=0
+    while [ "$attempts" -lt 10 ]; do
+        for controller in /sys/class/udc/*; do
+            if [ -e "$controller" ]; then
+                printf '%s\n' "${controller##*/}"
+                return 0
+            fi
+        done
+        sleep 1
+        attempts=$((attempts + 1))
+    done
+    return 1
+}
+
+exec 9>/run/tidesense-rndis.lock
+flock -x 9
+
+if [ ! -d "$configfs/usb_gadget" ]; then
+    mount -t configfs configfs "$configfs"
+fi
+mkdir -p "$gadget"
+
+if [ -z "$(cat "$gadget/UDC")" ]; then
+    if ! udc=$(find_udc); then
+        printf '%s\n' 'RNDIS: no USB device controller found' >&2
+        exit 1
+    fi
+
+    # ConfigFS parses each write separately. BusyBox echo writes the value and
+    # newline together, while ash printf can pass them as two iovecs.
+    # Linux Ethernet/RNDIS Gadget IDs from drivers/usb/gadget/legacy/ether.c.
+    echo 0x0525 > "$gadget/idVendor"
+    echo 0xa4a2 > "$gadget/idProduct"
+    echo 0x0200 > "$gadget/bcdUSB"
+    echo 0xef > "$gadget/bDeviceClass"
+    echo 0x02 > "$gadget/bDeviceSubClass"
+    echo 0x01 > "$gadget/bDeviceProtocol"
+
+    mkdir -p "$gadget/strings/0x409" "$configuration/strings/0x409" "$rndis"
+    # Keep the USB identity stable so Windows can reuse its RNDIS adapter.
+    if [ ! -s "$serial_file" ]; then
+        serial=$(tr -d '-' </proc/sys/kernel/random/uuid)
+        serial_tmp=$(mktemp "$serial_file.XXXXXX")
+        echo "$serial" > "$serial_tmp"
+        mv "$serial_tmp" "$serial_file"
+    fi
+    serial=$(cat "$serial_file")
+    echo TideSense > "$gadget/strings/0x409/manufacturer"
+    echo 'TideSense Nano USB Ethernet' > "$gadget/strings/0x409/product"
+    echo "$serial" > "$gadget/strings/0x409/serialnumber"
+    echo RNDIS > "$configuration/strings/0x409/configuration"
+
+    # Microsoft OS 1.0 descriptors advertise the Windows RNDIS driver.
+    echo MSFT100 > "$gadget/os_desc/qw_sign"
+    echo 0xcd > "$gadget/os_desc/b_vendor_code"
+    echo RNDIS > "$rndis/os_desc/interface.rndis/compatible_id"
+    echo 5162001 > "$rndis/os_desc/interface.rndis/sub_compatible_id"
+    if [ ! -L "$gadget/os_desc/c.1" ]; then
+        ln -s "$configuration" "$gadget/os_desc/c.1"
+    fi
+    echo 1 > "$gadget/os_desc/use"
+    if [ ! -L "$configuration/rndis.usb0" ]; then
+        ln -s "$rndis" "$configuration/rndis.usb0"
+    fi
+    echo "$udc" > "$gadget/UDC"
+fi
+
+ifname=$(cat "$rndis/ifname")
+ifconfig "$ifname" 192.168.123.98 netmask 255.255.255.0 up
+printf 'RNDIS: %s at 192.168.123.98/24\n' "$ifname"

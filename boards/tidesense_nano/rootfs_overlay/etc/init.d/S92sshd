@@ -1,0 +1,17 @@
+#!/bin/sh
+
+set -e
+umask 077
+
+mkdir -p /dev/pts
+if ! mountpoint -q /dev/pts; then
+    mount -t devpts devpts /dev/pts
+fi
+
+host_key=/etc/ssh/ssh_host_ed25519_key
+if [ ! -s "$host_key" ]; then
+    /usr/bin/ssh-keygen -q -t ed25519 -N '' -f "$host_key"
+fi
+
+/usr/sbin/sshd -t
+/usr/sbin/sshd

@@ -1,0 +1,8 @@
+/components/
+/.build/
+/pub/
+/rootfs_scripts/
+/tools/
+/_fit_assemble/
+/dts/*.dtb
+/dts/*.tmp
