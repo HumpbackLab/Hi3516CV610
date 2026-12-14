@@ -20,3 +20,4 @@ prepare_assets:
 	install -m 0755 rootfs_overlay/etc/init.d/S89gyro rootfs_overlay/etc/init.d/S90rndis rootfs_scripts/rootfs_base/etc/init.d/
 
 include openssh.mk
+include preview.mk

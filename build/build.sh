@@ -21,6 +21,7 @@
 #   boot       编译 uboot/kernel/文件系统
 #   sample     编译 sample
 #   ko         编译 ko (MPP 驱动)
+#   preview    编译并打包 TideSense Nano 单目预览程序
 #   all        全量编译 (boot + sample + ko)
 #   clean      清理编译产物
 #
@@ -60,6 +61,7 @@ usage() {
     echo "  boot       编译 uboot/kernel/文件系统"
     echo "  sample     编译 sample"
     echo "  ko         编译 ko (MPP 驱动)"
+    echo "  preview    编译并打包 TideSense Nano 单目预览程序"
     echo "  all        全量编译 (boot + sample + ko)"
     echo "  clean      清理编译产物"
     echo ""
@@ -121,6 +123,12 @@ done
 # Validate command
 case "${COMMAND}" in
     boot|sample|ko|all|clean) ;;
+    preview)
+        if [ "$BOARD" != tidesense_nano ]; then
+            log_error "The preview target requires the tidesense_nano board."
+            exit 1
+        fi
+        ;;
     *)
         log_error "Unknown command: ${COMMAND}"
         usage
@@ -480,12 +488,10 @@ case "${COMMAND}" in
             [ "${dir_name}" = "common" ] && continue
             if [ -f "${sample_dir}/sample_${dir_name}" ]; then
                 cp -v "${sample_dir}/sample_${dir_name}" "${OUTPUT_SAMPLE}/"
-                SAMPLE_FOUND=1
             fi
         done
         if [ -f "${PROJECT_ROOT}/examples/mpp/sdk_server/sdk_server" ]; then
             cp -v "${PROJECT_ROOT}/examples/mpp/sdk_server/sdk_server" "${OUTPUT_SAMPLE}/"
-            SAMPLE_FOUND=1
         fi
         log_info "Sample build completed successfully!"
         ;;
@@ -498,6 +504,11 @@ case "${COMMAND}" in
             cp -rv "${MPP_KO_DIR}/"* "${OUTPUT_KO}/"
         fi
         log_info "KO build completed successfully!"
+        ;;
+    preview)
+        build_mpp
+        make -C "$BOARD_DIR" -j"$(nproc)" preview
+        log_info "Nano preview package: ${OUTPUT_DIR}/preview"
         ;;
     all)
         build_board
