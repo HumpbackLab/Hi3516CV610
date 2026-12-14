@@ -1,1 +1,10 @@
 *.o
+
+# Local toolchain, build stamps and board outputs
+/prebuilts/gcc-10.3-arm-musl-x86-linux-26.06.1/
+/open_source/*/.patch_applied
+/output/dmeb/
+/output/tidesense_nano/
+/output/mpp/init/
+/output/mpp/ko/*.ko
+/output/temp/
