@@ -102,7 +102,10 @@ endif
 
 define env_into_uboot
 	cp $(OSDRV_DIR)/tools/pc/uboot_env/env_text/$(CHIP)/$(ENV_NAME).txt $(BUILD_DIR)/$(UBOOT_VER)/board/vendor/$(CHIP_FAMILY)/$(CHIP_FAMILY).env
-	pushd $(BUILD_DIR)/$(UBOOT_VER)/board/vendor/$(CHIP_FAMILY);sed -i 's/bootdelay=2/bootdelay=-2/' $(CHIP_FAMILY).env;popd
+	# Keep the serial prompt accessible for "usb device" on CV610 SPI NOR.
+	if [ "$(CHIP_FAMILY):$(BOOT_MEDIA)" != hi3516cv610:spi ]; then \
+	    sed -i 's/^bootdelay=2$$/bootdelay=-2/' $(BUILD_DIR)/$(UBOOT_VER)/board/vendor/$(CHIP_FAMILY)/$(CHIP_FAMILY).env; \
+	fi
 endef
 
 clean:

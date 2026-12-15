@@ -26,7 +26,8 @@
 #   clean      清理编译产物
 #
 # Options:
-#   debug      启用 debug 模式 (用于串口烧写)
+#   debug      启用 debug 模式 (TideSense Nano 默认)
+#   release    启用 release 模式
 #   pack       全量编译时将 sample/ko/lib 打包到文件系统镜像中
 #
 # Examples:
@@ -66,7 +67,8 @@ usage() {
     echo "  clean      清理编译产物"
     echo ""
     echo "Options:"
-    echo "  debug      启用 debug 模式 (用于串口烧写)"
+    echo "  debug      启用 debug 模式 (TideSense Nano 默认)"
+    echo "  release    启用 release 模式"
     echo "  pack       全量编译时将 sample/ko/lib 打包到文件系统镜像中"
     echo ""
     echo "Examples:"
@@ -102,12 +104,18 @@ COMMAND=$2
 shift 2
 
 DEBUG=0
+if [ "$BOARD" = tidesense_nano ]; then
+    DEBUG=1
+fi
 PACK_ROOTFS=0
 
 while [ $# -gt 0 ]; do
     case "$1" in
         debug)
             DEBUG=1
+            ;;
+        release)
+            DEBUG=0
             ;;
         pack)
             PACK_ROOTFS=1

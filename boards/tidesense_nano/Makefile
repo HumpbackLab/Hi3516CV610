@@ -1,6 +1,7 @@
 SHELL := /bin/bash
 REFERENCE_BOARD := ../dmeb
 BOARD_DTB := hi3516cv610-tidesense-nano.dtb
+export DEBUG ?= 1
 export KERNEL_CONFIG_FRAGMENT := $(CURDIR)/kernel.config
 
 .PHONY: all clean rootfs uboot_env prepare_assets
