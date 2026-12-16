@@ -18,7 +18,8 @@ prepare_assets:
 	set -o pipefail; git -C $(REFERENCE_BOARD) ls-files -z -- components rootfs_scripts tools | \
 	    rsync -a --from0 --files-from=- $(REFERENCE_BOARD)/ ./
 	sed -i 's/^bootargs=mem=32m /bootargs=mem=64m /' tools/pc/uboot_env/env_text/hi3516cv610/nor_env.txt
-	install -m 0755 rootfs_overlay/etc/init.d/S89gyro rootfs_overlay/etc/init.d/S90rndis rootfs_scripts/rootfs_base/etc/init.d/
+	install -m 0755 rootfs_overlay/etc/init.d/S89gyro rootfs_overlay/etc/init.d/S90rndis \
+	    rootfs_overlay/etc/init.d/S93sdcard rootfs_scripts/rootfs_base/etc/init.d/
 
 include openssh.mk
 include preview.mk

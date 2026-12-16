@@ -1,0 +1,39 @@
+#!/bin/sh
+set -eu
+
+disk=/dev/mmcblk0
+mount_dir=/mnt/sdcard
+
+# Allow time for the kernel to finish scanning the partition table.
+tries=0
+while [ ! -b "${disk}p1" ] && [ "$tries" -lt 3 ]; do
+    sleep 1
+    tries=$((tries + 1))
+done
+[ -b "$disk" ] || exit 0
+
+# Keep an existing mount, including a card mounted at a different path.
+while read -r source target rest; do
+    case "$source" in
+        "$disk"|"${disk}p"[0-9]*) exit 0 ;;
+    esac
+    if [ "$target" = "$mount_dir" ]; then
+        echo "SD: $mount_dir is already in use by $source" >&2
+        exit 1
+    fi
+done < /proc/mounts
+
+# Only try the whole card when there are no partitions.
+set -- "${disk}p"[0-9]*
+if [ ! -b "$1" ]; then
+    set -- "$disk"
+fi
+mkdir -p "$mount_dir"
+for device do
+    if mount -t vfat -o nosuid,nodev,umask=0022 "$device" "$mount_dir"; then
+        echo "SD: mounted $device at $mount_dir"
+        exit 0
+    fi
+done
+echo "SD: failed to mount a FAT volume on $disk" >&2
+exit 1
